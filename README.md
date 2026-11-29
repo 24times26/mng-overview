@@ -32,6 +32,7 @@ Target mix: about 8 / 8 / 8, so the calendar never gets boring.
 ## Process
 
 1. **Brainstorm**: 100 candidates, cut to 63 by the chat test → [`CANDIDATES.md`](CANDIDATES.md)
+   - Second track: 100 app ideas generated from the word list → [`WORDLIST-APPS.md`](WORDLIST-APPS.md)
 2. **Score** each candidate on originality, one-day feasibility, wow factor, usefulness and variety (1–5 each)
 3. **Pick 24** and schedule them: riskier builds (camera, ML, physics, multi-device) on weekends (5/6, 12/13, 19/20 Dec), safe builds on weekdays
 4. **Daily loop**: morning prompt session → ship before evening → open the door → log in the table below
