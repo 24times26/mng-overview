@@ -16,6 +16,7 @@ Advent calendars are about a small surprise every day. Here the surprise is soft
 | Prompting effort | **Max. 2 hours** of active prompting per app |
 | Scope | One core interaction that works end to end. No accounts, no admin panels |
 | Originality | Not a clone of a well-known app. Must have its own twist |
+| Chat test | Not something a single ChatGPT prompt already handles inline. Needs live updates, sensors, state over days, real-time play, or a shareable link |
 | Hosting | Runs in the browser from a link (static hosting preferred, mobile-friendly) |
 | Backend | Avoided where possible (localStorage, URL state, public APIs) |
 | Honesty | Log the real prompting time, model(s) used and what had to be fixed by hand |
@@ -30,7 +31,7 @@ Target mix: about 8 / 8 / 8, so the calendar never gets boring.
 
 ## Process
 
-1. **Brainstorm**: 100 candidates → [`CANDIDATES.md`](CANDIDATES.md)
+1. **Brainstorm**: 100 candidates, cut to 63 by the chat test → [`CANDIDATES.md`](CANDIDATES.md)
 2. **Score** each candidate on originality, one-day feasibility, wow factor, usefulness and variety (1–5 each)
 3. **Pick 24** and schedule them: riskier builds (camera, ML, physics, multi-device) on weekends (5/6, 12/13, 19/20 Dec), safe builds on weekdays
 4. **Daily loop**: morning prompt session → ship before evening → open the door → log in the table below
