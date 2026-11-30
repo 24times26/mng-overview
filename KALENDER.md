@@ -1,0 +1,77 @@
+# Adventskalender 2026: 24 Türen
+
+Kategorien im Wechsel 🧭 Lifehelp → 🎮 Minigame → 🎨 Art. Die Apps stammen aus dem Vorschlag in [`KONSENS.md`](KONSENS.md). Aufwändigere oder riskantere Builds (Kamera, Audio-Latenz, 1.5h) liegen möglichst auf Wochenenden. Die Website liest dieselben Daten aus [`apps.json`](apps.json).
+
+| Tür | Datum | Kategorie | App | Kurzbeschreibung | Mini-MVP | Aufwand | Risiko | Warum dieser Tag |
+|---:|---|---|---|---|---|---|---|---|
+| 1 | Di 1.12. | 🧭 Lifehelp | 🌦️ **Trocken-Fenster** (LH-26) | Zeigt minutengenau, wann es für deinen Weg trocken bleibt. | Standort, Open-Meteo-15-Min-Niederschlag, Balken für 2 h, Hinweis «trocken ab 17:15 für 40 Min». | 1h | 15-Min-Prognose nicht überall gut | Starker Start, im Dezember sofort nützlich |
+| 2 | Mi 2.12. | 🎮 Minigame | ✏️ **Doodle Relay** (MG-27) | Satz, Zeichnung, Satz: Das Handy wandert im Kreis, am Ende kommt die Kette raus. | Satz → Zeichnung → Beschreibung …, Handy weitergeben, nur letzter Schritt sichtbar, Auflösung als Kette. | 1h | – | Einziges Minigame, das alle drei Modelle in der Top 16 haben |
+| 3 | Do 3.12. | 🎨 Art | 🌌 **Voice Aurora** (AR-01) | Deine Stimme malt Nordlichter. | Mikro-FFT → Shader-Vorhänge, Tonhöhe = Farbe, Lautstärke = Höhe, Vollbild, Screenshot. | 1h | Shader-Tuning | Gesetzt; schneller Wow-Effekt in Woche 1 |
+| 4 | Fr 4.12. | 🧭 Lifehelp | 🚋 **Leave Now** (LH-01) | Grosser Countdown, wann du los musst, um Tram oder Zug zu erwischen. | Haltestelle suchen (transport.opendata.ch), Gehzeit setzen. Grosser Countdown «Los in 4 Min» für die nächsten 3 Abfahrten, Refresh alle 30 s, Favoriten lokal. | 1h | Verspätungen nur teilweise in den Daten | Freitag: Wochenend-Ausflug planen |
+| 5 | **Sa 5.12.** | 🎮 Minigame | 😹 **Lach nicht!** (MG-31) | Wer beim Katzen-Chaos zuerst lächelt, verliert (Kamera). | MediaPipe Face: Lächel-Wert; Katzen-Animationen (CSS/Emoji); Schwelle überschritten = verloren, Zeit = Score. | 1.5h | Modell-Download, Kamera, Licht | Samstag: Kamera und Modell brauchen Puffer; Samichlaus-Vorabend |
+| 6 | **So 6.12.** | 🎨 Art | 🧩 **Verwechsel-Porträt** (AR-57) | Dein Kamerabild als Schiebepuzzle mit vertauschten Augen und Mund. | Webcam in 3×3 Kacheln, Augen/Mund vertauscht, als Schiebepuzzle zurücksortieren. | 1h | Kamera-Freigabe | Sonntag: Kamera-Build mit Puffer |
+| 7 | Mo 7.12. | 🧭 Lifehelp | ⏲️ **Müde-Koch** (LH-21) | Mehrere Koch-Timer mit eigener Farbe, eigenem Ton und Sprachansage. | Beliebig viele Timer mit Farbe, Ton und Name, Vollbild-Kacheln, Sprachansage bei Ablauf, Wake Lock. | 1h | – | Montag: einfacher Build, Wochenstart |
+| 8 | Di 8.12. | 🎮 Minigame | 🦙 **Alpaka-Treck** (MG-45) | Hüte die Alpaka-Herde mit dem Finger über den Bergpass. | Herde als Schwarm (Boids), Finger als Hirte, Abgründe, Schlüssel finden, mindestens X Alpakas ins Ziel. | 1.5h | – | Gesetzt |
+| 9 | Mi 9.12. | 🎨 Art | 🐟 **Challwa** (AR-38) | Ein Koi-Schwarm folgt deinem Finger, das Licht folgt der Tageszeit. | Koi aus runden Formen, Schwarm folgt dem Finger, Ripples, Licht nach Uhrzeit. | 1h | – | Bei allen drei Modellen in der Top 16 |
+| 10 | Do 10.12. | 🧭 Lifehelp | 🦙 **Lama-Bettzeit** (LH-28) | Bettgeh-Routine mit Bildkarten und Timer, das Lama feiert am Ende. | Routine-Karten mit Emoji-Bildern, Timer pro Karte, Lama feiert am Ende, Eltern bearbeiten die Karten. | 1h | – | Donnerstag: Eltern-Abend |
+| 11 | Fr 11.12. | 🎮 Minigame | 🎨 **Fake Artist** (MG-28) | Alle zeichnen dasselbe Wort, einer weiss es nicht. Wer ist der Fake? | Rollen verdeckt zeigen (Wort / «?»), jeder zieht einen Strich in eigener Farbe, 2 Runden, Abstimmung. | 1h | Wortliste | Freitag: Spieleabend |
+| 12 | **Sa 12.12.** | 🎨 Art | 🕰️ **Odd Clocks** (AR-13) | Ungewöhnliche Uhren, darunter eine Wortuhr auf Schweizerdeutsch. | 5 Uhren (Schweizerdeutsche Wortuhr, Sanduhr, Farbuhr, Strichuhr, Kreisuhr), Wischen wechselt. | 1.5h | 5 Uhren = 5 Mini-Projekte → auf 3 kürzen | Samstag: 1.5h, mehrere Uhren |
+| 13 | **So 13.12.** | 🧭 Lifehelp | 🏔️ **Familien-Höhenmeter** (LH-35) | Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel. | Familienmitglieder, Stockwerke und Spaziergänge per Tap, gemeinsamer Fortschritt Richtung Eiger-Gipfel als Bergbild. | 1h | Kein Sync: ein Gerät für alle | Sonntag: Familienspaziergang |
+| 14 | Mo 14.12. | 🎮 Minigame | ⚔️ **Geschwister-Duell** (MG-53) | Zwei Spieler, ein Handy: fünf blitzschnelle Mini-Duelle. | Split-Screen, 5 Mini-Runden (Reaktion, schnell tippen, Farbe …), Lebenspunkte. | 1.5h | Mehrere Minirunden = mehr Code | 1.5h, Multitouch testen |
+| 15 | Di 15.12. | 🎨 Art | ❄️ **Frost-Worte** (AR-54) | Getippte Wörter frieren als Eiskristalle an die Scheibe. | Getippte Wörter wachsen als Eiskristalle an der Scheibe, Wischen taut sie. | 1.5h | Kristall-Look | Mitte Dezember, Frost-Thema |
+| 16 | Mi 16.12. | 🧭 Lifehelp | ⛲ **Brunnen-Finder** (LH-46) | Der nächste Trinkbrunnen in deiner Nähe. | Standort, Overpass-Abfrage nach Trinkbrunnen im Umkreis, nächste 5 mit Distanz und Richtung, Karte. | 1h | Overpass manchmal langsam | Einfacher Build unter der Woche |
+| 17 | Do 17.12. | 🎮 Minigame | 🛷 **Sleigh Run** (MG-02) | Ein-Tasten-Schlittenrennen auf einer täglich neuen Strecke. | Ein-Tasten-Runner, Hindernisse aus Tages-Seed, Tempo steigt, Highscore lokal. | 1h | – | Weihnachtsspiel kurz vor den Ferien |
+| 18 | Fr 18.12. | 🎨 Art | 🔥 **Ninan** (AR-24) | Knisterndes Lagerfeuer, das mit dem Einschlaf-Timer erlischt. | Feuer-Shader, Knister-Rauschen, Timer 10–60 Min lässt die Glut langsam erlöschen. | 1h | – | Freitagabend, gemütlich |
+| 19 | **Sa 19.12.** | 🧭 Lifehelp | 🧹 **Putz-Pegel** (LH-22) | Schmutz-Pegel pro Raum: zeigt, was als Nächstes geputzt werden muss. | Räume mit Intervall, Pegel steigt täglich, Eingang bei Regen schneller (Open-Meteo), Tap = geputzt, Fluss-Bild wird klarer. | 1.5h | – | Samstag: Weihnachtsputz; 1.5h |
+| 20 | **So 20.12.** | 🎮 Minigame | 🥁 **Rhythm Tap** (MG-24) | Tippe im Takt eines generierten Beats. | Generierter Beat, Tap-Zeitfenster, Bewertung Perfect/Good/Miss, 60-s-Song. | 1.5h | Audio-Latenz am Handy | Sonntag: Audio-Latenz braucht Puffer; 1.5h |
+| 21 | Mo 21.12. | 🎨 Art | 🎆 **Fireworks Composer** (AR-16) | Komponiere eine Feuerwerk-Show auf der Zeitleiste und teile sie. | 30-s-Timeline, Raketen per Tap (Farbe, Typ), Abspielen mit Partikeln und Knall, Link teilen. | 1.5h | – | Wintersonnenwende, Vorfreude auf Silvester; 1.5h |
+| 22 | Di 22.12. | 🧭 Lifehelp | 🎵 **Aufräum-Song** (LH-52) | Die Musik läuft, alle räumen auf, bis sie stoppt. | Länge wählen, generierte Musik stoppt zufällig, Punkte pro Runde. | 1h | Keine Musik von Streamingdiensten | Schulferien beginnen: Kinderzimmer vor Weihnachten |
+| 23 | Mi 23.12. | 🎮 Minigame | 🎄 **Stack the Tree** (MG-09) | Staple wackelige Christbaumkugeln so hoch wie möglich. | Ornament pendelt, Tap lässt fallen, Physik-Stapel, Höhe = Score, Turm fällt = Ende. | 1h | Physik-Tuning | Tag vor Heiligabend |
+| 24 | Do 24.12. | 🎨 Art | 🎶 **Music Box** (AR-02) | Setz Punkte auf die Walze, die Spieluhr spielt deine Melodie. | Rotierender Zylinder, Punkte setzen, Spieluhr-Ton (WebAudio), Teilen per URL. | 1h | – | Heiligabend: die Spieluhr zum Schluss |
+
+Wochenenden sind fett: 5./6., 12./13., 19./20. Dezember.
+
+## Ersatzliste
+
+Fällt eine App aus (zu aufwändig, Bug, Idee gefällt nicht mehr), springt die erste passende Ersatz-App derselben Kategorie ein. Reihenfolge wie in [`KONSENS.md`](KONSENS.md): erst die Stufen Top 16, 24, 32 (3/3 vor 2/3), danach das kombinierte Ranking.
+
+**Duplikat-Regel**: Gehört ein Ersatz zur selben Duplikat-Gruppe wie eine Kalender-App, darf er nur genau diese App ersetzen (Spalte «Nur als Ersatz für»).
+
+### 🧭 Lifehelp
+
+| # | ID | App | Stufe | Ränge Claude / ChatGPT / GLM | Aufwand | Ähnlichkeit | Nur als Ersatz für |
+|---:|---|---|---|---|---|---|---|
+| 1 | LH-34 | **Dehn-Pause** | Top 16 · 2/3 | 12 / 37 / 9 | 1h | 70% Bend (Stretching-App) | beliebige App dieser Kategorie |
+| 2 | LH-27 | **Angelnotizen** | Top 16 · 2/3 | 34 / 13 / 11 | 1.5h | 50% Fishbrain | beliebige App dieser Kategorie |
+| 3 | LH-04 | **Token Bank** | Top 16 · 2/3 | 13 / 42 / 5 | 1h | 45% Joon | beliebige App dieser Kategorie |
+| 4 | LH-02 | **Gift Ledger** | Top 16 · 2/3 | 6 / 15 / 45 | 1h | 75% Giftster | beliebige App dieser Kategorie |
+| 5 | LH-55 | **Tandem-Timer** | Top 16 · 2/3 | 45 / 16 / 15 | 0.5h | 40% Schachuhr-Apps | beliebige App dieser Kategorie |
+| 6 | LH-16 | **Inti Gassi** | Top 24 · 3/3 | 23 / 20 / 16 | 1h | 25% Dogorama | beliebige App dieser Kategorie |
+
+### 🎮 Minigame
+
+| # | ID | App | Stufe | Ränge Claude / ChatGPT / GLM | Aufwand | Ähnlichkeit | Nur als Ersatz für |
+|---:|---|---|---|---|---|---|---|
+| 1 | MG-07 | **Tilt Charades** | Top 16 · 2/3 | 5 / 66 / 14 | 1h | 95% Heads Up! | beliebige App dieser Kategorie |
+| 2 | MG-79 | **Psst!** | Top 16 · 2/3 | 15 / 80 / 15 | 0.5h | 30% «Stille Post»/Quiet Game | beliebige App dieser Kategorie |
+| 3 | MG-42 | **Chili-Markt** | Top 24 · 3/3 | 20 / 7 / 23 | 1.5h | 55% Hay Day (Ernte + Boot-Bestellungen) | beliebige App dieser Kategorie |
+| 4 | MG-12 | **Ghost Lap** | Top 24 · 2/3 | 32 / 12 / 17 | 1.5h | 40% Trackmania (Ghost) | beliebige App dieser Kategorie |
+| 5 | MG-65 | **Brot auf Wolken** | Top 24 · 2/3 | 42 / 19 / 10 | 1.5h | 15% Wolken-Puzzles | beliebige App dieser Kategorie |
+| 6 | MG-17 | **Slingshot Orbit** | Top 24 · 2/3 | 23 / 4 / 54 | 1h | 60% Angry Birds Space | beliebige App dieser Kategorie |
+
+### 🎨 Art
+
+| # | ID | App | Stufe | Ränge Claude / ChatGPT / GLM | Aufwand | Ähnlichkeit | Nur als Ersatz für |
+|---:|---|---|---|---|---|---|---|
+| 1 | AR-22 | **Yaku Song** | Top 16 · 2/3 | 15 / 23 / 2 | 1h | 30% Chrome Music Lab «Spectrogram» | Voice Aurora (AR-01) |
+| 2 | AR-35 | **Fenster-Katze** | Top 16 · 2/3 | 12 / 41 / 5 | 1h | 50% oneko (Katze folgt dem Mauszeiger) | Odd Clocks (AR-13) |
+| 3 | AR-03 | **Line Score / Herz-Linien** | Top 16 · 2/3 | 16 / 29 / 13 | 1h | 70% Chrome Music Lab «Kandinsky» | Music Box (AR-02) |
+| 4 | AR-50 | **Blubber** | Top 16 · 2/3 | 38 / 16 / 7 | 1h | 20% Seifenblasen-Toys | Challwa (AR-38) |
+| 5 | AR-26 | **Allpa Script** | Top 16 · 2/3 | 39 / 9 / 15 | 1h | 15% Text-Landschaft-Demos | Frost-Worte (AR-54) |
+| 6 | AR-53 | **Gedanken-Netz** | Top 24 · 3/3 | 21 / 2 / 21 | 1.5h | 35% Obsidian Graph View | beliebige App dieser Kategorie |
+
+## Reproduzieren
+
+```sh
+python3 sim/kalender.py   # schreibt KALENDER.md und apps.json
+```
