@@ -106,3 +106,38 @@ new = [dict(door=d, category=I[DOORS[d][0]]["cat"], title=I[DOORS[d][0]]["name"]
 json.dump(new, open(os.path.join(ROOT, "apps.json"), "w"), ensure_ascii=False, indent=2)
 open(os.path.join(ROOT, "apps.json"), "a").write("\n")
 print("ok")
+
+# ---------------- APP-SPECS.md: full list with MVP/PoC and target features
+sys.path.insert(0, HERE)
+from app_specs import SPECS
+def block(k, head, why=None):
+    pitch, mvp, done, targets = SPECS[k]
+    s = SIM.get(k); simtxt = f"{s[0]}% {s[1]}" if s else "–"
+    spec, risk = SP.get(k, ("", ""))
+    out = [head, "", f"> {pitch}", "",
+           f"**Kategorie** {ICON[I[k]['cat']]} {I[k]['cat']} · **Aufwand** {I[k]['effort_h']:g}h · **Tech** {', '.join(I[k]['tech'])} · **Ähnlich** {simtxt}" + (f" · **Risiko** {risk}" if risk and risk != "–" else ""), ""] + ([f"**Warum dieser Tag** {why}", ""] if why else []) + [
+           "**MVP / PoC (muss)**", ""] + [f"- {m}" for m in mvp] + ["", f"**Fertig, wenn** {done}", "", "**Optionale Ziel-Funktionen (nach dem MVP)**", ""] + [f"- {t}" for t in targets] + [""]
+    return out
+A = ["# App-Specs: 24 Türen + Ersatz", "",
+     "Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bautag laufen muss) und optionalen Ziel-Funktionen für später. Die Übersicht steht in [`KALENDER.md`](KALENDER.md).", "",
+     "**Gilt für alle**: eine einzelne HTML-Datei ohne Build-Schritt, läuft im Handy-Browser, Daten nur lokal (localStorage oder URL), kein Login, max. 2h Prompting. Ziel-Funktionen nur, wenn das MVP steht und Zeit übrig ist.", "",
+     "## Inhalt", ""]
+for d in range(1, 25):
+    k, emo = DOORS[d][0], DOORS[d][1]; dt = datetime.date(2026, 12, d)
+    A.append(f"- Tür {d}, {WD[dt.weekday()]} {d}.12.: {emo} [{I[k]['name']}](#tür-{d}) ({k})")
+A += ["- [Ersatzliste](#ersatzliste)", "", "## Kalender", ""]
+for d in range(1, 25):
+    k, emo, desc, why = DOORS[d]; dt = datetime.date(2026, 12, d)
+    A += [f'<a id="tür-{d}"></a>'] + block(k, f"### Tür {d} · {WD[dt.weekday()]} {d}.12. · {emo} {I[k]['name']} ({k})", why)
+A += ['<a id="ersatzliste"></a>', "## Ersatzliste", "", "Reihenfolge und Duplikat-Regel wie in [`KALENDER.md`](KALENDER.md#ersatzliste).", ""]
+for cat in CATS:
+    order = consensus_order(C[cat])
+    repl = [x[0] for x in order if x[0] not in picks][:6]
+    A += [f"### {ICON[cat]} {cat}", ""]
+    for n, k in enumerate(repl, 1):
+        g = I[k]["dup_group"]
+        only = f"nur als Ersatz für {I[apps_by_group[g]]['name']}" if g in apps_by_group else "Ersatz für jede App dieser Kategorie"
+        A += block(k, f"#### Ersatz {n}: {I[k]['name']} ({k}) · {only}")
+missing = [k for k in picks + [x[0] for cat in CATS for x in [y for y in consensus_order(C[cat]) if y[0] not in picks][:6]] if k not in SPECS]
+assert not missing, missing
+open(os.path.join(ROOT, "APP-SPECS.md"), "w").write("\n".join(A) + "\n")
