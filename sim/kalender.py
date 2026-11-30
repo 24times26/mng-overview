@@ -25,7 +25,7 @@ DOORS = {
  7: ("LH-21", "⏲️", "Mehrere Koch-Timer mit eigener Farbe, eigenem Ton und Sprachansage.", "Montag: einfacher Build, Wochenstart"),
  8: ("MG-45", "🦙", "Hüte die Alpaka-Herde mit dem Finger über den Bergpass.", "Gesetzt"),
  9: ("AR-38", "🐟", "Ein Koi-Schwarm folgt deinem Finger, das Licht folgt der Tageszeit.", "Bei allen drei Modellen in der Top 16"),
- 10: ("LH-28", "🦙", "Bettgeh-Routine mit Bildkarten und Timer, das Lama feiert am Ende.", "Donnerstag: Eltern-Abend"),
+ 10: ("LH-28", "🛏️", "Bettgeh-Routine mit Bildkarten und Timer, das Lama feiert am Ende.", "Donnerstag: Eltern-Abend"),
  11: ("MG-28", "🎨", "Alle zeichnen dasselbe Wort, einer weiss es nicht. Wer ist der Fake?", "Freitag: Spieleabend"),
  12: ("AR-13", "🕰️", "Ungewöhnliche Uhren, darunter eine Wortuhr auf Schweizerdeutsch.", "Samstag: 1.5h, mehrere Uhren"),
  13: ("LH-35", "🏔️", "Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel.", "Sonntag: Familienspaziergang"),
