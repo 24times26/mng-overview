@@ -1,0 +1,189 @@
+ID,Kategorie,App,Spass,Nutzen,Erster_Eindruck,Wiederkommen,Tags,Gibt_es_schon
+LH-01,LH,Leave Now,3,5,4,4,Sport,Ähnlich
+LH-02,LH,Gift Ledger,2.2,4.0,2.7,3.5,Alltag,Ja
+LH-03,LH,Kid Clock,2.2,4.0,2.7,3.5,Alltag,Ja
+LH-04,LH,Token Bank,2.8,4.0,3.5,3.5,Familie;Haushalt;Sport,Ähnlich
+LH-05,LH,Meeting Meter,3,3,4,3,Alltag,Ähnlich
+LH-06,LH,Leftover Countdown,2.5,4.0,3.5,3.5,Haushalt,Ähnlich
+LH-07,LH,Box Breath / Mut-Atem,2,4,4,4,Sport,Ja
+LH-09,LH,Noise Light,2.2,4.0,2.7,3.5,Stimme,Ja
+LH-10,LH,Plant Pal,2.2,4.0,2.7,3.5,Natur;Fotografie,Ja
+LH-11,LH,Habit Chain,2,5,3,4,Gesundheit,Ja
+LH-12,LH,Energy Curve,2.5,4.0,3.5,3.5,Wohlbefinden,Ähnlich
+LH-14,LH,Runa Run,4,4,4,4,Alltag,Ähnlich
+LH-15,LH,Runde ums Haus,3,4,4,3,Natur;Sport,Ja
+LH-16,LH,Inti Gassi,2.5,4.0,3.5,3.5,Tiere;Natur,Ähnlich
+LH-17,LH,Welpen-Takt,2.8,4.0,3.5,3.5,Familie;Tiere;Haushalt;Natur,Ähnlich
+LH-18,LH,Slow Bite,2.5,4.0,3.5,3.5,Haushalt;Natur;Sport,Ähnlich
+LH-19,LH,Traum-Stein,2.2,4.0,2.7,3.5,Lesen/Sprachen;Wohlbefinden;Stimme,Ja
+LH-20,LH,Frost-Garten,2.7,4.0,3.7,3.5,Natur,Ähnlich
+LH-21,LH,Müde-Koch,3,4,4,4,Haushalt;Sport;Lesen/Sprachen;Wohlbefinden,Ähnlich
+LH-22,LH,Putz-Pegel,2.4,4.0,2.9,3.5,Haushalt;Natur,Ja
+LH-23,LH,Rinri,2.2,4.0,2.7,3.5,Stimme,Ja
+LH-24,LH,Reihenzähler,2.2,4.0,2.7,3.5,Handarbeit,Ja
+LH-25,LH,Giess-Runde,2.7,4.0,3.7,3.5,Natur;Sport;Fotografie,Ähnlich
+LH-26,LH,Trocken-Fenster,2.5,4.0,3.5,3.5,Alltag,Ähnlich
+LH-27,LH,Angelnotizen,2.7,4.0,3.7,3.5,Tiere;Sport;Fotografie,Ähnlich
+LH-28,LH,Lama-Bettzeit,2.8,4.0,3.5,3.5,Familie;Haushalt,Ähnlich
+LH-29,LH,Kletterbuch,2.5,4.0,3.5,3.5,Sport;Lesen/Sprachen,Ähnlich
+LH-30,LH,Lese-Wand,2.5,4.0,3.5,3.5,Kreativität;Sport;Lesen/Sprachen,Ähnlich
+LH-31,LH,Fahrtenbuch,2.4,4.0,2.9,3.5,Sport;Reisen;Lesen/Sprachen,Ja
+LH-32,LH,Steh auf,2.2,4.0,2.7,3.5,Sport,Ja
+LH-33,LH,Nachtfoto-Notizbuch,2.5,4.0,3.5,3.5,Natur;Lesen/Sprachen;Fotografie,Ähnlich
+LH-34,LH,Dehn-Pause,2.2,4.0,2.7,3.5,Familie;Haushalt;Sport,Ja
+LH-35,LH,Familien-Höhenmeter,2.5,4.0,3.5,3.5,Familie;Natur;Musik;Sport,Ähnlich
+LH-36,LH,Wehen-Timer,2,5,4,4,Haushalt;Gesundheit,Ja
+LH-37,LH,Trauer-Raum,2.5,4.0,3.5,3.5,Wohlbefinden;Fotografie,Ähnlich
+LH-38,LH,Sorgen-Box,2,4,3,4,Tiere;Wohlbefinden,Ähnlich
+LH-39,LH,Ohr für später,2.5,4.0,3.5,3.5,Alltag,Ähnlich
+LH-40,LH,Zahn-Quadrant,2.5,4.0,2.7,3.5,Familie;Haushalt,Ja
+LH-41,LH,Zahnarzt-Fragen,2.8,4.0,3.5,3.5,Gesundheit,Ähnlich
+LH-42,LH,Inti Wecker,2.2,4.0,2.7,3.5,Sport,Ja
+LH-43,LH,Wo ist…?,2.5,4.0,3.5,3.5,Fotografie,Ähnlich
+LH-44,LH,Pause unterm Himmel,2.7,4.0,3.7,3.5,Natur;Sport,Ähnlich
+LH-45,LH,Krank-Log,2,5,3,4,Familie;Sport;Gesundheit,Ähnlich
+LH-46,LH,Brunnen-Finder,2.5,4.0,3.5,3.5,Natur,Ähnlich
+LH-47,LH,Leih-Liste,2.5,4.0,3.5,3.5,Alltag,Ähnlich
+LH-48,LH,Obst fürs Znüni,2.5,4.0,3.5,3.5,Haushalt,Ähnlich
+LH-49,LH,Zeitkonto,2.5,4.0,3.5,3.5,Alltag,Ähnlich
+LH-50,LH,Leise-Morgen,3,4,3,3,Natur,Ja
+LH-51,LH,Wort der Woche,2.7,4.0,3.7,3.5,Lesen/Sprachen,Ähnlich
+LH-52,LH,Aufräum-Song,4,3,4,3,Familie;Musik;Sport,–
+LH-53,LH,Rede-Uhr,2.5,4.0,3.5,3.5,Sport,Ähnlich
+LH-54,LH,Fragezettel,2.2,4.0,2.7,3.5,Alltag,Ja
+LH-55,LH,Tandem-Timer,2.5,4.0,3.5,3.5,Haushalt;Sport;Lesen/Sprachen,Ähnlich
+LH-56,LH,Fair-Teilen,2.8,4.0,3.5,3.5,Familie;Haushalt,Ähnlich
+LH-57,LH,Urlaubs-Check,2.5,4.0,3.5,3.5,Natur;Reisen;Fotografie,Ähnlich
+LH-58,LH,Licht-Konto,2.5,4.0,3.5,3.5,Natur,Ähnlich
+MG-02,MG,Sleigh Run,4,2,4,4,Alltag,Ähnlich
+MG-03,MG,Elf Factory,3.9,2.0,3.2,3.5,Alltag,Ja
+MG-04,MG,Snowball Duel,4.0,2.0,4.0,3.5,Spieleabend,Ähnlich
+MG-05,MG,Odd Emoji,4,2,4,3,Alltag,Ja
+MG-06,MG,Carol Simon / Sonnenkatze,3.7,2.0,3.2,3.5,Tiere;Natur;Musik,Ja
+MG-07,MG,Tilt Charades,5,3,5,4,Sport;Spieleabend;Lesen/Sprachen,Ja
+MG-08,MG,Typing Blizzard,3.7,2.0,3.2,3.5,Alltag,Ja
+MG-09,MG,Stack the Tree,4.2,2.0,4.0,3.5,Technik,Ähnlich
+MG-10,MG,Lights Out Tree,4,2,4,4,Alltag,Ja
+MG-11,MG,Name Maze,4.0,2.0,4.0,3.5,Sport,Ähnlich
+MG-12,MG,Ghost Lap,4.2,2.0,4.2,3.5,Kreativität;Sport,Ähnlich
+MG-13,MG,Echo Dark,4,2,4,3,Alltag,Ähnlich
+MG-14,MG,Mix Match,4.2,2.0,4.2,3.5,Sport,Ähnlich
+MG-15,MG,Life War,4.0,2.0,4.0,3.5,Alltag,Ähnlich
+MG-16,MG,Wrap It,4.2,2.0,4.2,3.5,Alltag,Ähnlich
+MG-17,MG,Slingshot Orbit,4.0,2.0,4.0,3.5,Alltag,Ähnlich
+MG-18,MG,Lockpick,4.0,2.0,4.0,3.5,Alltag,Ähnlich
+MG-19,MG,Tiny Chess,3,2,3,2,Alltag,Ja
+MG-20,MG,Pass the Bomb,3.7,2.0,3.2,3.5,Haushalt;Spieleabend,Ja
+MG-21,MG,Canton Shapes,4.0,2.0,4.0,3.5,Sport;Schweizwissen,Ähnlich
+MG-23,MG,Couch Snake,4.0,2.0,4.0,3.5,Sport,Ähnlich
+MG-24,MG,Rhythm Tap,4.2,2.0,4.2,3.5,Musik,Ähnlich
+MG-25,MG,Snowman Balance,4.2,2.0,4.0,3.5,Alltag,Ähnlich
+MG-26,MG,Hex Claim,4.2,2.0,4.2,3.5,Alltag,Ähnlich
+MG-27,MG,Doodle Relay,5,3,5,4,Kreativität;Spieleabend,Ja
+MG-28,MG,Fake Artist,3.7,2.0,3.2,3.5,Sport;Spieleabend;Lesen/Sprachen,Ja
+MG-29,MG,Sokoban Advent,4,3,4,4,Alltag,Ja
+MG-30,MG,Perro Hop,4.0,2.0,4.0,3.5,Tiere,Ähnlich
+MG-31,MG,Lach nicht!,4,2,3,3,Tiere,Ähnlich
+MG-32,MG,Rit'i Shout,4.0,2.0,4.0,3.5,Natur;Stimme,Ähnlich
+MG-33,MG,Schneefenster,4.0,2.0,4.0,3.5,Natur,–
+MG-34,MG,Qori Dark,4.0,2.0,4.0,3.5,Natur,Ähnlich
+MG-35,MG,Goldschrift am Fluss,4.0,2.0,4.0,3.5,Alltag,–
+MG-36,MG,T'ika Trace,4.0,2.0,4.0,3.5,Haushalt;Natur,Ähnlich
+MG-38,MG,Dünnes Eis,4,2,4,4,Sport,Ja
+MG-39,MG,See aus Stoff,4.2,2.0,4.2,3.5,Handarbeit,–
+MG-40,MG,Schatzinsel,4.0,2.0,4.0,3.5,Reisen,Ähnlich
+MG-41,MG,Inselpost unter Sand,4.2,2.0,4.2,3.5,Reisen,Ähnlich
+MG-42,MG,Chili-Markt,4.4,2.0,4.2,3.5,Haushalt,Ähnlich
+MG-43,MG,Feder,4.0,2.0,4.0,3.5,Stimme,Ähnlich
+MG-44,MG,Kreuz-Segel,4.2,2.0,4.2,3.5,Technik,Ähnlich
+MG-45,MG,Alpaka-Treck,4.2,2.0,4.2,3.5,Tiere,Ähnlich
+MG-46,MG,Fuchs-Post,4.0,2.0,4.0,3.5,Tiere,Ähnlich
+MG-47,MG,Tangram-Menschen,3.9,2.0,3.4,3.5,Kreativität,Ja
+MG-48,MG,Stuhlpuzzle,4.0,2.0,4.0,3.5,Alltag,Ähnlich
+MG-49,MG,Raupen-Reise,4.2,2.0,4.2,3.5,Reisen,Ähnlich
+MG-50,MG,Krabbelkoffer,4.0,2.0,4.0,3.5,Alltag,–
+MG-51,MG,Sink-Floss,4.2,2.0,4.0,3.5,Natur;Technik,Ähnlich
+MG-52,MG,Die sinkende Treppe,4.2,2.0,4.2,3.5,Alltag,Ähnlich
+MG-53,MG,Geschwister-Duell,4.5,2.0,4.2,3.5,Familie;Sport;Spieleabend,Ähnlich
+MG-54,MG,Zwei Flügel nach Hause,4.2,2.0,4.2,3.5,Tiere,Ähnlich
+MG-55,MG,Grimassen-Spiegel,4.2,2.0,4.2,3.5,Kreativität;Sport,Ähnlich
+MG-57,MG,Phantom-Memory,4.0,2.0,4.0,3.5,Kreativität,Ähnlich
+MG-58,MG,Vergessene Nase,4.0,2.0,4.0,3.5,Alltag,–
+MG-59,MG,Rimay Rapid,3.7,2.0,3.2,3.5,Haushalt;Lesen/Sprachen,Ja
+MG-60,MG,Augenblick im Friseursalon,4.0,2.0,4.0,3.5,Kreativität,–
+MG-61,MG,Ameisen-Strasse,4.2,2.0,4.2,3.5,Kreativität,Ähnlich
+MG-62,MG,Mondbiss,4.2,2.0,4.2,3.5,Natur;Lesen/Sprachen,–
+MG-63,MG,Sternen-Putz,4.0,2.0,4.0,3.5,Haushalt;Natur,–
+MG-64,MG,Wolken-Formen,4.2,2.0,4.2,3.5,Alltag,–
+MG-65,MG,Brot auf Wolken,4.2,2.0,4.2,3.5,Haushalt;Natur,–
+MG-66,MG,Wind-Push,4.0,2.0,4.0,3.5,Alltag,Ähnlich
+MG-67,MG,Tee gegen den Wind,4.0,2.0,4.0,3.5,Haushalt,–
+MG-68,MG,Tür-Halter,4.0,2.0,4.0,3.5,Alltag,–
+MG-69,MG,Höfliche Höhle,4.2,2.0,4.2,3.5,Alltag,–
+MG-70,MG,Falscher Apfel,4.2,2.0,4.2,3.5,Alltag,Ähnlich
+MG-71,MG,Wichtel-Würfel,4,3,4,4,Haushalt;Spieleabend,Ja
+MG-72,MG,Geschenk-Schütteln,4.0,2.0,4.0,3.5,Alltag,–
+MG-73,MG,Licht-Spiegel,3.7,2.0,3.2,3.5,Natur;Kreativität,Ja
+MG-74,MG,Dankeschön im Dunkeln,4.0,2.0,4.0,3.5,Alltag,Ähnlich
+MG-75,MG,Puka,3.7,2.0,3.2,3.5,Alltag,Ja
+MG-76,MG,Bunter Monatscode,4.0,2.0,4.0,3.5,Lesen/Sprachen,Ähnlich
+MG-77,MG,Vibra-Rätsel,4.0,2.0,4.0,3.5,Musik;Sport,–
+MG-78,MG,Schwere Träume,4.4,2.0,4.2,3.5,Alltag,–
+MG-79,MG,Psst!,4,3,4,4,Haushalt;Stimme,–
+MG-80,MG,Erzähl-Runde,3.7,2.0,3.2,3.5,Sport;Spieleabend,Ja
+MG-81,MG,Lebenslied,4.0,2.0,4.0,3.5,Musik;Spieleabend,Ähnlich
+MG-82,MG,Luz-Logik,4.2,2.0,4.2,3.5,Technik,Ähnlich
+MG-83,MG,Ayni,4.0,2.0,4.0,3.5,Spieleabend,Ähnlich
+MG-84,MG,Regenfest-Memory,4.0,2.0,4.0,3.5,Natur,Ähnlich
+AR-01,AR,Voice Aurora,4,2,5,3,Technik;Stimme,Ähnlich
+AR-02,AR,Music Box,3.5,2.0,4.3,3.0,Tiere;Musik,Ähnlich
+AR-03,AR,Line Score / Herz-Linien,4,3,5,4,Musik;Kreativität,Ja
+AR-04,AR,ASCII Mirror,3.2,2.0,3.5,3.0,Kreativität;Fotografie;Technik,Ja
+AR-05,AR,Kaleido Cam,3.2,2.0,3.5,3.0,Kreativität;Fotografie;Technik,Ja
+AR-06,AR,Window City,3,2,4,3,Natur,–
+AR-07,AR,L-Forest,3.2,2.0,3.5,3.0,Natur;Technik,Ja
+AR-08,AR,Physics Type,3.5,2.0,4.3,3.0,Lesen/Sprachen;Technik,Ähnlich
+AR-09,AR,Paper Layers,3.5,2.0,4.3,3.0,Alltag,Ähnlich
+AR-11,AR,Cymatics,3.2,2.0,3.5,3.0,Kreativität;Stimme,Ja
+AR-12,AR,Metaball Lamp,3.2,2.0,3.5,3.0,Technik,Ja
+AR-13,AR,Odd Clocks,3.7,2.0,4.5,3.0,Lesen/Sprachen;Schweizwissen,Ähnlich
+AR-16,AR,Fireworks Composer,3.7,2.0,4.5,3.0,Alltag,–
+AR-17,AR,Breathing Mandala,3,3,5,4,Wohlbefinden,Ähnlich
+AR-19,AR,Particle Greeting,3.5,2.0,4.3,3.0,Alltag,Ähnlich
+AR-20,AR,Snow Globe,3.5,2.0,4.3,3.0,Natur;Fotografie,Ähnlich
+AR-21,AR,Winter Drone,3,2,4,3,Musik,Ähnlich
+AR-22,AR,Yaku Song,3.5,2.0,4.3,3.0,Natur;Musik;Technik;Stimme,–
+AR-23,AR,Puste-Mond,3.5,2.0,4.3,3.0,Natur;Stimme,–
+AR-24,AR,Ninan,3,2,4,4,Haushalt;Wohlbefinden;Technik,Ähnlich
+AR-25,AR,Sieben Türen,3.4,2.0,3.7,3.0,Natur,Ja
+AR-26,AR,Allpa Script,3.5,2.0,4.3,3.0,Natur;Lesen/Sprachen,–
+AR-28,AR,Qucha,3.5,2.0,4.3,3.0,Natur;Kreativität;Technik,Ähnlich
+AR-30,AR,Strick-Meer,3.7,2.0,4.5,3.0,Handarbeit,–
+AR-31,AR,Sonqo Train,3.7,2.0,4.5,3.0,Natur,–
+AR-32,AR,Pfadjäger,3,2,4,3,Alltag,Ähnlich
+AR-33,AR,Spurenbuch,3.5,2.0,4.3,3.0,Kreativität;Lesen/Sprachen,Ähnlich
+AR-34,AR,Tiefsee,4,2,5,3,Reisen,Ja
+AR-35,AR,Fenster-Katze,3.5,2.0,4.3,3.0,Tiere;Kreativität,–
+AR-36,AR,Seismo-Stift,3.7,2.0,4.5,3.0,Alltag,–
+AR-37,AR,Schritt-Bild,3.7,2.0,4.5,3.0,Alltag,–
+AR-38,AR,Challwa,3.5,2.0,4.3,3.0,Tiere;Natur;Sport,Ähnlich
+AR-39,AR,Fall-Stunde,3.5,2.0,4.3,3.0,Alltag,–
+AR-40,AR,Krumme Strasse,3.5,2.0,4.3,3.0,Kreativität,–
+AR-41,AR,Stammbaum-Garten,3.7,2.0,4.5,3.0,Natur,Ähnlich
+AR-42,AR,Glücks-Zellen,4,2,4,4,Kreativität;Technik,Ja
+AR-43,AR,Wut-Auge,3.5,2.0,4.3,3.0,Kreativität,–
+AR-44,AR,Vergessen-Wand,3.5,2.0,4.3,3.0,Kreativität;Lesen/Sprachen,–
+AR-45,AR,Hand spricht,3.7,2.0,4.5,3.0,Alltag,–
+AR-46,AR,Sternenregister,3.5,2.0,4.3,3.0,Natur,–
+AR-47,AR,Regen-Glas,3.4,2.0,3.7,3.0,Natur;Sport;Fotografie;Technik,Ja
+AR-48,AR,Kerzen-Tag,3,2,4,3,Wohlbefinden,–
+AR-49,AR,Feuer zum Abschied,3.5,2.0,4.3,3.0,Lesen/Sprachen,–
+AR-50,AR,Blubber,3.5,2.0,4.3,3.0,Tiere;Natur,–
+AR-51,AR,Glühwürmchen-Nacht,4,2,5,4,Wohlbefinden,Ja
+AR-52,AR,Farb-Stunde,3.5,2.0,4.3,3.0,Natur,Ähnlich
+AR-53,AR,Gedanken-Netz,3.7,2.0,4.5,3.0,Alltag,Ähnlich
+AR-54,AR,Frost-Worte,3.7,2.0,4.5,3.0,Natur;Lesen/Sprachen,–
+AR-55,AR,Frage als Geschenk,3.5,2.0,4.3,3.0,Technik,–
+AR-56,AR,Traum-Lied,3.7,2.0,4.5,3.0,Musik;Lesen/Sprachen;Wohlbefinden,–
+AR-57,AR,Verwechsel-Porträt,3.5,2.0,4.3,3.0,Tiere;Kreativität;Fotografie,Ähnlich
+AR-58,AR,Pachamama,3,2,4,3,Natur;Wohlbefinden,Ähnlich
