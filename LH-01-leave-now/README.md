@@ -53,6 +53,37 @@ python3 tools/make_zuricc.py <inter-tight-latin-900-normal.woff2> fonts/Zuricc-B
 python3 tools/make_zuricc.py <inter-tight-latin-900-normal.woff2> fonts/ZuriccDisplay-Black.woff2 Black display
 ```
 
+## Open ideas
+
+Not built yet. Roughly in order of effort, smallest first.
+
+**Verify and ship**
+- Turn on GitHub Pages and test live timetable calls and location search from a real phone. So far only tested with mocked data.
+- Add a web app manifest and icon, so "Add to Home Screen" gives a proper full-screen app.
+
+**Tuning**
+- "How fast are you?" setting for the jog (now ÷ 1.7) and full-sprint (now ÷ 3) factors.
+- Favourite stops: save a few (home, office, gym) and switch with one tap.
+- Better copy for night-service and Sunday gaps ("Next tram: tomorrow. Sleep.").
+
+**Routines, alarms, calendar** (the bigger step)
+- **Routines:** "Weekdays, to Hardbrücke, arrive by 08:30". The timetable API can search backwards from an arrival time, so the app opens already pointed at the right trip.
+- **Alarm:** a web page can't ring while it's closed. Pair each routine with a phone alarm or reminder at the leave time; while the page is open, a notification can do it.
+- **Calendar:** take the next event's location as the destination and its start time as the arrive-by time. Needs a calendar connection.
+
+**Fun**
+- Punctuality stats: an "I'm out the door" button that logs whether you made it ("Your punctuality this week: 43%").
+- Voice lines: the verdict spoken aloud when the state changes.
+
+**The physical device**
+- An ESP32 (about CHF 10) by the front door with an LED ring or small e-ink screen: same API, same states, readable while putting your jacket on.
+- A small speaker for the voice lines, and a snooze button that only ever answers "No. Go now."
+- Later: phone home-screen widget and watch complication.
+
+**Typeface**
+- Option: diamond dots on i and j too (one-line change in `tools/make_zuricc.py`).
+- To sell Zuricc as a font on its own, the letterforms would have to be drawn from scratch rather than derived from Inter Tight (OFL forbids selling it by itself).
+
 ## Log
 
 - Category: 🧭 Life
