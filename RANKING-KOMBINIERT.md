@@ -1,9 +1,9 @@
-# Kombiniertes Ranking: Claude + Upload + GLM
+# Kombiniertes Ranking: Claude + ChatGPT + GLM
 
 Drei unabhängige Hot-or-not-Simulationen mit je 50 synthetischen Personas, gleicher Ablauf (1200 Paare pro Persona und Kategorie, 5 Seeds, gleiche Gewichte), aber eigene Personas und eigene Grundwerte:
 
 - **Claude**: [`RANKING.md`](RANKING.md), Code in `sim/`
-- **Upload**: per Chat geliefertes Ergebnis, [`sim/external/upload-ranking.csv`](sim/external/upload-ranking.csv)
+- **ChatGPT**: Ergebnis aus ChatGPT, [`sim/chatgpt/ranking.csv`](sim/chatgpt/ranking.csv)
 - **GLM**: [`sim/glm/`](sim/glm/)
 
 **Kombination**: Pro Quelle und Kategorie wird nach Siegquote sortiert. Der kombinierte Wert ist der Mittelwert der drei Perzentil-Ränge (alle Quellen gleich gewichtet). Ich nehme die Siegquote statt Elo, weil sie bei zufälligen Paaren nicht von der Reihenfolge abhängt; bei GLM ist das wichtig (siehe unten).
@@ -12,7 +12,7 @@ Drei unabhängige Hot-or-not-Simulationen mit je 50 synthetischen Personas, glei
 
 Rangkorrelation (Spearman, 1 = gleiche Reihenfolge, 0 = kein Zusammenhang):
 
-| Kategorie | Claude–Upload | Claude–GLM | Upload–GLM |
+| Kategorie | Claude–ChatGPT | Claude–GLM | ChatGPT–GLM |
 |---|---:|---:|---:|
 | 🧭 Lifehelp | 0.24 | 0.15 | 0.18 |
 | 🎮 Minigame | 0.07 | 0.18 | 0.12 |
@@ -23,12 +23,12 @@ Rangkorrelation (Spearman, 1 = gleiche Reihenfolge, 0 = kein Zusammenhang):
 ## Auffälligkeiten bei GLM
 
 - **Alter**: Im Code wird pro Altersgruppe nur einmal gewürfelt (`[rng.randint(9,15)]*7` usw.). Alle 50 Personas sind deshalb 11, 18, 42 oder 51 Jahre alt.
-- **Elo**: Jede Persona macht ihre 1200 Vergleiche am Stück. Mit K = 16 bestimmen die zuletzt simulierten Personas das Elo. Elo und Siegquote passen bei Lifehelp kaum zusammen (Rangkorrelation 0.41, bei Claude und Upload 0.99). Darum zählt hier die Siegquote.
+- **Elo**: Jede Persona macht ihre 1200 Vergleiche am Stück. Mit K = 16 bestimmen die zuletzt simulierten Personas das Elo. Elo und Siegquote passen bei Lifehelp kaum zusammen (Rangkorrelation 0.41, bei Claude und ChatGPT 0.99). Darum zählt hier die Siegquote.
 - **Dimensionen**: Die Siegquoten pro Dimension sind bei GLM anders definiert (Anteil der Siege, bei denen diese Dimension am meisten beitrug) und deshalb nicht vergleichbar.
 
 ## 🧭 Lifehelp: Top 16 kombiniert
 
-| Rang | ID | App | Score | Claude | Upload | GLM | Veränderung |
+| Rang | ID | App | Score | Claude | ChatGPT | GLM | Veränderung |
 |---:|---|---|---:|---:|---:|---:|---|
 | 1 | LH-21 | **Müde-Koch** | 0.92 | 7 | 3 | 7 | ▲ 7 (vorher 8) |
 | 2 | LH-35 | **Familien-Höhenmeter** | 0.84 | 3 | 24 | 2 | = gleich |
@@ -56,7 +56,7 @@ Am umstrittensten: Welpen-Takt (Ränge 50, 18, 1), Wehen-Timer (Ränge 53, 56, 1
 
 <details><summary>Ganzes kombiniertes Ranking</summary>
 
-| Rang | ID | App | Score | Claude | Upload | GLM |
+| Rang | ID | App | Score | Claude | ChatGPT | GLM |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | LH-21 | Müde-Koch | 0.92 | 7 | 3 | 7 |
 | 2 | LH-35 | Familien-Höhenmeter | 0.84 | 3 | 24 | 2 |
@@ -119,7 +119,7 @@ Am umstrittensten: Welpen-Takt (Ränge 50, 18, 1), Wehen-Timer (Ränge 53, 56, 1
 
 ## 🎮 Minigame: Top 16 kombiniert
 
-| Rang | ID | App | Score | Claude | Upload | GLM | Veränderung |
+| Rang | ID | App | Score | Claude | ChatGPT | GLM | Veränderung |
 |---:|---|---|---:|---:|---:|---:|---|
 | 1 | MG-27 | **Doodle Relay** | 0.95 | 2 | 3 | 11 | ▲ 1 (vorher 2) |
 | 2 | MG-53 | **Geschwister-Duell** | 0.92 | 19 | 1 | 2 | 🆕 neu |
@@ -147,7 +147,7 @@ Am umstrittensten: Wichtel-Würfel (Ränge 4, 71, 20), Couch Snake (Ränge 36, 7
 
 <details><summary>Ganzes kombiniertes Ranking</summary>
 
-| Rang | ID | App | Score | Claude | Upload | GLM |
+| Rang | ID | App | Score | Claude | ChatGPT | GLM |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | MG-27 | Doodle Relay | 0.95 | 2 | 3 | 11 |
 | 2 | MG-53 | Geschwister-Duell | 0.92 | 19 | 1 | 2 |
@@ -234,7 +234,7 @@ Am umstrittensten: Wichtel-Würfel (Ränge 4, 71, 20), Couch Snake (Ränge 36, 7
 
 ## 🎨 Art: Top 16 kombiniert
 
-| Rang | ID | App | Score | Claude | Upload | GLM | Veränderung |
+| Rang | ID | App | Score | Claude | ChatGPT | GLM | Veränderung |
 |---:|---|---|---:|---:|---:|---:|---|
 | 1 | AR-02 | **Music Box** | 0.90 | 1 | 11 | 6 | = gleich |
 | 2 | AR-38 | **Challwa** | 0.90 | 10 | 8 | 1 | ▲ 8 (vorher 10) |
@@ -262,7 +262,7 @@ Am umstrittensten: Qucha (Ränge 31, 50, 3), Ninan (Ränge 3, 45, 9), Sternenreg
 
 <details><summary>Ganzes kombiniertes Ranking</summary>
 
-| Rang | ID | App | Score | Claude | Upload | GLM |
+| Rang | ID | App | Score | Claude | ChatGPT | GLM |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | AR-02 | Music Box | 0.90 | 1 | 11 | 6 |
 | 2 | AR-38 | Challwa | 0.90 | 10 | 8 | 1 |

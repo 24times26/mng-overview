@@ -1,4 +1,4 @@
-"""Combines three hot-or-not simulations (Claude, upload, GLM) into one ranking.
+"""Combines three hot-or-not simulations (Claude, ChatGPT, GLM) into one ranking.
 
 Each source is ranked by win rate (Siegquote) per category; with uniform random pairs that is
 the robust strength measure (GLM's Elo is order-dependent, see COMBINED notes).
@@ -32,7 +32,7 @@ def load_csv(path, pct, cols):
 
 SOURCES = {
     "Claude": load_claude(),
-    "Upload": load_csv(os.path.join(HERE, "external", "upload-ranking.csv"), True,
+    "ChatGPT": load_csv(os.path.join(HERE, "chatgpt", "ranking.csv"), True,
                        ["Siegquote", "Siegquote 9–15", "Siegquote 16–29", "Siegquote 30–49", "Siegquote 50–65"]),
     "GLM": load_csv(os.path.join(HERE, "glm", "ranking.csv"), False,
                     ["Siegquote", "WQ_9_15", "WQ_16_29", "WQ_30_49", "WQ_50_65"]),

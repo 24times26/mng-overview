@@ -1,9 +1,9 @@
 # Shortlist: Top 16 pro Kategorie (kombiniert)
 
-Basis ist das kombinierte Ranking aus drei Simulationen (Claude, Upload, GLM), Details in [`RANKING-KOMBINIERT.md`](RANKING-KOMBINIERT.md). Die frühere Shortlist nur aus der Claude-Simulation liegt in [`SHORTLIST-CLAUDE.md`](SHORTLIST-CLAUDE.md). Daraus werden pro Kategorie 8 Türen gewählt.
+Basis ist das kombinierte Ranking aus drei Simulationen (Claude, ChatGPT, GLM), Details in [`RANKING-KOMBINIERT.md`](RANKING-KOMBINIERT.md). Die frühere Shortlist nur aus der Claude-Simulation liegt in [`SHORTLIST-CLAUDE.md`](SHORTLIST-CLAUDE.md). Daraus werden pro Kategorie 8 Türen gewählt.
 
 **Legende**
-- **Ränge**: Platz in den einzelnen Simulationen (Claude / Upload / GLM).
+- **Ränge**: Platz in den einzelnen Simulationen (Claude / ChatGPT / GLM).
 - **Veränderung**: gegenüber der Claude-only-Shortlist. 🆕 = war vorher nicht in der Top 16.
 - **Top 3 Alter**: 🥇🥈🥉 = Platz 1–3 innerhalb einer Altersgruppe, gemittelt über die drei Simulationen (bei GLM hat jede Altersgruppe nur ein Alter).
 - **Ähnlichkeit**: geschätzte Überschneidung mit dem ähnlichsten bekannten Titel (Claudes Einschätzung, nicht per Suche geprüft).
@@ -11,7 +11,7 @@ Basis ist das kombinierte Ranking aus drei Simulationen (Claude, Upload, GLM), D
 
 ## 🧭 Lifehelp
 
-| Rang | ID | App | Mini-MVP | Aufwand | Ränge C/U/G | Veränderung | Top 3 Alter | Ähnlichkeit | Hinweis |
+| Rang | ID | App | Mini-MVP | Aufwand | Ränge C/CG/G | Veränderung | Top 3 Alter | Ähnlichkeit | Hinweis |
 |---:|---|---|---|---|---|---|---|---|---|
 | 1 | LH-21 | **Müde-Koch** | Beliebig viele Timer mit Farbe, Ton und Name, Vollbild-Kacheln, Sprachansage bei Ablauf, Wake Lock. | 1h | 7/3/7 | ▲ 7 (vorher 8) | 🥉 16–29 · 🥉 30–49 · 🥇 50–65 | 60% iOS-Uhr (mehrere Timer seit iOS 17) | – |
 | 2 | LH-35 | **Familien-Höhenmeter** | Familienmitglieder, Stockwerke und Spaziergänge per Tap, gemeinsamer Fortschritt Richtung Eiger-Gipfel als Bergbild. | 1h | 3/24/2 | = gleich | 🥇 30–49 | 30% Strava-Challenges | 🔁 GPS-Tracking |
@@ -33,7 +33,7 @@ Basis ist das kombinierte Ranking aus drei Simulationen (Claude, Upload, GLM), D
 
 ## 🎮 Minigame
 
-| Rang | ID | App | Mini-MVP | Aufwand | Ränge C/U/G | Veränderung | Top 3 Alter | Ähnlichkeit | Hinweis |
+| Rang | ID | App | Mini-MVP | Aufwand | Ränge C/CG/G | Veränderung | Top 3 Alter | Ähnlichkeit | Hinweis |
 |---:|---|---|---|---|---|---|---|---|---|
 | 1 | MG-27 | **Doodle Relay** | Satz → Zeichnung → Beschreibung …, Handy weitergeben, nur letzter Schritt sichtbar, Auflösung als Kette. | 1h | 2/3/11 | ▲ 1 (vorher 2) | 🥇 9–15 · 🥈 16–29 · 🥈 30–49 · 🥈 50–65 | 90% Gartic Phone | – |
 | 2 | MG-53 | **Geschwister-Duell** | Split-Screen, 5 Mini-Runden (Reaktion, schnell tippen, Farbe …), Lebenspunkte. | 1.5h | 19/1/2 | 🆕 neu | 🥇 30–49 · 🥇 50–65 | 50% Reaktions-Duelle in «2 Player Games» | – |
@@ -54,7 +54,7 @@ Basis ist das kombinierte Ranking aus drei Simulationen (Claude, Upload, GLM), D
 
 ## 🎨 Art
 
-| Rang | ID | App | Mini-MVP | Aufwand | Ränge C/U/G | Veränderung | Top 3 Alter | Ähnlichkeit | Hinweis |
+| Rang | ID | App | Mini-MVP | Aufwand | Ränge C/CG/G | Veränderung | Top 3 Alter | Ähnlichkeit | Hinweis |
 |---:|---|---|---|---|---|---|---|---|---|
 | 1 | AR-02 | **Music Box** | Rotierender Zylinder, Punkte setzen, Spieluhr-Ton (WebAudio), Teilen per URL. | 1h | 1/11/6 | = gleich | 🥉 9–15 · 🥇 16–29 · 🥉 30–49 · 🥇 50–65 | 50% Chrome Music Lab «Song Maker» | 🔁 Zeichnen → Musik |
 | 2 | AR-38 | **Challwa** | Koi aus runden Formen, Schwarm folgt dem Finger, Ripples, Licht nach Uhrzeit. | 1h | 10/8/1 | ▲ 8 (vorher 10) | 🥈 30–49 · 🥈 50–65 | 60% Koi Pond (iOS-App) | 🔁 Schwarm folgt Finger |
