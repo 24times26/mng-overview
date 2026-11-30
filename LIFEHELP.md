@@ -1,10 +1,10 @@
 # 🧭 Lifehelp: Kandidaten für 8 Türen
 
-Alle Kandidaten dieser Kategorie aus [`CANDIDATES.md`](CANDIDATES.md) und [`MERGED-APP-IDEAS.md`](MERGED-APP-IDEAS.md). Alle haben den Filter bestanden: max. 2h Vibe-Coding, kein Single-Prompt-Inline-Ergebnis.
+Alle Kandidaten dieser Kategorie aus [`CANDIDATES.md`](CANDIDATES.md) und [`MERGED-APP-IDEAS.md`](MERGED-APP-IDEAS.md). Alle haben den Filter bestanden: max. 2h Vibe-Coding, kein Single-Prompt-Inline-Ergebnis. Ideen am 2h-Limit sind gestrichen (siehe Ende).
 
-**58 Kandidaten, davon werden 8 gewählt.** Aufwand: 🟢 S 48 · 🟡 M 8 · 🔴 L 2.
+**56 Kandidaten, davon werden 8 gewählt.** Aufwand: 🟢 S 48 · 🟡 M 8. Ranking aus der Persona-Simulation: [`RANKING.md`](RANKING.md).
 
-**Aufwand** = geschätzte aktive Prompting-Zeit bis zum lauffähigen MVP: 🟢 S ≤ 1h · 🟡 M ≈ 1.5h · 🔴 L ≈ 2h (am Limit, wenig Puffer). Für Testen und Deploy kommt grob die gleiche Zeit noch einmal dazu.
+**Aufwand** = geschätzte aktive Prompting-Zeit bis zum lauffähigen MVP: 🟢 S ≤ 1h · 🟡 M ≈ 1.5h. Für Testen und Deploy kommt grob die gleiche Zeit noch einmal dazu.
 
 **Gibt es schon** stammt aus meinem Wissen, nicht aus einer Websuche. «Ja» heisst, es gibt praktisch dieselbe App; «Ähnlich» heisst, das Prinzip existiert, aber nicht unser Twist; «–» heisst, mir ist kein direktes Vorbild bekannt.
 
@@ -14,7 +14,7 @@ Ideen mit fast gleichem Kern. Pro Gruppe höchstens eine in den Kalender nehmen.
 
 | Gruppe | IDs | Vorschlag |
 |---|---|---|
-| Lebensmittel-Frische | LH-06 Leftover Countdown, LH-48 Obst fürs Znüni, LH-13 Pantry Scan | LH-06 (einfachste), LH-13 nur mit Scan-Twist |
+| Lebensmittel-Frische | LH-06 Leftover Countdown, LH-48 Obst fürs Znüni | LH-06 (einfachste), LH-13 nur mit Scan-Twist |
 | Lautstärke messen | LH-09 Noise Light, LH-23 Rinri | LH-09 (sofort sichtbar) |
 | Pflanzenpflege | LH-10 Plant Pal, LH-25 Giess-Runde, LH-20 Frost-Garten | LH-25 (QR-Twist) oder LH-20 (Live-Frost) |
 | Kinder-Timer | LH-03 Kid Clock, LH-56 Fair-Teilen, LH-52 Aufräum-Song, LH-40 Zahn-Quadrant | eine davon |
@@ -61,12 +61,10 @@ Browser-only, kein Backend, 2h Prompting:
 
 - **Hintergrund / Bildschirm aus** (4): Browser-Apps laufen nicht weiter, wenn der Bildschirm aus ist: kein Hintergrund-GPS, kein Schrittzählen, Wecker brauchen ein offenes Handy am Strom. Betrifft LH-15, LH-31, LH-42, LH-50.
 - **Erinnerungen / Push** (6): Ohne Server gibt es keine verlässlichen Push-Erinnerungen; sie kommen nur, solange die App offen ist. Betrifft LH-10, LH-12, LH-20, LH-32, LH-39, LH-47.
-- **iPhone-Einschränkungen** (2): iPhone-Safari hat keine Vibration und verlangt für Bewegungssensoren eine Freigabe per Tap. Betrifft LH-07, LH-13.
-- **Kamera / ML-Modell** (1): Kamera-Freigabe, Modell-Download (MediaPipe) und Licht machen das Testen langsamer. Betrifft LH-08.
+- **iPhone-Einschränkungen** (1): iPhone-Safari hat keine Vibration und verlangt für Bewegungssensoren eine Freigabe per Tap. Betrifft LH-07.
 - **Sprache / Audio** (2): Spracherkennung nur in Chrome/Safari, Latenz und Klangqualität brauchen Feintuning. Betrifft LH-19, LH-51.
 - **Kein Sync / Teilen** (3): Ohne Backend sieht jedes Gerät nur seine eigenen Daten. Betrifft LH-25, LH-35, LH-49.
 - **Inhalte / Levels / Gestaltung** (1): Levels, Wortlisten und Grafiken zu erstellen frisst oft mehr Zeit als der Code. Betrifft LH-55.
-- **Am 2h-Limit** (2): LH-08 Posture Ping, LH-13 Pantry Scan. Nur mit Wochenend-Puffer einplanen.
 
 ## Kandidaten
 
@@ -79,14 +77,12 @@ Tech: `web` Browser · `api` öffentliche API · `gps` Standort · `cam` Kamera 
 | LH-03 | **Kid Clock** | Minuten wählen (Presets), Vollbild-Kreis schrumpft, Farbwechsel in der letzten Minute, sanfter Ton am Ende, Wake Lock. | 🟢 S 0.5h | – | Ja: Time Timer | LH-56, LH-52, LH-40 | web | CANDIDATES L05 |
 | LH-04 | **Token Bank** | Kinder-Profile mit Token-Stand, Eltern-PIN für +/−, Verlauf mit Grund. Einlösen startet einen Bildschirmzeit-Timer. | 🟢 S 1h | PIN ist nur Spielschutz | Ähnlich: Familien-Belohnungs-Apps | – | web | CANDIDATES L06 |
 | LH-05 | **Meeting Meter** | Anzahl Personen und Stundensatz eingeben, Start → grosse tickende CHF-Zahl, Pause, Endbetrag teilen. | 🟢 S 0.5h | – | Ähnlich: Meeting-Kosten-Rechner | LH-53 | web | CANDIDATES L08 |
-| LH-06 | **Leftover Countdown** | Behälter erfassen (Name, Datum, Haltbarkeit). Liste farbig nach Alter, älteste oben, «gegessen» und «weg» als Knöpfe. | 🟢 S 0.5h | – | Ähnlich: NoWaste | LH-48, LH-13 | web | CANDIDATES L12 |
+| LH-06 | **Leftover Countdown** | Behälter erfassen (Name, Datum, Haltbarkeit). Liste farbig nach Alter, älteste oben, «gegessen» und «weg» als Knöpfe. | 🟢 S 0.5h | – | Ähnlich: NoWaste | LH-48 | web | CANDIDATES L12 |
 | LH-07 | **Box Breath / Mut-Atem** | Muster wählen (Box, 4-7-8), animierte Form wächst und schrumpft mit Text-Hinweis, Rundenzähler, optional Vibration. | 🟢 S 0.5h | iPhone: keine Vibration | Ja: Apple Atmen, viele Atem-Apps | AR-17 | web, motion | CANDIDATES L18 + Wortliste #55 (Wortliste-Datei) |
-| LH-08 | **Posture Ping** | MediaPipe Pose: Kopf-Schulter-Abstand kalibrieren, bei Abweichung über 10 s sanfter Ton. Alles lokal. | 🔴 L 2h | Kamera läuft dauernd, Tab muss vorne sein, Modell-Download | Ähnlich: Webcam-Haltungs-Apps | – | cam, ml | CANDIDATES L19 |
 | LH-09 | **Noise Light** | Mikro-Pegel → Vollbild-Ampel mit Glättung, Empfindlichkeit kalibrieren. | 🟢 S 0.5h | Keine echten dB | Ja: Bouncy Balls, Too Noisy | LH-23, MG-79 | mic | CANDIDATES L20 |
 | LH-10 | **Plant Pal** | Pflanzen mit Foto und Intervall, Liste «heute giessen», Tap setzt Datum zurück. | 🟢 S 0.5h | Erinnerung nur bei offener App | Ja: Planta, Greg | LH-25, LH-20 | web | CANDIDATES L28 |
 | LH-11 | **Habit Chain** | Bis 5 Gewohnheiten, ein Tap pro Tag, Kette und Jahres-Heatmap pro Gewohnheit. | 🟢 S 1h | – | Ja: Loop Habit Tracker, Streaks | – | web | CANDIDATES L29 |
 | LH-12 | **Energy Curve** | Check-in 1–5 per Tap, Tageskurve und Durchschnitt pro Stunde, beste Fokus-Stunden markiert. | 🟢 S 1h | Kein stündlicher Push ohne Server | Ähnlich: Daylio | – | web | CANDIDATES L32 |
-| LH-13 | **Pantry Scan** | Barcode per Kamera (ZXing), Produktname von Open Food Facts, Ablaufdatum dazu, Vorrat nach Ablauf sortiert. | 🔴 L 2h | iOS-Safari ohne BarcodeDetector (Library nötig), OFF-Daten lückenhaft | Ähnlich: NoWaste, Open-Food-Facts-App | LH-06, LH-48 | cam, api | CANDIDATES L34 |
 | LH-14 | **Runa Run** | Pro Person 3–6 Schritte; jedes Häkchen bewegt die Figur Richtung Tür, Zielzeit als Balken. | 🟢 S 1h | – | Ähnlich: Kinder-Routine-Apps | LH-28 | web | Wortliste #1 (Claude) |
 | LH-15 | **Runde ums Haus** | Start/Stopp, GPS-Spur, Distanz und Dauer, Rundenvergleich; jede Runde lässt eine Pflanze wachsen. | 🟡 M 1.5h | Bildschirm muss an bleiben (kein Hintergrund-GPS) | Ja: Strava, Runkeeper | LH-31, LH-35 | gps | Wortliste #1 (ChatGPT-Upload + Wortliste-Datei) |
 | LH-16 | **Inti Gassi** | Standort → Sonnenuntergang (lokal berechnet), Countdown «noch 47 Min hell», Gassi-Log per Tap mit Streak. | 🟢 S 1h | – | Ähnlich: Dogorama, Wetter-Apps | LH-58 | api | Wortliste #4 (Claude) |
@@ -121,7 +117,7 @@ Tech: `web` Browser · `api` öffentliche API · `gps` Standort · `cam` Kamera 
 | LH-45 | **Krank-Log** | Kind wählen, Fieber/Medikament/Zeit loggen, Intervall vom Beipackzettel → «frühestens wieder 18:30», Verlaufs-Chart. | 🟢 S 1h | Nur Log, keine Dosierungsangaben | Ähnlich: Medikamenten-Tracker | LH-41, LH-54 | web | Wortliste #67 (Claude) |
 | LH-46 | **Brunnen-Finder** | Standort, Overpass-Abfrage nach Trinkbrunnen im Umkreis, nächste 5 mit Distanz und Richtung, Karte. | 🟢 S 1h | Overpass manchmal langsam | Ähnlich: OSM-Karten-Apps | – | api, gps | Wortliste #70 (Claude) |
 | LH-47 | **Leih-Liste** | Was, an wen, wann; «zurück»-Knopf; Überfälliges oben in Rot. | 🟢 S 0.5h | Erinnerung nur bei offener App | Ähnlich: Leih-Tracker-Apps | LH-43 | web | Wortliste #73 (Claude) |
-| LH-48 | **Obst fürs Znüni** | Obst mit Reifegrad und Datum, Reife steigt automatisch, Liste «zuerst essen». | 🟢 S 0.5h | – | Ähnlich: NoWaste | LH-06, LH-13 | web | Wortliste #73 (ChatGPT-Upload) |
+| LH-48 | **Obst fürs Znüni** | Obst mit Reifegrad und Datum, Reife steigt automatisch, Liste «zuerst essen». | 🟢 S 0.5h | – | Ähnlich: NoWaste | LH-06 | web | Wortliste #73 (ChatGPT-Upload) |
 | LH-49 | **Zeitkonto** | Personen, Einträge «ich half X 1h» bzw. «X half mir 30′», Saldo pro Person. | 🟢 S 0.5h | Nur eigene Sicht, kein geteiltes Konto | Ähnlich: Zeitvorsorge KISS | – | web | Wortliste #76 (ChatGPT-Upload) |
 | LH-50 | **Leise-Morgen** | Aufstehzeit setzen, Vollbild gelb bis dahin, dann grün mit Sonne, gedimmt, Wake Lock. | 🟢 S 0.5h | Handy die ganze Nacht offen | Ja: OK-to-wake-Lichter (z.B. Hatch) | LH-42 | web | Wortliste #79 (Claude) |
 | LH-51 | **Wort der Woche** | Ein Wort pro Woche auf DE/ES/QU mit Emoji, eigene Aussprache aufnehmen, Sprachausgabe für DE/ES, Mini-Quiz, Streak. | 🟡 M 1.5h | Sprachausgabe kann kein Quechua → eigene Aufnahme | Ähnlich: Duolingo, Anki | – | mic | Wortliste #82 (Claude + ChatGPT-Upload) |
@@ -132,6 +128,10 @@ Tech: `web` Browser · `api` öffentliche API · `gps` Standort · `cam` Kamera 
 | LH-56 | **Fair-Teilen** | Kinder-Namen und Dauer, Timer zeigt wer dran ist, Wechselsignal, Tagesbilanz. | 🟢 S 0.5h | – | Ähnlich: Turn-Timer-Apps | LH-03, LH-52, LH-40 | web | Wortliste #94 (Claude) |
 | LH-57 | **Urlaubs-Check** | Checkliste (Herd, Fenster, Wasser …), jeder Punkt braucht ein Foto mit Zeitstempel, Übersicht «alles belegt». | 🟢 S 1h | Fotos im Browser-Speicher | Ähnlich: Checklisten-Apps | – | cam | Wortliste #97 (Claude) |
 | LH-58 | **Licht-Konto** | Tap «war draussen» mit Dauer, Tageslicht heute vs. 21. Dezember (lokal berechnet), Wochenbalken. | 🟢 S 1h | – | Ähnlich: Daylight-Apps | LH-16 | api | Wortliste #100 (Claude + ChatGPT-Upload) |
+
+## Gestrichen (am 2h-Limit)
+
+LH-08 Posture Ping, LH-13 Pantry Scan.
 
 ## Auswahl (8)
 

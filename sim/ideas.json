@@ -1,0 +1,3603 @@
+[
+ {
+  "id": "LH-01",
+  "name": "Leave Now",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 5,
+  "W": 3,
+  "R": 5,
+  "tags": [
+   "work",
+   "ch",
+   "commute"
+  ],
+  "tech": [
+   "api"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "LH-02",
+  "name": "Gift Ledger",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "xmas",
+   "fam",
+   "org"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "LH-03",
+  "name": "Kid Clock",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "kidparent"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Kinder-Timer"
+ },
+ {
+  "id": "LH-04",
+  "name": "Token Bank",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 4,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "kidparent",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "LH-05",
+  "name": "Meeting Meter",
+  "cat": "Lifehelp",
+  "F": 4,
+  "U": 2,
+  "W": 5,
+  "R": 2,
+  "tags": [
+   "work",
+   "tech",
+   "humor"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Meetings"
+ },
+ {
+  "id": "LH-06",
+  "name": "Leftover Countdown",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "food",
+   "org"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Lebensmittel-Frische"
+ },
+ {
+  "id": "LH-07",
+  "name": "Box Breath / Mut-Atem",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "health",
+   "chill"
+  ],
+  "tech": [
+   "web",
+   "motion"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": null
+ },
+ {
+  "id": "LH-09",
+  "name": "Noise Light",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 3,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "kidparent",
+   "teach"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Lautstärke messen"
+ },
+ {
+  "id": "LH-10",
+  "name": "Plant Pal",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 2,
+  "R": 4,
+  "tags": [
+   "plants",
+   "org"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Pflanzenpflege"
+ },
+ {
+  "id": "LH-11",
+  "name": "Habit Chain",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 2,
+  "R": 5,
+  "tags": [
+   "health",
+   "org"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "LH-12",
+  "name": "Energy Curve",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "health",
+   "work"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "LH-14",
+  "name": "Runa Run",
+  "cat": "Lifehelp",
+  "F": 4,
+  "U": 4,
+  "W": 4,
+  "R": 4,
+  "tags": [
+   "kidparent",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Kinder-Routine"
+ },
+ {
+  "id": "LH-15",
+  "name": "Runde ums Haus",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 3,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "out",
+   "sport"
+  ],
+  "tech": [
+   "gps"
+  ],
+  "exists": true,
+  "effort_h": 1.5,
+  "dup_group": "GPS-Tracking"
+ },
+ {
+  "id": "LH-16",
+  "name": "Inti Gassi",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "pet",
+   "out"
+  ],
+  "tech": [
+   "api"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Tageslicht"
+ },
+ {
+  "id": "LH-17",
+  "name": "Welpen-Takt",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "pet"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": null
+ },
+ {
+  "id": "LH-18",
+  "name": "Slow Bite",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "health",
+   "food"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": null
+ },
+ {
+  "id": "LH-19",
+  "name": "Traum-Stein",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 2,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "chill",
+   "creative",
+   "poetic"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Tagebuch / Notizen"
+ },
+ {
+  "id": "LH-20",
+  "name": "Frost-Garten",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "plants",
+   "out"
+  ],
+  "tech": [
+   "api"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Pflanzenpflege"
+ },
+ {
+  "id": "LH-21",
+  "name": "Müde-Koch",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 5,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "food",
+   "org"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "LH-22",
+  "name": "Putz-Pegel",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 4,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "org",
+   "fam"
+  ],
+  "tech": [
+   "api"
+  ],
+  "exists": true,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "LH-23",
+  "name": "Rinri",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "health",
+   "tech"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Lautstärke messen"
+ },
+ {
+  "id": "LH-24",
+  "name": "Reihenzähler",
+  "cat": "Lifehelp",
+  "F": 1,
+  "U": 4,
+  "W": 1,
+  "R": 3,
+  "tags": [
+   "craft"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": null
+ },
+ {
+  "id": "LH-25",
+  "name": "Giess-Runde",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "plants",
+   "travel"
+  ],
+  "tech": [
+   "web",
+   "print"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Pflanzenpflege"
+ },
+ {
+  "id": "LH-26",
+  "name": "Trocken-Fenster",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 5,
+  "W": 4,
+  "R": 4,
+  "tags": [
+   "out",
+   "commute",
+   "ch",
+   "sport"
+  ],
+  "tech": [
+   "api"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "LH-27",
+  "name": "Angelnotizen",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "out",
+   "nature"
+  ],
+  "tech": [
+   "gps"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Orts-Logbuch"
+ },
+ {
+  "id": "LH-28",
+  "name": "Lama-Bettzeit",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 4,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "kidparent",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Kinder-Routine"
+ },
+ {
+  "id": "LH-29",
+  "name": "Kletterbuch",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "sport"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Orts-Logbuch"
+ },
+ {
+  "id": "LH-30",
+  "name": "Lese-Wand",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 3,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "read",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "LH-31",
+  "name": "Fahrtenbuch",
+  "cat": "Lifehelp",
+  "F": 1,
+  "U": 4,
+  "W": 1,
+  "R": 3,
+  "tags": [
+   "work",
+   "car"
+  ],
+  "tech": [
+   "gps"
+  ],
+  "exists": true,
+  "effort_h": 1.5,
+  "dup_group": "GPS-Tracking"
+ },
+ {
+  "id": "LH-32",
+  "name": "Steh auf",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "work",
+   "health"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Pausen"
+ },
+ {
+  "id": "LH-33",
+  "name": "Nachtfoto-Notizbuch",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 2,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "photo",
+   "tech"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Orts-Logbuch"
+ },
+ {
+  "id": "LH-34",
+  "name": "Dehn-Pause",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "health",
+   "work",
+   "sport"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Pausen"
+ },
+ {
+  "id": "LH-35",
+  "name": "Familien-Höhenmeter",
+  "cat": "Lifehelp",
+  "F": 4,
+  "U": 3,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "fam",
+   "out",
+   "sport"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "GPS-Tracking"
+ },
+ {
+  "id": "LH-36",
+  "name": "Wehen-Timer",
+  "cat": "Lifehelp",
+  "F": 1,
+  "U": 5,
+  "W": 1,
+  "R": 1,
+  "tags": [
+   "baby"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": null
+ },
+ {
+  "id": "LH-37",
+  "name": "Trauer-Raum",
+  "cat": "Lifehelp",
+  "F": 1,
+  "U": 3,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "poetic"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Tagebuch / Notizen"
+ },
+ {
+  "id": "LH-38",
+  "name": "Sorgen-Box",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "health",
+   "chill"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Tagebuch / Notizen"
+ },
+ {
+  "id": "LH-39",
+  "name": "Ohr für später",
+  "cat": "Lifehelp",
+  "F": 1,
+  "U": 3,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "work"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Tagebuch / Notizen"
+ },
+ {
+  "id": "LH-40",
+  "name": "Zahn-Quadrant",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 4,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "kidparent",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Kinder-Timer"
+ },
+ {
+  "id": "LH-41",
+  "name": "Zahnarzt-Fragen",
+  "cat": "Lifehelp",
+  "F": 1,
+  "U": 3,
+  "W": 1,
+  "R": 1,
+  "tags": [
+   "health"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Fragen/Symptome loggen"
+ },
+ {
+  "id": "LH-42",
+  "name": "Inti Wecker",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 3,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "chill",
+   "health"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Licht-Wecker"
+ },
+ {
+  "id": "LH-43",
+  "name": "Wo ist…?",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "org"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Wo ist mein Zeug"
+ },
+ {
+  "id": "LH-44",
+  "name": "Pause unterm Himmel",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "out",
+   "work"
+  ],
+  "tech": [
+   "gps"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Orts-Logbuch"
+ },
+ {
+  "id": "LH-45",
+  "name": "Krank-Log",
+  "cat": "Lifehelp",
+  "F": 1,
+  "U": 4,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "kidparent",
+   "health"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Fragen/Symptome loggen"
+ },
+ {
+  "id": "LH-46",
+  "name": "Brunnen-Finder",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 3,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "out",
+   "ch",
+   "sport"
+  ],
+  "tech": [
+   "api",
+   "gps"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "LH-47",
+  "name": "Leih-Liste",
+  "cat": "Lifehelp",
+  "F": 1,
+  "U": 4,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "org"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Wo ist mein Zeug"
+ },
+ {
+  "id": "LH-48",
+  "name": "Obst fürs Znüni",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "food",
+   "fam",
+   "ch"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Lebensmittel-Frische"
+ },
+ {
+  "id": "LH-49",
+  "name": "Zeitkonto",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "social"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": null
+ },
+ {
+  "id": "LH-50",
+  "name": "Leise-Morgen",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 4,
+  "W": 4,
+  "R": 4,
+  "tags": [
+   "kidparent"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Licht-Wecker"
+ },
+ {
+  "id": "LH-51",
+  "name": "Wort der Woche",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 3,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "learn",
+   "fam",
+   "travel"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "LH-52",
+  "name": "Aufräum-Song",
+  "cat": "Lifehelp",
+  "F": 4,
+  "U": 3,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "kidparent",
+   "kid",
+   "music"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Kinder-Timer"
+ },
+ {
+  "id": "LH-53",
+  "name": "Rede-Uhr",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 3,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "work",
+   "humor"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Meetings"
+ },
+ {
+  "id": "LH-54",
+  "name": "Fragezettel",
+  "cat": "Lifehelp",
+  "F": 1,
+  "U": 3,
+  "W": 1,
+  "R": 2,
+  "tags": [
+   "work",
+   "org"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Fragen/Symptome loggen"
+ },
+ {
+  "id": "LH-55",
+  "name": "Tandem-Timer",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 3,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "learn",
+   "travel"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": null
+ },
+ {
+  "id": "LH-56",
+  "name": "Fair-Teilen",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "kidparent"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Kinder-Timer"
+ },
+ {
+  "id": "LH-57",
+  "name": "Urlaubs-Check",
+  "cat": "Lifehelp",
+  "F": 2,
+  "U": 4,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "travel",
+   "org"
+  ],
+  "tech": [
+   "cam"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "LH-58",
+  "name": "Licht-Konto",
+  "cat": "Lifehelp",
+  "F": 3,
+  "U": 3,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "health",
+   "out",
+   "chill"
+  ],
+  "tech": [
+   "api"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Tageslicht"
+ },
+ {
+  "id": "MG-02",
+  "name": "Sleigh Run",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "xmas",
+   "casual"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Runner/Jumper"
+ },
+ {
+  "id": "MG-03",
+  "name": "Elf Factory",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 5,
+  "tags": [
+   "xmas",
+   "casual",
+   "idle"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Tycoon/Idle"
+ },
+ {
+  "id": "MG-04",
+  "name": "Snowball Duel",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "party",
+   "duo",
+   "kid",
+   "xmas"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "2 Spieler, ein Gerät"
+ },
+ {
+  "id": "MG-05",
+  "name": "Odd Emoji",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "casual"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Finde das andere Feld"
+ },
+ {
+  "id": "MG-06",
+  "name": "Carol Simon / Sonnenkatze",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "music",
+   "xmas",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Töne nachspielen"
+ },
+ {
+  "id": "MG-07",
+  "name": "Tilt Charades",
+  "cat": "Minigame",
+  "F": 5,
+  "U": 1,
+  "W": 4,
+  "R": 4,
+  "tags": [
+   "party",
+   "fam",
+   "humor"
+  ],
+  "tech": [
+   "motion"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-08",
+  "name": "Typing Blizzard",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 2,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "casual",
+   "learn",
+   "tech"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-09",
+  "name": "Stack the Tree",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "casual",
+   "xmas"
+  ],
+  "tech": [
+   "phys"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Physik-Balance"
+ },
+ {
+  "id": "MG-10",
+  "name": "Lights Out Tree",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "puzzle",
+   "xmas"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Licht-Puzzle"
+ },
+ {
+  "id": "MG-11",
+  "name": "Name Maze",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "puzzle",
+   "social"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Labyrinth"
+ },
+ {
+  "id": "MG-12",
+  "name": "Ghost Lap",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "racing",
+   "gamer"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-13",
+  "name": "Echo Dark",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 5,
+  "R": 2,
+  "tags": [
+   "experimental",
+   "music"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-14",
+  "name": "Mix Match",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "puzzle",
+   "creative"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Finde das andere Feld"
+ },
+ {
+  "id": "MG-15",
+  "name": "Life War",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "duo",
+   "tech",
+   "strategy",
+   "science"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-16",
+  "name": "Wrap It",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "puzzle",
+   "xmas"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Formen legen"
+ },
+ {
+  "id": "MG-17",
+  "name": "Slingshot Orbit",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "casual",
+   "science"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-18",
+  "name": "Lockpick",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "experimental"
+  ],
+  "tech": [
+   "motion"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Haptik-Rätsel"
+ },
+ {
+  "id": "MG-19",
+  "name": "Tiny Chess",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 2,
+  "R": 4,
+  "tags": [
+   "strategy",
+   "duo"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-20",
+  "name": "Pass the Bomb",
+  "cat": "Minigame",
+  "F": 5,
+  "U": 1,
+  "W": 4,
+  "R": 4,
+  "tags": [
+   "party",
+   "fam",
+   "humor"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Party mit Timer"
+ },
+ {
+  "id": "MG-21",
+  "name": "Canton Shapes",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 2,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "ch",
+   "learn",
+   "quiz"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-23",
+  "name": "Couch Snake",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "party",
+   "gamer"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-24",
+  "name": "Rhythm Tap",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "music",
+   "gamer"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Töne nachspielen"
+ },
+ {
+  "id": "MG-25",
+  "name": "Snowman Balance",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "casual",
+   "xmas",
+   "kid"
+  ],
+  "tech": [
+   "phys"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Physik-Balance"
+ },
+ {
+  "id": "MG-26",
+  "name": "Hex Claim",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "strategy",
+   "duo"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-27",
+  "name": "Doodle Relay",
+  "cat": "Minigame",
+  "F": 5,
+  "U": 1,
+  "W": 4,
+  "R": 4,
+  "tags": [
+   "party",
+   "creative",
+   "fam",
+   "humor"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Handy-Weitergeben-Kette"
+ },
+ {
+  "id": "MG-28",
+  "name": "Fake Artist",
+  "cat": "Minigame",
+  "F": 5,
+  "U": 1,
+  "W": 4,
+  "R": 4,
+  "tags": [
+   "party",
+   "creative",
+   "humor"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-29",
+  "name": "Sokoban Advent",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 5,
+  "tags": [
+   "puzzle",
+   "xmas"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Schiebe-Puzzle"
+ },
+ {
+  "id": "MG-30",
+  "name": "Perro Hop",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "casual",
+   "kid",
+   "pet"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Runner/Jumper"
+ },
+ {
+  "id": "MG-31",
+  "name": "Lach nicht!",
+  "cat": "Minigame",
+  "F": 5,
+  "U": 1,
+  "W": 5,
+  "R": 3,
+  "tags": [
+   "party",
+   "kid",
+   "fam",
+   "humor"
+  ],
+  "tech": [
+   "cam",
+   "ml"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Mimik per Kamera"
+ },
+ {
+  "id": "MG-32",
+  "name": "Rit'i Shout",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "kid",
+   "party",
+   "casual",
+   "humor"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Mikro steuert Flug"
+ },
+ {
+  "id": "MG-33",
+  "name": "Schneefenster",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "casual",
+   "xmas"
+  ],
+  "tech": [
+   "web",
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-34",
+  "name": "Qori Dark",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "puzzle",
+   "gamer"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Labyrinth"
+ },
+ {
+  "id": "MG-35",
+  "name": "Goldschrift am Fluss",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "casual"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-36",
+  "name": "T'ika Trace",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "kid",
+   "creative"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-38",
+  "name": "Dünnes Eis",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "puzzle"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Felder brechen weg"
+ },
+ {
+  "id": "MG-39",
+  "name": "See aus Stoff",
+  "cat": "Minigame",
+  "F": 2,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "experimental",
+   "craft"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-40",
+  "name": "Schatzinsel",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "puzzle",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Graben"
+ },
+ {
+  "id": "MG-41",
+  "name": "Inselpost unter Sand",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "puzzle",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Graben"
+ },
+ {
+  "id": "MG-42",
+  "name": "Chili-Markt",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "idle",
+   "casual",
+   "food"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Tycoon/Idle"
+ },
+ {
+  "id": "MG-43",
+  "name": "Feder",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "kid",
+   "casual"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Mikro steuert Flug"
+ },
+ {
+  "id": "MG-44",
+  "name": "Kreuz-Segel",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 2,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "out",
+   "sport",
+   "science"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Wind-Puzzle"
+ },
+ {
+  "id": "MG-45",
+  "name": "Alpaka-Treck",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "kid",
+   "casual",
+   "pet"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-46",
+  "name": "Fuchs-Post",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "casual"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Runner/Jumper"
+ },
+ {
+  "id": "MG-47",
+  "name": "Tangram-Menschen",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 2,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "puzzle",
+   "learn"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.5,
+  "dup_group": "Formen legen"
+ },
+ {
+  "id": "MG-48",
+  "name": "Stuhlpuzzle",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "puzzle"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Schiebe-Puzzle"
+ },
+ {
+  "id": "MG-49",
+  "name": "Raupen-Reise",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "puzzle"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-50",
+  "name": "Krabbelkoffer",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "casual"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-51",
+  "name": "Sink-Floss",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "casual"
+  ],
+  "tech": [
+   "phys"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Physik-Balance"
+ },
+ {
+  "id": "MG-52",
+  "name": "Die sinkende Treppe",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "puzzle",
+   "duo"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Felder brechen weg"
+ },
+ {
+  "id": "MG-53",
+  "name": "Geschwister-Duell",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 4,
+  "tags": [
+   "duo",
+   "kid",
+   "fam"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "2 Spieler, ein Gerät"
+ },
+ {
+  "id": "MG-54",
+  "name": "Zwei Flügel nach Hause",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "duo",
+   "casual"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-55",
+  "name": "Grimassen-Spiegel",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 5,
+  "R": 2,
+  "tags": [
+   "kid",
+   "party",
+   "humor"
+  ],
+  "tech": [
+   "cam",
+   "ml"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Mimik per Kamera"
+ },
+ {
+  "id": "MG-57",
+  "name": "Phantom-Memory",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "memory",
+   "kid",
+   "humor"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Memory-Varianten"
+ },
+ {
+  "id": "MG-58",
+  "name": "Vergessene Nase",
+  "cat": "Minigame",
+  "F": 2,
+  "U": 1,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "memory"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Memory-Varianten"
+ },
+ {
+  "id": "MG-59",
+  "name": "Rimay Rapid",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 2,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "party",
+   "learn",
+   "fam",
+   "quiz"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-60",
+  "name": "Augenblick im Friseursalon",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "memory",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Memory-Varianten"
+ },
+ {
+  "id": "MG-61",
+  "name": "Ameisen-Strasse",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "science",
+   "kid",
+   "nature"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-62",
+  "name": "Mondbiss",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 2,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "learn",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-63",
+  "name": "Sternen-Putz",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 2,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "science",
+   "learn"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-64",
+  "name": "Wolken-Formen",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "casual",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-65",
+  "name": "Brot auf Wolken",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "puzzle"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-66",
+  "name": "Wind-Push",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "puzzle"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Wind-Puzzle"
+ },
+ {
+  "id": "MG-67",
+  "name": "Tee gegen den Wind",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "casual"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Wind-Puzzle"
+ },
+ {
+  "id": "MG-68",
+  "name": "Tür-Halter",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "casual",
+   "humor"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-69",
+  "name": "Höfliche Höhle",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 2,
+  "R": 3,
+  "tags": [
+   "puzzle"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-70",
+  "name": "Falscher Apfel",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 2,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "puzzle",
+   "learn"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "MG-71",
+  "name": "Wichtel-Würfel",
+  "cat": "Minigame",
+  "F": 5,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "party",
+   "xmas",
+   "fam"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Party mit Timer"
+ },
+ {
+  "id": "MG-72",
+  "name": "Geschenk-Schütteln",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "xmas",
+   "kid"
+  ],
+  "tech": [
+   "motion"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-73",
+  "name": "Licht-Spiegel",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "puzzle",
+   "science"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Licht-Puzzle"
+ },
+ {
+  "id": "MG-74",
+  "name": "Dankeschön im Dunkeln",
+  "cat": "Minigame",
+  "F": 2,
+  "U": 1,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "memory"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Memory-Varianten"
+ },
+ {
+  "id": "MG-75",
+  "name": "Puka",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "casual"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Finde das andere Feld"
+ },
+ {
+  "id": "MG-76",
+  "name": "Bunter Monatscode",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 2,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "quiz",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "MG-77",
+  "name": "Vibra-Rätsel",
+  "cat": "Minigame",
+  "F": 2,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "experimental"
+  ],
+  "tech": [
+   "motion"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Haptik-Rätsel"
+ },
+ {
+  "id": "MG-78",
+  "name": "Schwere Träume",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "gamer",
+   "music"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Runner/Jumper"
+ },
+ {
+  "id": "MG-79",
+  "name": "Psst!",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "party",
+   "fam",
+   "kid",
+   "humor"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Party mit Timer"
+ },
+ {
+  "id": "MG-80",
+  "name": "Erzähl-Runde",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 2,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "party",
+   "fam",
+   "creative"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Handy-Weitergeben-Kette"
+ },
+ {
+  "id": "MG-81",
+  "name": "Lebenslied",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "music"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Töne nachspielen"
+ },
+ {
+  "id": "MG-82",
+  "name": "Luz-Logik",
+  "cat": "Minigame",
+  "F": 3,
+  "U": 2,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "puzzle",
+   "tech",
+   "learn"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Licht-Puzzle"
+ },
+ {
+  "id": "MG-83",
+  "name": "Ayni",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "duo",
+   "fam",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "2 Spieler, ein Gerät"
+ },
+ {
+  "id": "MG-84",
+  "name": "Regenfest-Memory",
+  "cat": "Minigame",
+  "F": 2,
+  "U": 1,
+  "W": 2,
+  "R": 2,
+  "tags": [
+   "memory",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Memory-Varianten"
+ },
+ {
+  "id": "AR-01",
+  "name": "Voice Aurora",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 5,
+  "R": 3,
+  "tags": [
+   "music",
+   "interactive"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Mikro → Bild"
+ },
+ {
+  "id": "AR-02",
+  "name": "Music Box",
+  "cat": "Art",
+  "F": 4,
+  "U": 2,
+  "W": 4,
+  "R": 4,
+  "tags": [
+   "music",
+   "creative",
+   "xmas"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Zeichnen → Musik"
+ },
+ {
+  "id": "AR-03",
+  "name": "Line Score / Herz-Linien",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "music",
+   "creative"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Zeichnen → Musik"
+ },
+ {
+  "id": "AR-04",
+  "name": "ASCII Mirror",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "tech",
+   "selfie"
+  ],
+  "tech": [
+   "cam"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": "Webcam-Effekt"
+ },
+ {
+  "id": "AR-05",
+  "name": "Kaleido Cam",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "selfie",
+   "kid"
+  ],
+  "tech": [
+   "cam"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Webcam-Effekt"
+ },
+ {
+  "id": "AR-06",
+  "name": "Window City",
+  "cat": "Art",
+  "F": 2,
+  "U": 2,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "ambient",
+   "xmas"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Uhrzeit-Kunst"
+ },
+ {
+  "id": "AR-07",
+  "name": "L-Forest",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "creative",
+   "science",
+   "nature"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Generative Pflanzen"
+ },
+ {
+  "id": "AR-08",
+  "name": "Physics Type",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "playful",
+   "typo"
+  ],
+  "tech": [
+   "phys"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Tippen → Kunst"
+ },
+ {
+  "id": "AR-09",
+  "name": "Paper Layers",
+  "cat": "Art",
+  "F": 3,
+  "U": 2,
+  "W": 5,
+  "R": 2,
+  "tags": [
+   "ambient",
+   "craft",
+   "nature"
+  ],
+  "tech": [
+   "web",
+   "print"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "AR-11",
+  "name": "Cymatics",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 5,
+  "R": 2,
+  "tags": [
+   "science",
+   "music"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Mikro → Bild"
+ },
+ {
+  "id": "AR-12",
+  "name": "Metaball Lamp",
+  "cat": "Art",
+  "F": 2,
+  "U": 2,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "ambient",
+   "chill"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": null
+ },
+ {
+  "id": "AR-13",
+  "name": "Odd Clocks",
+  "cat": "Art",
+  "F": 3,
+  "U": 2,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "ambient",
+   "ch",
+   "tech"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Uhrzeit-Kunst"
+ },
+ {
+  "id": "AR-16",
+  "name": "Fireworks Composer",
+  "cat": "Art",
+  "F": 4,
+  "U": 2,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "creative",
+   "party",
+   "gift"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "AR-17",
+  "name": "Breathing Mandala",
+  "cat": "Art",
+  "F": 2,
+  "U": 3,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "chill",
+   "health"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": null
+ },
+ {
+  "id": "AR-19",
+  "name": "Particle Greeting",
+  "cat": "Art",
+  "F": 3,
+  "U": 3,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "gift",
+   "social"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Teilbarer Gruss"
+ },
+ {
+  "id": "AR-20",
+  "name": "Snow Globe",
+  "cat": "Art",
+  "F": 4,
+  "U": 3,
+  "W": 5,
+  "R": 3,
+  "tags": [
+   "xmas",
+   "gift",
+   "kid"
+  ],
+  "tech": [
+   "motion"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "AR-21",
+  "name": "Winter Drone",
+  "cat": "Art",
+  "F": 2,
+  "U": 3,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "music",
+   "chill",
+   "ambient"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Generativer Klang"
+ },
+ {
+  "id": "AR-22",
+  "name": "Yaku Song",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "music",
+   "kid"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Mikro → Bild"
+ },
+ {
+  "id": "AR-23",
+  "name": "Puste-Mond",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "kid",
+   "playful"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Mikro → Bild"
+ },
+ {
+  "id": "AR-24",
+  "name": "Ninan",
+  "cat": "Art",
+  "F": 3,
+  "U": 3,
+  "W": 4,
+  "R": 4,
+  "tags": [
+   "chill",
+   "ambient",
+   "xmas"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Feuer"
+ },
+ {
+  "id": "AR-25",
+  "name": "Sieben Türen",
+  "cat": "Art",
+  "F": 3,
+  "U": 4,
+  "W": 3,
+  "R": 4,
+  "tags": [
+   "chill",
+   "ambient"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.5,
+  "dup_group": "Generativer Klang"
+ },
+ {
+  "id": "AR-26",
+  "name": "Allpa Script",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "typo",
+   "nature"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Tippen → Kunst"
+ },
+ {
+  "id": "AR-28",
+  "name": "Qucha",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "ambient"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Wasser-Shader"
+ },
+ {
+  "id": "AR-30",
+  "name": "Strick-Meer",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "craft",
+   "ambient"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "AR-31",
+  "name": "Sonqo Train",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "music",
+   "creative"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "AR-32",
+  "name": "Pfadjäger",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "playful"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Schwarm folgt Finger"
+ },
+ {
+  "id": "AR-33",
+  "name": "Spurenbuch",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "playful",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "AR-34",
+  "name": "Tiefsee",
+  "cat": "Art",
+  "F": 3,
+  "U": 3,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "science",
+   "learn"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "AR-35",
+  "name": "Fenster-Katze",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "pet",
+   "kid",
+   "ambient"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Uhrzeit-Kunst"
+ },
+ {
+  "id": "AR-36",
+  "name": "Seismo-Stift",
+  "cat": "Art",
+  "F": 2,
+  "U": 1,
+  "W": 3,
+  "R": 1,
+  "tags": [
+   "experimental"
+  ],
+  "tech": [
+   "motion",
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Bewegung zeichnet"
+ },
+ {
+  "id": "AR-37",
+  "name": "Schritt-Bild",
+  "cat": "Art",
+  "F": 3,
+  "U": 2,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "out",
+   "sport"
+  ],
+  "tech": [
+   "motion"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Bewegung zeichnet"
+ },
+ {
+  "id": "AR-38",
+  "name": "Challwa",
+  "cat": "Art",
+  "F": 3,
+  "U": 2,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "chill",
+   "nature",
+   "kid"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Schwarm folgt Finger"
+ },
+ {
+  "id": "AR-39",
+  "name": "Fall-Stunde",
+  "cat": "Art",
+  "F": 2,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "ambient"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Uhrzeit-Kunst"
+ },
+ {
+  "id": "AR-40",
+  "name": "Krumme Strasse",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 1,
+  "tags": [
+   "experimental"
+  ],
+  "tech": [
+   "motion"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Bewegung zeichnet"
+ },
+ {
+  "id": "AR-41",
+  "name": "Stammbaum-Garten",
+  "cat": "Art",
+  "F": 3,
+  "U": 3,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "fam",
+   "gift"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Generative Pflanzen"
+ },
+ {
+  "id": "AR-42",
+  "name": "Glücks-Zellen",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "science",
+   "tech"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 0.5,
+  "dup_group": null
+ },
+ {
+  "id": "AR-43",
+  "name": "Wut-Auge",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "kid",
+   "playful",
+   "humor"
+  ],
+  "tech": [
+   "mic"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Mikro → Bild"
+ },
+ {
+  "id": "AR-44",
+  "name": "Vergessen-Wand",
+  "cat": "Art",
+  "F": 2,
+  "U": 1,
+  "W": 3,
+  "R": 1,
+  "tags": [
+   "poetic"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Tippen → Kunst"
+ },
+ {
+  "id": "AR-45",
+  "name": "Hand spricht",
+  "cat": "Art",
+  "F": 2,
+  "U": 1,
+  "W": 2,
+  "R": 1,
+  "tags": [
+   "poetic"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "AR-46",
+  "name": "Sternenregister",
+  "cat": "Art",
+  "F": 2,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "ambient",
+   "science"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": null
+ },
+ {
+  "id": "AR-47",
+  "name": "Regen-Glas",
+  "cat": "Art",
+  "F": 2,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "ambient",
+   "photo"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.5,
+  "dup_group": "Wasser-Shader"
+ },
+ {
+  "id": "AR-48",
+  "name": "Kerzen-Tag",
+  "cat": "Art",
+  "F": 3,
+  "U": 2,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "xmas",
+   "ambient"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Feuer"
+ },
+ {
+  "id": "AR-49",
+  "name": "Feuer zum Abschied",
+  "cat": "Art",
+  "F": 2,
+  "U": 1,
+  "W": 3,
+  "R": 1,
+  "tags": [
+   "poetic"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Feuer"
+ },
+ {
+  "id": "AR-50",
+  "name": "Blubber",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "kid",
+   "playful"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Schwarm folgt Finger"
+ },
+ {
+  "id": "AR-51",
+  "name": "Glühwürmchen-Nacht",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 5,
+  "R": 3,
+  "tags": [
+   "science",
+   "nature",
+   "chill"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": true,
+  "effort_h": 1.0,
+  "dup_group": "Schwarm folgt Finger"
+ },
+ {
+  "id": "AR-52",
+  "name": "Farb-Stunde",
+  "cat": "Art",
+  "F": 2,
+  "U": 2,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "ambient"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 0.5,
+  "dup_group": "Uhrzeit-Kunst"
+ },
+ {
+  "id": "AR-53",
+  "name": "Gedanken-Netz",
+  "cat": "Art",
+  "F": 3,
+  "U": 3,
+  "W": 3,
+  "R": 3,
+  "tags": [
+   "work",
+   "creative"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
+ },
+ {
+  "id": "AR-54",
+  "name": "Frost-Worte",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "xmas",
+   "typo",
+   "gift"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Tippen → Kunst"
+ },
+ {
+  "id": "AR-55",
+  "name": "Frage als Geschenk",
+  "cat": "Art",
+  "F": 3,
+  "U": 2,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "gift",
+   "social"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Teilbarer Gruss"
+ },
+ {
+  "id": "AR-56",
+  "name": "Traum-Lied",
+  "cat": "Art",
+  "F": 3,
+  "U": 1,
+  "W": 3,
+  "R": 2,
+  "tags": [
+   "music",
+   "poetic"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Generativer Klang"
+ },
+ {
+  "id": "AR-57",
+  "name": "Verwechsel-Porträt",
+  "cat": "Art",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "selfie",
+   "kid",
+   "humor"
+  ],
+  "tech": [
+   "cam"
+  ],
+  "exists": false,
+  "effort_h": 1.0,
+  "dup_group": "Webcam-Effekt"
+ },
+ {
+  "id": "AR-58",
+  "name": "Pachamama",
+  "cat": "Art",
+  "F": 2,
+  "U": 2,
+  "W": 4,
+  "R": 2,
+  "tags": [
+   "science",
+   "nature"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": "Uhrzeit-Kunst"
+ }
+]
