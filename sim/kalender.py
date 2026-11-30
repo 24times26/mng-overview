@@ -100,9 +100,10 @@ L += ["## Reproduzieren", "", "```sh", "python3 sim/kalender.py   # schreibt KAL
 open(os.path.join(ROOT, "KALENDER.md"), "w").write("\n".join(L) + "\n")
 
 apps = json.load(open(os.path.join(ROOT, "apps.json")))
-link = {a["door"]: a.get("link", "") for a in apps}
+old = {a["door"]: a for a in apps}   # keep hand-maintained link and repo per door
 new = [dict(door=d, category=I[DOORS[d][0]]["cat"], title=I[DOORS[d][0]]["name"], description=DOORS[d][2],
-            logo=DOORS[d][1], link=link.get(d, f"https://example.com/app{d}")) for d in range(1, 25)]
+            logo=DOORS[d][1], link=old.get(d, {}).get("link", f"https://example.com/app{d}"),
+            repo=old.get(d, {}).get("repo", "")) for d in range(1, 25)]
 json.dump(new, open(os.path.join(ROOT, "apps.json"), "w"), ensure_ascii=False, indent=2)
 open(os.path.join(ROOT, "apps.json"), "a").write("\n")
 print("ok")

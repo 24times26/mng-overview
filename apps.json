@@ -5,7 +5,8 @@
     "title": "Trocken-Fenster",
     "description": "Zeigt minutengenau, wann es für deinen Weg trocken bleibt.",
     "logo": "🌦️",
-    "link": "https://example.com/app1"
+    "link": "https://24times26.github.io/01-trocken-fenster/",
+    "repo": "01-trocken-fenster"
   },
   {
     "door": 2,
@@ -13,7 +14,8 @@
     "title": "Doodle Relay",
     "description": "Satz, Zeichnung, Satz: Das Handy wandert im Kreis, am Ende kommt die Kette raus.",
     "logo": "✏️",
-    "link": "https://example.com/app2"
+    "link": "https://24times26.github.io/02-doodle-relay/",
+    "repo": "02-doodle-relay"
   },
   {
     "door": 3,
@@ -21,7 +23,8 @@
     "title": "Voice Aurora",
     "description": "Deine Stimme malt Nordlichter.",
     "logo": "🌌",
-    "link": "https://example.com/app3"
+    "link": "https://24times26.github.io/03-voice-aurora/",
+    "repo": "03-voice-aurora"
   },
   {
     "door": 4,
@@ -29,7 +32,8 @@
     "title": "Leave Now",
     "description": "Grosser Countdown, wann du los musst, um Tram oder Zug zu erwischen.",
     "logo": "🚋",
-    "link": "https://example.com/app4"
+    "link": "https://24times26.github.io/04-leave-now/",
+    "repo": "04-leave-now"
   },
   {
     "door": 5,
@@ -37,7 +41,8 @@
     "title": "Lach nicht!",
     "description": "Wer beim Katzen-Chaos zuerst lächelt, verliert (Kamera).",
     "logo": "😹",
-    "link": "https://example.com/app5"
+    "link": "https://24times26.github.io/05-lach-nicht/",
+    "repo": "05-lach-nicht"
   },
   {
     "door": 6,
@@ -45,7 +50,8 @@
     "title": "Verwechsel-Porträt",
     "description": "Dein Kamerabild als Schiebepuzzle mit vertauschten Augen und Mund.",
     "logo": "🧩",
-    "link": "https://example.com/app6"
+    "link": "https://24times26.github.io/06-verwechsel-portraet/",
+    "repo": "06-verwechsel-portraet"
   },
   {
     "door": 7,
@@ -53,7 +59,8 @@
     "title": "Müde-Koch",
     "description": "Mehrere Koch-Timer mit eigener Farbe, eigenem Ton und Sprachansage.",
     "logo": "⏲️",
-    "link": "https://example.com/app7"
+    "link": "https://24times26.github.io/07-muede-koch/",
+    "repo": "07-muede-koch"
   },
   {
     "door": 8,
@@ -61,7 +68,8 @@
     "title": "Alpaka-Treck",
     "description": "Hüte die Alpaka-Herde mit dem Finger über den Bergpass.",
     "logo": "🦙",
-    "link": "https://example.com/app8"
+    "link": "https://24times26.github.io/08-alpaka-treck/",
+    "repo": "08-alpaka-treck"
   },
   {
     "door": 9,
@@ -69,7 +77,8 @@
     "title": "Challwa",
     "description": "Ein Koi-Schwarm folgt deinem Finger, das Licht folgt der Tageszeit.",
     "logo": "🐟",
-    "link": "https://example.com/app9"
+    "link": "https://24times26.github.io/09-challwa/",
+    "repo": "09-challwa"
   },
   {
     "door": 10,
@@ -77,7 +86,8 @@
     "title": "Lama-Bettzeit",
     "description": "Bettgeh-Routine mit Bildkarten und Timer, das Lama feiert am Ende.",
     "logo": "🛏️",
-    "link": "https://example.com/app10"
+    "link": "https://24times26.github.io/10-lama-bettzeit/",
+    "repo": "10-lama-bettzeit"
   },
   {
     "door": 11,
@@ -85,7 +95,8 @@
     "title": "Fake Artist",
     "description": "Alle zeichnen dasselbe Wort, einer weiss es nicht. Wer ist der Fake?",
     "logo": "🎨",
-    "link": "https://example.com/app11"
+    "link": "https://24times26.github.io/11-fake-artist/",
+    "repo": "11-fake-artist"
   },
   {
     "door": 12,
@@ -93,7 +104,8 @@
     "title": "Odd Clocks",
     "description": "Ungewöhnliche Uhren, darunter eine Wortuhr auf Schweizerdeutsch.",
     "logo": "🕰️",
-    "link": "https://example.com/app12"
+    "link": "https://24times26.github.io/12-odd-clocks/",
+    "repo": "12-odd-clocks"
   },
   {
     "door": 13,
@@ -101,7 +113,8 @@
     "title": "Familien-Höhenmeter",
     "description": "Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel.",
     "logo": "🏔️",
-    "link": "https://example.com/app13"
+    "link": "https://24times26.github.io/13-familien-hoehenmeter/",
+    "repo": "13-familien-hoehenmeter"
   },
   {
     "door": 14,
@@ -109,7 +122,8 @@
     "title": "Geschwister-Duell",
     "description": "Zwei Spieler, ein Handy: fünf blitzschnelle Mini-Duelle.",
     "logo": "⚔️",
-    "link": "https://example.com/app14"
+    "link": "https://24times26.github.io/14-geschwister-duell/",
+    "repo": "14-geschwister-duell"
   },
   {
     "door": 15,
@@ -117,7 +131,8 @@
     "title": "Frost-Worte",
     "description": "Getippte Wörter frieren als Eiskristalle an die Scheibe.",
     "logo": "❄️",
-    "link": "https://example.com/app15"
+    "link": "https://24times26.github.io/15-frost-worte/",
+    "repo": "15-frost-worte"
   },
   {
     "door": 16,
@@ -125,7 +140,8 @@
     "title": "Brunnen-Finder",
     "description": "Der nächste Trinkbrunnen in deiner Nähe.",
     "logo": "⛲",
-    "link": "https://example.com/app16"
+    "link": "https://24times26.github.io/16-brunnen-finder/",
+    "repo": "16-brunnen-finder"
   },
   {
     "door": 17,
@@ -133,7 +149,8 @@
     "title": "Sleigh Run",
     "description": "Ein-Tasten-Schlittenrennen auf einer täglich neuen Strecke.",
     "logo": "🛷",
-    "link": "https://example.com/app17"
+    "link": "https://24times26.github.io/17-sleigh-run/",
+    "repo": "17-sleigh-run"
   },
   {
     "door": 18,
@@ -141,7 +158,8 @@
     "title": "Ninan",
     "description": "Knisterndes Lagerfeuer, das mit dem Einschlaf-Timer erlischt.",
     "logo": "🔥",
-    "link": "https://example.com/app18"
+    "link": "https://24times26.github.io/18-ninan/",
+    "repo": "18-ninan"
   },
   {
     "door": 19,
@@ -149,7 +167,8 @@
     "title": "Putz-Pegel",
     "description": "Schmutz-Pegel pro Raum: zeigt, was als Nächstes geputzt werden muss.",
     "logo": "🧹",
-    "link": "https://example.com/app19"
+    "link": "https://24times26.github.io/19-putz-pegel/",
+    "repo": "19-putz-pegel"
   },
   {
     "door": 20,
@@ -157,7 +176,8 @@
     "title": "Rhythm Tap",
     "description": "Tippe im Takt eines generierten Beats.",
     "logo": "🥁",
-    "link": "https://example.com/app20"
+    "link": "https://24times26.github.io/20-rhythm-tap/",
+    "repo": "20-rhythm-tap"
   },
   {
     "door": 21,
@@ -165,7 +185,8 @@
     "title": "Fireworks Composer",
     "description": "Komponiere eine Feuerwerk-Show auf der Zeitleiste und teile sie.",
     "logo": "🎆",
-    "link": "https://example.com/app21"
+    "link": "https://24times26.github.io/21-fireworks-composer/",
+    "repo": "21-fireworks-composer"
   },
   {
     "door": 22,
@@ -173,7 +194,8 @@
     "title": "Aufräum-Song",
     "description": "Die Musik läuft, alle räumen auf, bis sie stoppt.",
     "logo": "🎵",
-    "link": "https://example.com/app22"
+    "link": "https://24times26.github.io/22-aufraeum-song/",
+    "repo": "22-aufraeum-song"
   },
   {
     "door": 23,
@@ -181,7 +203,8 @@
     "title": "Stack the Tree",
     "description": "Staple wackelige Christbaumkugeln so hoch wie möglich.",
     "logo": "🎄",
-    "link": "https://example.com/app23"
+    "link": "https://24times26.github.io/23-stack-the-tree/",
+    "repo": "23-stack-the-tree"
   },
   {
     "door": 24,
@@ -189,6 +212,7 @@
     "title": "Music Box",
     "description": "Setz Punkte auf die Walze, die Spieluhr spielt deine Melodie.",
     "logo": "🎶",
-    "link": "https://example.com/app24"
+    "link": "https://24times26.github.io/24-music-box/",
+    "repo": "24-music-box"
   }
 ]
