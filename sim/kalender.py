@@ -80,7 +80,7 @@ for d in range(1, 25):
     wk = "**" if dt.weekday() >= 5 else ""
     spec, risk = SP.get(k, ("", ""))
     L.append(f"| {d} | {wk}{wd} {d}.12.{wk} | {ICON[I[k]['cat']]} {I[k]['cat']} | {emo} **{I[k]['name']}** ({k}) | {desc} | {spec} | {I[k]['effort_h']:g}h | {risk} | {why} |")
-L += ["", "Wochenenden sind fett: 5./6., 12./13., 19./20. Dezember.", "", "## Ersatzliste", "",
+L += ["", "Wochenenden sind fett: 5./6., 12./13., 19./20. Dezember. Ausführliche MVP-Specs und Ziel-Funktionen für alle Apps inkl. Ersatz: [`APP-SPECS.md`](APP-SPECS.md).", "", "## Ersatzliste", "",
       "Fällt eine App aus (zu aufwändig, Bug, Idee gefällt nicht mehr), springt die erste passende Ersatz-App derselben Kategorie ein. Reihenfolge wie in [`KONSENS.md`](KONSENS.md): erst die Stufen Top 16, 24, 32 (3/3 vor 2/3), danach das kombinierte Ranking.", "",
       "**Duplikat-Regel**: Gehört ein Ersatz zur selben Duplikat-Gruppe wie eine Kalender-App, darf er nur genau diese App ersetzen (Spalte «Nur als Ersatz für»).", ""]
 apps_by_group = {I[k]["dup_group"]: k for k in picks if I[k]["dup_group"]}

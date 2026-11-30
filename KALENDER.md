@@ -29,7 +29,7 @@ Kategorien im Wechsel 🧭 Lifehelp → 🎮 Minigame → 🎨 Art. Die Apps sta
 | 23 | Mi 23.12. | 🎮 Minigame | 🎄 **Stack the Tree** (MG-09) | Staple wackelige Christbaumkugeln so hoch wie möglich. | Ornament pendelt, Tap lässt fallen, Physik-Stapel, Höhe = Score, Turm fällt = Ende. | 1h | Physik-Tuning | Tag vor Heiligabend |
 | 24 | Do 24.12. | 🎨 Art | 🎶 **Music Box** (AR-02) | Setz Punkte auf die Walze, die Spieluhr spielt deine Melodie. | Rotierender Zylinder, Punkte setzen, Spieluhr-Ton (WebAudio), Teilen per URL. | 1h | – | Heiligabend: die Spieluhr zum Schluss |
 
-Wochenenden sind fett: 5./6., 12./13., 19./20. Dezember.
+Wochenenden sind fett: 5./6., 12./13., 19./20. Dezember. Ausführliche MVP-Specs und Ziel-Funktionen für alle Apps inkl. Ersatz: [`APP-SPECS.md`](APP-SPECS.md).
 
 ## Ersatzliste
 
