@@ -36,6 +36,7 @@ Target mix: about 8 / 8 / 8, so the calendar never gets boring.
    - **Merged and filtered (2h vibe-code, no single-prompt inline result): [`MERGED-APP-IDEAS.md`](MERGED-APP-IDEAS.md)**, the main pool for picking the 24
    - **Ranking**: hot-or-not simulation with 50 synthetic Swiss personas → [`RANKING.md`](RANKING.md) (top 16 per category), personas in [`PERSONAS.md`](PERSONAS.md)
    - **Combined ranking** of three simulations (Claude, ChatGPT, GLM) → [`RANKING-KOMBINIERT.md`](RANKING-KOMBINIERT.md)
+   - **Consensus**: ideas in all three top 16 / 24 / 32, plus a derived pick of 8 per category → [`KONSENS.md`](KONSENS.md)
    - **Shortlist** (combined): top 16 per category with age-group top 3 and similarity to existing titles → [`SHORTLIST.md`](SHORTLIST.md), Claude-only version in [`SHORTLIST-CLAUDE.md`](SHORTLIST-CLAUDE.md)
    - **Final pools per category** (pick 8 each): [`LIFEHELP.md`](LIFEHELP.md) · [`MINIGAME.md`](MINIGAME.md) · [`ART.md`](ART.md)
 2. **Score** each candidate on originality, one-day feasibility, wow factor, usefulness and variety (1–5 each)

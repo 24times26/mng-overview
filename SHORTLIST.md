@@ -29,7 +29,7 @@ Basis ist das kombinierte Ranking aus drei Simulationen (Claude, ChatGPT, GLM), 
 | 14 | LH-04 | **Token Bank** | Kinder-Profile mit Token-Stand, Eltern-PIN für +/−, Verlauf mit Grund. Einlösen startet einen Bildschirmzeit-Timer. | 1h | 13/42/5 | ▲ 2 (vorher 16) | – | 45% Joon | – |
 | 15 | LH-58 | **Licht-Konto** | Tap «war draussen» mit Dauer, Tageslicht heute vs. 21. Dezember (lokal berechnet), Wochenbalken. | 1h | 4/21/36 | ▼ 11 (vorher 4) | – | 25% Sun Seeker | 🔁 Tageslicht |
 | 16 | LH-14 | **Runa Run** | Pro Person 3–6 Schritte; jedes Häkchen bewegt die Figur Richtung Tür, Zielzeit als Balken. | 1h | 5/34/24 | ▼ 11 (vorher 5) | – | 40% Brili Routines | 🔁 Kinder-Routine |
-| 17 | LH-30 | **Lese-Wand** | Buch mit Seitenzahl, gelesene Seiten eintragen, Figur steigt die Kletterwand hoch, Kapitel = Level. | 1h | 32/17/14 | – | 🥉 9–15 | – | über Altersgruppe nachgerückt |
+| 17 | LH-30 | **Lese-Wand** | Buch mit Seitenzahl, gelesene Seiten eintragen, Figur steigt die Kletterwand hoch, Kapitel = Level. | 1h | 32/17/14 | – | 🥉 9–15 | 30% Goodreads Reading Challenge | über Altersgruppe nachgerückt |
 
 ## 🎮 Minigame
 
