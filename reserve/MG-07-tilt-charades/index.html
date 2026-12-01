@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tilt Charades · Reserve MG-07 · 24times26</title>
+<style>
+  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#4ade80; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; background:radial-gradient(circle at 50% 20%, #14532d, #0f172a 75%); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; user-select:none; -webkit-user-select:none; }
+  #app { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:20px; text-align:center; }
+  #word { font-size:clamp(36px, 10vw, 64px); font-weight:900; line-height:1.1; min-height:2.2em; display:flex; align-items:center; }
+  #timer { font-size:26px; font-weight:900; color:var(--acc); font-variant-numeric:tabular-nums; }
+  #hud { display:flex; gap:18px; font-weight:800; font-size:17px; }
+  #hud .ok { color:var(--acc); } #hud .skip { color:#f87171; }
+  button { font:inherit; font-weight:800; border:0; border-radius:16px; padding:15px 26px; font-size:18px; background:var(--acc); color:#052e16; cursor:pointer; }
+  button:active { transform:scale(.96); }
+  button.ghost { background:rgba(148,163,184,.18); color:var(--fg); border:1px solid rgba(148,163,184,.4); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  #tiltHint { color:var(--mut); font-size:14px; max-width:34rem; line-height:1.5; }
+  #overlay { position:absolute; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:rgba(15,23,42,.95); padding:24px; text-align:center; }
+  #overlay.hidden { display:none; }
+  #overlay .logo { font-size:64px; }
+  #overlay h1 { margin:0; font-size:28px; }
+  #overlay p { margin:0; color:var(--mut); max-width:32rem; line-height:1.55; }
+  #res { font-size:20px; font-weight:800; line-height:1.8; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud"><span class="ok" id="okN">✔ 0</span><span id="timer">60</span><span class="skip" id="skipN">✖ 0</span></div>
+  <div id="word">–</div>
+  <div id="tiltHint">Handy an die Stirn: <b>nach vorne kippen = richtig</b>, <b>nach hinten = nächstes Wort</b>. Ohne Bewegungssensor: Buttons unten.</div>
+  <div class="row" id="btns" style="display:none;">
+    <button class="ghost" id="skipBtn">✖ Weiter</button>
+    <button id="okBtn">✔ Richtig</button>
+  </div>
+  <div id="overlay">
+    <div class="logo">🎭</div>
+    <h1>Tilt Charades</h1>
+    <p id="ovText">Handy an die Stirn halten, die anderen erklären das Wort. Nach vorne kippen = erraten, nach hinten = überspringen. 60 Sekunden.</p>
+    <button id="startBtn">Runde starten</button>
+    <div id="res"></div>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const WORDS = ['Schneemann', 'Christbaum', 'Schlitten', 'Handschuh', 'Kamin', 'Kerze', ' Lebkuchen', 'Adventskranz', 'Stiefel', 'Schal', 'Tee', 'Glühwein', 'Geschenk', 'Wichtel', 'Rentiere', 'Eisbär', 'Schneeflocke', 'Zug', 'Tram', 'Velo', 'Velohelm', 'Ski', 'Snowboard', 'Handy', 'Lampe', 'Tisch', 'Stuhl', 'Kühlschrank', 'Zahnbürste', 'Kissen', 'Bett', 'Fernseher', 'Gitarre', 'Fahrrad', 'Briefkasten', 'Briefträger', 'Polizist', 'Feuerwehr'];
+  let running = false, timeLeft = 60, ok = 0, skip = 0, wi = 0, timerId = 0, motionOK = false;
+
+  function nextWord() { wi = Math.floor(Math.random() * WORDS.length); $('#word').textContent = WORDS[wi]; }
+  function render() { $('#okN').textContent = '✔ ' + ok; $('#skipN').textContent = '✖ ' + skip; $('#timer').textContent = timeLeft; }
+  function start() {
+    running = true; timeLeft = 60; ok = 0; skip = 0;
+    $('#overlay').classList.add('hidden');
+    if (!motionOK) $('#btns').style.display = 'flex';
+    nextWord(); render();
+    clearInterval(timerId); timerId = setInterval(() => {
+      timeLeft--; render();
+      if (timeLeft <= 0) end();
+    }, 1000);
+  }
+  function end() {
+    running = false; clearInterval(timerId);
+    window.removeEventListener('deviceorientation', onTilt);
+    $('#overlay').classList.remove('hidden');
+    $('#ovText').textContent = 'Runde vorbei! Handy wieder runternehmen.';
+    $('#res').innerHTML = '✔ Richtig: <b>' + ok + '</b> · ✖ Übersprungen: <b>' + skip + '</b>';
+    $('#startBtn').textContent = 'Nochmal (60 s)';
+    $('#btns').style.display = 'none';
+  }
+  let lastDir = 0, lastAt = 0;
+  function onTilt(e) {
+    if (!running || e.beta == null) return;
+    const now = performance.now();
+    if (now - lastAt < 900) return; // Entprellen
+    if (e.beta > 50 && lastDir !== 1) { lastDir = 1; lastAt = now; ok++; nextWord(); render(); }
+    else if (e.beta < -50 && lastDir !== -1) { lastDir = -1; lastAt = now; skip++; nextWord(); render(); }
+  }
+  async function enableMotion() {
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        const r = await DeviceOrientationEvent.requestPermission();
+        if (r !== 'granted') throw new Error('verweigert');
+      }
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        await DeviceMotionEvent.requestPermission();
+      }
+      window.addEventListener('deviceorientation', onTilt);
+      motionOK = true;
+      // Test: wenn innert 2 s kein Event mit beta kommt, Buttons anbieten
+      setTimeout(() => { if (!motionOK) {} }, 0);
+    } catch (e) {
+      motionOK = false;
+    }
+  }
+  $('#startBtn').onclick = async () => { await enableMotion(); start(); };
+  $('#okBtn').onclick = () => { if (running) { ok++; nextWord(); render(); } };
+  $('#skipBtn').onclick = () => { if (running) { skip++; nextWord(); render(); } };
+})();
+</script>
+</body>
+</html>

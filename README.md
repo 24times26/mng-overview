@@ -74,6 +74,10 @@ Target mix: about 8 / 8 / 8, so the calendar never gets boring.
 | 23 | Wed 23 Dec | TBD | | | |
 | 24 | Thu 24 Dec | TBD | | | |
 
+## Reserve prototypes
+
+The 18 replacement apps from the reserve list in [`KALENDER.md`](KALENDER.md) have reachable prototypes (single `index.html`, served via GitHub Pages) under [`reserve/`](reserve/) — overview: <https://24times26.github.io/mng-overview/reserve/>
+
 ## Per-app log (copy for each door)
 
 ```md

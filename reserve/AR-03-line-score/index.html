@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Line Score · Reserve AR-03 · 24times26</title>
+<style>
+  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#f472b6; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  #app { position:fixed; inset:0; display:flex; flex-direction:column; }
+  #bar { display:flex; gap:8px; padding:10px 12px; align-items:center; z-index:5; background:rgba(15,23,42,.85); flex-wrap:wrap; }
+  button { font:inherit; font-weight:800; border:0; border-radius:12px; padding:11px 16px; font-size:15px; background:var(--acc); color:#500f2e; cursor:pointer; }
+  button:active { transform:scale(.96); }
+  button.ghost { background:rgba(148,163,184,.16); color:var(--fg); border:1px solid rgba(148,163,184,.4); }
+  #hint { font-size:13px; color:var(--mut); font-weight:600; }
+  canvas { flex:1; width:100%; touch-action:none; display:block; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar">
+    <button id="playBtn">▶ Abspielen</button>
+    <button id="clearBtn" class="ghost">🗑 Löschen</button>
+    <span id="hint">Linien zeichnen – Höhe = Tonhöhe. Der Abspielkopf singt deine Zeichnung.</span>
+  </div>
+  <canvas id="cv"></canvas>
+</div>
+<script>
+(() => {
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const playBtn = document.getElementById('playBtn');
+  let W = 0, H = 0, dpr = 1;
+  let strokes = [], current = null, playing = false, playX = 0, raf = 0, ac = null;
+
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redraw();
+  }
+  window.addEventListener('resize', resize);
+
+  function pos(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  cv.addEventListener('pointerdown', e => { if (playing) return; current = [pos(e)]; strokes.push(current); cv.setPointerCapture(e.pointerId); redraw(); });
+  cv.addEventListener('pointermove', e => { if (!current) return; current.push(pos(e)); redraw(); });
+  cv.addEventListener('pointerup', () => { current = null; });
+
+  function redraw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+    // dezentes Raster
+    ctx.strokeStyle = 'rgba(148,163,184,.12)'; ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    const colors = ['#f472b6', '#38bdf8', '#fbbf24', '#4ade80', '#a78bfa'];
+    strokes.forEach((s, i) => {
+      if (s.length < 2) return;
+      ctx.strokeStyle = colors[i % colors.length]; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y);
+      for (let j = 1; j < s.length; j++) ctx.lineTo(s[j].x, s[j].y);
+      ctx.stroke();
+    });
+    if (playing) {
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(playX, 0); ctx.lineTo(playX, H); ctx.stroke();
+    }
+  }
+
+  function freqAt(x) {
+    // tief = tiefer Ton: y=unten → 180 Hz, y=oben → 900 Hz
+    let best = null, bestDy = 1e9, f = 0;
+    for (const s of strokes) {
+      for (let i = 0; i < s.length - 1; i++) {
+        const a = s[i], b = s[i + 1];
+        if (x >= Math.min(a.x, b.x) && x <= Math.max(a.x, b.x)) {
+          const t = (x - a.x) / ((b.x - a.x) || 1);
+          const y = a.y + (b.y - a.y) * t;
+          const dy = Math.abs(y);
+          if (dy < bestDy || best === null) { best = y; f = 900 - (y / Math.max(1, H)) * 720; }
+        }
+      }
+    }
+    return Math.max(120, Math.min(1200, f || 440));
+  }
+  function voice(freq, t, dur) {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(), vib = ac.createOscillator(), vg = ac.createGain();
+    o.type = 'sawtooth'; o.frequency.value = freq;
+    o2.type = 'sine'; o2.frequency.value = freq * 2.001;
+    vib.frequency.value = 5.5; vg.gain.value = freq * 0.008;
+    vib.connect(vg); vg.connect(o.frequency);
+    lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = 4; // vokal-artig
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.22, t + 0.03);
+    g.gain.setValueAtTime(0.22, t + dur - 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); o2.connect(lp); lp.connect(g).connect(ac.destination);
+    o.start(t); o.stop(t + dur + 0.05); o2.start(t); o2.stop(t + dur + 0.05); vib.start(t); vib.stop(t + dur + 0.05);
+  }
+  function play() {
+    if (!strokes.length) return;
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    playing = true; playX = 0;
+    playBtn.textContent = '⏹ Stopp';
+    const startT = performance.now();
+    const dur = (W / 220); // s
+    let lastF = 440, lastT = 0;
+    function anim(now) {
+      if (!playing) return;
+      playX = (now - startT) / 1000 * 220;
+      if (playX >= W) { playing = false; playBtn.textContent = '▶ Abspielen'; redraw(); return; }
+      const f = freqAt(playX);
+      const t = ac.currentTime;
+      if (t - lastT > 0.06) { voice(f, t, 0.09); lastT = t; lastF = f; }
+      redraw();
+      raf = requestAnimationFrame(anim);
+    }
+    raf = requestAnimationFrame(anim);
+  }
+  playBtn.addEventListener('click', () => { playing ? (playing = false, cancelAnimationFrame(raf), playBtn.textContent = '▶ Abspielen', redraw()) : play(); });
+  document.getElementById('clearBtn').addEventListener('click', () => { strokes = []; playing = false; cancelAnimationFrame(raf); playBtn.textContent = '▶ Abspielen'; redraw(); });
+  resize();
+})();
+</script>
+</body>
+</html>

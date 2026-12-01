@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Chili-Markt · Reserve MG-42 · 24times26</title>
+<style>
+  :root { --bg:#1a0f0a; --fg:#f5e9d6; --mut:#c9a227; --acc:#ef4444; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:640px; margin:0 auto; padding:14px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; }
+  .pill { background:rgba(239,68,68,.15); border:1px solid var(--acc); border-radius:999px; padding:8px 14px; font-weight:900; font-size:17px; }
+  #boat { font-size:14px; color:var(--mut); font-weight:700; margin:8px 0; min-height:20px; }
+  #fields { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; }
+  .field { border-radius:14px; border:2px dashed rgba(245,233,214,.3); min-height:110px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; background:rgba(0,0,0,.25); padding:8px; text-align:center; }
+  .field .e { font-size:34px; }
+  .field .t { font-size:12px; color:var(--mut); font-weight:700; }
+  .field.ready { border-style:solid; border-color:var(--acc); background:rgba(239,68,68,.15); }
+  #orders { margin-top:14px; }
+  .order { display:flex; align-items:center; gap:10px; background:rgba(0,0,0,.3); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
+  .order .what { flex:1; font-weight:800; }
+  .order button { font:inherit; font-weight:800; border:0; border-radius:10px; padding:9px 14px; background:var(--acc); color:#fff; cursor:pointer; }
+  .order.done { opacity:.45; }
+  #upgrades { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  #upgrades button { font:inherit; font-weight:800; border:1px solid var(--mut); background:transparent; color:var(--fg); border-radius:12px; padding:10px 14px; font-size:14px; cursor:pointer; }
+  #upgrades button:disabled { opacity:.4; cursor:default; }
+  .hint { color:var(--mut); font-size:13px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌶️ Chili-Markt <span style="font-size:12px;color:var(--mut)">Reserve MG-42</span></h1>
+    <span class="pill" id="coins">🪙 10</span>
+  </header>
+  <div id="boat">🚤 Boot kommt in 30 s</div>
+  <p class="hint">Feld antippen = Chili pflanzen (2 🪙). Wenn reif: antippen = ernten. Bestellungen erfüllen, bevor das Boot abfährt. Upgrades kaufen mit Gewinn.</p>
+  <div id="fields"></div>
+  <h2 style="font-size:16px;margin:14px 0 8px;">📦 Bestellungen <span id="stock" style="color:var(--mut);font-weight:700;"></span></h2>
+  <div id="orders"></div>
+  <div id="upgrades">
+    <button data-u="field">+ Feld (10 🪙)</button>
+    <button data-u="speed">Schnelleres Wachstum (12 🪙)</button>
+    <button data-u="price">Bessere Preise (15 🪙)</button>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const BEST_KEY = 'chiliMarktBest';
+  let coins = 10, stock = 0, growTime = 20, priceMul = 1;
+  let fields = [], orders = [], boatIn = 30, boatWindow = 0, tickId = 0, orderId = 0;
+  function initFields(n) { fields = Array.from({ length: n }, () => ({ state: 'empty', t: 0 })); }
+  initFields(4);
+
+  function spawnOrder() {
+    const need = 1 + Math.floor(Math.random() * 3);
+    orders.push({ id: orderId++, need, reward: Math.round((4 + need * 3) * priceMul) });
+    if (orders.length > 4) orders.shift();
+    renderOrders();
+  }
+  function render() {
+    $('#coins').textContent = '🪙 ' + coins;
+    $('#stock').textContent = '· Lager: ' + stock + ' 🌶️';
+    const f = $('#fields'); f.innerHTML = '';
+    fields.forEach((fl, i) => {
+      const d = document.createElement('div');
+      d.className = 'field' + (fl.state === 'ready' ? ' ready' : '');
+      if (fl.state === 'empty') d.innerHTML = '<div class="e">🕳️</div><div class="t">pflanzen (2 🪙)</div>';
+      else if (fl.state === 'grow') d.innerHTML = '<div class="e">🌱</div><div class="t">wächst … ' + Math.max(0, Math.ceil(growTime - fl.t)) + ' s</div>';
+      else d.innerHTML = '<div class="e">🌶️</div><div class="t">reif – ernten!</div>';
+      d.onclick = () => {
+        if (fl.state === 'empty') {
+          if (coins < 2) return;
+          coins -= 2; fl.state = 'grow'; fl.t = 0;
+        } else if (fl.state === 'ready') { stock++; fl.state = 'empty'; }
+        render();
+      };
+      f.appendChild(d);
+    });
+  }
+  function renderOrders() {
+    const o = $('#orders'); o.innerHTML = '';
+    orders.forEach(ord => {
+      const d = document.createElement('div');
+      d.className = 'order';
+      d.innerHTML = '<span class="what">🌶️ ×' + ord.need + '</span><span style="font-weight:800;">+' + ord.reward + ' 🪙</span>';
+      const b = document.createElement('button');
+      b.textContent = 'Erfüllen';
+      b.disabled = stock < ord.need;
+      b.onclick = () => {
+        if (stock < ord.need) return;
+        stock -= ord.need; coins += ord.reward;
+        orders = orders.filter(x => x.id !== ord.id);
+        spawnOrder(); renderOrders(); render();
+      };
+      d.appendChild(b); o.appendChild(d);
+    });
+  }
+  function tick() {
+    fields.forEach(fl => { if (fl.state === 'grow') { fl.t += 1; if (fl.t >= growTime) fl.state = 'ready'; } });
+    if (boatWindow > 0) { boatWindow--; if (boatWindow === 0) { boatIn = 30; $('#boat').textContent = '🚤 Boot abkorb – nächster in 30 s'; } }
+    else { boatIn--; if (boatIn <= 0) { boatWindow = 8; $('#boat').textContent = '🚤 Boot da! 8 s zum Laden'; coins += 3; } }
+    if (boatWindow > 0) $('#boat').textContent = '🚤 Boot lädt … noch ' + boatWindow + ' s (+3 🪙 Bonus)';
+    else $('#boat').textContent = '🚤 Boot kommt in ' + boatIn + ' s';
+    render();
+    const best = +(localStorage.getItem(BEST_KEY) || 0);
+    if (coins > best) localStorage.setItem(BEST_KEY, String(coins));
+  }
+  document.querySelectorAll('#upgrades button').forEach(b => b.onclick = () => {
+    const u = b.dataset.u;
+    if (u === 'field' && coins >= 10) { coins -= 10; initFields(fields.length + 1); }
+    else if (u === 'speed' && coins >= 12) { coins -= 12; growTime = Math.max(8, growTime - 5); }
+    else if (u === 'price' && coins >= 15) { coins -= 15; priceMul += 0.5; }
+    else return;
+    render();
+  });
+  spawnOrder(); spawnOrder(); render();
+  tickId = setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

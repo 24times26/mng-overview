@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Brot auf Wolken · Reserve MG-65 · 24times26</title>
+<style>
+  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#fbbf24; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:linear-gradient(180deg,#1e3a5f,#0f172a); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:560px; margin:0 auto; padding:16px 14px 40px; text-align:center; }
+  h1 { font-size:21px; margin:4px 0; }
+  #lvl { color:var(--acc); font-weight:900; }
+  #wind { font-size:15px; color:var(--mut); font-weight:700; margin-bottom:10px; }
+  #grid { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; max-width:420px; margin:0 auto; }
+  .cell { aspect-ratio:1; border-radius:10px; background:rgba(148,163,184,.1); border:2px solid transparent; display:flex; align-items:center; justify-content:center; font-size:clamp(20px,6vw,30px); cursor:pointer; position:relative; }
+  .cell.sel { border-color:var(--acc); }
+  .cell.wet { background:rgba(56,189,248,.25); }
+  .cell.home { background:rgba(74,222,128,.18); }
+  button { font:inherit; font-weight:800; border:0; border-radius:14px; padding:14px 22px; font-size:17px; background:var(--acc); color:#1f2937; cursor:pointer; margin-top:14px; }
+  button:active { transform:scale(.96); }
+  button.ghost { background:rgba(148,163,184,.16); color:var(--fg); border:1px solid rgba(148,163,184,.4); }
+  #msg { min-height:26px; font-weight:800; margin-top:12px; font-size:17px; }
+  .hint { color:var(--mut); font-size:13px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🍞 Brot auf Wolken <span style="font-size:12px;color:var(--mut)">Reserve MG-65</span></h1>
+  <div id="lvl">Level 1/5</div>
+  <div id="wind">Wind: →</div>
+  <div id="grid"></div>
+  <div id="msg"></div>
+  <div>
+    <button id="windBtn">💨 Wind! (Zug)</button>
+    <button class="ghost" id="resetBtn">Level neu</button>
+  </div>
+  <p class="hint">Verschiebe eine Wolke pro Zug (Wolke antippen, dann Zielfeld), dann «Wind!». Das Brot treibt mit dem Wind – Regenwolken ☁️🌧 machen Felder nass. Nass = verloren. Bring das Brot trocken nach Hause 🏠.</p>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const N = 6;
+  const DIRS = { '→': [1, 0], '←': [-1, 0], '↓': [0, 1], '↑': [0, -1] };
+  const ARROWS = { '→': '→', '←': '←', '↓': '↓', '↑': '↑' };
+  // 5 Level: Wind, Brot-Start, Home, Wolken [{x,y,rain}]
+  const LEVELS = [
+    { wind: '→', bread: [0, 2], home: [5, 2], clouds: [{ x: 3, y: 1, rain: true }, { x: 3, y: 3, rain: true }, { x: 2, y: 4, rain: false }] },
+    { wind: '↓', bread: [2, 0], home: [2, 5], clouds: [{ x: 1, y: 2, rain: true }, { x: 3, y: 3, rain: true }, { x: 4, y: 1, rain: false }] },
+    { wind: '→', bread: [0, 4], home: [5, 1], clouds: [{ x: 2, y: 2, rain: true }, { x: 4, y: 3, rain: true }, { x: 3, y: 0, rain: false }, { x: 1, y: 0, rain: false }] },
+    { wind: '↑', bread: [5, 5], home: [5, 0], clouds: [{ x: 4, y: 3, rain: true }, { x: 3, y: 2, rain: false }, { x: 5, y: 2, rain: true }] },
+    { wind: '→', bread: [0, 0], home: [5, 5], clouds: [{ x: 1, y: 1, rain: true }, { x: 2, y: 3, rain: true }, { x: 4, y: 4, rain: true }, { x: 3, y: 5, rain: false }, { x: 0, y: 4, rain: false }] },
+  ];
+  const KEY = 'brotAufWolkenLvl';
+  let lvl = Math.min(LEVELS.length - 1, +(localStorage.getItem(KEY) || 0));
+  let bread, home, wind, clouds, wet, sel = null, moves;
+
+  function loadLevel() {
+    const L = LEVELS[lvl];
+    bread = L.bread.slice(); home = L.home; wind = L.wind;
+    clouds = L.clouds.map(c => ({ ...c }));
+    wet = new Set(clouds.filter(c => c.rain).map(c => c.x + ',' + c.y));
+    sel = null; moves = 0;
+    $('#lvl').textContent = 'Level ' + (lvl + 1) + '/' + LEVELS.length + ' · Züge: 0';
+    $('#wind').textContent = 'Wind: ' + ARROWS[wind];
+    $('#msg').textContent = '';
+    render();
+  }
+  function cellAt(x, y) { return clouds.find(c => c.x === x && c.y === y); }
+  function render() {
+    const g = $('#grid'); g.innerHTML = '';
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const c = document.createElement('div');
+      c.className = 'cell' + (wet.has(x + ',' + y) ? ' wet' : '') + (x === home[0] && y === home[1] ? ' home' : '') + (sel && sel.x === x && sel.y === y ? ' sel' : '');
+      const cl = cellAt(x, y);
+      if (cl) c.textContent = cl.rain ? '🌧️' : '☁️';
+      else if (x === bread[0] && y === bread[1]) c.textContent = '🍞';
+      else if (x === home[0] && y === home[1]) c.textContent = '🏠';
+      c.onclick = () => {
+        const cl = cellAt(x, y);
+        if (sel && !cl && !(x === bread[0] && y === bread[1])) {
+          // Wolke verschieben
+          sel.x = x; sel.y = y; sel = null; moves++;
+          $('#lvl').textContent = 'Level ' + (lvl + 1) + '/' + LEVELS.length + ' · Züge: ' + moves;
+          render();
+        } else if (cl) { sel = sel === cl ? null : cl; render(); }
+      };
+      g.appendChild(c);
+    }
+  }
+  $('#windBtn').onclick = () => {
+    const [dx, dy] = DIRS[wind];
+    const nx = bread[0] + dx, ny = bread[1] + dy;
+    if (nx < 0 || nx >= N || ny < 0 || ny >= N) { $('#msg').textContent = '🧱 Am Rand – das Brot prallt ab.'; return; }
+    if (cellAt(nx, ny)) { $('#msg').textContent = '☁️ Eine Wolke blockiert den Weg.'; return; }
+    bread = [nx, ny]; moves++;
+    $('#lvl').textContent = 'Level ' + (lvl + 1) + '/' + LEVELS.length + ' · Züge: ' + moves;
+    if (wet.has(nx + ',' + ny)) { $('#msg').textContent = '💦 Das Brot ist nass geworden! Level neu …'; setTimeout(loadLevel, 1200); render(); return; }
+    if (nx === home[0] && ny === home[1]) {
+      $('#msg').textContent = '🏠 Trocken angekommen in ' + moves + ' Zügen!';
+      if (lvl < LEVELS.length - 1) { lvl++; localStorage.setItem(KEY, String(lvl)); setTimeout(loadLevel, 1400); }
+      else { $('#msg').textContent = '🏆 Alle 5 Level geschafft!'; localStorage.setItem(KEY, '0'); }
+      render(); return;
+    }
+    render();
+  };
+  $('#resetBtn').onclick = loadLevel;
+  loadLevel();
+})();
+</script>
+</body>
+</html>

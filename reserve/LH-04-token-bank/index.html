@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Token Bank · Reserve LH-04 · 24times26</title>
+<style>
+  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#fbbf24; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:600px; margin:0 auto; padding:16px 14px 40px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  h1 { font-size:21px; margin:0; }
+  button { font:inherit; font-weight:800; border:0; border-radius:14px; padding:13px 18px; font-size:16px; background:var(--acc); color:#1f2937; cursor:pointer; }
+  button:active { transform:scale(.97); }
+  button.ghost { background:rgba(148,163,184,.16); color:var(--fg); border:1px solid rgba(148,163,184,.4); }
+  .kid { background:#1e293b; border-radius:16px; padding:14px; margin-bottom:10px; }
+  .kid .top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .kid .nm { font-weight:900; font-size:19px; }
+  .kid .bal { font-size:26px; font-weight:900; color:var(--acc); }
+  .kid .btns { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .kid .btns button { flex:1; min-width:80px; }
+  .minus { background:#f87171 !important; color:#450a0a !important; }
+  .redeem { background:#38bdf8 !important; color:#082f49 !important; }
+  .timer { margin-top:10px; font-size:30px; font-weight:900; color:#38bdf8; font-variant-numeric:tabular-nums; display:none; }
+  #log { font-size:13px; color:var(--mut); line-height:1.6; max-height:180px; overflow:auto; background:#1e293b; border-radius:12px; padding:10px 12px; }
+  #gate { position:fixed; inset:0; z-index:20; background:rgba(15,23,42,.97); display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; }
+  #gate.open { display:flex; }
+  #pin { font:inherit; font-size:28px; letter-spacing:8px; width:180px; text-align:center; padding:12px; border-radius:12px; border:1px solid rgba(148,163,184,.5); background:#1e293b; color:var(--fg); }
+  input[type=text] { font:inherit; font-size:16px; padding:10px; border-radius:10px; border:1px solid rgba(148,163,184,.4); background:#1e293b; color:var(--fg); }
+  #err { color:#f87171; font-weight:700; min-height:20px; }
+  .hint { color:var(--mut); font-size:13px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🪙 Token Bank <span style="font-size:12px;color:var(--mut)">Reserve LH-04</span></h1>
+    <button class="ghost" id="parentBtn">🔒 Eltern-Modus</button>
+  </header>
+  <p class="hint">Kinder verdienen und lösen Bildschirmzeit-Tokens ein. Buchungen (+/−) brauchen die Eltern-PIN und einen Grund. Alles lokal auf diesem Gerät.</p>
+  <div id="kids"></div>
+  <p><button class="ghost" id="addKid">+ Kind hinzufügen</button></p>
+  <h2 style="font-size:15px;color:var(--mut);">Buchungs-Log</h2>
+  <div id="log"></div>
+</div>
+<div id="gate">
+  <div style="font-size:52px;">🔒</div>
+  <h2 id="gateTitle" style="margin:0;">Eltern-PIN</h2>
+  <p class="hint" id="gateText">Beim ersten Mal eine 4-stellige PIN festlegen.</p>
+  <input id="pin" inputmode="numeric" maxlength="4" placeholder="····">
+  <div class="row" style="display:flex;gap:10px;">
+    <button id="pinOk">OK</button>
+    <button class="ghost" id="pinCancel">Abbrechen</button>
+  </div>
+  <div id="err"></div>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const KEY = 'tokenBankV1', PIN_KEY = 'tokenBankPin';
+  let data = load(), parentMode = false, pending = null, wakeLock = null;
+  function load() {
+    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.kids)) return d; } catch (e) {}
+    return { kids: [{ name: 'Kind', bal: 5, timer: 0 }], log: [] };
+  }
+  function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  function render() {
+    save();
+    const box = $('#kids'); box.innerHTML = '';
+    data.kids.forEach((k, i) => {
+      const d = document.createElement('div');
+      d.className = 'kid';
+      d.innerHTML = '<div class="top"><span class="nm">🧒 ' + esc(k.name) + '</span><span class="bal">' + k.bal + ' 🪙</span></div>' +
+        '<div class="btns"><button class="plus">+ 1</button><button class="minus">− 1</button><button class="redeem">⏱ Einlösen (15 Min)</button></div>' +
+        '<div class="timer" id="timer' + i + '"></div>';
+      d.querySelector('.plus').onclick = () => askPin(() => book(i, +1));
+      d.querySelector('.minus').onclick = () => askPin(() => book(i, -1));
+      d.querySelector('.redeem').onclick = () => askPin(() => redeem(i));
+      box.appendChild(d);
+    });
+    $('#log').innerHTML = data.log.slice(-30).reverse().map(l => esc(l)).join('<br>') || '<span style="color:var(--mut)">Noch keine Buchungen.</span>';
+  }
+  function book(i, delta) {
+    const reason = prompt((delta > 0 ? 'Grund für +1 Token bei ' : 'Grund für −1 Token bei ') + data.kids[i].name + ':');
+    if (reason === null) return;
+    data.kids[i].bal = Math.max(0, data.kids[i].bal + delta);
+    data.log.push(new Date().toLocaleString('de-CH', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' · ' + data.kids[i].name + ' ' + (delta > 0 ? '+1' : '−1') + ' 🪙 · ' + (reason || '–'));
+    render();
+  }
+  function redeem(i) {
+    const k = data.kids[i];
+    if (k.bal < 1) { alert('Keine Tokens mehr – verdienen!'); return; }
+    if (k.timer > 0) { alert('Bildschirmzeit läuft schon (' + Math.ceil(k.timer / 60) + ' Min übrig).'); return; }
+    k.bal--; k.timer = 15 * 60;
+    data.log.push(new Date().toLocaleString('de-CH', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' · ' + k.name + ' löst 15 Min Bildschirmzeit ein');
+    holdWake(); render();
+  }
+  async function holdWake() { try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+  function tick() {
+    let any = false;
+    data.kids.forEach((k, i) => {
+      const el = $('#timer' + i);
+      if (k.timer > 0) {
+        any = true; k.timer--;
+        if (el) { el.style.display = 'block'; el.textContent = '⏱ ' + Math.floor(k.timer / 60) + ':' + String(k.timer % 60).padStart(2, '0'); }
+        if (k.timer === 0 && el) { el.textContent = '⏱ Zeit um!'; data.log.push(k.name + ': Bildschirmzeit abgelaufen'); }
+      }
+    });
+    if (any) save();
+    if (!any && wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  }
+  setInterval(tick, 1000);
+
+  // PIN-Gate
+  const gate = $('#gate');
+  function askPin(fn) {
+    pending = fn; $('#err').textContent = '';
+    const has = localStorage.getItem(PIN_KEY);
+    $('#gateTitle').textContent = has ? 'Eltern-PIN eingeben' : 'Eltern-PIN festlegen';
+    $('#gateText').textContent = has ? '4-stellige PIN.' : 'Beim ersten Mal eine 4-stellige PIN festlegen.';
+    gate.classList.add('open'); setTimeout(() => $('#pin').focus(), 50);
+  }
+  $('#pinOk').onclick = () => {
+    const v = $('#pin').value;
+    if (!/^\d{4}$/.test(v)) { $('#err').textContent = 'Bitte 4 Ziffern.'; return; }
+    const has = localStorage.getItem(PIN_KEY);
+    if (!has) { localStorage.setItem(PIN_KEY, v); parentMode = true; }
+    else if (v !== has) { $('#err').textContent = 'Falsche PIN.'; $('#pin').value = ''; return; }
+    else parentMode = true;
+    gate.classList.remove('open'); $('#pin').value = '';
+    if (pending) { const f = pending; pending = null; f(); }
+  };
+  $('#pinCancel').onclick = () => { gate.classList.remove('open'); pending = null; };
+  $('#pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#pinOk').click(); });
+  $('#parentBtn').onclick = () => askPin(() => { $('#parentBtn').textContent = '🔓 Eltern-Modus aktiv'; });
+  $('#addKid').onclick = () => {
+    const n = prompt('Name des Kindes:');
+    if (n && n.trim()) { data.kids.push({ name: n.trim(), bal: 0, timer: 0 }); render(); }
+  };
+  render();
+})();
+</script>
+</body>
+</html>

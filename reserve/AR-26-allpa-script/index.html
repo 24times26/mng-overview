@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Allpa Script · Reserve AR-26 · 24times26</title>
+<style>
+  :root { --fg:#fff7ed; --mut:rgba(255,247,237,.75); --acc:#fb923c; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#1c0f0a;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  #ui { position:fixed; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; align-items:center; z-index:5; pointer-events:none; }
+  #ui .t { color:var(--fg); font-weight:900; letter-spacing:.1em; text-transform:uppercase; font-size:13px; text-shadow:0 1px 4px rgba(0,0,0,.6); }
+  #ui button { pointer-events:auto; font:inherit; font-weight:800; border:1px solid rgba(255,247,237,.5); background:rgba(0,0,0,.35); color:var(--fg); border-radius:999px; padding:9px 15px; font-size:14px; cursor:pointer; }
+  #hint { position:fixed; bottom:12px; left:0; right:0; text-align:center; color:var(--mut); font-size:13px; font-weight:600; z-index:5; pointer-events:none; text-shadow:0 1px 4px rgba(0,0,0,.7); }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="ui"><span class="t">Allpa Script</span><button id="shotBtn">📸 PNG-Export</button></div>
+<div id="hint">Tastatur: Jeder Buchstabe wird ein Gipfel – Zeilen mit Enter stapeln sich zum Panorama</div>
+<script>
+(() => {
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  let x = 30, rowY = 0; // rowY: Basislinie der aktuellen Zeile
+  const ROW_H = 90;
+
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paintSky(); redrawPeaks();
+  }
+  window.addEventListener('resize', resize);
+
+  function rowBase(r) { return Math.min(H - 40, H * 0.45 + r * ROW_H); }
+  let peaks = []; // {x, w, h, base, shade}
+  function paintSky() {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#2b1055'); g.addColorStop(0.5, '#7c2d12'); g.addColorStop(1, '#fbbf24');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // Sonne tief
+    const sg = ctx.createRadialGradient(W * 0.7, H * 0.55, 6, W * 0.7, H * 0.55, 120);
+    sg.addColorStop(0, 'rgba(254,243,199,.95)'); sg.addColorStop(1, 'rgba(251,191,36,0)');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(W * 0.7, H * 0.55, 120, 0, 6.29); ctx.fill();
+  }
+  function redrawPeaks() {
+    paintSky();
+    for (const p of peaks) {
+      const yb = rowBase(p.base);
+      ctx.fillStyle = p.shade;
+      ctx.beginPath();
+      ctx.moveTo(p.x - p.w / 2, yb);
+      ctx.lineTo(p.x, yb - p.h);
+      ctx.lineTo(p.x + p.w / 2, yb);
+      ctx.closePath(); ctx.fill();
+      // Schnee-Kappe
+      ctx.fillStyle = 'rgba(255,255,255,.85)';
+      ctx.beginPath();
+      ctx.moveTo(p.x - p.w * 0.14, yb - p.h * 0.82);
+      ctx.lineTo(p.x, yb - p.h);
+      ctx.lineTo(p.x + p.w * 0.14, yb - p.h * 0.82);
+      ctx.lineTo(p.x, yb - p.h * 0.68);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  function addChar(ch) {
+    if (ch === 'Enter') { rowY++; x = 30; redrawPeaks(); return; }
+    if (ch === 'Backspace') { peaks.pop(); if (x > 30) x -= 34; redrawPeaks(); return; }
+    const code = ch.toLowerCase().charCodeAt(0);
+    if (code < 97 || code > 122) { if (ch === ' ') x += 34; return; }
+    const h = 30 + ((code - 97) / 25) * (ROW_H - 20); // a=klein … z=hoch
+    const shade = 'hsl(' + (18 + ((code - 97) * 3) % 30) + ',55%,' + (22 + (code - 97)) + '%)';
+    peaks.push({ x, w: 34, h, base: rowY, shade });
+    x += 34;
+    if (x > W - 30) { rowY++; x = 30; }
+    redrawPeaks();
+  }
+  window.addEventListener('keydown', e => {
+    if (e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace') { e.preventDefault(); addChar(e.key === 'Enter' ? 'Enter' : e.key === 'Backspace' ? 'Backspace' : e.key); }
+  });
+  document.getElementById('shotBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = 'allpa-script.png';
+    a.href = cv.toDataURL('image/png');
+    a.click();
+  });
+  resize();
+})();
+</script>
+</body>
+</html>

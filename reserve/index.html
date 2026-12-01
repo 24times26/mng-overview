@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve-Prototypen · 24times26</title>
+<style>
+  :root { --bg:#141b33; --text:#f3eee4; --muted:#a9b2c8; --gold:#ffd27d; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:linear-gradient(180deg,#141b33,#1f2a4d); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; padding:28px 16px 60px; }
+  .wrap { max-width:900px; margin:0 auto; }
+  h1 { font-size:clamp(1.8rem,6vw,2.6rem); margin:0 0 6px; }
+  p.sub { color:var(--muted); line-height:1.55; max-width:44rem; }
+  a.back { color:var(--gold); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; margin-top:22px; }
+  .card { display:flex; flex-direction:column; gap:4px; text-decoration:none; color:var(--text);
+    background:color-mix(in srgb, var(--c) 22%, #182036); border:1px solid color-mix(in srgb, var(--c) 55%, transparent);
+    border-radius:16px; padding:16px; transition:transform .15s; }
+  .card:active { transform:scale(.97); }
+  .card .emo { font-size:34px; }
+  .card .nm { font-weight:800; font-size:17px; }
+  .card .id { color:var(--muted); font-size:12px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a class="back" href="../">← 24times26 Adventskalender</a></p>
+  <h1>Reserve-Prototypen</h1>
+  <p class="sub">Erreichbare Prototypen (einzelne <code>index.html</code>, GitHub Pages) für die 18 Apps der Ersatzliste aus <code>KALENDER.md</code>. Jeweils MVP gemäss Spezifikation in <code>sim/app_specs.py</code>.</p>
+  <div class="grid">
+    <a class="card" style="--c:#d9493f" href="LH-34-dehn-pause/"><span class="emo">🧘</span><span class="nm">Dehn-Pause</span><span class="id">LH-34 · Lifehelp</span></a>
+    <a class="card" style="--c:#d9493f" href="LH-27-angelnotizen/"><span class="emo">🎣</span><span class="nm">Angelnotizen</span><span class="id">LH-27 · Lifehelp</span></a>
+    <a class="card" style="--c:#d9493f" href="LH-04-token-bank/"><span class="emo">🪙</span><span class="nm">Token Bank</span><span class="id">LH-04 · Lifehelp</span></a>
+    <a class="card" style="--c:#d9493f" href="LH-02-gift-ledger/"><span class="emo">🎁</span><span class="nm">Gift Ledger</span><span class="id">LH-02 · Lifehelp</span></a>
+    <a class="card" style="--c:#d9493f" href="LH-55-tandem-timer/"><span class="emo">🗣️</span><span class="nm">Tandem-Timer</span><span class="id">LH-55 · Lifehelp</span></a>
+    <a class="card" style="--c:#d9493f" href="LH-16-inti-gassi/"><span class="emo">🐕</span><span class="nm">Inti Gassi</span><span class="id">LH-16 · Lifehelp</span></a>
+    <a class="card" style="--c:#3f9a5f" href="MG-07-tilt-charades/"><span class="emo">🎭</span><span class="nm">Tilt Charades</span><span class="id">MG-07 · Minigame</span></a>
+    <a class="card" style="--c:#3f9a5f" href="MG-79-psst/"><span class="emo">🤫</span><span class="nm">Psst!</span><span class="id">MG-79 · Minigame</span></a>
+    <a class="card" style="--c:#3f9a5f" href="MG-42-chili-markt/"><span class="emo">🌶️</span><span class="nm">Chili-Markt</span><span class="id">MG-42 · Minigame</span></a>
+    <a class="card" style="--c:#3f9a5f" href="MG-12-ghost-lap/"><span class="emo">🏎️</span><span class="nm">Ghost Lap</span><span class="id">MG-12 · Minigame</span></a>
+    <a class="card" style="--c:#3f9a5f" href="MG-65-brot-auf-wolken/"><span class="emo">🍞</span><span class="nm">Brot auf Wolken</span><span class="id">MG-65 · Minigame</span></a>
+    <a class="card" style="--c:#3f9a5f" href="MG-17-slingshot-orbit/"><span class="emo">🛰️</span><span class="nm">Slingshot Orbit</span><span class="id">MG-17 · Minigame</span></a>
+    <a class="card" style="--c:#7f6ed8" href="AR-22-yaku-song/"><span class="emo">🎤</span><span class="nm">Yaku Song</span><span class="id">AR-22 · Art</span></a>
+    <a class="card" style="--c:#7f6ed8" href="AR-35-fenster-katze/"><span class="emo">🐱</span><span class="nm">Fenster-Katze</span><span class="id">AR-35 · Art</span></a>
+    <a class="card" style="--c:#7f6ed8" href="AR-03-line-score/"><span class="emo">🎵</span><span class="nm">Line Score</span><span class="id">AR-03 · Art</span></a>
+    <a class="card" style="--c:#7f6ed8" href="AR-50-blubber/"><span class="emo">🐠</span><span class="nm">Blubber</span><span class="id">AR-50 · Art</span></a>
+    <a class="card" style="--c:#7f6ed8" href="AR-26-allpa-script/"><span class="emo">⛰️</span><span class="nm">Allpa Script</span><span class="id">AR-26 · Art</span></a>
+    <a class="card" style="--c:#7f6ed8" href="AR-53-gedanken-netz/"><span class="emo">💡</span><span class="nm">Gedanken-Netz</span><span class="id">AR-53 · Art</span></a>
+  </div>
+</div>
+</body>
+</html>

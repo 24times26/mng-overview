@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Gift Ledger · Reserve LH-02 · 24times26</title>
+<style>
+  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#fbbf24; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:640px; margin:0 auto; padding:16px 14px 40px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  h1 { font-size:21px; margin:0; }
+  button { font:inherit; font-weight:800; border:0; border-radius:12px; padding:11px 16px; font-size:15px; background:var(--acc); color:#1f2937; cursor:pointer; }
+  button:active { transform:scale(.96); }
+  button.ghost { background:rgba(148,163,184,.16); color:var(--fg); border:1px solid rgba(148,163,184,.4); }
+  .person { background:#1e293b; border-radius:16px; padding:14px; margin-bottom:14px; }
+  .person .top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .person .nm { font-weight:900; font-size:18px; }
+  .bar { height:10px; border-radius:99px; background:rgba(148,163,184,.2); margin:8px 0; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--acc); }
+  .bar.over i { background:#f87171; }
+  .sum { font-size:13px; color:var(--mut); font-weight:700; }
+  .gift { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:10px; background:rgba(15,23,42,.6); margin-top:6px; }
+  .gift .st { font-size:18px; cursor:pointer; flex:none; }
+  .gift .nm { flex:1; font-weight:700; font-size:15px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .gift .pr { font-weight:800; font-variant-numeric:tabular-nums; }
+  .gift .del { color:#f87171; font-weight:900; cursor:pointer; }
+  #total { background:rgba(251,191,36,.12); border:1px solid var(--acc); border-radius:14px; padding:12px 14px; font-weight:900; font-size:17px; margin-bottom:14px; }
+  input { font:inherit; font-size:16px; padding:9px 11px; border-radius:10px; border:1px solid rgba(148,163,184,.4); background:#0f172a; color:var(--fg); }
+  .hint { color:var(--mut); font-size:13px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎁 Gift Ledger <span style="font-size:12px;color:var(--mut)">Reserve LH-02</span></h1>
+    <button class="ghost" id="exportBtn">⬇ JSON-Export</button>
+  </header>
+  <p class="hint">Geschenke pro Person mit Budget und Status (Idee → gekauft → verpackt). Alles lokal gespeichert.</p>
+  <div id="total"></div>
+  <div id="persons"></div>
+  <p><button class="ghost" id="addPerson">+ Person</button></p>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const KEY = 'giftLedgerV1';
+  const STATES = ['💡', '🛒', '🎀']; // Idee, gekauft, verpackt
+  const STATE_NAMES = ['Idee', 'Gekauft', 'Verpackt'];
+  let data = load();
+  function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.persons)) return d; } catch (e) {} return { persons: [{ name: 'Mama', budget: 100, gifts: [] }] }; }
+  function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  function render() {
+    save();
+    const total = data.persons.reduce((s, p) => s + p.gifts.reduce((a, g) => a + g.price, 0), 0);
+    const budget = data.persons.reduce((s, p) => s + p.budget, 0);
+    $('#total').textContent = 'Gesamt: ' + total.toFixed(2) + ' CHF von ' + budget.toFixed(2) + ' CHF Budget (' + data.persons.reduce((s, p) => s + p.gifts.length, 0) + ' Geschenke)';
+    const box = $('#persons'); box.innerHTML = '';
+    data.persons.forEach((p, pi) => {
+      const spent = p.gifts.reduce((a, g) => a + g.price, 0);
+      const d = document.createElement('div');
+      d.className = 'person';
+      d.innerHTML = '<div class="top"><span class="nm">👤 <input class="pname" maxlength="20" value="' + esc(p.name) + '" style="font-weight:900;width:130px;"></span>' +
+        '<span class="sum">Budget <input class="pbudget" type="number" min="0" step="5" value="' + p.budget + '" style="width:90px;"> CHF</span></div>' +
+        '<div class="bar' + (spent > p.budget ? ' over' : '') + '"><i style="width:' + Math.min(100, spent / Math.max(1, p.budget) * 100) + '%"></i></div>' +
+        '<div class="sum">' + spent.toFixed(2) + ' / ' + p.budget.toFixed(2) + ' CHF · ' + p.gifts.filter(g => g.st === 2).length + '/' + p.gifts.length + ' verpackt</div>' +
+        '<div class="gifts"></div>' +
+        '<div style="display:flex;gap:6px;margin-top:8px;"><input class="gname" maxlength="40" placeholder="Geschenk …" style="flex:1;"><input class="gprice" type="number" min="0" step="0.5" placeholder="CHF" style="width:80px;"><button class="gadd">+</button><span class="pdel" style="color:#f87171;font-weight:900;cursor:pointer;padding:8px;">✕</span></div>';
+      const giftsEl = d.querySelector('.gifts');
+      p.gifts.forEach((g, gi) => {
+        const r = document.createElement('div');
+        r.className = 'gift';
+        r.innerHTML = '<span class="st" title="Status: ' + STATE_NAMES[g.st] + '">' + STATES[g.st] + '</span><span class="nm">' + esc(g.name) + '</span><span class="pr">' + g.price.toFixed(2) + '</span><span class="del">✕</span>';
+        r.querySelector('.st').onclick = () => { g.st = (g.st + 1) % 3; render(); };
+        r.querySelector('.del').onclick = () => { p.gifts.splice(gi, 1); render(); };
+        giftsEl.appendChild(r);
+      });
+      d.querySelector('.pname').oninput = e => { p.name = e.target.value; save(); };
+      d.querySelector('.pbudget').oninput = e => { p.budget = Math.max(0, +e.target.value || 0); render(); };
+      d.querySelector('.gadd').onclick = () => {
+        const nm = d.querySelector('.gname').value.trim();
+        const pr = Math.max(0, parseFloat(d.querySelector('.gprice').value) || 0);
+        if (nm) { p.gifts.push({ name: nm, price: pr, st: 0 }); render(); }
+      };
+      d.querySelector('.pdel').onclick = () => { data.persons.splice(pi, 1); render(); };
+      box.appendChild(d);
+    });
+  }
+  $('#addPerson').onclick = () => { data.persons.push({ name: 'Person ' + (data.persons.length + 1), budget: 100, gifts: [] }); render(); };
+  $('#exportBtn').onclick = () => {
+    const a = document.createElement('a');
+    a.download = 'geschenke.json';
+    a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data, null, 2));
+    a.click();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

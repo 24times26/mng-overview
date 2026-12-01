@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ghost Lap · Reserve MG-12 · 24times26</title>
+<style>
+  :root { --bg:#0b1020; --fg:#e2e8f0; --acc:#38bdf8; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; touch-action:none; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  #hud { position:fixed; top:10px; left:12px; right:12px; display:flex; justify-content:space-between; z-index:4; pointer-events:none; flex-wrap:wrap; gap:6px; }
+  .pill { background:rgba(15,23,42,.8); border:1px solid rgba(148,163,184,.35); border-radius:999px; padding:8px 14px; font-size:15px; font-weight:800; }
+  #hint { position:fixed; bottom:12px; left:0; right:0; text-align:center; color:#94a3b8; font-size:13px; font-weight:600; z-index:4; pointer-events:none; }
+  #overlay { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:rgba(15,23,42,.94); padding:24px; text-align:center; }
+  #overlay.hidden { display:none; }
+  #overlay .logo { font-size:60px; }
+  #overlay h1 { margin:0; font-size:26px; }
+  #overlay p { margin:0; color:#94a3b8; max-width:32rem; line-height:1.5; }
+  #overlay .score { font-size:30px; font-weight:900; color:var(--acc); }
+  button { font:inherit; font-weight:800; border:0; border-radius:16px; padding:14px 24px; font-size:17px; background:var(--acc); color:#082f49; cursor:pointer; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud">
+  <span class="pill" id="lap">Runde: 0:00.0</span>
+  <span class="pill" id="best">Best: –</span>
+  <span class="pill" id="laps">Runden: 0</span>
+</div>
+<div id="hint">Ziehen zum Fahren: hoch = Gas, links/rechts = lenken (Pfeiltasten gehen auch)</div>
+<div id="overlay">
+  <div class="logo">🏎️</div>
+  <h1>Ghost Lap</h1>
+  <p>Fahr gegen deinen eigenen Geist: jede Bestrunde wird als Geist mitgespeichert und mitgefahren.</p>
+  <div class="score" id="ovScore"></div>
+  <button id="startBtn">Runde starten</button>
+</div>
+<script>
+(() => {
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const overlay = document.getElementById('overlay'), ovScore = document.getElementById('ovScore'), startBtn = document.getElementById('startBtn');
+  const lapEl = document.getElementById('lap'), bestEl = document.getElementById('best'), lapsEl = document.getElementById('laps');
+  const BEST_KEY = 'ghostLapBest', GHOST_KEY = 'ghostLapGhost';
+  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R1 = 0, R2 = 0;
+  let car, running = false, raf = 0, last = 0;
+  let lapStart = 0, lapTime = 0, laps = 0, cumAngle = 0, lastAng = 0;
+  let ghost = [], ghostBest = +(localStorage.getItem(BEST_KEY) || 0), sampleAcc = 0;
+  try { ghost = JSON.parse(localStorage.getItem(GHOST_KEY) || '[]'); } catch (e) { ghost = []; }
+
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W / 2; cy = H / 2;
+    R2 = Math.min(W, H) * 0.44; R1 = Math.min(W, H) * 0.26;
+  }
+  window.addEventListener('resize', resize); resize();
+
+  function resetCar() {
+    const a = -Math.PI / 2;
+    car = { x: cx + Math.cos(a) * (R1 + R2) / 2, y: cy + Math.sin(a) * (R1 + R2) / 2, ang: a + Math.PI / 2, speed: 0 };
+    cumAngle = 0; lastAng = Math.atan2(car.y - cy, car.x - cx); lapStart = performance.now(); lapTime = 0; sampleAcc = 0;
+  }
+  const input = { gas: 0, steer: 0 };
+  let dragId = null, dragStart = null, dragCur = null;
+  cv.addEventListener('pointerdown', e => { dragId = e.pointerId; dragStart = { x: e.clientX, y: e.clientY }; dragCur = dragStart; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (e.pointerId === dragId) dragCur = { x: e.clientX, y: e.clientY }; });
+  cv.addEventListener('pointerup', e => { if (e.pointerId === dragId) { dragId = null; input.gas = 0; input.steer = 0; } });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp') input.gas = 1;
+    if (e.key === 'ArrowDown') input.gas = -0.5;
+    if (e.key === 'ArrowLeft') input.steer = -1;
+    if (e.key === 'ArrowRight') input.steer = 1;
+  });
+  window.addEventListener('keyup', e => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') input.gas = 0;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') input.steer = 0;
+  });
+  function readInput() {
+    if (dragId && dragStart && dragCur) {
+      const dx = dragCur.x - dragStart.x, dy = dragCur.y - dragStart.y;
+      input.gas = Math.max(-0.5, Math.min(1, -dy / 60));
+      input.steer = Math.max(-1, Math.min(1, dx / 60));
+    }
+  }
+
+  function step(dt) {
+    readInput();
+    car.speed += input.gas * 260 * dt;
+    car.speed *= Math.pow(0.4, dt); // Reibung
+    car.speed = Math.max(-60, Math.min(320, car.speed));
+    car.ang += input.steer * 2.6 * dt * Math.min(1, Math.abs(car.speed) / 80);
+    car.x += Math.cos(car.ang) * car.speed * dt;
+    car.y += Math.sin(car.ang) * car.speed * dt;
+    // Wände (Ring)
+    const d = Math.hypot(car.x - cx, car.y - cy) || 0.001;
+    const mid = (R1 + R2) / 2, carR = 10;
+    if (d < R1 + carR) { const a = Math.atan2(car.y - cy, car.x - cx); car.x = cx + Math.cos(a) * (R1 + carR); car.y = cy + Math.sin(a) * (R1 + carR); car.speed *= -0.3; }
+    if (d > R2 - carR) { const a = Math.atan2(car.y - cy, car.x - cx); car.x = cx + Math.cos(a) * (R2 - carR); car.y = cy + Math.sin(a) * (R2 - carR); car.speed *= -0.3; }
+    // Runden-Tracking über kumulierten Winkel
+    const ang = Math.atan2(car.y - cy, car.x - cx);
+    let da = ang - lastAng;
+    if (da > Math.PI) da -= 2 * Math.PI;
+    if (da < -Math.PI) da += 2 * Math.PI;
+    cumAngle += da; lastAng = ang;
+    if (cumAngle >= Math.PI * 2) {
+      cumAngle = 0; laps++;
+      lapTime = (performance.now() - lapStart) / 1000;
+      lapStart = performance.now();
+      if (!ghostBest || lapTime < ghostBest) {
+        ghostBest = lapTime;
+        localStorage.setItem(BEST_KEY, String(ghostBest));
+        localStorage.setItem(GHOST_KEY, JSON.stringify(ghost));
+      }
+      cumAngle = 0;
+    }
+    lapTime = (performance.now() - lapStart) / 1000;
+    sampleAcc += dt;
+    if (sampleAcc >= 0.1) { sampleAcc = 0; ghost.push({ x: car.x, y: car.y, a: car.ang }); if (ghost.length > 4000) ghost.shift(); }
+  }
+
+  function fmt(t) { const m = Math.floor(t / 60), s = t % 60; return m + ':' + s.toFixed(1).padStart(4, '0'); }
+  function drawCar(x, y, a, color, alpha) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-10, -8); ctx.lineTo(-10, 8); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // Gras
+    ctx.fillStyle = '#14532d'; ctx.fillRect(0, 0, W, H);
+    // Strecke
+    ctx.fillStyle = '#334155';
+    ctx.beginPath(); ctx.arc(cx, cy, R2, 0, 6.29); ctx.arc(cx, cy, R1, 0, 6.29, true); ctx.fill();
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, R2, 0, 6.29); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R1, 0, 6.29); ctx.stroke();
+    // Startlinie
+    const sa = -Math.PI / 2;
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(sa) * R1, cy + Math.sin(sa) * R1);
+    ctx.lineTo(cx + Math.cos(sa) * R2, cy + Math.sin(sa) * R2);
+    ctx.stroke();
+    // Geist
+    if (ghost.length > 1) {
+      const g = ghost[Math.min(ghost.length - 1, Math.floor((performance.now() - lapStart) / 100) % ghost.length)];
+      drawCar(g.x, g.y, g.a, '#94a3b8', 0.45);
+    }
+    drawCar(car.x, car.y, car.ang, '#38bdf8', 1);
+    lapEl.textContent = 'Runde: ' + fmt(lapTime);
+    bestEl.textContent = 'Best: ' + (ghostBest ? fmt(ghostBest) : '–');
+    lapsEl.textContent = 'Runden: ' + laps;
+  }
+  function loop(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    step(dt); draw();
+    raf = requestAnimationFrame(loop);
+  }
+  startBtn.addEventListener('click', () => {
+    overlay.classList.add('hidden');
+    resetCar(); laps = 0; ghost = [];
+    running = true; last = performance.now();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  });
+  bestEl.textContent = 'Best: ' + (ghostBest ? fmt(ghostBest) : '–');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Angelnotizen · Reserve LH-27 · 24times26</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#38bdf8; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:640px; margin:0 auto; padding:14px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; }
+  button { font:inherit; font-weight:800; border:0; border-radius:12px; padding:11px 16px; font-size:15px; background:var(--acc); color:#082f49; cursor:pointer; }
+  button:active { transform:scale(.96); }
+  button.ghost { background:rgba(148,163,184,.16); color:var(--fg); border:1px solid rgba(148,163,184,.4); }
+  #status { font-size:14px; color:var(--mut); margin:8px 0; }
+  #status.err { color:#f87171; font-weight:700; }
+  #map { height:34vh; min-height:220px; border-radius:14px; margin:10px 0; z-index:0; }
+  .spot { background:#1e293b; border:1px solid rgba(148,163,184,.25); border-radius:14px; padding:12px; margin-bottom:8px; display:flex; gap:10px; }
+  .spot img { width:64px; height:64px; object-fit:cover; border-radius:10px; flex:none; }
+  .spot .info { flex:1; min-width:0; }
+  .spot .nm { font-weight:800; }
+  .spot .meta { color:var(--mut); font-size:13px; line-height:1.5; }
+  .spot .del { color:#f87171; font-weight:900; cursor:pointer; padding:4px; }
+  #sheet { position:fixed; inset:0; z-index:10; background:rgba(15,23,42,.92); display:none; align-items:flex-end; justify-content:center; }
+  #sheet.open { display:flex; }
+  #sheet .box { background:#1e293b; border-radius:20px 20px 0 0; padding:18px; width:100%; max-width:520px; display:flex; flex-direction:column; gap:10px; max-height:92vh; overflow:auto; }
+  label { font-size:13px; color:var(--mut); font-weight:700; display:flex; flex-direction:column; gap:6px; }
+  input, textarea { font:inherit; font-size:16px; padding:10px; border-radius:10px; border:1px solid rgba(148,163,184,.4); background:#0f172a; color:var(--fg); }
+  textarea { min-height:60px; }
+  video { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎣 Angelnotizen <span style="font-size:12px;color:var(--mut)">Reserve LH-27</span></h1>
+    <button id="addBtn">+ Platz speichern</button>
+  </header>
+  <div id="status">Standort wird ermittelt …</div>
+  <div id="map"></div>
+  <div id="list"></div>
+</div>
+<video id="cam" playsinline muted></video>
+<div id="sheet">
+  <div class="box">
+    <h2 style="margin:0;font-size:19px;">Angelplatz speichern</h2>
+    <div id="gpsInfo" class="hint" style="color:var(--mut);font-size:13px;">–</div>
+    <label>Name <input id="fName" maxlength="30" placeholder="z. B. Rhein bei der Brücke"></label>
+    <label>Köder <input id="fBait" maxlength="40" placeholder="z. B. Wurm"></label>
+    <label>Fang <input id="fCatch" maxlength="60" placeholder="z. B. 2 Brassen, 35 cm"></label>
+    <label>Notizen <textarea id="fNotes" maxlength="300" placeholder="Tiefe, Strömung, beste Zeit …"></textarea></label>
+    <div style="display:flex;gap:8px;">
+      <button id="photoBtn" class="ghost">📷 Foto</button>
+      <span id="photoState" style="font-size:13px;color:var(--mut);align-self:center;"></span>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button id="saveBtn" style="flex:1;">Speichern</button>
+      <button id="cancelBtn" class="ghost">Abbrechen</button>
+    </div>
+  </div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const KEY = 'angelnotizenV1';
+  let spots = load(), me = null, map = null, photo = null;
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save() { localStorage.setItem(KEY, JSON.stringify(spots)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  function initMap() {
+    if (!map) {
+      map = L.map('map').setView(me ? [me.lat, me.lon] : [47.3769, 8.5417], me ? 13 : 6);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+    }
+    map.eachLayer(l => { if (l instanceof L.Marker) map.removeLayer(l); });
+    if (me) L.marker([me.lat, me.lon]).addTo(map).bindPopup('Du bist hier 📍');
+    spots.forEach((s, i) => L.marker([s.lat, s.lon]).addTo(map).bindPopup(esc(s.name)));
+    if (me) map.setView([me.lat, me.lon], 13);
+  }
+  async function locate() {
+    const st = $('#status');
+    try {
+      const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { timeout: 12000, maximumAge: 300000 }));
+      me = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      st.textContent = 'Standort: ' + me.lat.toFixed(4) + ', ' + me.lon.toFixed(4);
+      initMap();
+    } catch (e) {
+      st.textContent = 'Standort nicht verfügbar (' + (e && e.code === 1 ? 'Freigabe verweigert' : 'Fehler') + ') – Plätze werden ohne GPS-Karte angezeigt.';
+      st.className = 'err';
+      initMap();
+    }
+  }
+  function render() {
+    save();
+    const l = $('#list'); l.innerHTML = spots.length ? '' : '<p style="color:var(--mut);font-size:14px;">Noch keine Plätze. Speichere deinen ersten Angelplatz.</p>';
+    spots.forEach((s, i) => {
+      const d = document.createElement('div');
+      d.className = 'spot';
+      d.innerHTML = (s.photo ? '<img src="' + s.photo + '" alt="Foto">' : '') +
+        '<div class="info"><div class="nm">🎣 ' + esc(s.name) + '</div>' +
+        '<div class="meta">' + [s.bait && 'Köder: ' + esc(s.bait), s.catch && 'Fang: ' + esc(s.catch), s.notes && esc(s.notes), s.lat ? '📍 ' + s.lat.toFixed(4) + ', ' + s.lon.toFixed(4) : ''].filter(Boolean).join('<br>') + '</div></div>' +
+        '<span class="del">✕</span>';
+      d.querySelector('.del').onclick = () => { spots.splice(i, 1); render(); initMap(); };
+      l.appendChild(d);
+    });
+  }
+  $('#addBtn').onclick = () => {
+    photo = null; $('#photoState').textContent = '';
+    $('#gpsInfo').textContent = me ? 'GPS: ' + me.lat.toFixed(5) + ', ' + me.lon.toFixed(5) : 'Kein GPS – Platz ohne Position.';
+    $('#sheet').classList.add('open');
+  };
+  $('#cancelBtn').onclick = () => $('#sheet').classList.remove('open');
+  $('#photoBtn').onclick = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      const v = $('#cam'); v.srcObject = stream; await v.play();
+      await new Promise(r => setTimeout(r, 350));
+      const c = document.createElement('canvas'); c.width = 320; c.height = 240;
+      c.getContext('2d').drawImage(v, 0, 0, 320, 240);
+      photo = c.toDataURL('image/jpeg', 0.7);
+      stream.getTracks().forEach(t => t.stop());
+      $('#photoState').textContent = 'Foto aufgenommen ✔ (bleibt lokal)';
+    } catch (e) {
+      $('#photoState').textContent = 'Kamera nicht verfügbar: ' + (e && e.name === 'NotAllowedError' ? 'Freigabe nötig' : 'Fehler');
+    }
+  };
+  $('#saveBtn').onclick = () => {
+    spots.unshift({
+      name: $('#fName').value.trim() || 'Angelplatz',
+      bait: $('#fBait').value.trim(), catch: $('#fCatch').value.trim(),
+      notes: $('#fNotes').value.trim(), photo,
+      lat: me ? me.lat : null, lon: me ? me.lon : null, at: Date.now()
+    });
+    render(); initMap(); $('#sheet').classList.remove('open');
+  };
+  locate(); render();
+})();
+</script>
+</body>
+</html>

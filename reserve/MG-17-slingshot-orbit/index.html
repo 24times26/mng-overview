@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Slingshot Orbit · Reserve MG-17 · 24times26</title>
+<style>
+  :root { --bg:#050914; --fg:#e2e8f0; --mut:#94a3b8; --acc:#fbbf24; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; touch-action:none; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  #hud { position:fixed; top:10px; left:12px; right:12px; display:flex; justify-content:space-between; z-index:4; pointer-events:none; flex-wrap:wrap; gap:6px; }
+  .pill { background:rgba(15,23,42,.8); border:1px solid rgba(148,163,184,.35); border-radius:999px; padding:8px 14px; font-size:15px; font-weight:800; }
+  #overlay { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:rgba(5,9,20,.94); padding:24px; text-align:center; }
+  #overlay.hidden { display:none; }
+  #overlay .logo { font-size:60px; }
+  #overlay h1 { margin:0; font-size:26px; }
+  #overlay p { margin:0; color:var(--mut); max-width:32rem; line-height:1.5; }
+  button { font:inherit; font-weight:800; border:0; border-radius:16px; padding:14px 24px; font-size:17px; background:var(--acc); color:#1f2937; cursor:pointer; }
+  #hint { position:fixed; bottom:12px; left:0; right:0; text-align:center; color:#94a3b8; font-size:13px; font-weight:600; z-index:4; pointer-events:none; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud">
+  <span class="pill" id="lvl">Level 1/8</span>
+  <span class="pill" id="shots">Schüsse: 3</span>
+</div>
+<div id="hint">Sonde zurückziehen und loslassen – die Gravitation der Planeten übernimmt</div>
+<div id="overlay">
+  <div class="logo">🛰️</div>
+  <h1>Slingshot Orbit</h1>
+  <p id="ovText">Schleuder die Sonde durch 2–3 Gravitationsfelder ins Ziel. 3 Schüsse pro Level, 8 Level.</p>
+  <button id="startBtn">Los</button>
+</div>
+<script>
+(() => {
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const overlay = document.getElementById('overlay'), ovText = document.getElementById('ovText'), startBtn = document.getElementById('startBtn');
+  const lvlEl = document.getElementById('lvl'), shotsEl = document.getElementById('shots');
+  const KEY = 'slingshotLvl';
+  let W = 0, H = 0, dpr = 1;
+  // Level: Schleuder, Planeten [{x,y,m,r}], Ziel {x,y,r} (alles in relativen Koordinaten 0..1)
+  const LEVELS = [
+    { sling: [0.2, 0.7], planets: [{ x: 0.55, y: 0.45, m: 1.6, r: 26 }], target: { x: 0.85, y: 0.25, r: 22 } },
+    { sling: [0.15, 0.5], planets: [{ x: 0.5, y: 0.7, m: 1.8, r: 28 }, { x: 0.7, y: 0.3, m: 1.2, r: 22 }], target: { x: 0.9, y: 0.75, r: 22 } },
+    { sling: [0.5, 0.9], planets: [{ x: 0.3, y: 0.4, m: 1.5, r: 24 }, { x: 0.75, y: 0.55, m: 1.7, r: 26 }], target: { x: 0.85, y: 0.15, r: 20 } },
+    { sling: [0.1, 0.8], planets: [{ x: 0.4, y: 0.3, m: 1.4, r: 24 }, { x: 0.65, y: 0.75, m: 1.6, r: 26 }, { x: 0.85, y: 0.4, m: 1.1, r: 20 }], target: { x: 0.55, y: 0.5, r: 20 } },
+    { sling: [0.5, 0.15], planets: [{ x: 0.25, y: 0.6, m: 1.7, r: 26 }, { x: 0.8, y: 0.65, m: 1.5, r: 24 }], target: { x: 0.5, y: 0.85, r: 22 } },
+    { sling: [0.15, 0.3], planets: [{ x: 0.45, y: 0.55, m: 2.0, r: 30 }, { x: 0.8, y: 0.25, m: 1.2, r: 20 }], target: { x: 0.9, y: 0.8, r: 20 } },
+    { sling: [0.85, 0.85], planets: [{ x: 0.3, y: 0.25, m: 1.6, r: 26 }, { x: 0.6, y: 0.6, m: 1.9, r: 28 }, { x: 0.35, y: 0.8, m: 1.1, r: 20 }], target: { x: 0.15, y: 0.15, r: 20 } },
+    { sling: [0.5, 0.8], planets: [{ x: 0.2, y: 0.4, m: 1.5, r: 24 }, { x: 0.5, y: 0.3, m: 2.1, r: 30 }, { x: 0.8, y: 0.5, m: 1.6, r: 26 }], target: { x: 0.85, y: 0.85, r: 22 } },
+  ];
+  let lvl = Math.min(LEVELS.length - 1, +(localStorage.getItem(KEY) || 0));
+  let probe, planets, target, sling, shots, flying, trail, dragging, dragCur, raf = 0, last = 0;
+
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', () => { resize(); draw(); });
+  resize();
+
+  function loadLevel() {
+    const L = LEVELS[lvl];
+    sling = { x: L.sling[0] * W, y: L.sling[1] * H };
+    planets = L.planets.map(p => ({ x: p.x * W, y: p.y * H, m: p.m, r: p.r }));
+    target = { x: L.target[0] * W, y: L.target[1] * W, r: L.target.r };
+    shots = 3; flying = false; dragging = false; trail = [];
+    probe = { x: sling.x, y: sling.y, vx: 0, vy: 0 };
+    lvlEl.textContent = 'Level ' + (lvl + 1) + '/8';
+    shotsEl.textContent = 'Schüsse: ' + shots;
+  }
+
+  function launch() {
+    const dx = sling.x - dragCur.x, dy = sling.y - dragCur.y;
+    const power = Math.min(900, Math.hypot(dx, dy) * 6);
+    const len = Math.hypot(dx, dy) || 1;
+    probe.vx = dx / len * power; probe.vy = dy / len * power;
+    probe.x = sling.x; probe.y = sling.y;
+    flying = true; trail = []; shots--;
+    shotsEl.textContent = 'Schüsse: ' + shots;
+    last = performance.now();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  cv.addEventListener('pointerdown', e => {
+    if (flying) return;
+    const p = probe;
+    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 40) { dragging = true; dragCur = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); }
+  });
+  cv.addEventListener('pointermove', e => { if (dragging) dragCur = { x: e.clientX, y: e.clientY }; });
+  cv.addEventListener('pointerup', () => { if (dragging) { dragging = false; launch(); } });
+
+  function loop(now) {
+    const dt = Math.min(0.033, (now - last) / 1000); last = now;
+    const steps = 4, h = dt / steps;
+    for (let s = 0; s < steps; s++) {
+      let ax = 0, ay = 0;
+      for (const p of planets) {
+        const dx = p.x - probe.x, dy = p.y - probe.y;
+        const d2 = dx * dx + dy * dy + 400;
+        const d = Math.sqrt(d2);
+        const f = p.m * 26000 / d2;
+        ax += dx / d * f; ay += dy / d * f;
+      }
+      probe.vx += ax * h; probe.vy += ay * h;
+      probe.x += probe.vx * h; probe.y += probe.vy * h;
+    }
+    trail.push({ x: probe.x, y: probe.y });
+    if (trail.length > 400) trail.shift();
+    // Treffer?
+    if (Math.hypot(probe.x - target.x, probe.y - target.y) < target.r + 6) return levelDone();
+    // Planet-Crash oder rausgeflogen
+    for (const p of planets) if (Math.hypot(probe.x - p.x, probe.y - p.y) < p.r) return shotOver('💥 Planet!');
+    if (probe.x < -50 || probe.x > W + 50 || probe.y < -50 || probe.y > H + 50) return shotOver('🌌 Rausgeflogen!');
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function shotOver(msg) {
+    flying = false; cancelAnimationFrame(raf);
+    draw();
+    if (shots <= 0) {
+      overlay.classList.remove('hidden');
+      ovText.textContent = msg + ' Keine Schüsse mehr – Level ' + (lvl + 1) + ' neu versuchen.';
+      startBtn.textContent = 'Level wiederholen';
+      startBtn.onclick = () => { overlay.classList.add('hidden'); loadLevel(); };
+    } else {
+      probe = { x: sling.x, y: sling.y, vx: 0, vy: 0 }; trail = []; draw();
+    }
+  }
+  function levelDone() {
+    flying = false; cancelAnimationFrame(raf);
+    draw();
+    if (lvl < LEVELS.length - 1) {
+      lvl++; localStorage.setItem(KEY, String(lvl));
+      loadLevel();
+    } else {
+      localStorage.setItem(KEY, '0');
+      overlay.classList.remove('hidden');
+      ovText.textContent = '🏆 Alle 8 Level geschafft! Die Sonde ist angekommen.';
+      startBtn.textContent = 'Nochmal von vorne';
+      startBtn.onclick = () => { overlay.classList.add('hidden'); lvl = 0; loadLevel(); };
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    for (let i = 0; i < 60; i++) ctx.fillRect((i * 89.7) % W, (i * 53.3) % H, 2, 2);
+    // Ziel
+    ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(target.x, target.y, target.r, 0, 6.29); ctx.stroke();
+    ctx.fillStyle = 'rgba(74,222,128,.15)'; ctx.fill();
+    // Planeten
+    for (const p of planets) {
+      const g = ctx.createRadialGradient(p.x - p.r / 3, p.y - p.r / 3, 4, p.x, p.y, p.r);
+      g.addColorStop(0, '#a78bfa'); g.addColorStop(1, '#4c1d95');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.29); ctx.fill();
+    }
+    // Schleuder
+    ctx.strokeStyle = '#92400e'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(sling.x - 12, sling.y + 18); ctx.lineTo(sling.x, sling.y); ctx.lineTo(sling.x + 12, sling.y + 18); ctx.stroke();
+    // Gummiband + gezogene Sonde
+    if (dragging && dragCur) {
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(sling.x - 12, sling.y + 18); ctx.lineTo(dragCur.x, dragCur.y); ctx.lineTo(sling.x + 12, sling.y + 18); ctx.stroke();
+    }
+    // Trail
+    ctx.strokeStyle = 'rgba(251,191,36,.6)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    trail.forEach((t, i) => i ? ctx.lineTo(t.x, t.y) : ctx.moveTo(t.x, t.y));
+    ctx.stroke();
+    // Sonde
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.arc(probe.x, probe.y, 7, 0, 6.29); ctx.fill();
+  }
+  startBtn.addEventListener('click', () => { overlay.classList.add('hidden'); loadLevel(); });
+  loadLevel(); draw();
+})();
+</script>
+</body>
+</html>

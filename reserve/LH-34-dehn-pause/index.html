@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Dehn-Pause · Reserve LH-34 · 24times26</title>
+<style>
+  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#4ade80; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:600px; margin:0 auto; padding:16px 14px 40px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  h1 { font-size:21px; margin:0; }
+  button { font:inherit; font-weight:800; border:0; border-radius:14px; padding:13px 18px; font-size:16px;
+    background:var(--acc); color:#052e16; cursor:pointer; }
+  button:active { transform:scale(.97); }
+  button.ghost { background:rgba(148,163,184,.16); color:var(--fg); border:1px solid rgba(148,163,184,.4); }
+  .ex { display:flex; align-items:center; gap:10px; background:#1e293b; border-radius:14px; padding:10px 12px; margin-bottom:8px; }
+  .ex .ck { width:30px; height:30px; flex:none; border-radius:9px; border:2px solid rgba(148,163,184,.5); background:transparent; font-size:17px; cursor:pointer; }
+  .ex .ck.on { background:var(--acc); border-color:var(--acc); color:#052e16; }
+  .ex .emo { font-size:26px; flex:none; width:34px; text-align:center; cursor:pointer; }
+  .ex input { font:inherit; font-size:15px; padding:7px 9px; border-radius:9px; border:1px solid rgba(148,163,184,.35); background:#0f172a; color:var(--fg); }
+  .ex .nm { flex:1; min-width:70px; font-weight:700; }
+  .ex .dur { width:64px; }
+  .ex .del { color:#f87171; font-weight:900; padding:6px; }
+  label { font-size:13px; color:var(--mut); font-weight:700; display:flex; align-items:center; gap:10px; margin:10px 0; }
+  input[type=number] { font:inherit; font-size:16px; padding:8px 10px; border-radius:9px; border:1px solid rgba(148,163,184,.4); background:#1e293b; color:var(--fg); width:80px; }
+  #run { display:none; text-align:center; padding-top:10px; }
+  #run.on { display:block; }
+  #runEmo { font-size:80px; }
+  #runName { font-size:24px; font-weight:900; margin:8px 0; }
+  #runTime { font-size:52px; font-weight:900; font-variant-numeric:tabular-nums; color:var(--acc); }
+  #runPhase { color:var(--mut); font-weight:700; margin-top:4px; min-height:22px; }
+  #dots { display:flex; gap:6px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+  #dots span { width:12px; height:12px; border-radius:50%; background:rgba(148,163,184,.3); }
+  #dots span.done { background:var(--acc); }
+  #dots span.now { background:var(--acc); box-shadow:0 0 10px var(--acc); }
+  .hint { color:var(--mut); font-size:13px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧘 Dehn-Pause <span style="font-size:12px;color:var(--mut)">Reserve LH-34</span></h1>
+    <button id="startBtn">▶ Routine starten</button>
+  </header>
+  <p class="hint">Eigene kurze Dehn-Routine mit Timer und Sprachansage. Übungen antippen, Dauer anpassen, loslegen. Alles lokal gespeichert.</p>
+  <label>Pause zwischen Übungen (Sekunden) <input type="number" id="pauseSec" min="0" max="60" value="10"></label>
+  <div id="list"></div>
+  <p><button class="ghost" id="addBtn">+ Übung hinzufügen</button></p>
+
+  <div id="run">
+    <div id="runEmo">🧘</div>
+    <div id="runName">–</div>
+    <div id="runTime">0:00</div>
+    <div id="runPhase"></div>
+    <div id="dots"></div>
+    <p style="margin-top:18px;"><button class="ghost" id="stopBtn">Routine stoppen</button></p>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const KEY = 'dehnPauseV1';
+  const EMOS = ['🧘', '🙆', '🤸', '🦒', '🐍', '🧗', '🚶', '💪'];
+  const DEF = [
+    { emo: '🦒', name: 'Nacken dehnen', sec: 30, on: true },
+    { emo: '🙆', name: 'Schultern rollen', sec: 30, on: true },
+    { emo: '🤸', name: 'Rücken strecken', sec: 45, on: true },
+    { emo: '🐍', name: 'Katze-Kuh (Rücken)', sec: 45, on: true },
+    { emo: '🧘', name: 'Tiefer Atem', sec: 60, on: true },
+  ];
+  let exs = load();
+  let running = false, idx = 0, left = 0, phase = 'ex', tickId = 0;
+  function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(d) && d.length) return d; } catch (e) {} return DEF; }
+  function save() { localStorage.setItem(KEY, JSON.stringify(exs)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function speak(t) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      const u = new SpeechSynthesisUtterance(t); u.lang = 'de-CH'; u.rate = 1.05;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function render() {
+    save();
+    const l = $('#list'); l.innerHTML = '';
+    exs.forEach((e, i) => {
+      const d = document.createElement('div');
+      d.className = 'ex';
+      d.innerHTML = '<button class="ck' + (e.on ? ' on' : '') + '">' + (e.on ? '✓' : '') + '</button>' +
+        '<span class="emo" title="anderes Emoji">' + e.emo + '</span>' +
+        '<input class="nm" maxlength="24" value="' + esc(e.name) + '">' +
+        '<input class="dur" type="number" min="5" max="600" value="' + e.sec + '" title="Sekunden"> s' +
+        '<span class="del">✕</span>';
+      d.querySelector('.ck').onclick = ev => { e.on = !e.on; save(); render(); };
+      d.querySelector('.emo').onclick = () => { e.emo = EMOS[(EMOS.indexOf(e.emo) + 1) % EMOS.length]; save(); render(); };
+      d.querySelector('.nm').oninput = ev => { e.name = ev.target.value; save(); };
+      d.querySelector('.dur').oninput = ev => { e.sec = Math.max(5, Math.min(600, +ev.target.value || 30)); save(); };
+      d.querySelector('.del').onclick = () => { exs.splice(i, 1); save(); render(); };
+      l.appendChild(d);
+    });
+  }
+  $('#addBtn').onclick = () => { exs.push({ emo: '🧘', name: 'Neue Übung', sec: 30, on: true }); save(); render(); };
+  $('#pauseSec').oninput = e => localStorage.setItem('dehnPausePause', e.target.value);
+  $('#pauseSec').value = localStorage.getItem('dehnPausePause') || 10;
+
+  function fmt(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function start() {
+    const sel = exs.filter(e => e.on);
+    if (!sel.length) { alert('Bitte mindestens eine Übung auswählen.'); return; }
+    running = true; idx = 0; $('#run').classList.add('on');
+    document.querySelector('header').style.display = 'none';
+    $('#list').style.display = 'none';
+    nextEx();
+  }
+  function nextEx() {
+    const sel = exs.filter(e => e.on);
+    if (idx >= sel.length) return done();
+    phase = 'ex'; left = sel[idx].sec;
+    $('#runEmo').textContent = sel[idx].emo;
+    $('#runName').textContent = sel[idx].name;
+    $('#runPhase').textContent = 'Übung ' + (idx + 1) + ' von ' + sel.length;
+    speak(sel[idx].name);
+    renderDots();
+    clearInterval(tickId); tickId = setInterval(step, 1000); step();
+  }
+  function step() {
+    if (!running) return;
+    left--;
+    $('#runTime').textContent = fmt(left);
+    if (left <= 0) {
+      clearInterval(tickId);
+      const sel = exs.filter(e => e.on);
+      idx++;
+      if (idx >= sel.length) return done();
+      phase = 'pause'; left = Math.max(0, +($('#pauseSec').value || 10));
+      $('#runEmo').textContent = '⏸️';
+      $('#runName').textContent = 'Pause';
+      $('#runPhase').textContent = 'Danach: ' + sel[idx].name;
+      speak('Pause. Danach: ' + sel[idx].name);
+      renderDots();
+      tickId = setInterval(step, 1000);
+    }
+  }
+  function renderDots() {
+    const sel = exs.filter(e => e.on);
+    $('#dots').innerHTML = sel.map((e, i) => '<span class="' + (i < idx ? 'done' : i === idx ? 'now' : '') + '"></span>').join('');
+  }
+  function done() {
+    running = false; clearInterval(tickId);
+    $('#runEmo').textContent = '🎉';
+    $('#runName').textContent = 'Geschafft!';
+    $('#runTime').textContent = '';
+    $('#runPhase').textContent = 'Routine fertig — gut gemacht.';
+    speak('Routine fertig. Gut gemacht!');
+    $('#dots').innerHTML = '';
+  }
+  $('#startBtn').onclick = start;
+  $('#stopBtn').onclick = () => location.reload();
+  render();
+})();
+</script>
+</body>
+</html>

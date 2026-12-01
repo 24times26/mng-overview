@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Yaku Song · Reserve AR-22 · 24times26</title>
+<style>
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#020617;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  #ui { position:fixed; top:12px; left:0; right:0; text-align:center; z-index:5; pointer-events:none; }
+  #ui .t { color:rgba(186,230,253,.85); font-weight:800; letter-spacing:.12em; text-transform:uppercase; font-size:13px; }
+  #ui .s { color:rgba(148,163,184,.8); font-size:13px; margin-top:3px; }
+  #start { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:rgba(2,6,23,.92); color:#e2e8f0; text-align:center; padding:24px; }
+  #start.hidden { display:none; }
+  #start .logo { font-size:64px; }
+  #start h1 { margin:0; font-size:28px; }
+  #start p { margin:0; color:#94a3b8; max-width:32rem; line-height:1.55; }
+  #err { color:#f87171; font-weight:700; }
+  button { font:inherit; font-weight:800; border:0; border-radius:16px; padding:15px 26px; font-size:18px; background:#38bdf8; color:#082f49; cursor:pointer; }
+  button:active { transform:scale(.96); }
+  #hud { position:fixed; bottom:14px; left:0; right:0; text-align:center; z-index:5; pointer-events:none; color:rgba(186,230,253,.7); font-size:14px; font-weight:700; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="ui"><div class="t">Yaku Song</div><div class="s">Deine Stimme macht Wellen auf dem Wasser · Tonhöhe = Farbe, Lautstärke = Stärke</div></div>
+<div id="hud">singen oder summen …</div>
+<div id="start">
+  <div class="logo">🎤</div>
+  <h1>Yaku Song</h1>
+  <p>Sing, summe oder pfeife: Jede Stimme erzeugt farbige Wellen auf dem Wasser. Tonhöhe bestimmt die Farbe, Lautstärke die Grösse.</p>
+  <button id="startBtn">Mikrofon starten</button>
+  <div id="err"></div>
+</div>
+<script>
+(() => {
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const startBox = document.getElementById('start'), errBox = document.getElementById('err');
+  let W = 0, H = 0, dpr = 1;
+  let ac = null, analyser = null, buf = null, running = false, raf = 0;
+  let waves = [];
+
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize); resize();
+
+  // Autokorrelation für Tonhöhe
+  function detectPitch() {
+    analyser.getFloatTimeDomainData(buf);
+    const n = buf.length;
+    let bestLag = 0, bestCorr = 0;
+    const rms = Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / n);
+    for (let lag = 30; lag < n / 2; lag++) {
+      let c = 0;
+      for (let i = 0; i < n / 2; i++) c += buf[i] * buf[i + lag];
+      if (c > bestCorr) { bestCorr = c; bestLag = lag; }
+    }
+    const freq = bestLag ? ac.sampleRate / bestLag : 0;
+    return { freq: freq > 60 && freq < 2000 ? freq : 0, rms };
+  }
+
+  function loop() {
+    if (!running) return;
+    const { freq, rms } = detectPitch();
+    if (rms > 0.015) {
+      const hue = freq ? Math.round(((freq - 80) / 1200) * 300 + 180) % 360 : 200;
+      const strength = Math.min(1, rms * 6);
+      if (Math.random() < strength * 0.5) {
+        waves.push({ x: W * (0.2 + Math.random() * 0.6), y: H * (0.3 + Math.random() * 0.5), r: 4, hue, a: 0.5 + strength * 0.5, v: 1 + strength * 2.5 });
+      }
+    }
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function draw() {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#082f49'); g.addColorStop(1, '#020617');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    waves = waves.filter(w => w.a > 0.02 && w.r < Math.max(W, H));
+    for (const w of waves) {
+      w.r += w.v; w.a *= 0.985;
+      ctx.strokeStyle = 'hsla(' + w.hue + ',90%,65%,' + w.a + ')';
+      ctx.lineWidth = 2 + w.a * 3;
+      ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, 6.29); ctx.stroke();
+      ctx.strokeStyle = 'hsla(' + ((w.hue + 40) % 360) + ',90%,75%,' + w.a * 0.5 + ')';
+      ctx.beginPath(); ctx.arc(w.x, w.y, w.r * 0.6, 0, 6.29); ctx.stroke();
+    }
+  }
+  document.getElementById('startBtn').addEventListener('click', async () => {
+    errBox.textContent = '';
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      const src = ac.createMediaStreamSource(stream);
+      analyser = ac.createAnalyser(); analyser.fftSize = 2048;
+      src.connect(analyser);
+      buf = new Float32Array(analyser.fftSize);
+      startBox.classList.add('hidden');
+      running = true;
+      raf = requestAnimationFrame(loop);
+    } catch (e) {
+      errBox.textContent = 'Mikrofon nicht verfügbar: ' + (e && e.name === 'NotAllowedError' ? 'Bitte Freigabe erlauben und neu versuchen.' : (e && e.message || 'Fehler'));
+    }
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
