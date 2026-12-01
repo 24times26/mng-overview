@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve-Testkonsole · 24times26</title>
+<style>
+  :root { --bg:#141b33; --text:#f3eee4; --muted:#a9b2c8; --gold:#ffd27d; --ok:#3f9a5f; --bad:#d9493f; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:linear-gradient(180deg,#141b33,#1f2a4d); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; padding:24px 14px 60px; }
+  .wrap { max-width:860px; margin:0 auto; }
+  h1 { font-size:clamp(1.6rem,5vw,2.2rem); margin:0 0 4px; }
+  .sub { color:var(--muted); line-height:1.55; }
+  a { color:var(--gold); }
+  #bar { position:sticky; top:0; z-index:5; background:rgba(20,27,51,.95); backdrop-filter:blur(6px);
+    padding:10px 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+  #prog { font-weight:900; color:var(--gold); font-size:17px; }
+  button { font:inherit; font-weight:800; border:0; border-radius:12px; padding:10px 14px; font-size:14px; cursor:pointer; }
+  button.open { background:var(--gold); color:#1f2a4d; text-decoration:none; display:inline-block; }
+  button.ok { background:var(--ok); color:#fff; }
+  button.bug { background:var(--bad); color:#fff; }
+  button.ghost { background:rgba(169,178,200,.15); color:var(--text); border:1px solid rgba(169,178,200,.4); }
+  button:active { transform:scale(.96); }
+  .app { background:rgba(24,32,54,.85); border:1px solid rgba(169,178,200,.25); border-radius:16px; padding:14px 16px; margin-bottom:12px; }
+  .app .head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .app .emo { font-size:28px; }
+  .app .nm { font-weight:900; font-size:18px; }
+  .app .id { color:var(--muted); font-size:12px; font-weight:700; }
+  .app .st { margin-left:auto; font-weight:900; font-size:14px; padding:5px 12px; border-radius:999px; }
+  .st.none { background:rgba(169,178,200,.2); color:var(--muted); }
+  .st.ok { background:rgba(63,154,95,.3); color:#7ee2a8; }
+  .st.bug { background:rgba(217,73,63,.3); color:#ff9d94; }
+  .app .done { color:var(--gold); font-size:14px; font-weight:700; margin:8px 0 4px; }
+  .app .mvp { color:var(--muted); font-size:13px; margin:0 0 6px; padding-left:18px; }
+  .app .mvp li { margin-bottom:2px; }
+  .app .tech { color:#7dd3fc; font-size:12.5px; font-weight:700; }
+  .app .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .app .note { width:100%; font-size:13px; color:#ffb4ae; margin-top:6px; display:none; }
+  .app.bug .note { display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="./">← Reserve-Übersicht</a></p>
+  <h1>🧪 Reserve-Testkonsole</h1>
+  <p class="sub">Ein Klick pro App: «Öffnen» startet den Prototyp im neuen Tab (getestet auf iPhone Safari und Android Chrome). Danach «OK» oder «Bug» klicken — der Stand bleibt in diesem Browser gespeichert (localStorage). Handy: am besten direkt auf <b>dieser Seite</b> öffnen und die Apps ebenfalls hier testen.</p>
+  <div id="bar">
+    <span id="prog">0/18 getestet</span>
+    <button class="ghost" id="nextBtn">▶ Nächster ungetesteter</button>
+    <button class="ghost" id="resetBtn">Zurücksetzen</button>
+  </div>
+  <div id="list"></div>
+</div>
+<script>
+const APPS = [{"id": "LH-34", "slug": "LH-34-dehn-pause", "cat": "Lifehelp", "emo": "🧘", "name": "Dehn-Pause", "done": "Eine 5-Minuten-Routine läuft mit Ansage durch.", "mvp": ["Übungen mit Name, Dauer, Emoji", "Zur Routine zusammenstellen", "Timer mit Sprachansage", "Pausen zwischen Übungen einstellbar"], "tech": ""}, {"id": "LH-27", "slug": "LH-27-angelnotizen", "cat": "Lifehelp", "emo": "🎣", "name": "Angelnotizen", "done": "Ich finde einen gespeicherten Platz samt Notizen wieder.", "mvp": ["Platz per GPS speichern, mit Name", "Köder, Fang, Foto", "Leaflet-Karte und Liste"], "tech": "GPS-Freigabe testen (erlauben + verweigern)"}, {"id": "LH-04", "slug": "LH-04-token-bank", "cat": "Lifehelp", "emo": "🪙", "name": "Token Bank", "done": "Ein Kind sieht seinen Stand, die Eltern buchen Tokens.", "mvp": ["Kinder-Profile mit Token-Stand", "Eltern-PIN für + und −, mit Grund", "Einlösen startet Bildschirmzeit-Timer"], "tech": ""}, {"id": "LH-02", "slug": "LH-02-gift-ledger", "cat": "Lifehelp", "emo": "🎁", "name": "Gift Ledger", "done": "Alle Weihnachtsgeschenke sind auf einen Blick erfasst.", "mvp": ["Personen mit Budget", "Ideen mit Preis, Status Idee → gekauft → verpackt", "Budget-Balken und Gesamtsumme", "JSON-Export"], "tech": ""}, {"id": "LH-55", "slug": "LH-55-tandem-timer", "cat": "Lifehelp", "emo": "🗣️", "name": "Tandem-Timer", "done": "Ein Tandem läuft 20 Minuten mit Wechseln.", "mvp": ["Zwei Sprachen, Intervall", "Grosse Anzeige, wer dran ist; Wechselsignal", "20 Themenkarten DE/ES"], "tech": ""}, {"id": "LH-16", "slug": "LH-16-inti-gassi", "cat": "Lifehelp", "emo": "🐕", "name": "Inti Gassi", "done": "Ich sehe, wie lange es noch hell ist, und logge die Runde.", "mvp": ["Standort → Sonnenuntergang lokal berechnet", "Countdown «noch 47 Min hell»", "Gassi-Log per Tipp, Streak"], "tech": "GPS-Freigabe testen; Countdown gegen reale Uhr vergleichen"}, {"id": "MG-07", "slug": "MG-07-tilt-charades", "cat": "Minigame", "emo": "🎭", "name": "Tilt Charades", "done": "Eine Runde Charades funktioniert auf iPhone und Android.", "mvp": ["Wortpakete", "DeviceOrientation (Freigabe auf iOS)", "Nach vorn kippen = richtig, nach hinten = weiter", "60-s-Runde, Ergebnisliste"], "tech": "Bewegungssensor: iOS fragt Permission per Tap; Fallback-Buttons prüfen"}, {"id": "MG-79", "slug": "MG-79-psst", "cat": "Minigame", "emo": "🤫", "name": "Psst!", "done": "Eine Gruppe spielt eine Stille-Runde.", "mvp": ["Mikrofon-Kalibrierung", "Timer läuft, solange es still ist", "Pegel-Anzeige, Rekord"], "tech": "Mikrofon-Freigabe; Kalibrierung leise, dann laut → Stopp"}, {"id": "MG-42", "slug": "MG-42-chili-markt", "cat": "Minigame", "emo": "🌶️", "name": "Chili-Markt", "done": "Ein Spielzyklus Ernten → Liefern → Upgrade funktioniert.", "mvp": ["4 Felder mit Wachstums-Timer", "Ernten, Bestellungen erfüllen", "Boot fährt nach Timer ab", "Geld → Upgrades"], "tech": ""}, {"id": "MG-12", "slug": "MG-12-ghost-lap", "cat": "Minigame", "emo": "🏎️", "name": "Ghost Lap", "done": "Ich fahre gegen meine beste Runde.", "mvp": ["Top-down-Strecke", "Auto mit Touch-Joystick oder Tilt", "Rundenzeit", "Geist der besten Runde"], "tech": "Joystick ziehen + Pfeiltasten; Geist erscheint nach Bestrunde"}, {"id": "MG-65", "slug": "MG-65-brot-auf-wolken", "cat": "Minigame", "emo": "🍞", "name": "Brot auf Wolken", "done": "5 Levels sind lösbar.", "mvp": ["Raster mit Wind-Pfeilen", "Wolken verschieben, Regenwolken meiden", "5 Levels"], "tech": ""}, {"id": "MG-17", "slug": "MG-17-slingshot-orbit", "cat": "Minigame", "emo": "🛰️", "name": "Slingshot Orbit", "done": "8 Levels sind spielbar.", "mvp": ["Sonde ziehen und loslassen", "2–3 Gravitationsquellen", "Ziel treffen, 8 Levels"], "tech": ""}, {"id": "AR-22", "slug": "AR-22-yaku-song", "cat": "Art", "emo": "🎤", "name": "Yaku Song", "done": "Singen erzeugt sichtbare, farbige Wellen.", "mvp": ["Mikrofon → Tonhöhe (Autokorrelation) = Farbe", "Lautstärke = Wellenstärke", "Wasser-Ripple-Shader"], "tech": "Mikrofon-Freigabe; singen → farbige Wellen"}, {"id": "AR-35", "slug": "AR-35-fenster-katze", "cat": "Art", "emo": "🐱", "name": "Fenster-Katze", "done": "Die Katze reagiert flüssig auf den Finger.", "mvp": ["Fensterrahmen, SVG-Katze", "Augen folgen dem Finger", "Tag/Nacht draussen nach Uhrzeit"], "tech": "Augen folgen Finger; Tag/Nacht-Umschaltung prüfen"}, {"id": "AR-03", "slug": "AR-03-line-score", "cat": "Art", "emo": "🎵", "name": "Line Score", "done": "Eine Zeichnung klingt als Melodie.", "mvp": ["Linien zeichnen, Y = Tonhöhe", "Abspielkopf läuft", "Vokal-Synth singt die Linien"], "tech": ""}, {"id": "AR-50", "slug": "AR-50-blubber", "cat": "Art", "emo": "🐠", "name": "Blubber", "done": "Ein verspieltes Bild entsteht in 30 s.", "mvp": ["Fisch-Stempel", "Wischen belebt die Fische", "Blasen steigen, Tippen lässt sie platzen"], "tech": ""}, {"id": "AR-26", "slug": "AR-26-allpa-script", "cat": "Art", "emo": "⛰️", "name": "Allpa Script", "done": "Ein Satz wird als Bergkette sichtbar.", "mvp": ["Buchstabe → Gipfelhöhe", "Warme Palette", "Zeilen stapeln sich zum Panorama, PNG-Export"], "tech": ""}, {"id": "AR-53", "slug": "AR-53-gedanken-netz", "cat": "Art", "emo": "💡", "name": "Gedanken-Netz", "done": "Zehn Ideen bilden ein bewegtes Netz.", "mvp": ["Ideen eintippen → Knoten (d3-force)", "Verbindungen ziehen", "Lampe per Finger wirft Schatten", "Lokal speichern"], "tech": ""}];
+const KEY = 'reserveTestV1';
+const state = Object.assign({}, JSON.parse(localStorage.getItem(KEY) || '{}'));
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+const CAT_COLOR = { Lifehelp: '#d9493f', Minigame: '#3f9a5f', Art: '#7f6ed8' };
+
+function render() {
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  let done = 0;
+  APPS.forEach(a => {
+    const st = state[a.id] || 'none';
+    if (st !== 'none') done++;
+    const d = document.createElement('div');
+    d.className = 'app' + (st === 'bug' ? ' bug' : '');
+    d.id = 'app-' + a.id;
+    d.innerHTML =
+      '<div class="head"><span class="emo">' + a.emo + '</span><span class="nm">' + a.name + '</span>' +
+      '<span class="id" style="color:' + CAT_COLOR[a.cat] + '">' + a.id + ' · ' + a.cat + '</span>' +
+      '<span class="st ' + st + '">' + (st === 'ok' ? '✔ OK' : st === 'bug' ? '✖ Bug' : '· offen') + '</span></div>' +
+      '<div class="done">Fertig, wenn: ' + a.done + '</div>' +
+      '<ul class="mvp">' + a.mvp.map(m => '<li>' + m + '</li>').join('') + '</ul>' +
+      (a.tech ? '<div class="tech">⚠️ ' + a.tech + '</div>' : '') +
+      '<div class="acts"><a class="open" target="_blank" rel="noopener" href="' + a.slug + '/">↗ Öffnen</a>' +
+      '<button class="ok" data-a="ok">✔ OK</button><button class="bug" data-a="bug">✖ Bug</button></div>' +
+      '<div class="note">Bug-Notiz: ' + ((state[a.id + 'Note']) || '–') + '</div>';
+    d.querySelector('[data-a=ok]').onclick = () => { state[a.id] = 'ok'; save(); render(); };
+    d.querySelector('[data-a=bug]').onclick = () => {
+      const n = prompt('Bug kurz beschreiben (bleibt lokal gespeichert):', state[a.id + 'Note'] || '');
+      if (n !== null) state[a.id + 'Note'] = n;
+      state[a.id] = 'bug'; save(); render();
+    };
+    list.appendChild(d);
+  });
+  document.getElementById('prog').textContent = done + '/' + APPS.length + ' getestet';
+}
+document.getElementById('nextBtn').onclick = () => {
+  const next = APPS.find(a => !state[a.id]);
+  if (next) document.getElementById('app-' + next.id).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  else alert('Alle 18 getestet! 🎉');
+};
+document.getElementById('resetBtn').onclick = () => { if (confirm('Test-Stand wirklich zurücksetzen?')) { localStorage.removeItem(KEY); location.reload(); } };
+render();
+</script>
+</body>
+</html>
