@@ -1,16 +1,16 @@
 Baue die Web-App «Glühwein-Challenge» als eine einzige, vollständige `index.html` (HTML, CSS und JavaScript in einer Datei).
 
-Idee: Über den Weihnachtsmarkt laufen und trinken, ohne zu verschütten und ohne zu frieren: Glühwein macht betrunken, Kinderpunsch gibt einen Zuckerschock.
+Idee: Über den Weihnachtsmarkt flanieren und trinken, ohne zu verschütten und ohne zu frieren; nebenbei essen und den Wunschzettel abarbeiten. Glühwein macht betrunken, Kinderpunsch gibt einen Zuckerschock.
 
 Muss (MVP):
-- Wahl Glühwein (ab 18) oder Kinderpunsch
-- 2D-Markt mit Ständen, Feuerschalen und Gedränge, Kamera folgt, Minikarte
-- Virtueller Joystick links, Trink-Knopf rechts (Multitouch)
-- Schwapp-Physik und Rempler = verschüttet
-- Getränk kühlt ab: über 65 °C verbrannt, 50–65 °C wärmt, darunter kaum
-- Körperwärme sinkt immer schneller, bei 0 geht es nach Hause
-- Leere Tasse am Stand nachkaufen
-- Glühwein: Schwanken, Hicks, Doppelbilder; Punsch: zittrige Steuerung, Spurts, Farbflackern
+- Figur wählen: Frau oder Mann, je 3 Haare, Jacke/Mantel, Hose
+- Getränk: Glühwein (ab 18, optional mit Amaretto) oder Kinderpunsch (optional mit Rahm)
+- 2D-Markt mit Holzhäuschen, Feuerschalen, Minikarte; bis 150 flanierende Leute (Paare, Familien, Kinderwagen, viele mit Glühwein)
+- Joystick links, Trink-Knopf rechts; Schwapp-Physik, Rempler nur wenn man drängelt
+- Temperaturfenster: über 65 °C verbrannt, 50–65 °C wärmt
+- Körperwärme sinkt immer schneller; Laufen, Feuer, warmes Essen und Trinken helfen; bei 0 nach Hause
+- Stände: nachschenken, essen (wärmt, bremst den Schwips), Geschenke vom Wunschzettel
+- Weihnachtsmusik als Spieluhr (gemeinfreie Melodien), betrunken schief, Zucker schneller
 
 Fertig ist die App, wenn: Eine Runde dauert 3–5 Minuten, und nach jeder Tasse fühlt sich die Steuerung anders an.
 
@@ -21,6 +21,6 @@ Rahmen:
 - Daten nur lokal (localStorage oder URL-Parameter)
 - Klare Fehlermeldung, wenn eine Berechtigung oder API fehlt
 
-Nicht bauen (kommt später): Multiplayer: zwei Spieler auf einem Gerät oder Rangliste per Link; Neigungssteuerung; Ins Handy pusten kühlt das Getränk; Depot-Tasse zurückbringen; Tages-Seed für den Markt.
+Nicht bauen (kommt später): Multiplayer: zwei Spieler auf einem Gerät oder Rangliste per Link; Neigungssteuerung; Ins Handy pusten kühlt das Getränk; Depot-Tasse zurückbringen; Budget im Portemonnaie.
 
 Gib nur den kompletten Inhalt der `index.html` aus.

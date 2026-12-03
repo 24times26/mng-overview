@@ -2,18 +2,18 @@
 
 **Tür 20** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Sonntag, 20. Dezember 2026 · Minigame
 
-> Über den Weihnachtsmarkt laufen und trinken, ohne zu verschütten und ohne zu frieren: Glühwein macht betrunken, Kinderpunsch gibt einen Zuckerschock.
+> Über den Weihnachtsmarkt flanieren und trinken, ohne zu verschütten und ohne zu frieren; nebenbei essen und den Wunschzettel abarbeiten. Glühwein macht betrunken, Kinderpunsch gibt einen Zuckerschock.
 
 ## MVP / PoC
 
-- [ ] Wahl Glühwein (ab 18) oder Kinderpunsch
-- [ ] 2D-Markt mit Ständen, Feuerschalen und Gedränge, Kamera folgt, Minikarte
-- [ ] Virtueller Joystick links, Trink-Knopf rechts (Multitouch)
-- [ ] Schwapp-Physik und Rempler = verschüttet
-- [ ] Getränk kühlt ab: über 65 °C verbrannt, 50–65 °C wärmt, darunter kaum
-- [ ] Körperwärme sinkt immer schneller, bei 0 geht es nach Hause
-- [ ] Leere Tasse am Stand nachkaufen
-- [ ] Glühwein: Schwanken, Hicks, Doppelbilder; Punsch: zittrige Steuerung, Spurts, Farbflackern
+- [ ] Figur wählen: Frau oder Mann, je 3 Haare, Jacke/Mantel, Hose
+- [ ] Getränk: Glühwein (ab 18, optional mit Amaretto) oder Kinderpunsch (optional mit Rahm)
+- [ ] 2D-Markt mit Holzhäuschen, Feuerschalen, Minikarte; bis 150 flanierende Leute (Paare, Familien, Kinderwagen, viele mit Glühwein)
+- [ ] Joystick links, Trink-Knopf rechts; Schwapp-Physik, Rempler nur wenn man drängelt
+- [ ] Temperaturfenster: über 65 °C verbrannt, 50–65 °C wärmt
+- [ ] Körperwärme sinkt immer schneller; Laufen, Feuer, warmes Essen und Trinken helfen; bei 0 nach Hause
+- [ ] Stände: nachschenken, essen (wärmt, bremst den Schwips), Geschenke vom Wunschzettel
+- [ ] Weihnachtsmusik als Spieluhr (gemeinfreie Melodien), betrunken schief, Zucker schneller
 
 **Fertig, wenn** Eine Runde dauert 3–5 Minuten, und nach jeder Tasse fühlt sich die Steuerung anders an.
 
@@ -23,14 +23,14 @@
 - [ ] Neigungssteuerung
 - [ ] Ins Handy pusten kühlt das Getränk
 - [ ] Depot-Tasse zurückbringen
-- [ ] Tages-Seed für den Markt
+- [ ] Budget im Portemonnaie
 
 ## Rahmen
 
 - Eine einzelne `index.html`, kein Build-Schritt, läuft im Handy-Browser
 - Daten nur lokal (localStorage oder URL), kein Login, kein eigener Server
 - Max. 2h aktives Prompting · geschätzt 1.5h
-- Technik: web · Risiko: Joystick-Gefühl, Balancing
+- Technik: web · Risiko: Umfang (Figuren, Stände, Musik), Balancing
 - Ähnlichster bekannter Titel: 25% Kellner-/Tablett-Balance-Spiele
 
 ## Bauen
