@@ -3599,5 +3599,25 @@
   "exists": false,
   "effort_h": 1.5,
   "dup_group": "Uhrzeit-Kunst"
+ },
+ {
+  "id": "MG-85",
+  "name": "Glühwein-Challenge",
+  "cat": "Minigame",
+  "F": 4,
+  "U": 1,
+  "W": 4,
+  "R": 3,
+  "tags": [
+   "party",
+   "gamer",
+   "winter"
+  ],
+  "tech": [
+   "web"
+  ],
+  "exists": false,
+  "effort_h": 1.5,
+  "dup_group": null
  }
 ]

@@ -173,11 +173,11 @@
   {
     "door": 20,
     "category": "Minigame",
-    "title": "Rhythm Tap",
-    "description": "Tippe im Takt eines generierten Beats.",
-    "logo": "🥁",
-    "link": "https://24times26.github.io/20-rhythm-tap/",
-    "repo": "20-rhythm-tap"
+    "title": "Glühwein-Challenge",
+    "description": "Laufen und trinken auf dem Weihnachtsmarkt: nicht verschütten, nicht verbrennen, nicht frieren.",
+    "logo": "🍷",
+    "link": "https://24times26.github.io/20-gluehwein-challenge/",
+    "repo": "20-gluehwein-challenge"
   },
   {
     "door": 21,

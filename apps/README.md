@@ -1,18 +1,6 @@
 # App-Repos
 
-Vorlagen für die 24 App-Repositories: pro App ein Ordner mit `README.md` (Spec + Checkliste), `PROMPT.md` (fertiger Build-Prompt) und einer Platzhalter-`index.html`.
-
-## Repos anlegen
-
-Braucht [GitHub CLI](https://cli.github.com) mit Rechten, im Org «24times26» Repos anzulegen:
-
-```sh
-gh auth login
-DRY_RUN=1 ./scripts/create-repos.sh   # Testlauf, ändert nichts
-PAGES=1 ./scripts/create-repos.sh     # alle 24 anlegen und GitHub Pages einschalten
-```
-
-Bestehende Repos werden übersprungen, das Skript kann also gefahrlos mehrmals laufen. Einzelne Repos: `./scripts/create-repos.sh 01-trocken-fenster`. Die Vorlagen neu erzeugen: `python3 scripts/make_app_scaffolds.py`.
+Vorlagen für die 24 App-Repositories. `scripts/create-repos.sh` legt daraus im GitHub-Org «24times26» je ein Repo an.
 
 | Tür | Repo | App | Kategorie | Pages-URL (nach Aktivierung) |
 |---:|---|---|---|---|
@@ -35,7 +23,7 @@ Bestehende Repos werden übersprungen, das Skript kann also gefahrlos mehrmals l
 | 17 | [`17-sleigh-run`](17-sleigh-run/) | 🛷 Sleigh Run | Minigame | https://24times26.github.io/17-sleigh-run/ |
 | 18 | [`18-ninan`](18-ninan/) | 🔥 Ninan | Art | https://24times26.github.io/18-ninan/ |
 | 19 | [`19-putz-pegel`](19-putz-pegel/) | 🧹 Putz-Pegel | Lifehelp | https://24times26.github.io/19-putz-pegel/ |
-| 20 | [`20-rhythm-tap`](20-rhythm-tap/) | 🥁 Rhythm Tap | Minigame | https://24times26.github.io/20-rhythm-tap/ |
+| 20 | [`20-gluehwein-challenge`](20-gluehwein-challenge/) | 🍷 Glühwein-Challenge | Minigame | https://24times26.github.io/20-gluehwein-challenge/ |
 | 21 | [`21-fireworks-composer`](21-fireworks-composer/) | 🎆 Fireworks Composer | Art | https://24times26.github.io/21-fireworks-composer/ |
 | 22 | [`22-aufraeum-song`](22-aufraeum-song/) | 🎵 Aufräum-Song | Lifehelp | https://24times26.github.io/22-aufraeum-song/ |
 | 23 | [`23-stack-the-tree`](23-stack-the-tree/) | 🎄 Stack the Tree | Minigame | https://24times26.github.io/23-stack-the-tree/ |

@@ -35,7 +35,7 @@ DOORS = {
  17: ("MG-02", "🛷", "Ein-Tasten-Schlittenrennen auf einer täglich neuen Strecke.", "Weihnachtsspiel kurz vor den Ferien"),
  18: ("AR-24", "🔥", "Knisterndes Lagerfeuer, das mit dem Einschlaf-Timer erlischt.", "Freitagabend, gemütlich"),
  19: ("LH-22", "🧹", "Schmutz-Pegel pro Raum: zeigt, was als Nächstes geputzt werden muss.", "Samstag: Weihnachtsputz; 1.5h"),
- 20: ("MG-24", "🥁", "Tippe im Takt eines generierten Beats.", "Sonntag: Audio-Latenz braucht Puffer; 1.5h"),
+ 20: ("MG-85", "🍷", "Laufen und trinken auf dem Weihnachtsmarkt: nicht verschütten, nicht verbrennen, nicht frieren.", "4. Advent: Weihnachtsmarkt-Sonntag; 1.5h"),
  21: ("AR-16", "🎆", "Komponiere eine Feuerwerk-Show auf der Zeitleiste und teile sie.", "Wintersonnenwende, Vorfreude auf Silvester; 1.5h"),
  22: ("LH-52", "🎵", "Die Musik läuft, alle räumen auf, bis sie stoppt.", "Schulferien beginnen: Kinderzimmer vor Weihnachten"),
  23: ("MG-09", "🎄", "Staple wackelige Christbaumkugeln so hoch wie möglich.", "Tag vor Heiligabend"),

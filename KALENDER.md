@@ -23,7 +23,7 @@ Kategorien im Wechsel 🧭 Lifehelp → 🎮 Minigame → 🎨 Art. Die Apps sta
 | 17 | Do 17.12. | 🎮 Minigame | 🛷 **Sleigh Run** (MG-02) | Ein-Tasten-Schlittenrennen auf einer täglich neuen Strecke. | Ein-Tasten-Runner, Hindernisse aus Tages-Seed, Tempo steigt, Highscore lokal. | 1h | – | Weihnachtsspiel kurz vor den Ferien |
 | 18 | Fr 18.12. | 🎨 Art | 🔥 **Ninan** (AR-24) | Knisterndes Lagerfeuer, das mit dem Einschlaf-Timer erlischt. | Feuer-Shader, Knister-Rauschen, Timer 10–60 Min lässt die Glut langsam erlöschen. | 1h | – | Freitagabend, gemütlich |
 | 19 | **Sa 19.12.** | 🧭 Lifehelp | 🧹 **Putz-Pegel** (LH-22) | Schmutz-Pegel pro Raum: zeigt, was als Nächstes geputzt werden muss. | Räume mit Intervall, Pegel steigt täglich, Eingang bei Regen schneller (Open-Meteo), Tap = geputzt, Fluss-Bild wird klarer. | 1.5h | – | Samstag: Weihnachtsputz; 1.5h |
-| 20 | **So 20.12.** | 🎮 Minigame | 🥁 **Rhythm Tap** (MG-24) | Tippe im Takt eines generierten Beats. | Generierter Beat, Tap-Zeitfenster, Bewertung Perfect/Good/Miss, 60-s-Song. | 1.5h | Audio-Latenz am Handy | Sonntag: Audio-Latenz braucht Puffer; 1.5h |
+| 20 | **So 20.12.** | 🎮 Minigame | 🍷 **Glühwein-Challenge** (MG-85) | Laufen und trinken auf dem Weihnachtsmarkt: nicht verschütten, nicht verbrennen, nicht frieren. | Glühwein (ab 18) oder Kinderpunsch wählen; mit Joystick über einen 2D-Markt mit Gedränge laufen und dabei trinken. Schwappen und Rempler verschütten; über 65 °C verbrannt, 50–65 °C wärmt. Körperwärme sinkt immer schneller, bei 0 nach Hause; leere Tasse am Stand nachkaufen. Glühwein = betrunken, Punsch = Zuckerschock. Ziel: möglichst viel trinken. | 1.5h | Joystick-Gefühl, Balancing | 4. Advent: Weihnachtsmarkt-Sonntag; 1.5h |
 | 21 | Mo 21.12. | 🎨 Art | 🎆 **Fireworks Composer** (AR-16) | Komponiere eine Feuerwerk-Show auf der Zeitleiste und teile sie. | 30-s-Timeline, Raketen per Tap (Farbe, Typ), Abspielen mit Partikeln und Knall, Link teilen. | 1.5h | – | Wintersonnenwende, Vorfreude auf Silvester; 1.5h |
 | 22 | Di 22.12. | 🧭 Lifehelp | 🎵 **Aufräum-Song** (LH-52) | Die Musik läuft, alle räumen auf, bis sie stoppt. | Länge wählen, generierte Musik stoppt zufällig, Punkte pro Runde. | 1h | Keine Musik von Streamingdiensten | Schulferien beginnen: Kinderzimmer vor Weihnachten |
 | 23 | Mi 23.12. | 🎮 Minigame | 🎄 **Stack the Tree** (MG-09) | Staple wackelige Christbaumkugeln so hoch wie möglich. | Ornament pendelt, Tap lässt fallen, Physik-Stapel, Höhe = Score, Turm fällt = Ende. | 1h | Physik-Tuning | Tag vor Heiligabend |
@@ -52,12 +52,12 @@ Fällt eine App aus (zu aufwändig, Bug, Idee gefällt nicht mehr), springt die 
 
 | # | ID | App | Stufe | Ränge Claude / ChatGPT / GLM | Aufwand | Ähnlichkeit | Nur als Ersatz für |
 |---:|---|---|---|---|---|---|---|
-| 1 | MG-07 | **Tilt Charades** | Top 16 · 2/3 | 5 / 66 / 14 | 1h | 95% Heads Up! | beliebige App dieser Kategorie |
-| 2 | MG-79 | **Psst!** | Top 16 · 2/3 | 15 / 80 / 15 | 0.5h | 30% «Stille Post»/Quiet Game | beliebige App dieser Kategorie |
-| 3 | MG-42 | **Chili-Markt** | Top 24 · 3/3 | 20 / 7 / 23 | 1.5h | 55% Hay Day (Ernte + Boot-Bestellungen) | beliebige App dieser Kategorie |
-| 4 | MG-12 | **Ghost Lap** | Top 24 · 2/3 | 32 / 12 / 17 | 1.5h | 40% Trackmania (Ghost) | beliebige App dieser Kategorie |
-| 5 | MG-65 | **Brot auf Wolken** | Top 24 · 2/3 | 42 / 19 / 10 | 1.5h | 15% Wolken-Puzzles | beliebige App dieser Kategorie |
-| 6 | MG-17 | **Slingshot Orbit** | Top 24 · 2/3 | 23 / 4 / 54 | 1h | 60% Angry Birds Space | beliebige App dieser Kategorie |
+| 1 | MG-24 | **Rhythm Tap** | Top 16 · 2/3 | 12 / 10 / 39 | 1.5h | 40% Rhythm Heaven | beliebige App dieser Kategorie |
+| 2 | MG-07 | **Tilt Charades** | Top 16 · 2/3 | 5 / 66 / 14 | 1h | 95% Heads Up! | beliebige App dieser Kategorie |
+| 3 | MG-79 | **Psst!** | Top 16 · 2/3 | 15 / 80 / 15 | 0.5h | 30% «Stille Post»/Quiet Game | beliebige App dieser Kategorie |
+| 4 | MG-42 | **Chili-Markt** | Top 24 · 3/3 | 20 / 7 / 23 | 1.5h | 55% Hay Day (Ernte + Boot-Bestellungen) | beliebige App dieser Kategorie |
+| 5 | MG-12 | **Ghost Lap** | Top 24 · 2/3 | 32 / 12 / 17 | 1.5h | 40% Trackmania (Ghost) | beliebige App dieser Kategorie |
+| 6 | MG-65 | **Brot auf Wolken** | Top 24 · 2/3 | 42 / 19 / 10 | 1.5h | 15% Wolken-Puzzles | beliebige App dieser Kategorie |
 
 ### 🎨 Art
 

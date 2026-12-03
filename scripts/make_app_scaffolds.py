@@ -99,7 +99,9 @@ for d in range(1, 25):
 </body>
 </html>
 """
-    open(os.path.join(path, "index.html"), "w").write(H)
+    ip = os.path.join(path, "index.html")
+    if not os.path.exists(ip) or "öffnet am" in open(ip).read():   # keep an already built app
+        open(ip, "w").write(H)
     open(os.path.join(path, ".repo-description"), "w").write(f"Tür {d} · {i['cat']} · {pitch}\n")
     base_index.append((d, repo, name, emo, i["cat"], pages))
 L = ["# App-Repos", "", "Vorlagen für die 24 App-Repositories. `scripts/create-repos.sh` legt daraus im GitHub-Org «24times26» je ein Repo an.", "",

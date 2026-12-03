@@ -25,7 +25,7 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Tür 17, Do 17.12.: 🛷 [Sleigh Run](#tür-17) (MG-02)
 - Tür 18, Fr 18.12.: 🔥 [Ninan](#tür-18) (AR-24)
 - Tür 19, Sa 19.12.: 🧹 [Putz-Pegel](#tür-19) (LH-22)
-- Tür 20, So 20.12.: 🥁 [Rhythm Tap](#tür-20) (MG-24)
+- Tür 20, So 20.12.: 🍷 [Glühwein-Challenge](#tür-20) (MG-85)
 - Tür 21, Mo 21.12.: 🎆 [Fireworks Composer](#tür-21) (AR-16)
 - Tür 22, Di 22.12.: 🎵 [Aufräum-Song](#tür-22) (LH-52)
 - Tür 23, Mi 23.12.: 🎄 [Stack the Tree](#tür-23) (MG-09)
@@ -517,30 +517,34 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Statistik
 
 <a id="tür-20"></a>
-### Tür 20 · So 20.12. · 🥁 Rhythm Tap (MG-24)
+### Tür 20 · So 20.12. · 🍷 Glühwein-Challenge (MG-85)
 
-> Tippe im Takt eines generierten Beats.
+> Über den Weihnachtsmarkt laufen und trinken, ohne zu verschütten und ohne zu frieren: Glühwein macht betrunken, Kinderpunsch gibt einen Zuckerschock.
 
-**Kategorie** 🎮 Minigame · **Aufwand** 1.5h · **Tech** web · **Ähnlich** 40% Rhythm Heaven · **Risiko** Audio-Latenz am Handy
+**Kategorie** 🎮 Minigame · **Aufwand** 1.5h · **Tech** web · **Ähnlich** 25% Kellner-/Tablett-Balance-Spiele · **Risiko** Joystick-Gefühl, Balancing
 
-**Warum dieser Tag** Sonntag: Audio-Latenz braucht Puffer; 1.5h
+**Warum dieser Tag** 4. Advent: Weihnachtsmarkt-Sonntag; 1.5h
 
 **MVP / PoC (muss)**
 
-- WebAudio-Scheduler mit Lookahead, 90–120 BPM
-- Noten fallen auf 4 Spuren
-- Zeitfenster ±80 ms: Perfect, Good, Miss
-- Latenz-Kalibrierung vor dem Start
-- Generierter 60-s-Song
+- Wahl Glühwein (ab 18) oder Kinderpunsch
+- 2D-Markt mit Ständen, Feuerschalen und Gedränge, Kamera folgt, Minikarte
+- Virtueller Joystick links, Trink-Knopf rechts (Multitouch)
+- Schwapp-Physik und Rempler = verschüttet
+- Getränk kühlt ab: über 65 °C verbrannt, 50–65 °C wärmt, darunter kaum
+- Körperwärme sinkt immer schneller, bei 0 geht es nach Hause
+- Leere Tasse am Stand nachkaufen
+- Glühwein: Schwanken, Hicks, Doppelbilder; Punsch: zittrige Steuerung, Spurts, Farbflackern
 
-**Fertig, wenn** Das Timing fühlt sich nach der Kalibrierung am Handy fair an.
+**Fertig, wenn** Eine Runde dauert 3–5 Minuten, und nach jeder Tasse fühlt sich die Steuerung anders an.
 
 **Optionale Ziel-Funktionen (nach dem MVP)**
 
-- Mehrere Songs und Tempi
-- Gemeinfreie Weihnachtsmelodie
-- Combo-Multiplikator
-- Song-Editor
+- Multiplayer: zwei Spieler auf einem Gerät oder Rangliste per Link
+- Neigungssteuerung
+- Ins Handy pusten kühlt das Getränk
+- Depot-Tasse zurückbringen
+- Tages-Seed für den Markt
 
 <a id="tür-21"></a>
 ### Tür 21 · Mo 21.12. · 🎆 Fireworks Composer (AR-16)
@@ -774,7 +778,30 @@ Reihenfolge und Duplikat-Regel wie in [`KALENDER.md`](KALENDER.md#ersatzliste).
 
 ### 🎮 Minigame
 
-#### Ersatz 1: Tilt Charades (MG-07) · Ersatz für jede App dieser Kategorie
+#### Ersatz 1: Rhythm Tap (MG-24) · Ersatz für jede App dieser Kategorie
+
+> Tippe im Takt eines generierten Beats.
+
+**Kategorie** 🎮 Minigame · **Aufwand** 1.5h · **Tech** web · **Ähnlich** 40% Rhythm Heaven · **Risiko** Audio-Latenz am Handy
+
+**MVP / PoC (muss)**
+
+- WebAudio-Scheduler mit Lookahead, 90–120 BPM
+- Noten fallen auf 4 Spuren
+- Zeitfenster ±80 ms: Perfect, Good, Miss
+- Latenz-Kalibrierung vor dem Start
+- Generierter 60-s-Song
+
+**Fertig, wenn** Das Timing fühlt sich nach der Kalibrierung am Handy fair an.
+
+**Optionale Ziel-Funktionen (nach dem MVP)**
+
+- Mehrere Songs und Tempi
+- Gemeinfreie Weihnachtsmelodie
+- Combo-Multiplikator
+- Song-Editor
+
+#### Ersatz 2: Tilt Charades (MG-07) · Ersatz für jede App dieser Kategorie
 
 > Handy an die Stirn, die anderen erklären.
 
@@ -795,7 +822,7 @@ Reihenfolge und Duplikat-Regel wie in [`KALENDER.md`](KALENDER.md#ersatzliste).
 - Team-Punkte
 - Dialekt-Paket
 
-#### Ersatz 2: Psst! (MG-79) · Ersatz für jede App dieser Kategorie
+#### Ersatz 3: Psst! (MG-79) · Ersatz für jede App dieser Kategorie
 
 > Wer bleibt am längsten still? Das Mikro hört zu.
 
@@ -815,7 +842,7 @@ Reihenfolge und Duplikat-Regel wie in [`KALENDER.md`](KALENDER.md#ersatzliste).
 - Ablenkungs-Geräusche
 - Kinder-Modus
 
-#### Ersatz 3: Chili-Markt (MG-42) · Ersatz für jede App dieser Kategorie
+#### Ersatz 4: Chili-Markt (MG-42) · Ersatz für jede App dieser Kategorie
 
 > Chilis ernten und Bestellungen aufs Boot liefern.
 
@@ -836,7 +863,7 @@ Reihenfolge und Duplikat-Regel wie in [`KALENDER.md`](KALENDER.md#ersatzliste).
 - Saisons
 - Offline-Fortschritt
 
-#### Ersatz 4: Ghost Lap (MG-12) · Ersatz für jede App dieser Kategorie
+#### Ersatz 5: Ghost Lap (MG-12) · Ersatz für jede App dieser Kategorie
 
 > Fahr gegen deinen eigenen Geist.
 
@@ -856,7 +883,7 @@ Reihenfolge und Duplikat-Regel wie in [`KALENDER.md`](KALENDER.md#ersatzliste).
 - Strecken-Editor
 - Geist per Link teilen
 
-#### Ersatz 5: Brot auf Wolken (MG-65) · Ersatz für jede App dieser Kategorie
+#### Ersatz 6: Brot auf Wolken (MG-65) · Ersatz für jede App dieser Kategorie
 
 > Wolken verschieben, damit das Brot trocken ankommt.
 
@@ -874,26 +901,6 @@ Reihenfolge und Duplikat-Regel wie in [`KALENDER.md`](KALENDER.md#ersatzliste).
 
 - 15 Levels
 - Sterne
-- Level-Editor
-
-#### Ersatz 6: Slingshot Orbit (MG-17) · Ersatz für jede App dieser Kategorie
-
-> Sonde mit der Schleuder durch Gravitationsfelder schiessen.
-
-**Kategorie** 🎮 Minigame · **Aufwand** 1h · **Tech** web · **Ähnlich** 60% Angry Birds Space
-
-**MVP / PoC (muss)**
-
-- Sonde ziehen und loslassen
-- 2–3 Gravitationsquellen
-- Ziel treffen, 8 Levels
-
-**Fertig, wenn** 8 Levels sind spielbar.
-
-**Optionale Ziel-Funktionen (nach dem MVP)**
-
-- Bahnvorschau
-- Asteroiden
 - Level-Editor
 
 ### 🎨 Art
