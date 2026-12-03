@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Glühwein-Challenge · Reserve MG-85 · 24times26</title>
+<style>
+  :root { --bg:#160f1c; --fg:#fdf2e9; --mut:#c9b8c9; --acc:#f59e0b; --bad:#f87171; --ok:#4ade80; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
+  html,body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; touch-action:none; overscroll-behavior:none; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  .ov { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    padding:24px; text-align:center; background:rgba(22,15,28,.86); }
+  .hide { display:none; }
+  h1 { margin:0; font-size:30px; }
+  .big { font-size:64px; line-height:1; }
+  p { margin:0; color:var(--mut); max-width:30rem; line-height:1.45; }
+  ul { margin:0; padding:0; list-style:none; color:var(--fg); line-height:1.7; max-width:30rem; text-align:left; }
+  button { font:inherit; font-weight:800; border:0; border-radius:16px; padding:16px 28px; font-size:19px;
+    background:var(--acc); color:#2a1300; cursor:pointer; }
+  button:active { transform:scale(.96); }
+  .stats { display:grid; grid-template-columns:auto auto; gap:4px 18px; text-align:left; font-variant-numeric:tabular-nums; }
+  .stats span { color:var(--mut); }
+  .note { font-size:14px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="intro" class="ov">
+  <div class="big">🍷</div>
+  <h1>Glühwein-Challenge</h1>
+  <ul>
+    <li>🎪 Glühwein kaufen</li>
+    <li>🚶 Durchs Gedränge zum Stehtisch, ohne zu verschütten</li>
+    <li>🌡️ Trinken, wenn er richtig warm ist: nicht verbrennen, nicht kalt werden lassen</li>
+    <li>🥴 Jeder Glühwein macht dich beschwipster</li>
+  </ul>
+  <p class="note" id="bestTxt"></p>
+  <button id="startBtn">Auf den Weihnachtsmarkt</button>
+  <p class="note">Finger ziehen (oder ← →) = ausweichen.<br>Am Stehtisch gedrückt halten (oder Leertaste) = trinken.</p>
+</div>
+
+<div id="buy" class="ov hide">
+  <div class="big">🎪</div>
+  <h1 id="buyTitle">Glühwein Nr. 1</h1>
+  <p>«Einen Glühwein, bitte!» · 2 dl, heiss</p>
+  <p id="buyState"></p>
+  <button id="buyBtn">Kaufen · Fr. 7.–</button>
+</div>
+
+<div id="sum" class="ov hide">
+  <div class="big" id="sumIcon"></div>
+  <h1 id="sumTitle"></h1>
+  <div class="stats" id="sumStats"></div>
+  <p class="note" id="sumNote"></p>
+  <button id="sumBtn"></button>
+</div>
+
+<script>
+(() => {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.random() * a.length | 0];
+
+  // ---------- Konstanten ----------
+  const MUG = 200;           // ml (2 dl)
+  const PRICE = 7;           // Fr.
+  const HOT = 65, GOOD = 50, COLD = 40;   // °C
+  const RATE = 24;           // ml/s beim Trinken
+  const BEST_KEY = 'gluehweinBest';
+  const PEOPLE = ['🧍','🧍‍♀️','🧑‍🎄','👵','👴','🧔','👩','👨','🚶','🚶‍♀️','💃','🕺'];
+  const GROUPS = ['👨‍👩‍👧','👯','🧑‍🤝‍🧑','👨‍👩‍👦‍👦'];
+  const OUCH = ['Hoppla!','Pass uf!','Ups!','He!','Sorry!','Achtung!','Aua!'];
+  const ITEMS = ['🍷','🥨','🌰','🕯️','🧀','🍪','🎄','🧣','🍫','⭐'];
+
+  let W = 0, H = 0, L0 = 0, R0 = 0, Py = 0;
+  function resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const m = Math.max(36, W * 0.12);
+    L0 = m; R0 = W - m; Py = H * 0.78;
+  }
+  addEventListener('resize', resize); resize();
+
+  let best = 0;
+  try { best = +(localStorage.getItem(BEST_KEY) || 0); } catch (e) {}
+
+  // ---------- Audio (winzig) ----------
+  let AC = null;
+  function audioInit() {
+    if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (AC && AC.state === 'suspended') AC.resume();
+  }
+  function beep(f, dur, type = 'sine', vol = .12, slide = 0) {
+    if (!AC) return;
+    const o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, n);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), n + dur);
+    g.gain.setValueAtTime(vol, n); g.gain.exponentialRampToValueAtTime(0.001, n + dur);
+    o.connect(g).connect(AC.destination); o.start(n); o.stop(n + dur);
+  }
+  const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+  // ---------- Zustand ----------
+  let G = null, phase = 'intro', t = 0;
+  let P = { x: W / 2, vx: 0, tx: W / 2, th: 0, om: 0, inv: 0 };
+  let people = [], drops = [], msgs = [], flakes = [];
+  let traveled = 0, goal = 1, walkSpeed = 90, spawnAcc = 0;
+  let temp = 85, fill = MUG, arrivalFill = 0, lock = 0, slurpT = 0, lukeSaid = false;
+  let lvlDrunk = 0, lvlPts = 0, lvlSpill = 0, lvlEnd = '', lvlIcon = '';
+  let holding = false, keyL = false, keyR = false, keyDrink = false, needRelease = false;
+  let sumAction = null;
+  for (let i = 0; i < 80; i++) flakes.push({ x: Math.random(), y: Math.random(), s: rand(.4, 1.4), r: rand(1, 2.6) });
+
+  const drunk = () => G ? Math.min(1, G.promille / 1.2) : 0;
+  const state = p => p < 0.05 ? 'nüchtern' : p < 0.3 ? 'angeheitert' : p < 0.6 ? 'beschwipst' : p < 0.9 ? 'betrunken' : 'sturzbetrunken';
+  const dl = ml => (ml / 100).toFixed(1) + ' dl';
+  const hearts = () => '❤️'.repeat(G.hearts) + '🤍'.repeat(Math.max(0, 3 - G.hearts));
+
+  function say(text, x, y, color = '#fde68a', dur = 1.2, size = 22) { msgs.push({ text, x, y, color, dur, life: 0, size }); }
+
+  function show(id) { ['intro', 'buy', 'sum'].forEach(k => $(k).classList.toggle('hide', k !== id)); }
+
+  // ---------- Ablauf ----------
+  function newGame() {
+    G = { level: 0, hearts: 3, score: 0, promille: 0, spent: 0, drunkMl: 0, spilledMl: 0 };
+    toBuy();
+  }
+
+  function toBuy() {
+    phase = 'buy';
+    const n = G.level + 1;
+    $('buyTitle').textContent = 'Glühwein Nr. ' + n;
+    $('buyState').textContent = hearts() + ' · ' + G.promille.toFixed(1) + ' ‰ (' + state(G.promille) + ') · ⭐ ' + G.score;
+    show('buy');
+  }
+
+  function startWalk() {
+    audioInit();
+    beep(880, .1, 'triangle', .1); setTimeout(() => beep(1320, .18, 'triangle', .1), 90);
+    G.level++; G.spent += PRICE;
+    show(null);
+    P = { x: W / 2, vx: 0, tx: W / 2, th: 0, om: 0, inv: 0 };
+    people = []; drops = []; msgs = [];
+    traveled = 0; walkSpeed = 90 + G.level * 6; goal = walkSpeed * (19 + G.level * 1.5);
+    spawnAcc = 0; temp = 85; fill = MUG;
+    lvlDrunk = 0; lvlPts = 0; lvlSpill = 0; lukeSaid = false;
+    phase = 'walk';
+    say(G.level === 1 ? 'Finger ziehen = ausweichen' : 'Prost! Weiter geht\'s', W / 2, H * 0.45, '#fde68a', 2.2, 20);
+  }
+
+  function arrive() {
+    arrivalFill = fill;
+    holding = false; keyDrink = false;
+    if (fill < MUG * 0.05) {
+      G.hearts--; lvlIcon = '💦'; lvlEnd = 'Alles verschüttet!';
+      return endLevel();
+    }
+    phase = 'drink'; lock = 0; slurpT = 0; needRelease = false;
+    say('Am Stehtisch! 🍻', W / 2, H * 0.17, '#fde68a', 2, 26);
+  }
+
+  function endLevel() {
+    phase = 'sum';
+    G.hearts = Math.max(0, G.hearts);
+    G.promille += 0.3 * lvlDrunk / MUG;
+    G.drunkMl += lvlDrunk; G.spilledMl += lvlSpill;
+    const steady = lvlDrunk > 0 && lvlSpill < MUG * 0.1;
+    const pts = Math.round(lvlPts) + (steady ? 50 : 0);
+    G.score += pts;
+    if (G.hearts <= 0) return gameOver();
+    $('sumIcon').textContent = lvlIcon;
+    $('sumTitle').textContent = lvlEnd;
+    $('sumStats').innerHTML =
+      '<span>Verschüttet</span><b>' + dl(lvlSpill) + '</b>' +
+      '<span>Getrunken</span><b>' + dl(lvlDrunk) + '</b>' +
+      '<span>Punkte</span><b>+' + pts + (steady ? ' (inkl. «Ruhige Hand» +50)' : '') + '</b>' +
+      '<span>Promille</span><b>' + G.promille.toFixed(1) + ' ‰ · ' + state(G.promille) + '</b>' +
+      '<span>Leben</span><b>' + hearts() + '</b>';
+    $('sumNote').textContent = G.level >= 2 ? 'Es schwankt schon ein bisschen …' : 'Gut warm im Bauch.';
+    $('sumBtn').textContent = 'Nächster Glühwein 🍷';
+    sumAction = toBuy;
+    show('sum');
+  }
+
+  function gameOver() {
+    phase = 'sum';
+    const rec = G.score > best;
+    if (rec) { best = G.score; try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {} }
+    $('sumIcon').textContent = '🎄';
+    $('sumTitle').textContent = 'Feierabend! ' + lvlIcon + ' ' + lvlEnd;
+    $('sumStats').innerHTML =
+      '<span>Punkte</span><b>⭐ ' + G.score + (rec ? ' · neuer Rekord!' : '') + '</b>' +
+      '<span>Rekord</span><b>' + best + '</b>' +
+      '<span>Glühweine</span><b>' + G.level + '</b>' +
+      '<span>Getrunken</span><b>' + dl(G.drunkMl) + '</b>' +
+      '<span>Verschüttet</span><b>' + dl(G.spilledMl) + '</b>' +
+      '<span>Ausgegeben</span><b>Fr. ' + G.spent + '.–</b>' +
+      '<span>Promille</span><b>' + G.promille.toFixed(1) + ' ‰ · ' + state(G.promille) + '</b>';
+    $('sumNote').textContent = 'Heimweg mit dem Tram 🚋, nicht mit dem Auto.';
+    $('sumBtn').textContent = 'Nochmal';
+    sumAction = () => { audioInit(); newGame(); };
+    show('sum');
+  }
+
+  // ---------- Menschen ----------
+  function spawn() {
+    const r = Math.random(), spd = 28 + G.level * 8;
+    const o = { e: pick(PEOPLE), x: 0, y: -30, r: 15, vx: 0, vy: 0, kid: false, hit: false, ph: rand(0, 6) };
+    if (r < 0.38) {                       // quert aus einem Stand
+      const left = Math.random() < 0.5;
+      o.x = left ? L0 - 8 : R0 + 8; o.y = rand(-20, H * 0.5);
+      o.vx = (left ? 1 : -1) * (spd + rand(0, 30));
+    } else if (r < 0.74) {                // kommt entgegen
+      o.x = rand(L0 + 20, R0 - 20); o.vy = spd * 0.8 + rand(0, 30);
+    } else if (r < 0.9) {                 // steht als Gruppe im Weg
+      o.x = rand(L0 + 30, R0 - 30); o.r = 22; o.e = pick(GROUPS);
+    } else {                              // rennendes Kind
+      o.x = rand(L0 + 20, R0 - 20); o.vx = (Math.random() < .5 ? -1 : 1) * spd * 2.2; o.vy = 15; o.e = '🧒'; o.kid = true; o.r = 12;
+    }
+    people.push(o);
+  }
+
+  // ---------- Update ----------
+  function update(dt) {
+    for (const f of flakes) {
+      f.y += (f.s * 0.05 + (phase === 'walk' ? walkSpeed / H : 0)) * dt;
+      f.x += Math.sin(t * 0.7 + f.s * 9) * 0.01 * dt;
+      if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+    }
+    for (const m of msgs) m.life += dt;
+    msgs = msgs.filter(m => m.life < m.dur);
+    for (const d of drops) { d.vy += 500 * dt; d.x += d.vx * dt; d.y += d.vy * dt + (phase === 'walk' ? walkSpeed * dt : 0); d.life += dt; }
+    drops = drops.filter(d => d.life < 0.7);
+
+    if (phase === 'walk') updateWalk(dt);
+    else if (phase === 'drink') updateDrink(dt);
+    else if (phase !== 'walk') { traveled += 20 * dt; }
+  }
+
+  function spill(ml, x, y) {
+    ml = Math.min(fill, ml);
+    if (ml <= 0) return;
+    fill -= ml; lvlSpill += ml;
+    const n = Math.min(6, 1 + ml / 3 | 0);
+    for (let i = 0; i < n; i++) drops.push({ x, y, vx: rand(-80, 80), vy: rand(-160, -40), life: 0 });
+  }
+
+  function updateWalk(dt) {
+    const d = drunk();
+    if (keyL) P.tx -= 380 * dt;
+    if (keyR) P.tx += 380 * dt;
+    P.tx = clamp(P.tx, L0 + 14, R0 - 14);
+
+    // Schwanken: Ziel driftet, Feder wird weicher und schwingt nach
+    const sway = (Math.sin(t * 1.3) * 0.6 + Math.sin(t * 0.53 + 1) * 0.4) * 60 * d * Math.min(1, W / 420);
+    const tgt = P.tx + sway;
+    const k = 70 * (1 - 0.65 * d), c = 2 * Math.sqrt(k) * (1 - 0.6 * d);
+    const ax = k * (tgt - P.x) - c * P.vx;
+    P.vx += ax * dt; P.x += P.vx * dt;
+    if (P.x < L0 + 14) { P.x = L0 + 14; P.vx = Math.abs(P.vx) * 0.3; }
+    if (P.x > R0 - 14) { P.x = R0 - 14; P.vx = -Math.abs(P.vx) * 0.3; }
+
+    // Schwappen: Pendel, angetrieben von der Seitwärtsbeschleunigung
+    P.om += (-28 * P.th - 2.2 * P.om - ax / 1200) * dt;
+    P.th += P.om * dt;
+    const thMax = 0.24 + 0.45 * (1 - fill / MUG);   // volle Tasse schwappt früher über
+    const ex = Math.abs(P.th) - thMax;
+    if (ex > 0) spill(ex * 0.7 * MUG * dt, P.x + 16, Py - 6);
+
+    // Hicks
+    if (d > 0.15 && Math.random() < dt * 0.25 * d) {
+      const s = Math.random() < 0.5 ? -1 : 1;
+      P.vx += s * 240 * d; P.om += s * 4;
+      say('Hicks!', P.x, Py - 46, '#fde68a', 0.9, 18); beep(520, .12, 'square', .06, 380);
+    }
+
+    temp = Math.max(COLD, temp - 0.45 * dt);
+    traveled += walkSpeed * dt;
+    P.inv = Math.max(0, P.inv - dt);
+
+    // Menschen
+    const remain = goal - traveled;
+    if (remain > H * 0.6) {
+      spawnAcc += dt * (0.7 + 0.28 * G.level);
+      while (spawnAcc > 1) { spawnAcc--; spawn(); }
+    }
+    for (const o of people) {
+      o.x += o.vx * dt; o.y += (walkSpeed + o.vy) * dt;
+      if (o.kid && (o.x < L0 + 12 || o.x > R0 - 12)) { o.vx *= -1; o.x = clamp(o.x, L0 + 12, R0 - 12); }
+      if (!o.hit && P.inv <= 0) {
+        const dx = o.x - P.x, dy = o.y - Py;
+        if (dx * dx + dy * dy < (o.r + 13) ** 2) {
+          o.hit = true; P.inv = 1;
+          const s = dx > 0 ? -1 : 1;
+          P.vx += s * 200; P.om += s * 5;
+          spill(MUG * (0.12 + 0.02 * G.level), P.x + 16, Py - 6);
+          say(pick(OUCH), o.x, o.y - 30, '#fca5a5', 1, 20);
+          beep(140, .15, 'square', .1, -60); buzz(60);
+        }
+      }
+    }
+    people = people.filter(o => o.y < H + 50 && o.x > L0 - 60 && o.x < R0 + 60);
+
+    if (traveled >= goal) { traveled = goal; arrive(); }
+  }
+
+  function updateDrink(dt) {
+    const d = drunk();
+    temp -= (1.3 + 0.12 * G.level) * dt;
+    lock = Math.max(0, lock - dt);
+    for (const o of people) { o.x += o.vx * dt; o.y += o.vy * dt; }
+
+    if (d > 0.15 && Math.random() < dt * 0.15 * d) {
+      spill(MUG * 0.04, W * 0.42, H * 0.4);
+      lock = Math.max(lock, 0.4);
+      say('Hicks!', W * 0.42, H * 0.3, '#fde68a', 0.9, 20); beep(520, .12, 'square', .06, 380);
+    }
+
+    const wants = holding || keyDrink;
+    if (!wants) needRelease = false;
+    if (wants && !needRelease && lock <= 0 && fill > 0) {
+      if (temp > HOT) {
+        G.hearts--; lock = 1.3; needRelease = true;
+        say('🔥 Autsch, verbrannt!', W / 2, H * 0.3, '#f87171', 1.5, 26);
+        beep(900, .3, 'sawtooth', .07, -600); buzz(200);
+        if (G.hearts <= 0) { lvlIcon = '🔥'; lvlEnd = 'Zunge verbrannt'; return endLevel(); }
+      } else {
+        const ml = Math.min(fill, RATE * dt);
+        fill -= ml; lvlDrunk += ml;
+        lvlPts += ml * (temp >= GOOD ? 1 : 0.3);
+        slurpT -= dt;
+        if (slurpT <= 0) { beep(260, .09, 'triangle', .05, 160); slurpT = 0.28; }
+        if (temp < GOOD && !lukeSaid) { lukeSaid = true; say('Bäh, lauwarm …', W / 2, H * 0.3, '#93c5fd', 1.3, 22); }
+      }
+    }
+
+    if (fill <= 0.01) { lvlIcon = '✅'; lvlEnd = 'Ausgetrunken!'; return endLevel(); }
+    if (temp <= COLD) {
+      if (fill > arrivalFill * 0.3) { G.hearts--; lvlIcon = '🥶'; lvlEnd = 'Kalt geworden!'; }
+      else { lvlIcon = '❄️'; lvlEnd = 'Der Rest ist kalt'; }
+      return endLevel();
+    }
+  }
+
+  // ---------- Zeichnen ----------
+  function rr(p, x, y, w, h, r) {
+    p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r);
+    p.lineTo(x + w, y + h - r); p.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    p.lineTo(x + r, y + h); p.quadraticCurveTo(x, y + h, x, y + h - r);
+    p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y); p.closePath();
+  }
+
+  function emoji(e, x, y, size) {
+    ctx.font = size + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(e, x, y);
+  }
+
+  function drawStall(x, w, y, k) {
+    ctx.fillStyle = '#4a2f22'; ctx.fillRect(x + 3, y - 42, w - 6, 84);
+    const n = 5, sw = (w - 2) / n;
+    for (let i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? '#fef2f2' : '#b91c1c'; ctx.fillRect(x + 1 + i * sw, y - 54, sw + 0.5, 14); }
+    for (let i = 0; i < 4; i++) {
+      const on = Math.sin(t * 3 + k * 1.7 + i) > -0.3;
+      ctx.fillStyle = on ? 'rgba(253,224,71,.95)' : 'rgba(253,224,71,.3)';
+      ctx.beginPath(); ctx.arc(x + 6 + i * (w - 12) / 3, y - 38, 2.4, 0, 7); ctx.fill();
+    }
+    emoji(ITEMS[((k % ITEMS.length) + ITEMS.length) % ITEMS.length], x + w / 2, y + 4, Math.min(28, w * 0.55));
+  }
+
+  function drawScene() {
+    ctx.fillStyle = '#231a2b'; ctx.fillRect(-W * 0.2, -H * 0.2, W * 1.4, H * 1.4);
+    ctx.fillStyle = '#2b2033'; ctx.fillRect(L0, -H * 0.2, R0 - L0, H * 1.4);
+    // Pflaster
+    ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1;
+    const cs = 36, c0 = Math.floor((traveled - (H - Py)) / cs) - 1, c1 = Math.ceil((traveled + Py) / cs) + 1;
+    ctx.beginPath();
+    for (let k = c0; k <= c1; k++) { const y = Py - (k * cs - traveled); ctx.moveTo(L0, y); ctx.lineTo(R0, y); }
+    ctx.stroke();
+    // Lichterketten quer über die Gasse
+    const ls = 320, l0 = Math.floor((traveled - (H - Py)) / ls) - 1, l1 = Math.ceil((traveled + Py) / ls) + 1;
+    for (let k = l0; k <= l1; k++) {
+      const y = Py - (k * ls - traveled) - 160;
+      ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.beginPath(); ctx.moveTo(L0, y); ctx.quadraticCurveTo(W / 2, y + 40, R0, y); ctx.stroke();
+      for (let i = 1; i < 10; i++) {
+        const u = i / 10, bx = L0 + (R0 - L0) * u, by = y + 40 * 2 * u * (1 - u);
+        ctx.fillStyle = Math.sin(t * 2.5 + i + k) > 0 ? '#fde047' : '#fb923c';
+        ctx.beginPath(); ctx.arc(bx, by + 3, 2.6, 0, 7); ctx.fill();
+      }
+    }
+    // Stände
+    const ss = 150, s0 = Math.floor((traveled - (H - Py)) / ss) - 1, s1 = Math.ceil((traveled + Py) / ss) + 1;
+    for (let k = s0; k <= s1; k++) {
+      const y = Py - (k * ss - traveled);
+      drawStall(0, L0, y, k);
+      drawStall(R0, W - R0, y + 70, k + 5);
+    }
+    // Stehtisch am Ziel
+    const gy = Py - (goal - traveled) - 46;
+    if (G && gy > -60 && gy < H + 60) {
+      ctx.fillStyle = '#7c4a2d'; ctx.fillRect(W / 2 - 60, gy - 10, 120, 20);
+      emoji('🍻', W / 2, gy - 22, 26);
+      ctx.fillStyle = '#fde68a'; ctx.font = 'bold 13px system-ui,sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Stehtisch', W / 2, gy + 24);
+    }
+    // Menschen
+    for (const o of people) {
+      ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(o.x, o.y + o.r * 0.9, o.r, o.r * 0.35, 0, 0, 7); ctx.fill();
+      emoji(o.e, o.x + Math.sin(t * 6 + o.ph) * 1.5, o.y, o.r * 2);
+    }
+    // Spieler
+    if (phase === 'walk' && !(P.inv > 0 && Math.floor(t * 12) % 2)) {
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(P.x, Py + 14, 14, 5, 0, 0, 7); ctx.fill();
+      emoji('🧑', P.x, Py, 30);
+      ctx.save(); ctx.translate(P.x + 16, Py - 2); ctx.rotate(P.th * 0.4);
+      drawMug(0, 0, 13, fill / MUG, P.th, false); ctx.restore();
+    }
+    // Tropfen
+    ctx.fillStyle = '#be123c';
+    for (const d of drops) { ctx.globalAlpha = 1 - d.life / 0.7; ctx.beginPath(); ctx.arc(d.x, d.y, 2.6, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawMug(cx, cy, s, frac, tilt, steam) {
+    const w = s, h = s * 1.1, x = cx - w / 2, y = cy - h / 2;
+    ctx.lineWidth = Math.max(1.5, s * 0.08); ctx.strokeStyle = 'rgba(255,255,255,.75)';
+    ctx.beginPath(); ctx.arc(x + w, cy, s * 0.24, -1.3, 1.3); ctx.stroke();
+    const p = new Path2D(); rr(p, x, y, w, h, s * 0.14);
+    ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fill(p);
+    if (frac > 0.001) {
+      ctx.save(); ctx.clip(p);
+      const pad = s * 0.06, ly = y + h - pad - frac * (h - pad * 2), dy = Math.tan(clamp(tilt, -1.1, 1.1)) * w / 2;
+      ctx.fillStyle = '#881337';
+      ctx.beginPath(); ctx.moveTo(x - 2, ly + dy); ctx.lineTo(x + w + 2, ly - dy); ctx.lineTo(x + w + 2, y + h + 2); ctx.lineTo(x - 2, y + h + 2); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(251,146,60,.85)'; ctx.lineWidth = Math.max(1.2, s * 0.03);
+      ctx.beginPath(); ctx.moveTo(x, ly + dy); ctx.lineTo(x + w, ly - dy); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.lineWidth = Math.max(1.2, s * 0.05); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.stroke(p);
+    if (steam && temp > 52) {
+      const a = clamp((temp - 50) / 35, 0, 1);
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.5 * a) + ')'; ctx.lineWidth = Math.max(1.5, s * 0.03);
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        for (let j = 0; j <= 10; j++) {
+          const yy = y - 6 - j * s * 0.05, xx = cx + i * w * 0.25 + Math.sin(t * 3 + j * 0.8 + i) * s * 0.05;
+          j ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy);
+        }
+        ctx.stroke();
+      }
+    }
+  }
+
+  function tempY(v, top, bot) { return bot - (clamp(v, 30, 90) - 30) / 60 * (bot - top); }
+
+  function drawThermo(ghost) {
+    const d = drunk();
+    const x = W * 0.8, top = H * 0.2, bot = H * 0.7, w = 24;
+    const zones = [[90, HOT, '#dc2626'], [HOT, GOOD, '#16a34a'], [GOOD, COLD, '#3b82f6'], [COLD, 30, '#1e3a8a']];
+    if (!ghost) {
+      for (const [a, b, col] of zones) { ctx.fillStyle = col; ctx.fillRect(x - w / 2, tempY(a, top, bot), w, tempY(b, top, bot) - tempY(a, top, bot)); }
+      ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 2; ctx.strokeRect(x - w / 2, top, w, bot - top);
+      ctx.font = '18px system-ui,sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fdf2e9';
+      ctx.fillText('🔥', x - w / 2 - 6, tempY(77, top, bot));
+      ctx.fillText('👌', x - w / 2 - 6, tempY(57.5, top, bot));
+      ctx.fillText('😕', x - w / 2 - 6, tempY(45, top, bot));
+      ctx.fillText('🥶', x - w / 2 - 6, tempY(35, top, bot));
+    }
+    const jit = Math.sin(t * 7) * 2.5 * d + (ghost ? 6 * d : 0);
+    const my = tempY(temp + jit, top, bot);
+    ctx.globalAlpha = ghost ? 0.35 : 1;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.moveTo(x + w / 2 + 2, my); ctx.lineTo(x + w / 2 + 14, my - 8); ctx.lineTo(x + w / 2 + 14, my + 8); ctx.fill();
+    ctx.fillRect(x - w / 2 - 4, my - 1.5, w + 8, 3);
+    ctx.font = 'bold 20px system-ui,sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(Math.round(temp) + '°', x + w / 2 + 16, my);
+    ctx.globalAlpha = 1;
+  }
+
+  function drawHUD() {
+    if (!G || (phase !== 'walk' && phase !== 'drink')) return;
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 0, W, 56);
+    ctx.textBaseline = 'middle';
+    ctx.font = '18px system-ui,sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#fff';
+    ctx.fillText(hearts(), 10, 20);
+    ctx.textAlign = 'center'; ctx.font = 'bold 15px system-ui,sans-serif';
+    ctx.fillText('Nr. ' + G.level + ' · 🥴 ' + G.promille.toFixed(1) + ' ‰', W / 2, 20);
+    ctx.textAlign = 'right'; ctx.fillText('⭐ ' + (G.score + Math.round(lvlPts)), W - 10, 20);
+    // Fortschritt
+    const bx = 14, bw = W - 54, by = 42;
+    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(bx, by - 3, bw, 6);
+    const pr = clamp(traveled / goal, 0, 1);
+    ctx.fillStyle = '#f59e0b'; ctx.fillRect(bx, by - 3, bw * pr, 6);
+    emoji('🍻', W - 24, by, 18);
+
+    if (phase === 'walk') {
+      // Tassen-Anzeige unten links
+      const s = 46, cx = 18 + s / 2, cy = H - 26 - s / 2;
+      ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(6, cy - s / 2 - 12, s + 60, s + 34);
+      drawMug(cx, cy, s, fill / MUG, P.th, true);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 15px system-ui,sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(Math.round(fill / MUG * 100) + '%', cx + s / 2 + 18, cy - 8);
+      ctx.fillStyle = temp > HOT ? '#fca5a5' : '#86efac';
+      ctx.fillText(Math.round(temp) + '°', cx + s / 2 + 18, cy + 12);
+    } else {
+      ctx.fillStyle = 'rgba(15,8,20,.55)'; ctx.fillRect(0, 56, W, H - 56);
+      const d = drunk(), s = Math.min(W * 0.34, H * 0.26);
+      const cx = W * 0.36 + Math.sin(t * 1.1) * 10 * d, cy = H * 0.46;
+      const sip = (holding || keyDrink) && !needRelease && lock <= 0 && temp <= HOT ? -0.35 : 0;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(sip + Math.sin(t * 1.7) * 0.05 * d);
+      drawMug(0, 0, s, fill / MUG, sip + Math.sin(t * 2) * 0.05, true);
+      ctx.restore();
+      if (d > 0.3) {
+        ctx.save(); ctx.globalAlpha = 0.25 * d; ctx.translate(cx + 14 * d, cy + 3); drawMug(0, 0, s, fill / MUG, 0, false); ctx.restore();
+      }
+      drawThermo(false);
+      if (d > 0.3) drawThermo(true);
+      let txt, col;
+      if (needRelease) { txt = 'Autsch! Loslassen, Zunge kühlen …'; col = '#fca5a5'; }
+      else if (temp > HOT) { txt = 'Noch zu heiss: warten …'; col = '#fca5a5'; }
+      else if (temp >= GOOD) { txt = 'Jetzt! Gedrückt halten = trinken'; col = '#86efac'; }
+      else { txt = 'Lauwarm: schnell austrinken!'; col = '#93c5fd'; }
+      ctx.fillStyle = col; ctx.font = 'bold 18px system-ui,sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(txt, W / 2, H * 0.83);
+      ctx.fillStyle = '#c9b8c9'; ctx.font = '14px system-ui,sans-serif';
+      ctx.fillText('Noch ' + dl(fill) + ' in der Tasse', W / 2, H * 0.83 + 26);
+    }
+  }
+
+  function drawMsgs() {
+    for (const m of msgs) {
+      const a = 1 - m.life / m.dur;
+      ctx.globalAlpha = clamp(a * 1.5, 0, 1);
+      ctx.font = 'bold ' + m.size + 'px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.6)';
+      const y = m.y - m.life * 30;
+      ctx.strokeText(m.text, m.x, y); ctx.fillStyle = m.color; ctx.fillText(m.text, m.x, y);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawSnow() {
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x * W, f.y * H, f.r, 0, 7); ctx.fill(); }
+  }
+
+  function render() {
+    const d = drunk();
+    ctx.fillStyle = '#160f1c'; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(Math.sin(t * 0.8) * 0.05 * d);
+    ctx.scale(1 + 0.06 * d, 1 + 0.06 * d);
+    ctx.translate(-W / 2, -H / 2);
+    drawScene();
+    if (d > 0.3 && phase === 'walk') {
+      ctx.globalAlpha = 0.28 * d;
+      ctx.translate(Math.sin(t * 1.1) * 14 * d, Math.cos(t * 0.9) * 4 * d);
+      drawScene();
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+    drawSnow();
+    drawHUD();
+    drawMsgs();
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+    update(dt); render();
+    requestAnimationFrame(loop);
+  window.__gw = () => ({ phase, temp, fill, level: G && G.level, hearts: G && G.hearts, promille: G && G.promille, score: G && G.score, px: P.x, people: people.map(o => [o.x, o.y]), Py, L0, R0 });
+  }
+  requestAnimationFrame(loop);
+
+  // ---------- Eingabe ----------
+  cv.addEventListener('pointerdown', e => {
+    audioInit(); holding = true;
+    if (phase === 'walk') P.tx = e.clientX;
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  cv.addEventListener('pointermove', e => {
+    if (phase === 'walk' && (holding || e.pointerType === 'mouse')) P.tx = e.clientX;
+  });
+  const up = () => { holding = false; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  addEventListener('blur', () => { holding = false; keyL = keyR = keyDrink = false; });
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') keyL = true;
+    if (e.key === 'ArrowRight') keyR = true;
+    if (e.key === ' ') { keyDrink = phase === 'drink'; e.preventDefault(); }
+  });
+  addEventListener('keyup', e => {
+    if (e.key === 'ArrowLeft') keyL = false;
+    if (e.key === 'ArrowRight') keyR = false;
+    if (e.key === ' ') keyDrink = false;
+  });
+
+  $('startBtn').onclick = () => { audioInit(); newGame(); };
+  $('buyBtn').onclick = startWalk;
+  $('sumBtn').onclick = () => sumAction && sumAction();
+  $('bestTxt').textContent = best > 0 ? 'Rekord: ⭐ ' + best : '';
+})();
+</script>
+</body>
+</html>

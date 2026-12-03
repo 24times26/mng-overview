@@ -2,7 +2,7 @@
 
 Alle Kandidaten dieser Kategorie aus [`CANDIDATES.md`](CANDIDATES.md) und [`MERGED-APP-IDEAS.md`](MERGED-APP-IDEAS.md). Alle haben den Filter bestanden: max. 2h Vibe-Coding, kein Single-Prompt-Inline-Ergebnis. Ideen am 2h-Limit sind gestrichen (siehe Ende).
 
-**80 Kandidaten, davon werden 8 gewählt.** Aufwand: 🟢 S 54 · 🟡 M 26. Ranking aus der Persona-Simulation: [`RANKING.md`](RANKING.md).
+**81 Kandidaten, davon werden 8 gewählt.** Aufwand: 🟢 S 54 · 🟡 M 27. Ranking aus der Persona-Simulation: [`RANKING.md`](RANKING.md).
 
 **Aufwand** = geschätzte aktive Prompting-Zeit bis zum lauffähigen MVP: 🟢 S ≤ 1h · 🟡 M ≈ 1.5h. Für Testen und Deploy kommt grob die gleiche Zeit noch einmal dazu.
 
@@ -155,6 +155,7 @@ Tech: `web` Browser · `api` öffentliche API · `gps` Standort · `cam` Kamera 
 | MG-82 | **Luz-Logik** | Schalter und UND/ODER/NICHT-Gatter verbinden, Lampen leuchten lassen, 10 Levels. | 🟡 M 1.5h | Verbindungen ziehen am Handy | Ähnlich: Logik-Schaltungsspiele | MG-10, MG-73 | web | Wortliste #95 (Claude) |
 | MG-83 | **Ayni** | Zwei Spieler auf einem Gerät halten gleichzeitig, nur dann geht die Figur vorwärts, Hindernisse. | 🟢 S 1h | – | Ähnlich: Koop-Spiele | MG-04, MG-53 | web | Wortliste #98 (Claude) |
 | MG-84 | **Regenfest-Memory** | Fest-Szene «wer hilft wem» 5 s zeigen, dann die Paare unter den Schirmen finden. | 🟢 S 1h | – | Ähnlich: Memory | MG-57, MG-60, MG-74, MG-58 | web | Wortliste #98 (ChatGPT-Upload) |
+| MG-85 | **Glühwein-Challenge** | Glühwein kaufen, durchs Gedränge zum Stehtisch ausweichen (Kollision und Schwapp-Physik = verschüttet), dann im Temperaturfenster trinken: über 65 °C verbrannt, unter 40 °C kalt. Jeder Glühwein erhöht die Promille: Steuerung schwammig, Schwanken, Hicks, Doppelbilder. 3 Leben, Punkte, Rekord. | 🟡 M 1.5h | Schwapp- und Schwips-Tuning | Ähnlich: Tablett-/Kellner-Balance-Spiele | – | web | Idee 3.12., Prototyp: [reserve/MG-85-gluehwein-challenge](reserve/MG-85-gluehwein-challenge/) |
 
 ## Gestrichen (am 2h-Limit)
 
