@@ -23,68 +23,81 @@
   button.alt { background:#f472b6; color:#3b0322; }
   button.ghost { background:rgba(255,255,255,.12); color:var(--fg); }
   button:active { transform:scale(.96); }
-  .creator { display:flex; gap:12px; align-items:center; justify-content:center; }
-  #preview { width:110px; height:150px; background:radial-gradient(circle at 50% 70%, #3b2a45, #1d1424 70%); border-radius:16px; flex:none; }
-  .opts { display:flex; flex-direction:column; gap:5px; text-align:left; }
-  .opt-label { font-size:11px; color:var(--mut); text-transform:uppercase; letter-spacing:.05em; margin-top:2px; }
-  .seg { display:flex; gap:4px; flex-wrap:wrap; }
-  .seg button { padding:6px 8px; font-size:13px; border-radius:10px; background:rgba(255,255,255,.1); color:var(--fg); font-weight:700; }
+  .title { display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .sub { font-size:15px; }
+  #preview { width:130px; height:165px; background:radial-gradient(circle at 50% 75%, #4a3355, #1d1424 70%); border-radius:20px; flex:none; }
+  .seg { display:flex; gap:6px; justify-content:center; }
+  .seg button { padding:8px 16px; font-size:15px; border-radius:12px; background:rgba(255,255,255,.1); color:var(--fg); font-weight:700; }
   .seg button.on { background:var(--acc); color:#2a1300; }
-  .rules { font-size:14px; color:var(--fg); line-height:1.5; max-width:30rem; text-align:left; margin:0; padding:0; list-style:none; }
-  .stats { display:grid; grid-template-columns:auto auto; gap:4px 18px; text-align:left; font-variant-numeric:tabular-nums; }
+  .cyc { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; max-width:26rem; }
+  .cyc button { display:flex; flex-direction:column; align-items:flex-start; min-width:108px; padding:7px 10px; font-size:14px; border-radius:12px;
+    background:rgba(255,255,255,.08); color:var(--fg); font-weight:700; border:1px solid rgba(255,255,255,.12); text-align:left; }
+  .cyc button small { font-size:10px; font-weight:600; color:var(--mut); text-transform:uppercase; letter-spacing:.06em; }
+  .play { display:flex; flex-direction:column; gap:8px; width:min(100%, 320px); }
+  .play button { width:100%; padding:15px; font-size:19px; }
+  details.how { max-width:30rem; color:var(--mut); font-size:14px; }
+  details.how summary { cursor:pointer; font-weight:700; color:var(--fg); list-style:none; }
+  details.how summary::-webkit-details-marker { display:none; }
+  .rules { color:var(--fg); line-height:1.55; text-align:left; margin:8px 0 0; padding:0; list-style:none; }
+  .card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:14px 18px; }
+  .stats { display:grid; grid-template-columns:auto auto; gap:5px 18px; text-align:left; font-variant-numeric:tabular-nums; }
   .stats span { color:var(--mut); }
   .note { font-size:13px; }
-  #shop { position:fixed; left:50%; transform:translateX(-50%); bottom:clamp(170px, 26vh, 230px); width:min(84vw, 380px); padding:10px 12px;
-    background:rgba(24,14,30,.92); border:1px solid rgba(255,255,255,.15); border-radius:16px; text-align:center; touch-action:none; }
-  #shopTitle { font-weight:800; font-size:15px; margin-bottom:8px; }
-  #shopTitle small { display:block; font-weight:600; color:var(--mut); font-size:12px; margin-top:2px; }
+  #shop { position:fixed; left:50%; transform:translateX(-50%); bottom:clamp(170px, 26vh, 230px); width:min(86vw, 380px); padding:12px;
+    background:rgba(28,17,35,.94); border:1px solid rgba(253,230,138,.25); border-radius:18px; text-align:center; touch-action:none;
+    box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  #shopTitle { font-weight:800; font-size:16px; margin-bottom:8px; }
+  #shopTitle small { display:block; font-weight:600; color:var(--mut); font-size:12px; margin-top:3px; }
   #shopBtns button { padding:10px 12px; font-size:15px; }
-  #mute { position:fixed; top:68px; left:8px; padding:5px 8px; font-size:16px; border-radius:10px; background:rgba(0,0,0,.5); color:#fff; }
+  #shopBtns button:disabled { background:rgba(255,255,255,.08); color:rgba(255,255,255,.4); }
+  #home { position:fixed; top:78px; left:192px; height:32px; padding:0 10px; font-size:14px; border-radius:10px; background:rgba(20,12,26,.9); color:#fff; }
+  #home.go { background:#22c55e; color:#052e16; animation:pulse 1.2s infinite; }
+  #home.ask { background:#f59e0b; color:#2a1300; }
+  @keyframes pulse { 50% { transform:scale(1.08); } }
+  #mute { position:fixed; top:78px; left:8px; width:36px; height:32px; padding:0; font-size:16px; border-radius:10px; background:rgba(20,12,26,.9); color:#fff; }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 
 <div id="intro" class="ov">
-  <h1>Glühwein-Challenge</h1>
-  <div class="creator">
-    <canvas id="preview" width="220" height="300"></canvas>
-    <div class="opts">
-      <div class="seg" id="optG"></div>
-      <div class="opt-label">Haare</div><div class="seg" id="optH"></div>
-      <div class="opt-label">Jacke / Mantel</div><div class="seg" id="optC"></div>
-      <div class="opt-label">Hose</div><div class="seg" id="optP"></div>
-    </div>
-  </div>
-  <ul class="rules">
-    <li>🕹️ Joystick links: flanieren. 🥤 Knopf rechts halten: trinken.</li>
-    <li>🌡️ Über 65 °C verbrennst du dich, unter 50 °C wärmt es kaum.</li>
-    <li>🥶 Dir wird immer kälter. Laufen, Feuer, warmes Essen und Trinken helfen.</li>
-    <li>🚶 Im Gedränge langsam gehen, sonst rempelst du und verschüttest.</li>
-    <li>🎪 An den Ständen: nachschenken, essen, Geschenke vom 📜 Wunschzettel kaufen.</li>
-    <li>🏆 Möglichst viel trinken und den Wunschzettel erfüllen, bevor du nach Hause musst.</li>
-  </ul>
-  <div class="row">
+  <div class="title"><h1>🍷 Glühwein-Challenge</h1><p class="sub">Flanieren, trinken, nicht frieren.</p></div>
+  <canvas id="preview" width="260" height="330"></canvas>
+  <div class="seg" id="optG"></div>
+  <div class="cyc" id="cyc"></div>
+  <div class="play">
     <button id="goG">🍷 Glühwein <small>(ab 18)</small></button>
     <button id="goP" class="alt">🧃 Kinderpunsch</button>
   </div>
   <p class="note" id="bestTxt"></p>
-  <p class="note">Tastatur: WASD oder Pfeile, Leertaste = trinken, M = Musik.</p>
+  <details class="how"><summary>So geht's ▾</summary>
+    <ul class="rules">
+      <li>🕹️ Links ziehen = laufen, 🥤 rechts halten = trinken</li>
+      <li>🌡️ Über 65 °C verbrennst du dich, unter 50 °C wärmt es kaum</li>
+      <li>🥶 Dir wird immer kälter: laufen, Feuer, Essen und Trinken helfen</li>
+      <li>🚶 Im Gedränge langsam gehen, sonst verschüttest du</li>
+      <li>💰 Fr. 100.– für den Abend. Jedes Essen gibt es nur 1×</li>
+      <li>📜 Wunschzettel erfüllen gibt Bonuspunkte</li>
+      <li>🏠 Jederzeit heimgehen. Mit erfülltem Wunschzettel gibt deine restliche Wärme Bonus</li>
+      <li>⌨️ WASD/Pfeile, Leertaste = trinken, M = Musik</li>
+    </ul>
+  </details>
 </div>
 
 <div id="over" class="ov hide">
-  <div class="big">🥶</div>
+  <div class="big" id="overIcon">🥶</div>
   <h1 id="overTitle">Zu kalt! Ab nach Hause.</h1>
-  <div class="stats" id="overStats"></div>
+  <div class="card"><div class="stats" id="overStats"></div></div>
   <p class="note" id="overNote"></p>
-  <div class="row">
+  <div class="play">
     <button id="again">Nochmal</button>
-    <button id="back" class="ghost">Figur oder Getränk ändern</button>
+    <button id="back" class="ghost">Zum Menü</button>
   </div>
 </div>
 
 <div id="shop" class="hide"><div id="shopTitle"></div><div class="row" id="shopBtns"></div></div>
 <button id="mute" class="hide">🔊</button>
+<button id="home" class="hide">🏠</button>
 
 <script>
 (() => {
@@ -267,7 +280,7 @@
   const MODES = {
     G: { name: 'Glühwein', emo: '🍷', start: 85, color: '#881337', price: 7, xName: 'mit Amaretto', xEmo: '🥃', xPrice: 10 },
     P: { name: 'Kinderpunsch', emo: '🧃', start: 80, color: '#c2410c', price: 6, xName: 'mit Rahm', xEmo: '🍦', xPrice: 8 } };
-  const MUG = 200, RATE = 20, HOT = 65, GOOD = 50, COLD = 40;
+  const MUG = 200, RATE = 20, HOT = 65, GOOD = 50, COLD = 40, BUDGET = 100;
 
   // ================= Bildschirm & Audio =================
   let W = 0, H = 0, DPR = 1, Z = 1;
@@ -374,30 +387,51 @@
     const s0 = drinkStalls[0];
     P = { x: s0.x + s0.w / 2, y: s0.y + s0.h + 26, vx: 0, vy: 0, sx: 0, sy: 0, svx: 0, svy: 0, face: 1, back: false, walk: 0, inv: 0, bump: 0, dash: 0, speed: 0,
           look: makeLook(choice.g, choice.h, choice.c, choice.p) };
-    const pool = GIFTS.slice().sort(() => Math.random() - .5), wish = pool.slice(0, 4).map(g => ({ ...g, got: false }));
-    G = { time: 0, warmth: 100, fill: MUG, temp: M.start, extra: false, drunkMl: 0, spilled: 0, cups: 1, spent: M.price, promille: 0, cubes: 0,
+    let wish;                                                   // 4 Geschenke für höchstens Fr. 60.–
+    do { wish = GIFTS.slice().sort(() => Math.random() - .5).slice(0, 4); } while (wish.reduce((a, g) => a + g.p, 0) > 60);
+    wish = wish.map(g => ({ ...g, got: false }));
+    G = { time: 0, warmth: 100, fill: MUG, temp: M.start, extra: false, drunkMl: 0, spilled: 0, cups: 1, money: BUDGET - M.price, ate: {}, broke: 0, promille: 0, cubes: 0,
           lock: 0, needRelease: false, luke: false, drinking: false, slurp: 0, eatT: 0, eaten: 0, foodPts: 0, giftPts: 0, bag: 0, wish, shopKey: null };
     people = []; drops = []; msgs = [];
     for (let i = 0; i < 70; i++) people.push(newPerson(true));
-    phase = 'play'; show(null); $('mute').classList.remove('hide'); setMuted(muted);
+    phase = 'play'; show(null); $('mute').classList.remove('hide'); $('home').classList.remove('hide'); homeAsk = 0; setMuted(muted);
     say('Fr. ' + M.price + '.– · frisch eingeschenkt!', P.x, P.y - 74, '#fde68a', 2.5);
     kaching(); musicStart();
   }
-  const points = () => Math.round(G.drunkMl + G.foodPts + G.giftPts);
+  const points = () => Math.round(G.drunkMl + G.foodPts + G.giftPts + (G.homeBonus || 0));
+  const fr = v => 'Fr. ' + v + '.–';
+  let homeAsk = 0, homeState = '';
+  function updateHome(dt) {
+    homeAsk = Math.max(0, homeAsk - dt);
+    const done = G.wish.every(w => w.got), broke = G.fill < 1 && G.money < M.price;
+    const st = homeAsk > 0 ? 'ask' : done || broke ? 'go' : '';
+    const label = homeAsk > 0 ? '🏠 Wirklich heim?' : done ? '🏠 Heim (+Bonus)' : broke ? '🏠 Heim' : '🏠';
+    if (st + label !== homeState) { homeState = st + label; const b = $('home'); b.className = st; b.textContent = label; }
+  }
+  function homeClick() {
+    if (phase !== 'play') return;
+    if (homeAsk > 0) gameOver('home');
+    else homeAsk = 2.5;
+  }
 
-  function gameOver() {
-    phase = 'over'; music.on = false; hideShop(); $('mute').classList.add('hide');
+  function gameOver(why) {
+    phase = 'over';
+    G.homeBonus = why === 'home' && G.wish.every(w => w.got) ? Math.round(G.warmth) : 0;
+    $('overIcon').textContent = why === 'home' ? '🏠' : '🥶';
+    $('overTitle').textContent = why === 'home' ? (G.homeBonus ? 'Warm und mit allen Geschenken heim!' : 'Feierabend, ab nach Hause!') : 'Zu kalt! Ab nach Hause.';
+    $('home').classList.add('hide'); music.on = false; hideShop(); $('mute').classList.add('hide');
     const pts = points(), rec = pts > best[mode];
     if (rec) { best[mode] = pts; store.set('gwBest3_' + mode, pts); }
     const got = G.wish.filter(w => w.got).length;
     $('overStats').innerHTML =
       '<span>Punkte</span><b>⭐ ' + pts + (rec ? ' · neuer Rekord!' : '') + '</b>' +
       '<span>Rekord</span><b>⭐ ' + best[mode] + '</b>' +
+      (G.homeBonus ? '<span>Heimweg-Bonus</span><b>+' + G.homeBonus + ' (deine Wärme)</b>' : '') +
       '<span>Getrunken</span><b>' + M.emo + ' ' + litres(G.drunkMl) + ' · ' + G.cups + ' Tassen</b>' +
       '<span>Verschüttet</span><b>' + litres(G.spilled) + '</b>' +
       '<span>Gegessen</span><b>' + G.eaten + '×</b>' +
       '<span>Wunschzettel</span><b>' + G.wish.map(w => w.got ? w.e : '▫️').join(' ') + ' (' + got + '/4)</b>' +
-      '<span>Ausgegeben</span><b>Fr. ' + G.spent + '.–</b>' +
+      '<span>Ausgegeben</span><b>' + fr(BUDGET - G.money) + ' von ' + fr(BUDGET) + '</b>' +
       '<span>Auf dem Markt</span><b>' + mmss(G.time) + '</b>' +
       (mode === 'G' ? '<span>Promille</span><b>' + G.promille.toFixed(1) + ' ‰ · ' + drunkState(G.promille) + '</b>'
                     : '<span>Zucker</span><b>' + Math.round(G.cubes) + ' Würfelzucker · ' + sugarState(G.cubes) + '</b>');
@@ -480,7 +514,8 @@
     G.time += dt;
     updatePlayer(dt); updatePeople(dt); updateBody(dt); updateShop();
     cam.x += (P.x - cam.x) * Math.min(1, dt * 6); cam.y += (P.y - cam.y) * Math.min(1, dt * 6);
-    if (G.warmth <= 0) { G.warmth = 0; gameOver(); }
+    if (G.warmth <= 0) { G.warmth = 0; gameOver('cold'); return; }
+    updateHome(dt);
   }
   function joystick() {
     let x = 0, y = 0;
@@ -592,13 +627,14 @@
   function hideShop() { $('shop').classList.add('hide'); if (G) G.shopKey = null; }
   function updateShop() {
     const s = counterStall();
-    const key = s ? s.k + '|' + (s.kind === 'drink' ? (G.fill < MUG * .15) : s.kind === 'gift' ? G.wish.map(w => w.got).join() : '') : '';
+    const key = s ? s.k + '|' + G.money + '|' + (s.kind === 'drink' ? (G.fill < MUG * .15) : s.kind === 'gift' ? G.wish.map(w => w.got).join() : !!G.ate[s.prod.n]) : '';
     if (key === G.shopKey) return;
     G.shopKey = key;
     if (!s) { $('shop').classList.add('hide'); return; }
     const T = $('shopTitle'), B = $('shopBtns'); B.innerHTML = '';
-    const btn = (label, cls, fn) => {
-      const b = document.createElement('button'); b.innerHTML = label; if (cls) b.className = cls;
+    const btn = (label, cls, fn, price) => {
+      const b = document.createElement('button'); if (cls) b.className = cls;
+      const poor = price > G.money; b.disabled = poor; b.innerHTML = label + ' · ' + (poor ? 'zu teuer' : fr(price));
       b.onpointerdown = e => e.stopPropagation();
       b.onclick = e => { e.stopPropagation(); audioInit(); fn(); G.shopKey = null; }; B.appendChild(b);
     };
@@ -606,39 +642,45 @@
       const empty = G.fill < MUG * .15;
       T.innerHTML = M.emo + ' ' + M.name + '-Stand' + (empty ? '<small>Tasse leer: nachschenken?</small>' : '<small>Deine Tasse ist noch voll genug. Erst austrinken!</small>');
       if (empty) {
-        btn(M.emo + ' ' + M.name + ' · Fr. ' + M.price + '.–', '', () => buyDrink(false));
-        btn(M.emo + M.xEmo + ' ' + M.xName + ' · Fr. ' + M.xPrice + '.–', 'alt', () => buyDrink(true));
+        btn(M.emo + ' ' + M.name, '', () => buyDrink(false), M.price);
+        btn(M.emo + M.xEmo + ' ' + M.xName, 'alt', () => buyDrink(true), M.xPrice);
       }
     } else if (s.kind === 'food') {
       const p = s.prod;
-      T.innerHTML = p.e + ' ' + p.n + '<small>' + (p.warm >= 20 ? 'Heiss, wärmt richtig' : 'Kleiner Snack') + (mode === 'G' ? ' · bremst den Schwips' : '') + '</small>';
-      btn(p.e + ' Essen · Fr. ' + p.p + '.–', '', () => eat(p));
+      if (G.ate[p.n]) T.innerHTML = p.e + ' ' + p.n + '<small>Schon gegessen ✓ Jedes Essen gibt es nur 1×.</small>';
+      else {
+        T.innerHTML = p.e + ' ' + p.n + '<small>' + (p.warm >= 20 ? 'Heiss, wärmt richtig (+' + p.warm + ')' : 'Kleiner Snack (+' + p.warm + ')') + (mode === 'G' ? ' · bremst den Schwips' : '') + ' · nur 1×</small>';
+        btn(p.e + ' Essen', '', () => eat(p), p.p);
+      }
     } else {
       const p = s.prod, w = G.wish.find(x => x.n === p.n);
       T.innerHTML = p.e + ' ' + p.n + '<small>' + (w ? (w.got ? 'Schon gekauft ✓' : '📜 Steht auf dem Wunschzettel!') : 'Nicht auf dem Wunschzettel') + '</small>';
-      if (!w || !w.got) btn('🎁 Kaufen · Fr. ' + p.p + '.–', w ? '' : 'ghost', () => buyGift(p));
+      if (!w || !w.got) btn('🎁 Kaufen', w ? '' : 'ghost', () => buyGift(p), p.p);
     }
     $('shop').classList.remove('hide');
   }
   function kaching() { beep(880, .1, 'triangle', .1); setTimeout(() => beep(1320, .18, 'triangle', .1), 90); }
   function buyDrink(extra) {
-    if (G.fill >= MUG * .15) return;
-    G.fill = MUG; G.temp = M.start; G.extra = extra; G.cups++; G.spent += extra ? M.xPrice : M.price; G.luke = false;
+    const price = extra ? M.xPrice : M.price;
+    if (G.fill >= MUG * .15 || price > G.money) return;
+    G.fill = MUG; G.temp = M.start; G.extra = extra; G.cups++; G.money -= price; G.luke = false;
     say(extra ? M.xName + '!' : 'Frisch eingeschenkt!', P.x, P.y - 74, '#fde68a', 1.8); kaching();
   }
   function eat(p) {
-    lastFoodE = p.e; G.spent += p.p; G.eaten++; G.eatT = 1.6; G.foodPts += 30;
+    if (G.ate[p.n] || p.p > G.money) return;
+    G.ate[p.n] = true; lastFoodE = p.e; G.money -= p.p; G.eaten++; G.eatT = 1.6; G.foodPts += 30;
     G.warmth = Math.min(100, G.warmth + p.warm);
     if (mode === 'G') G.promille = Math.max(0, G.promille - 0.12); else G.cubes += p.sugar || 0;
     say(p.e + ' Mampf! +' + p.warm + ' Wärme', P.x, P.y - 66, '#fdba74', 1.6); kaching();
   }
   function buyGift(p) {
     const w = G.wish.find(x => x.n === p.n);
-    G.spent += p.p; G.bag++;
+    if (p.p > G.money) return;
+    G.money -= p.p; G.bag++;
     if (w && !w.got) {
-      w.got = true; G.giftPts += 150;
-      if (G.wish.every(x => x.got)) { G.giftPts += 200; say('📜 Wunschzettel erfüllt! +350', P.x, P.y - 84, '#86efac', 2.5, 20); }
-      else say('🎁 ' + p.n + ' +150', P.x, P.y - 66, '#86efac', 1.6);
+      w.got = true; G.giftPts += 75;
+      if (G.wish.every(x => x.got)) { G.giftPts += 100; say('📜 Wunschzettel erfüllt! +175', P.x, P.y - 84, '#86efac', 2.5, 20); }
+      else say('🎁 ' + p.n + ' +75', P.x, P.y - 66, '#86efac', 1.6);
     } else say('🎁 ' + p.n + ' (für dich)', P.x, P.y - 66, '#fde68a', 1.4);
     kaching();
   }
@@ -813,37 +855,43 @@
     X.translate(-(WORLD > vw ? clamp(cam.x, vw / 2 - 40, WORLD - vw / 2 + 40) : WORLD / 2), -(WORLD > vh ? clamp(cam.y, vh / 2 - 40, WORLD - vh / 2 + 40) : WORLD / 2));
   }
   const tempColor = v => v > HOT ? '#ef4444' : v >= GOOD ? '#22c55e' : v >= COLD ? '#60a5fa' : '#1e40af';
-  function drinkBtn() { const r = clamp(Math.min(W, H) * 0.12, 40, 58); return [W - r - 22, H - r - 62, r]; }
+  function drinkBtn() { const r = clamp(Math.min(W, H) * 0.12, 40, 58); return [W - r - 22, H - r - 74, r]; }
 
+  function panel(x, y, w, h, r = 12, col = 'rgba(20,12,26,.9)') { X.fillStyle = col; const p = new Path2D(); rr(p, x, y, w, h, r); X.fill(p); }
   function drawHUD() {
     X.setTransform(DPR, 0, 0, DPR, 0, 0);
     const d = drunkF(), s = sugarF();
-    X.fillStyle = 'rgba(0,0,0,.5)'; X.fillRect(0, 0, W, 62);
-    const bx = 40, bw = W - 80, by = 16, wv = G.warmth / 100;
-    X.fillStyle = 'rgba(255,255,255,.15)'; X.fillRect(bx, by - 6, bw, 12);
-    X.fillStyle = wv > 0.5 ? '#f97316' : wv > 0.25 ? '#facc15' : '#60a5fa'; X.fillRect(bx, by - 6, bw * wv, 12);
-    emoji('🥶', 20, by, 18); emoji('🔥', W - 20, by, 18);
-    if (wv < 0.25 && Math.floor(t * 3) % 2) text('Dir wird kalt!', W / 2, by, 12, '#fff');
-    const meter = mode === 'G' ? '🥴 ' + G.promille.toFixed(1) + '‰' : '🍬 ' + Math.round(G.cubes);
-    text('⭐ ' + points() + '   ' + M.emo + ' ' + litres(G.drunkMl) + '   ' + meter + '   ⏱ ' + mmss(G.time), W / 2, 44, 14, '#fff');
-    // Wunschzettel
-    X.fillStyle = 'rgba(0,0,0,.5)'; X.fillRect(48, 68, 134, 28);
-    emoji('📜', 62, 82, 15);
+    // Kopfzeile: Wärme + Werte
+    panel(8, 8, W - 16, 62, 16);
+    const bx = 38, bw = W - 76, by = 24, wv = G.warmth / 100;
+    panel(bx, by - 6, bw, 12, 6, 'rgba(255,255,255,.14)');
+    const wc = wv > 0.5 ? '#f97316' : wv > 0.25 ? '#facc15' : '#60a5fa';
+    if (wv > 0.01) panel(bx, by - 6, Math.max(12, bw * wv), 12, 6, wc);
+    emoji('🥶', 22, by, 16); emoji('🔥', W - 22, by, 16);
+    if (wv < 0.25 && Math.floor(t * 3) % 2) text('Dir wird kalt!', W / 2, by, 11, '#0f172a');
+    const items = ['⭐ ' + points(), M.emo + ' ' + litres(G.drunkMl), mode === 'G' ? '🥴 ' + G.promille.toFixed(1) + '‰' : '🍬 ' + Math.round(G.cubes),
+                   '💰 ' + G.money + '.–', '⏱ ' + mmss(G.time)];
+    items.forEach((it, i) => text(it, 16 + (W - 32) * (i + .5) / items.length, 52, W < 380 ? 12 : 13, i === 3 && G.money < M.price ? '#fca5a5' : '#fff'));
+    // Wunschzettel (neben dem Musik-Knopf)
+    panel(50, 78, 134, 32, 10);
+    emoji('📜', 64, 94, 14);
     G.wish.forEach((w, i) => {
-      X.globalAlpha = w.got ? 1 : 0.55; emoji(w.e, 86 + i * 26, 82, 17); X.globalAlpha = 1;
-      if (w.got) text('✓', 96 + i * 26, 90, 12, '#4ade80');
+      X.globalAlpha = w.got ? 1 : 0.5; emoji(w.e, 88 + i * 26, 94, 17); X.globalAlpha = 1;
+      if (w.got) text('✓', 98 + i * 26, 103, 11, '#4ade80');
     });
     // Minikarte
-    const ms = Math.min(96, W * 0.24), mx = W - ms - 8, my = 70, k = ms / WORLD;
-    X.fillStyle = 'rgba(0,0,0,.55)'; X.fillRect(mx - 3, my - 3, ms + 6, ms + 18);
+    const ms = Math.min(92, W * 0.23), mx = W - ms - 14, my = 84, k = ms / WORLD;
+    panel(mx - 6, my - 6, ms + 12, ms + 24, 10);
     for (const st of stalls) {
-      X.fillStyle = st.kind === 'drink' ? '#f59e0b' : st.kind === 'food' ? '#fb7185' : G.wish.some(w => w.n === st.prod.n && !w.got) ? '#4ade80' : 'rgba(255,255,255,.25)';
+      X.fillStyle = st.kind === 'drink' ? '#f59e0b' : st.kind === 'food' ? (G.ate[st.prod.n] ? 'rgba(251,113,133,.3)' : '#fb7185')
+                  : G.wish.some(w => w.n === st.prod.n && !w.got) ? '#4ade80' : 'rgba(255,255,255,.22)';
       X.fillRect(mx + st.x * k, my + st.y * k, st.w * k, st.h * k);
     }
-    for (const f of fires) { X.fillStyle = '#ef4444'; circ(mx + f.x * k, my + f.y * k, 2.5); }
+    for (const f of fires) { X.fillStyle = '#ef4444'; circ(mx + f.x * k, my + f.y * k, 2.2); }
     X.fillStyle = '#fff'; circ(mx + P.x * k, my + P.y * k, 3);
-    X.fillStyle = '#f59e0b'; X.fillRect(mx, my + ms + 5, 6, 6); X.fillStyle = '#fb7185'; X.fillRect(mx + ms / 3, my + ms + 5, 6, 6); X.fillStyle = '#4ade80'; X.fillRect(mx + ms * 2 / 3, my + ms + 5, 6, 6);
-    text('🥤', mx + 13, my + ms + 8, 8, '#fff', 'left'); text('🍴', mx + ms / 3 + 9, my + ms + 8, 8, '#fff', 'left'); text('📜', mx + ms * 2 / 3 + 9, my + ms + 8, 8, '#fff', 'left');
+    [['#f59e0b', '🥤'], ['#fb7185', '🍴'], ['#4ade80', '📜']].forEach(([c, e], i) => {
+      const lx = mx + i * ms / 3; X.fillStyle = c; X.fillRect(lx, my + ms + 6, 6, 6); emoji(e, lx + 14, my + ms + 9, 9);
+    });
     // Joystick
     const jr = 55;
     if (joy.id !== null) {
@@ -851,36 +899,44 @@
       const dx = joy.x - joy.bx, dy = joy.y - joy.by, dd = Math.hypot(dx, dy), m = Math.min(dd, jr);
       X.fillStyle = 'rgba(255,255,255,.55)'; circ(joy.bx + (dd ? dx / dd * m : 0), joy.by + (dd ? dy / dd * m : 0), 24);
     } else if (G.time < 8) {
-      X.strokeStyle = 'rgba(255,255,255,.3)'; X.lineWidth = 2; X.beginPath(); X.arc(90, H - 110, jr, 0, 7); X.stroke();
-      text('hier ziehen', 90, H - 110, 13, 'rgba(255,255,255,.6)', 'center', '600');
+      X.strokeStyle = 'rgba(255,255,255,.3)'; X.lineWidth = 2; X.setLineDash([6, 6]); X.beginPath(); X.arc(90, H - 120, jr, 0, 7); X.stroke(); X.setLineDash([]);
+      text('hier ziehen', 90, H - 120, 13, 'rgba(255,255,255,.7)', 'center', '600');
     }
-    // Trink-Knopf + Thermometer
+    // Trink-Knopf mit Temperatur-Ring und Thermometer
     const [cx, cy, r] = drinkBtn(), held = (drinkId !== null || keys[' ']) && !G.needRelease;
-    X.fillStyle = held ? 'rgba(245,158,11,.45)' : 'rgba(0,0,0,.45)'; circ(cx, cy, r);
-    X.strokeStyle = G.fill > 0 ? tempColor(G.temp) : 'rgba(255,255,255,.3)'; X.lineWidth = 5; X.beginPath(); X.arc(cx, cy, r, 0, 7); X.stroke();
+    X.fillStyle = held ? 'rgba(245,158,11,.5)' : 'rgba(20,12,26,.78)'; circ(cx, cy, r);
+    X.strokeStyle = 'rgba(255,255,255,.12)'; X.lineWidth = 6; X.beginPath(); X.arc(cx, cy, r, 0, 7); X.stroke();
+    if (G.fill > 0) { X.strokeStyle = tempColor(G.temp); X.beginPath(); X.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * G.fill / MUG); X.stroke(); }
     X.save(); X.translate(cx - 4, cy - 2); X.rotate(G.drinking ? -0.4 : 0);
     drawMug(0, 0, r * 0.8, G.fill / MUG, P.sx + (G.drinking ? 0.4 : 0), true, G.temp, M.color, G.extra); X.restore();
-    text(G.fill > 0 ? 'Trinken' : 'Leer', cx, cy + r + 14, 13, '#fff');
-    const tx = cx - r - 26, top = cy - r - 10, bot = cy + r + 10, ty = v => bot - (clamp(v, 30, 90) - 30) / 60 * (bot - top);
-    for (const [a, b] of [[90, HOT], [HOT, GOOD], [GOOD, COLD], [COLD, 30]]) { X.fillStyle = tempColor((a + b) / 2); X.fillRect(tx - 6, ty(a), 12, ty(b) - ty(a)); }
-    X.strokeStyle = 'rgba(255,255,255,.6)'; X.lineWidth = 1.5; X.strokeRect(tx - 6, top, 12, bot - top);
+    panel(cx - 34, cy + r + 5, 68, 20, 10); text(G.fill > 0 ? 'Trinken' : 'Leer', cx, cy + r + 15, 12, '#fff');
+    const tx = cx - r - 24, top = cy - r, bot = cy + r, ty = v => bot - (clamp(v, 30, 90) - 30) / 60 * (bot - top);
+    panel(tx - 8, top - 4, 16, bot - top + 8, 8);
+    for (const [a, b] of [[90, HOT], [HOT, GOOD], [GOOD, COLD], [COLD, 30]]) { X.fillStyle = tempColor((a + b) / 2); X.fillRect(tx - 4, ty(a), 8, ty(b) - ty(a)); }
     if (G.fill > 0) {
       const jit = Math.sin(t * 7) * 3 * d;
       for (const gh of d > 0.3 ? [0, 1] : [0]) {
         X.globalAlpha = gh ? 0.35 : 1; const my2 = ty(G.temp + jit + gh * 7 * d);
-        X.fillStyle = '#fff'; X.fillRect(tx - 10, my2 - 1.5, 20, 3); text(Math.round(G.temp) + '°', tx - 14, my2, 15, '#fff', 'right');
+        X.fillStyle = '#fff'; X.fillRect(tx - 9, my2 - 1.5, 18, 3);
+        panel(tx - 48, my2 - 10, 34, 20, 8); text(Math.round(G.temp) + '°', tx - 31, my2, 13, '#fff');
       }
       X.globalAlpha = 1;
     }
+    // Hinweis als Pille
     let hint = '';
     if (G.needRelease) hint = '🔥 Zu heiss! Loslassen und warten';
+    else if (G.fill < 1 && G.money < M.price) hint = '💸 Kein Geld mehr für ' + M.name + ': 🏠 Heim?';
+    else if (G.wish.every(w => w.got) && G.time % 12 < 3) hint = '📜 Alles gekauft! Warm heimgehen gibt Bonus 🏠';
     else if (G.fill < MUG * 0.15) hint = 'Tasse leer: ab zum ' + M.name + '-Stand ➜';
-    else if (G.temp > HOT) hint = 'Noch zu heiss: flanieren und abkühlen lassen …';
+    else if (G.temp > HOT) hint = 'Noch zu heiss: flanieren und abkühlen lassen';
     else if (G.temp < COLD) hint = 'Eiskalt: wärmt nicht mehr';
     else if (G.warmth < 40 && P.speed < 20) hint = 'Beweg dich, das hält warm!';
     else if (people.some(o => Math.hypot(o.x - P.x, o.y - P.y) < 45) && P.speed > 70) hint = 'Gedränge: langsamer gehen!';
     else if (nearFire()) hint = '🔥 Am Feuer frierst du langsamer';
-    if (hint) { X.fillStyle = 'rgba(0,0,0,.55)'; X.fillRect(0, H - 34, W, 34); text(hint, W / 2, H - 17, 14, '#fde68a'); }
+    if (hint) {
+      X.font = 'bold 14px system-ui,sans-serif'; const hw = Math.min(W - 16, X.measureText(hint).width + 32);
+      panel(W / 2 - hw / 2, H - 42, hw, 32, 16); text(hint, W / 2, H - 26, 14, '#fde68a');
+    }
     if (s > 0.05) {
       X.globalCompositeOperation = 'overlay';
       X.fillStyle = 'hsla(' + ((t * 220) % 360) + ',95%,60%,' + (0.22 * s * (0.6 + 0.4 * Math.sin(t * 6))) + ')'; X.fillRect(0, 0, W, H);
@@ -903,8 +959,8 @@
   }
   const pctx = $('preview').getContext('2d');
   function drawPreview() {
-    X = pctx; X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, 220, 300);
-    X.setTransform(3.6, 0, 0, 3.6, 104, 270);
+    X = pctx; X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, 260, 330);
+    X.setTransform(4.3, 0, 0, 4.3, 122, 300);
     drawPerson(makeLook(choice.g, choice.h, choice.c, choice.p), 0, 0, { face: 1, walk: t * 4, mug: { frac: .8, color: '#881337', temp: 70 } });
     X = ctx;
   }
@@ -914,7 +970,7 @@
   requestAnimationFrame(loop);
   window.__gw = () => ({ phase, mode, warmth: G && G.warmth, temp: G && G.temp, fill: G && G.fill, drunkMl: G && G.drunkMl, time: G && G.time, points: G && points(),
     px: P && P.x, py: P && P.y, people: people.length, crowd: P ? people.filter(o => Math.hypot(o.x - P.x, o.y - P.y) < 70).length : 0, drinks: drinkStalls.map(s => [s.x + s.w / 2, s.y + s.h + 22]),
-    food: stalls.filter(s => s.kind === 'food').map(s => [s.x + s.w / 2, s.y + s.h + 22]),
+    money: G && G.money, food: stalls.filter(s => s.kind === 'food' && !(G && G.ate[s.prod.n])).map(s => [s.x + s.w / 2, s.y + s.h + 22]),
     wish: G ? G.wish.filter(w => !w.got).map(w => { const s = stalls.find(s => s.prod && s.prod.n === w.n); return [s.x + s.w / 2, s.y + s.h + 22]; }) : [] });
 
   // ================= Eingabe =================
@@ -936,18 +992,21 @@
   });
   addEventListener('keyup', e => { keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = false; });
   $('mute').onclick = e => { e.stopPropagation(); audioInit(); setMuted(!muted); };
+  $('home').onpointerdown = e => e.stopPropagation();
+  $('home').onclick = e => { e.stopPropagation(); homeClick(); };
 
   // ================= Figur-Auswahl =================
-  function seg(id, items, val, fn) {
-    const el = $(id); el.innerHTML = '';
-    items.forEach((it, i) => { const b = document.createElement('button'); b.textContent = it; if (i === val) b.className = 'on'; b.onclick = () => { fn(i); buildCreator(); }; el.appendChild(b); });
-  }
   function buildCreator() {
-    const g = choice.g;
-    seg('optG', ['👩 Frau', '👨 Mann'], g === 'f' ? 0 : 1, i => { choice.g = i ? 'm' : 'f'; });
-    seg('optH', HAIR[g].map(h => h.n), choice.h, i => { choice.h = i; });
-    seg('optC', COAT[g].map(h => h.n), choice.c, i => { choice.c = i; });
-    seg('optP', PANTS[g].map(h => h.n), choice.p, i => { choice.p = i; });
+    const g = choice.g, G2 = $('optG'), C = $('cyc');
+    G2.innerHTML = ''; C.innerHTML = '';
+    [['f', '👩 Frau'], ['m', '👨 Mann']].forEach(([v, l]) => {
+      const b = document.createElement('button'); b.textContent = l; if (v === g) b.className = 'on';
+      b.onclick = () => { choice.g = v; buildCreator(); }; G2.appendChild(b);
+    });
+    [['h', 'Haare', HAIR], ['c', 'Jacke', COAT], ['p', 'Hose', PANTS]].forEach(([k, l, list]) => {
+      const b = document.createElement('button'); b.innerHTML = '<small>' + l + ' ›</small>' + list[g][choice[k]].n;
+      b.onclick = () => { choice[k] = (choice[k] + 1) % 3; buildCreator(); }; C.appendChild(b);
+    });
     store.set('gwLook', choice);
   }
   buildCreator();

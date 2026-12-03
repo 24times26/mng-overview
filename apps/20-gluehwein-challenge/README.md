@@ -12,7 +12,8 @@
 - [ ] Joystick links, Trink-Knopf rechts; Schwapp-Physik, Rempler nur wenn man drängelt
 - [ ] Temperaturfenster: über 65 °C verbrannt, 50–65 °C wärmt
 - [ ] Körperwärme sinkt immer schneller; Laufen, Feuer, warmes Essen und Trinken helfen; bei 0 nach Hause
-- [ ] Stände: nachschenken, essen (wärmt, bremst den Schwips), Geschenke vom Wunschzettel
+- [ ] Budget Fr. 100.–; Stände: nachschenken, essen (jede Sorte 1×, wärmt, bremst den Schwips), Geschenke vom Wunschzettel
+- [ ] Jederzeit freiwillig heimgehen; mit erfülltem Wunschzettel zählt die restliche Wärme als Bonus
 - [ ] Weihnachtsmusik als Spieluhr (gemeinfreie Melodien), betrunken schief, Zucker schneller
 
 **Fertig, wenn** Eine Runde dauert 3–5 Minuten, und nach jeder Tasse fühlt sich die Steuerung anders an.
@@ -23,7 +24,7 @@
 - [ ] Neigungssteuerung
 - [ ] Ins Handy pusten kühlt das Getränk
 - [ ] Depot-Tasse zurückbringen
-- [ ] Budget im Portemonnaie
+- [ ] Rangliste per Link
 
 ## Rahmen
 
