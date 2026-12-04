@@ -38,20 +38,20 @@
   {
     "door": 5,
     "category": "Minigame",
-    "title": "Lach nicht!",
-    "description": "Wer beim Katzen-Chaos zuerst lächelt, verliert (Kamera).",
-    "logo": "😹",
-    "link": "https://24times26.github.io/05-lach-nicht/",
-    "repo": "05-lach-nicht"
+    "title": "Bob Run",
+    "description": "Bob-Rennen im Eiskanal: anschieben, einsteigen, ohne Bandenkontakt ins Ziel.",
+    "logo": "🏁",
+    "link": "https://24times26.github.io/bob-run-game/",
+    "repo": "bob-run-game"
   },
   {
     "door": 6,
     "category": "Art",
-    "title": "Verwechsel-Porträt",
-    "description": "Dein Kamerabild als Schiebepuzzle mit vertauschten Augen und Mund.",
-    "logo": "🧩",
-    "link": "https://24times26.github.io/06-verwechsel-portraet/",
-    "repo": "06-verwechsel-portraet"
+    "title": "Bitrot Garden",
+    "description": "Live-Visual-Instrument: sechs generative Welten am Mischpult (Desktop-Chrome empfohlen).",
+    "logo": "🌱",
+    "link": "https://24times26.github.io/bitrot-garden/",
+    "repo": "bitrot-garden"
   },
   {
     "door": 7,
