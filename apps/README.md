@@ -8,8 +8,8 @@ Vorlagen für die 24 App-Repositories. `scripts/create-repos.sh` legt daraus im 
 | 2 | [`02-doodle-relay`](02-doodle-relay/) | ✏️ Doodle Relay | Minigame | https://24times26.github.io/02-doodle-relay/ |
 | 3 | [`03-voice-aurora`](03-voice-aurora/) | 🌌 Voice Aurora | Art | https://24times26.github.io/03-voice-aurora/ |
 | 4 | [`04-leave-now`](04-leave-now/) | 🚋 Leave Now | Lifehelp | https://24times26.github.io/04-leave-now/ |
-| 5 | [`05-lach-nicht`](05-lach-nicht/) | 😹 Lach nicht! | Minigame | https://24times26.github.io/05-lach-nicht/ |
-| 6 | [`06-verwechsel-portraet`](06-verwechsel-portraet/) | 🧩 Verwechsel-Porträt | Art | https://24times26.github.io/06-verwechsel-portraet/ |
+| 5 | [`bob-run-game`](https://github.com/24times26/bob-run-game) | 🏁 Bob Run | Minigame | https://24times26.github.io/bob-run-game/ |
+| 6 | [`bitrot-garden`](https://github.com/24times26/bitrot-garden) | 🌱 Bitrot Garden | Art | https://24times26.github.io/bitrot-garden/ |
 | 7 | [`07-muede-koch`](07-muede-koch/) | ⏲️ Müde-Koch | Lifehelp | https://24times26.github.io/07-muede-koch/ |
 | 8 | [`08-alpaka-treck`](08-alpaka-treck/) | 🦙 Alpaka-Treck | Minigame | https://24times26.github.io/08-alpaka-treck/ |
 | 9 | [`09-challwa`](09-challwa/) | 🐟 Challwa | Art | https://24times26.github.io/09-challwa/ |
