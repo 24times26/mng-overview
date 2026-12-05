@@ -25,6 +25,8 @@
   .lvlBtn.done { border-color:#4ade80; color:#4ade80; }
   .lvlBtn.locked { opacity:.4; }
   #aimInfo { position:fixed; z-index:5; pointer-events:none; font-weight:900; font-size:15px; color:var(--acc); text-shadow:0 1px 3px #000; display:none; }
+  #mmBtns { position:fixed; right:14px; top:178px; z-index:6; display:flex; flex-direction:column; gap:6px; }
+  #mmBtns button { font:inherit; font-weight:900; font-size:14px; width:40px; height:34px; border-radius:10px; border:2px solid rgba(148,163,184,.5); background:rgba(15,23,42,.9); color:var(--fg); cursor:pointer; }
 </style>
 </head>
 <body>
@@ -38,6 +40,7 @@
   <button id="menuBtn">☰ Level</button>
 </div>
 <div id="aimInfo"></div>
+<div id="mmBtns"><button id="mmPlus" title="Minimap zoomen">🔍+</button><button id="mmMinus" title="Minimap rauszoomen">🔍−</button></div>
 <div id="overlay">
   <div class="logo">🛰️</div>
   <h1 id="ovTitle">Slingshot Orbit</h1>
@@ -159,6 +162,7 @@
   let cam = { x: 0, y: 0 };
   let aiming = false, aimId = null, pull = { x: 0, y: 0 };
   let stars = [];
+  let mmZoom = 1; // Minimap-Zoom 1×/2×/4×
   const sling = () => ({ x: level.sling[0], y: level.sling[1] });
 
   function resize() {
@@ -215,20 +219,21 @@
   // ---------- Eingabe: Zurückziehen (0.5–2 cm) ----------
   function toWorld(e) { return { x: e.clientX + cam.x, y: e.clientY + cam.y }; }
   cv.addEventListener('pointerdown', e => {
-    if (overlay.classList.contains('hidden') === false) return;
-    if (flying) return;
+    if (!overlay.classList.contains('hidden')) return;
+    if (flying || !probe) return;
     const p = toWorld(e);
     if (Math.hypot(p.x - probe.x, p.y - probe.y) < 50) { aiming = true; aimId = e.pointerId; pull = { x: 0, y: 0 }; cv.setPointerCapture(e.pointerId); }
   });
   cv.addEventListener('pointermove', e => {
-    if (!aiming || e.pointerId !== aimId) return;
+    if (!aiming || e.pointerId !== aimId || !probe) return;
     const p = toWorld(e), s = sling();
     let dx = s.x - p.x, dy = s.y - p.y;             // zurückziehen
     const len = Math.hypot(dx, dy);
     if (len > MAX_PULL_PX) { dx = dx / len * MAX_PULL_PX; dy = dy / len * MAX_PULL_PX; }
     pull = { x: dx, y: dy };
     const power = Math.min(1, len / MAX_PULL_PX);
-    powerEl.textContent = 'Kraft ' + Math.round(power * 100) + ' %';
+    const spd = 110 + power * 500;
+    powerEl.textContent = 'Kraft ' + Math.round(power * 100) + ' % · ' + (spd / 10).toFixed(0) + ' km/s';
     aimInfo.style.display = 'block';
     aimInfo.style.left = (e.clientX + 14) + 'px'; aimInfo.style.top = (e.clientY - 30) + 'px';
     aimInfo.textContent = '↗ ' + Math.round(power * 100) + ' %';
@@ -239,10 +244,10 @@
     aiming = false; aimId = null;
     aimInfo.style.display = 'none';
     const len = Math.hypot(pull.x, pull.y);
-    if (len < 12) { pull = { x: 0, y: 0 }; powerEl.textContent = 'Kraft 0 %'; draw(); return; } // < ~0.3 cm: abgebrochen
+    if (len < 14 || !probe) { pull = { x: 0, y: 0 }; powerEl.textContent = 'Kraft 0 %'; draw(); return; } // < ~0.4 cm: abgebrochen
     const power = Math.min(1, len / MAX_PULL_PX);
     const dir = { x: pull.x / len, y: pull.y / len };
-    const speed = 120 + power * 620;                 // px/s
+    const speed = 110 + power * 500;                 // px/s — defensiver (max ~610)
     probe.vx = dir.x * speed; probe.vy = dir.y * speed;
     probe.x = sling().x; probe.y = sling().y;
     flying = true; trail = []; shots--;
@@ -257,17 +262,18 @@
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
     tLevel += dt; // Welt läuft immer (bewegende Planeten/Kometen), auch im Menü/Idle
-    if (flying) {
-      const res = stepProbe(level, tLevel, probe, dt);
-      trail.push([probe.x, probe.y]);
-      if (trail.length > 500) trail.shift();
-      speedEl.textContent = (Math.hypot(probe.vx, probe.vy) / 10).toFixed(0) + ' km/s';
-      if (res) handleResult(res);
+    if (probe) {
+      if (flying) {
+        const res = stepProbe(level, tLevel, probe, dt);
+        trail.push([probe.x, probe.y]);
+        if (trail.length > 500) trail.shift();
+        speedEl.textContent = (Math.hypot(probe.vx, probe.vy) / 10).toFixed(0) + ' km/s';
+        if (res) handleResult(res);
+      }
+      // Kamera folgt der Sonde (Bildbewegung)
+      cam.x += (clampCam(probe.x - W / 2) - cam.x) * 0.08;
+      cam.y += (clampCamY(probe.y - H / 2) - cam.y) * 0.08;
     }
-    // Kamera folgt der Sonde (Bildbewegung)
-    const tx = probe.x - W / 2, ty = probe.y - H / 2;
-    cam.x += (clampCam(tx) - cam.x) * 0.08;
-    cam.y += (clampCamY(ty) - cam.y) * 0.08;
     draw();
     raf = requestAnimationFrame(loop);
   }
@@ -399,7 +405,7 @@
       ctx.closePath(); ctx.fill();
       // Parabel-Vorschau
       const power = Math.min(1, len / MAX_PULL_PX);
-      const sp = 120 + power * 620;
+      const sp = 110 + power * 500;
       const sim = simulate(level, tLevel, s.x, s.y, dir.x * sp, dir.y * sp, 9);
       ctx.fillStyle = sim.result === 'win' ? 'rgba(74,222,128,.9)' : 'rgba(251,191,36,.75)';
       for (const p of sim.points) { ctx.beginPath(); ctx.arc(p[0], p[1], 2.6, 0, 6.29); ctx.fill(); }
@@ -419,12 +425,15 @@
     ctx.restore();
     ctx.restore();
 
-    // ---------- Minimap ----------
+    // ---------- Minimap (zoombar, mit Kraftanzeige) ----------
     const mw = 150, mh = 108, mx = W - mw - 12, my = 58;
-    const sc = Math.min(mw / WORLD_W, mh / WORLD_H);
+    const base = Math.min(mw / WORLD_W, mh / WORLD_H);
+    const sc = base * mmZoom;
+    const vc = probe ? { x: probe.x, y: probe.y } : { x: WORLD_W / 2, y: WORLD_H / 2 }; // Zoom zentriert auf Sonde
     ctx.fillStyle = 'rgba(5,9,20,.8)'; ctx.fillRect(mx, my, mw, mh);
     ctx.strokeStyle = 'rgba(148,163,184,.5)'; ctx.lineWidth = 2; ctx.strokeRect(mx, my, mw, mh);
-    const X = wx => mx + wx * sc, Y = wy => my + wy * sc;
+    ctx.save(); ctx.beginPath(); ctx.rect(mx, my, mw, mh); ctx.clip();
+    const X = wx => mx + mw / 2 + (wx - vc.x) * sc, Y = wy => my + mh / 2 + (wy - vc.y) * sc;
     for (const p of level.planets) { const pp = planetPos(p, tLevel); ctx.fillStyle = 'hsl(' + p.hue + ',60%,55%)'; ctx.beginPath(); ctx.arc(X(pp.x), Y(pp.y), 3, 0, 6.29); ctx.fill(); }
     for (const b of (level.holes || [])) { ctx.fillStyle = '#c084fc'; ctx.beginPath(); ctx.arc(X(b.x), Y(b.y), 3.5, 0, 6.29); ctx.fill(); }
     if (tg) { ctx.strokeStyle = '#4ade80'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(X(tg.x), Y(tg.y), tg.r * sc, 0, 6.29); ctx.stroke(); ctx.setLineDash([]); }
@@ -433,10 +442,43 @@
     // Kamera-Ausschnitt
     ctx.strokeStyle = 'rgba(226,232,240,.6)';
     ctx.strokeRect(X(cam.x), Y(cam.y), W * sc, H * sc);
+    ctx.restore();
+    // Kraft + Zoom-Level in der Minimap
+    const curPower = aiming ? Math.min(1, Math.hypot(pull.x, pull.y) / MAX_PULL_PX) : 0;
+    ctx.fillStyle = 'rgba(251,191,36,.95)'; ctx.font = '900 12px system-ui'; ctx.textAlign = 'left';
+    ctx.fillText('Kraft ' + Math.round(curPower * 100) + ' %  ·  ×' + mmZoom, mx + 6, my + mh - 7);
+
+    // ---------- Off-Screen-Indikatoren: nächstes Objekt immer sichtbar ----------
+    function edgeArrow(wx, wy, color, label) {
+      let sx = wx - cam.x, sy = wy - cam.y;
+      const m = 34;
+      const outside = sx < -20 || sx > W + 20 || sy < -20 || sy > H + 20;
+      if (!outside) return;
+      sx = Math.max(m, Math.min(W - m, sx)); sy = Math.max(m, Math.min(H - m, sy));
+      const ang = Math.atan2((wy - cam.y) - sy, (wx - cam.x) - sx);
+      ctx.save(); ctx.translate(sx, sy); ctx.rotate(ang);
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-8, -9); ctx.lineTo(-8, 9); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.font = '900 13px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = color;
+      ctx.fillText(label, sx, sy + (sy < H / 2 ? 24 : -16));
+    }
+    if (tg) edgeArrow(tg.x, tg.y, '#4ade80', 'Ziel ' + Math.round(Math.hypot(tg.x - (probe ? probe.x : 0), tg.y - (probe ? probe.y : 0)) / 10) + ' m');
+    let nh = null, nd = 1e9;
+    for (const hz of (level.hazards || [])) {
+      const hp = hazardPos(hz, tLevel);
+      const d = probe ? Math.hypot(hp.x - probe.x, hp.y - probe.y) : 1e9;
+      if (d < nd) { nd = d; nh = { hp, hz }; }
+    }
+    if (nh) edgeArrow(nh.hp.x, nh.hp.y, '#f87171', (nh.hz.kind === 'comet' ? '☄️ ' : '🛸 ') + Math.round(nd / 10) + ' m');
   }
 
   document.getElementById('retryBtn').onclick = () => loadLevel(lvlIdx);
   document.getElementById('menuBtn').onclick = showMenu;
+  document.getElementById('mmPlus').onclick = () => { mmZoom = Math.min(4, mmZoom * 2); draw(); };
+  document.getElementById('mmMinus').onclick = () => { mmZoom = Math.max(1, mmZoom / 2); draw(); };
+  loadLevel(0);   // probe initialisieren, sonst crasht der erste Frame
   showMenu();
   last = performance.now();
   raf = requestAnimationFrame(loop);
