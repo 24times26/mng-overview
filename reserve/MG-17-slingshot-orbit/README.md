@@ -1,28 +1,9 @@
-# 🛰️ Slingshot Orbit (Reserve MG-17)
 
-**Prototyp** aus der Ersatzliste ([KALENDER.md](../KALENDER.md)) · Kategorie: Minigame
+## Prototyp V2 (überarbeitet)
 
-> Sonde mit der Schleuder durch Gravitationsfelder schiessen.
-
-Erreichbar unter: https://24times26.github.io/mng-overview/reserve/MG-17-slingshot-orbit/
-
-## MVP / PoC
-
-- [ ] Sonde ziehen und loslassen
-- [ ] 2–3 Gravitationsquellen
-- [ ] Ziel treffen, 8 Levels
-
-**Fertig, wenn** 8 Levels sind spielbar.
-
-## Optionale Ziel-Funktionen
-
-- [ ] Bahnvorschau
-- [ ] Asteroiden
-- [ ] Level-Editor
-
-## Rahmen
-
-- Eine einzelne `index.html`, kein Build-Schritt, läuft im Handy-Browser
-- Daten nur lokal (localStorage oder URL), kein Login, kein eigener Server
-- UI auf Deutsch (Schweizer Schreibweise), mobile-first
-- Prototyp von Vibe Code (mistral-large-4-0) auf Basis der Spezifikation in `sim/app_specs.py`
+- **Gravitation ~8× stärker** (G 26000 → 220000), spürbare Slingshot-Kurven
+- Sonde als **🛰️-Emoji** mit Trail; Kamera folgt der Sonde (Bildbewegung), Live-Speed in km/s (Beschleunigung)
+- **Zurückziehen per Wisch 0.5–2 cm** (0–76 px) = Kraft 0–100 %; **Schussrichtung als grüner Pfeil + Prozent-Anzeige**; **punktierte Parabel-Vorschau** (simuliert echte Physik inkl. bewegter Himmelskörper)
+- **Minimap** oben rechts (Level-Übersicht, Planeten, Loch, Ziel, Sonde, Kamera-Ausschnitt)
+- **5 initiale Level** (headless per Node-Simulation getestet, alle lösbar): Wand-Planet, Doppel-Dock (weiches Einpädeln < 320 px/s), schwarzes Loch, bewegende Kometen/Aliens + 🎅🛷-Schlitten als Ziel, bewegender Mond + Loch + Komet
+- Ziele: Zone 🚩, Planet-Dock 🎯 oder Santa-Schlitten 🎅🛷; schwarze Löcher/Kometen/Aliens = tödlich
