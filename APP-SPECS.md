@@ -14,7 +14,7 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Tür 6, So 6.12.: 🧩 [Verwechsel-Porträt](#tür-6) (AR-57)
 - Tür 7, Mo 7.12.: ⏲️ [Müde-Koch](#tür-7) (LH-21)
 - Tür 8, Di 8.12.: 🦙 [Alpaka-Treck](#tür-8) (MG-45)
-- Tür 9, Mi 9.12.: 🐟 [Challwa](#tür-9) (AR-38)
+- Tür 9, Mi 9.12.: 🧩 Foto aus Fotos (ersetzt 🐟 [Challwa](#tür-9), AR-38, jetzt auf der Ersatzliste)
 - Tür 10, Do 10.12.: 🛏️ [Lama-Bettzeit](#tür-10) (LH-28)
 - Tür 11, Fr 11.12.: 🎨 [Fake Artist](#tür-11) (MG-28)
 - Tür 12, Sa 12.12.: 🕰️ [Odd Clocks](#tür-12) (AR-13)
