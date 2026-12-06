@@ -123,7 +123,7 @@
   const F = [
     { t:'start', n:'Los', em:'🎄' },
     { t:'prop', g:0, n:'Zürich', em:'🏔️', price:60 },
-    { t:'bahn', n:'Bahnhof Nord', em:'🚂', price:150 },
+    { t:'bahn', n:'Bahnhof Nordpol', em:'🎅', price:150 },
     { t:'prop', g:1, n:'Berlin', em:'🐻', price:80 },
     { t:'card', n:'Ereignis', em:'🎴' },
     { t:'prop', g:2, n:'Wien', em:'🎻', price:100 },
@@ -134,13 +134,13 @@
     { t:'park', n:'Parkpltz', em:'🅿️' },
     { t:'prop', g:0, n:'Genf', em:'💎', price:70 },
     { t:'prop', g:1, n:'München', em:'🍺', price:90 },
-    { t:'bahn', n:'Bahnhof Süd', em:'🚂', price:150 },
+    { t:'bahn', n:'Christkindl-Bahn', em:'🚂', price:150 },
     { t:'prop', g:2, n:'Salzburg', em:'🎼', price:110 },
     { t:'werk', n:'AI-Werk Süd', em:'🤖', price:150 },
     { t:'prop', g:3, n:'Lyon', em:'🍷', price:130 },
-    { t:'jail', n:'Kasten', em:'⛓️' },
+    { t:'jail', n:'Eiskasten', em:'🧊' },
     { t:'prop', g:5, n:'Edinburgh', em:'🏰', price:190 },
-    { t:'tax', n:'Steuern', em:'🧾' },
+    { t:'tax', n:'Steueramt Nordpol', em:'🧾' },
     { t:'prop', g:1, n:'Hamburg', em:'⚓', price:100 },
     { t:'prop', g:2, n:'Innsbruck', em:'🏔️', price:120 },
     { t:'prop', g:4, n:'Mailand', em:'👗', price:160 },
@@ -156,7 +156,7 @@
     { em:'🧾', txt:'Steuernachzahlung: -100.', money:-100 },
     { em:'🦄', txt:'Unicorn-Startup! Investiere 100 und nimm 1 Aktie.', invest:1 },
     { em:'🦄', txt:'Gratis-Aktie eines Unicorn-Startups aus der Portokasse.', stock:1 },
-    { em:'⛓️', txt:'Festgenommen — ab in den Kasten!', jail:true },
+    { em:'🧊', txt:'Der Grinch hat dich erwischt — ab in den Eiskasten!', jail:true },
     { em:'🎲', txt:'Geschenk-Rabatt: würfle noch einmal.', again:true },
     { em:'🛠️', txt:'Schlitten-Reparatur: -50.', money:-50 },
     { em:'🤖', txt:'AI-Dividende: +30 pro AI-Werk.', aiDiv:true },
@@ -199,12 +199,12 @@
     const d1 = Math.floor(Math.random() * 6), d2 = Math.floor(Math.random() * 6); // Würfel 0–5
     state.dice = [d1, d2];
     if (d1 === 0 && d2 === 0) { state.doubles = 0; push(p.name + ' würfelt Doppel-0 → Chance! 🎴'); drawCard(p); return; }
-    if (d1 === 5 && d2 === 5) { state.doubles = 0; push(p.name + ' würfelt Doppel-5 — ab in den Kasten! ⛓️'); sendToJail(p); state.phase = 'end'; sync(); return; }
+    if (d1 === 5 && d2 === 5) { state.doubles = 0; push(p.name + ' würfelt Doppel-5 — ab in den Eiskasten! 🧊'); sendToJail(p); state.phase = 'end'; sync(); return; }
     if (p.jail > 0) {
       if (d1 === d2) { p.jail = 0; p.jailTurns = 0; push(p.name + ' kommt frei (Pasch) und zieht.'); move(p, d1 + d2); }
-      else { p.jailTurns++; if (p.jailTurns >= 3) { pay(p, 50, null); p.jail = 0; p.jailTurns = 0; push(p.name + ' zahlt 50 Kaution und zieht.'); move(p, d1 + d2); } else { push(p.name + ' sitzt noch im Kasten (' + p.jailTurns + '/3).'); state.phase = 'end'; } }
+      else { p.jailTurns++; if (p.jailTurns >= 3) { pay(p, 50, null); p.jail = 0; p.jailTurns = 0; push(p.name + ' zahlt 50 Kaution und zieht.'); move(p, d1 + d2); } else { push(p.name + ' sitzt noch im Eiskasten (' + p.jailTurns + '/3).'); state.phase = 'end'; } }
     } else {
-      if (d1 === d2) { state.doubles++; if (state.doubles >= 3) { push('Dreimal Pasch — ab in den Kasten! ⛓️'); sendToJail(p); state.phase = 'end'; sync(); return; } }
+      if (d1 === d2) { state.doubles++; if (state.doubles >= 3) { push('Dreimal Pasch — ab in den Eiskasten! 🧊'); sendToJail(p); state.phase = 'end'; sync(); return; } }
       else state.doubles = 0;
       move(p, d1 + d2);
     }
@@ -219,7 +219,7 @@
   function resolveLanding(p) {
     const f = F[p.pos], i = p.pos;
     if (f.t === 'start') { /* salary already paid */ state.phase = 'end'; }
-    else if (f.t === 'jail') { sendToJail(p); push(p.name + ' muss in den Kasten! ⛓️'); state.phase = 'end'; }
+    else if (f.t === 'jail') { push('🧊 ' + p.name + ' besucht den Eiskasten (nur zu Besuch).'); state.phase = 'end'; }
     else if (f.t === 'card') { drawCard(p); }
     else if (f.t === 'park') { push('🅿️ ' + p.name + ' parkt gratis.'); state.phase = 'end'; }
     else if (f.t === 'tax') { pay(p, 50, null); push('🧾 ' + p.name + ' zahlt 50 Steuern.'); state.phase = 'end'; checkBankrupt(p); }
