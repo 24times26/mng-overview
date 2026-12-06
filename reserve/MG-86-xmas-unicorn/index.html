@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>X-Mas Unicorn · Reserve MG-86 · 24times26</title>
+<style>
+  :root { --bg:#0b1f16; --fg:#eef7ee; --mut:#9dc3a8; --acc:#e63946; --gold:#ffd27d; --card:#12301f; --line:rgba(157,195,168,.25); }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:radial-gradient(circle at 50% 0%, #14432c, var(--bg) 70%); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:680px; margin:0 auto; padding:16px 14px 60px; }
+  h1 { font-size:21px; margin:0 0 4px; }
+  h2 { font-size:16px; margin:20px 0 10px; color:var(--gold); }
+  button { font:inherit; font-weight:800; border:0; border-radius:12px; padding:11px 16px; font-size:15px; background:var(--acc); color:#fff; cursor:pointer; }
+  button:active { transform:scale(.96); }
+  button:disabled { opacity:.4; }
+  button.ghost { background:rgba(157,195,168,.14); color:var(--fg); border:1px solid var(--line); }
+  button.gold { background:var(--gold); color:#3a2a00; }
+  .hint { color:var(--mut); font-size:13px; line-height:1.55; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:14px; }
+  input,textarea { font:inherit; font-size:14px; padding:9px 11px; border-radius:10px; border:1px solid var(--line); background:#0b1f16; color:var(--fg); width:100%; }
+  textarea { font-family:ui-monospace,monospace; font-size:11px; height:64px; }
+  label { font-size:12px; color:var(--mut); font-weight:700; display:block; margin-bottom:10px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  /* rundes Brett */
+  #board { position:relative; width:min(94vw,540px); aspect-ratio:1; margin:8px auto 0; }
+  .cell { position:absolute; width:12.5%; aspect-ratio:1; transform:translate(-50%,-50%); background:var(--card);
+    border:1px solid var(--line); border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-size:9px; font-weight:700; text-align:center; padding:2px; overflow:hidden; }
+  .cell .em { font-size:15px; line-height:1.1; }
+  .cell .nm { font-size:8px; line-height:1.15; color:var(--fg); }
+  .cell .mo { font-size:7px; color:var(--mut); }
+  .cell .own { position:absolute; top:0; left:0; right:0; height:4px; }
+  .cell .toks { position:absolute; bottom:2px; left:0; right:0; display:flex; justify-content:center; gap:2px; flex-wrap:wrap; }
+  .tok { width:10px; height:10px; border-radius:50%; border:1.5px solid #fff; }
+  #center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:44%; aspect-ratio:1; border-radius:50%;
+    background:radial-gradient(circle, #1a4a2e, #0b1f16 75%); border:2px solid var(--gold); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:4px; padding:8px; text-align:center; }
+  #dice { font-size:30px; letter-spacing:4px; }
+  #timer { font-weight:900; font-size:18px; color:var(--gold); font-variant-numeric:tabular-nums; }
+  #log { font-size:10px; color:var(--mut); line-height:1.4; max-height:64px; overflow:hidden; width:100%; }
+  .plist { display:flex; flex-direction:column; gap:6px; }
+  .pl { display:flex; align-items:center; gap:8px; background:rgba(11,31,22,.6); border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-size:13px; font-weight:700; }
+  .pl .dot { width:14px; height:14px; border-radius:50%; flex:none; border:2px solid #fff; }
+  .pl .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pl.cur { outline:2px solid var(--gold); }
+  .pl.dead { opacity:.4; }
+  .pl .st { color:var(--mut); font-size:12px; font-variant-numeric:tabular-nums; }
+  #actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  #cardModal { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; padding:20px; z-index:9; }
+  #cardModal .box { background:var(--card); border:2px solid var(--gold); border-radius:18px; padding:22px; max-width:320px; text-align:center; font-weight:800; font-size:16px; }
+  .big { font-size:44px; text-align:center; margin:8px 0; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="scr-setup">
+    <h1>🎄 X-Mas Unicorn <span style="font-size:12px;color:var(--mut)">Reserve MG-86</span></h1>
+    <p class="hint">Monopoly für max. 4 Spieler auf einem runden Kalender-Brett: 24 Felder, 2 pro Monat. 6 Länder, AI-Werke, 🦄 Unicorn-Aktien mit Stock-Optionen, eine Ereigniskartei (Chance = Gemeinschaftsfeld). Spieldauer ca. 15–20 Min. P2P über WebRTC (Code kopieren) oder lokal an einem Gerät.</p>
+    <div class="panel">
+      <label>Dein Name<input id="name" maxlength="14" placeholder="Name"></label>
+      <div class="row">
+        <button class="gold" id="btnLocal">🎮 Lokal 2–4 Spieler</button>
+        <button id="btnHost">🌐 Online hosten</button>
+        <button class="ghost" id="btnJoin">📲 Online beitreten</button>
+      </div>
+    </div>
+    <div class="panel hidden" id="hostBox">
+      <h2 style="margin-top:0">Host: Spieler-Codes</h2>
+      <p class="hint">Pro Spieler einmal «Code erzeugen», dem Spieler geben. Dessen Antwort hier einfügen.</p>
+      <div class="row"><button class="ghost" id="btnOffer">➕ Code erzeugen</button></div>
+      <label style="margin-top:8px">Dein Offer-Code (an Spieler senden)<textarea id="offerOut" readonly></textarea></label>
+      <label>Antwort des Spielers einfügen<textarea id="answerIn"></textarea></label>
+      <div class="row"><button id="btnApplyAnswer">Antwort übernehmen</button></div>
+    </div>
+    <div class="panel hidden" id="joinBox">
+      <h2 style="margin-top:0">Beitreten</h2>
+      <label>Offer-Code vom Host einfügen<textarea id="offerIn"></textarea></label>
+      <div class="row"><button id="btnMakeAnswer">Beitritts-Antwort erzeugen</button></div>
+      <label style="margin-top:8px">Deine Antwort (an Host senden)<textarea id="answerOut" readonly></textarea></label>
+      <p class="hint" id="joinStatus"></p>
+    </div>
+  </div>
+
+  <div id="scr-lobby" class="hidden">
+    <h1>🎄 Lobby</h1>
+    <p class="hint" id="lobbyHint">Warte auf Spieler … (max. 4)</p>
+    <div class="panel"><div class="plist" id="lobbyList"></div></div>
+    <div class="row"><button class="gold hidden" id="btnStart">▶ Spiel starten</button></div>
+  </div>
+
+  <div id="scr-game" class="hidden">
+    <h1>🎄 X-Mas Unicorn <span id="turnInfo" style="font-size:13px;color:var(--gold)"></span></h1>
+    <div id="board"><div id="center">
+      <div id="dice">🎲</div><div id="timer">20:00</div><div id="log"></div>
+    </div></div>
+    <div id="actions"></div>
+    <h2>Spieler</h2>
+    <div class="panel"><div class="plist" id="plist"></div></div>
+  </div>
+
+  <div id="scr-over" class="hidden">
+    <h1>🏁 Spiel vorbei</h1>
+    <div class="big" id="overEmo">🏆</div>
+    <div class="panel" id="overList"></div>
+    <button class="ghost" onclick="location.reload()">↻ Nochmal spielen</button>
+  </div>
+
+</div>
+<div id="cardModal"><div class="box"><div id="cardTxt"></div><br><button class="gold" id="cardOk">OK</button></div></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const COLORS = ['#e63946', '#4ea8de', '#ffd27d', '#b388ff'];
+  const MONTHS = ['Jan','Jan','Feb','Feb','Mär','Mär','Apr','Apr','Mai','Mai','Jun','Jun','Jul','Jul','Aug','Aug','Sep','Sep','Okt','Okt','Nov','Nov','Dez','Dez'];
+
+  // 24 Felder im Kreis, 2 pro Monat. t: start|jail|card|werk|prop
+  const F = [
+    { t:'start', n:'Los', em:'🎄' },
+    { t:'prop', g:0, n:'Zürich', em:'🏔️', price:60 },
+    { t:'prop', g:1, n:'Berlin', em:'🐻', price:80 },
+    { t:'prop', g:2, n:'Wien', em:'🎻', price:100 },
+    { t:'prop', g:3, n:'Paris', em:'🥐', price:120 },
+    { t:'prop', g:4, n:'Rom', em:'🏛️', price:140 },
+    { t:'jail', n:'Schlittenhaft', em:'⛔' },
+    { t:'werk', n:'AI-Werk Nord', em:'🤖', price:150 },
+    { t:'prop', g:5, n:'London', em:'👑', price:160 },
+    { t:'prop', g:0, n:'Genf', em:'💎', price:60 },
+    { t:'prop', g:1, n:'München', em:'🍺', price:80 },
+    { t:'prop', g:2, n:'Salzburg', em:'🎼', price:100 },
+    { t:'card', n:'Ereignis', em:'🎴' },
+    { t:'prop', g:3, n:'Lyon', em:'🍷', price:120 },
+    { t:'prop', g:4, n:'Mailand', em:'👗', price:140 },
+    { t:'prop', g:5, n:'Edinburgh', em:'🏰', price:160 },
+    { t:'prop', g:0, n:'St. Moritz', em:'⛷️', price:80 },
+    { t:'prop', g:1, n:'Hamburg', em:'⚓', price:100 },
+    { t:'card', n:'Ereignis', em:'🎴' },
+    { t:'werk', n:'AI-Werk Süd', em:'🤖', price:150 },
+    { t:'prop', g:2, n:'Innsbruck', em:'🏔️', price:120 },
+    { t:'prop', g:3, n:'Nizza', em:'🌊', price:140 },
+    { t:'prop', g:4, n:'Venedig', em:'🛶', price:160 },
+    { t:'prop', g:5, n:'Manchester', em:'⚽', price:180 }
+  ];
+  const GROUPS = [
+    { n:'Schweiz 🇨🇭', c:'#e63946' }, { n:'Deutschland 🇩🇪', c:'#f4a261' }, { n:'Österreich 🇦🇹', c:'#e9c46a' },
+    { n:'Frankreich 🇫🇷', c:'#2a9d8f' }, { n:'Italien 🇮🇹', c:'#4ea8de' }, { n:'UK 🇬🇧', c:'#b388ff' }
+  ];
+  const CARDS = [
+    { em:'🎄', txt:'Rücke zum Los vor und kassiere 200.', go:0 },
+    { em:'🎁', txt:'Der Nikolaus bringt dir 150.', money:150 },
+    { em:'🧾', txt:'Steuernachzahlung: -100.', money:-100 },
+    { em:'🦄', txt:'Unicorn-Startup! Investiere 100 und nimm 1 Aktie.', invest:1 },
+    { em:'🦄', txt:'Gratis-Aktie eines Unicorn-Startups aus der Portokasse.', stock:1 },
+    { em:'⛔', txt:'Schlitten kaputt — ab in den Schlittenhaft!', jail:true },
+    { em:'🎲', txt:'Geschenk-Rabatt: würfle noch einmal.', again:true },
+    { em:'🛠️', txt:'Schlitten-Reparatur: -50.', money:-50 },
+    { em:'🤖', txt:'AI-Dividende: +30 pro AI-Werk.', aiDiv:true },
+    { em:'🎂', txt:'Geburtstag! Jeder zahlt dir 25.', collect:25 },
+    { em:'💰', txt:'Weihnachtsgeld im Schuh: +75.', money:75 },
+    { em:'🧾', txt:'Strafzettel für zu schnelles Fahren: -75.', money:-75 }
+  ];
+  const START_MONEY = 1500, SALARY = 200, GAME_MS = 20 * 60 * 1000, MAXP = 4;
+
+  let state = null, myId = null, isHost = false, net = null, localMode = false;
+  let pc = null, dc = null, pendingPeer = null;
+  const peers = {}; // peerId -> datachannel (host side)
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const me = () => state && state.players.find(p => p.id === myId);
+  const cur = () => state && state.players[state.turn];
+  const myTurn = () => !state.over && cur() && cur().id === myId;
+  const own = i => state.owners[i];
+  const groupFields = g => F.map((f, i) => f.t === 'prop' && f.g === g ? i : -1).filter(i => i >= 0);
+  const hasMonopoly = (g, pid) => groupFields(g).every(i => own(i) === pid);
+  const wealth = p => p.money + F.reduce((s, f, i) => s + (f.price && own(i) === p.id ? f.price * .5 : 0), 0) + p.stocks * 50;
+
+  function newPlayer(name, id, idx) {
+    return { id, name, color: COLORS[idx % 4], pos: 0, money: START_MONEY, jail: 0, jailTurns: 0, stocks: 0, usedOpt: false, alive: true };
+  }
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  function startGame() {
+    state.screen = 'game';
+    state.owners = {}; state.deck = shuffle(CARDS.map((_, i) => i)); state.turn = 0;
+    state.phase = 'roll'; state.dice = null; state.doubles = 0; state.log = ['Spiel gestartet — viel Glück! 🎄'];
+    state.tEnd = Date.now() + GAME_MS; state.over = false; state.winner = null; state.lastCard = null;
+    push('🎄 Das X-Mas-Unicorn-Spiel beginnt!');
+    sync();
+  }
+  function push(s) { state.log.push(s); if (state.log.length > 40) state.log.shift(); }
+
+  function rollDice() {
+    const p = cur(); if (!p || !p.alive || state.phase !== 'roll') return;
+    const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6);
+    state.dice = [d1, d2];
+    if (p.jail > 0) {
+      if (d1 === d2) { p.jail = 0; p.jailTurns = 0; push(p.name + ' kommt frei (Pasch) und zieht.'); move(p, d1 + d2); }
+      else { p.jailTurns++; if (p.jailTurns >= 3) { pay(p, 50, null); p.jail = 0; p.jailTurns = 0; push(p.name + ' zahlt 50 Kaution und zieht.'); move(p, d1 + d2); } else { push(p.name + ' sitzt noch im Schlittenhaft (' + p.jailTurns + '/3).'); state.phase = 'end'; } }
+    } else {
+      if (d1 === d2) { state.doubles++; if (state.doubles >= 3) { push('Dreimal Pasch — ab in den Schlittenhaft!'); sendToJail(p); state.phase = 'end'; sync(); return; } }
+      else state.doubles = 0;
+      move(p, d1 + d2);
+    }
+    resolveLanding(p);
+  }
+  function move(p, steps) {
+    const old = p.pos; p.pos = (p.pos + steps) % 24;
+    if (p.pos < old || (old + steps) >= 24) { p.money += SALARY; push(p.name + ' kassiert ' + SALARY + ' am Los. 🎄'); }
+  }
+  function sendToJail(p) { p.pos = 6; p.jail = 1; p.jailTurns = 0; }
+
+  function resolveLanding(p) {
+    const f = F[p.pos], i = p.pos;
+    if (f.t === 'start') { /* salary already paid */ state.phase = 'end'; }
+    else if (f.t === 'jail') { sendToJail(p); push(p.name + ' muss in den Schlittenhaft! ⛔'); state.phase = 'end'; }
+    else if (f.t === 'card') { drawCard(p); }
+    else if (f.t === 'werk' || f.t === 'prop') {
+      const o = own(i);
+      if (o === undefined || o === null) { state.phase = 'decide'; state.pending = i; push(p.name + ' landet auf ' + f.n + ' (' + f.price + ').'); }
+      else if (o === p.id) { state.phase = 'end'; }
+      else {
+        let rent;
+        if (f.t === 'werk') { const n = F.filter((x, j) => x.t === 'werk' && own(j) === o).length; rent = (diceSum()) * (n >= 2 ? 10 : 4); }
+        else rent = Math.round(f.price / 2) * (hasMonopoly(f.g, o) ? 2 : 1);
+        pay(p, rent, o); push(p.name + ' zahlt ' + rent + ' Miete an ' + nameOf(o) + ' für ' + f.n + '.');
+        state.phase = 'end'; checkBankrupt(p);
+      }
+    }
+    sync();
+  }
+  const diceSum = () => state.dice ? state.dice[0] + state.dice[1] : 0;
+  const nameOf = id => (state.players.find(p => p.id === id) || {}).name || '?';
+
+  function drawCard(p) {
+    if (!state.deck.length) state.deck = shuffle(CARDS.map((_, i) => i));
+    const ci = state.deck.pop(), c = CARDS[ci];
+    state.lastCard = c; push('🎴 ' + p.name + ': ' + c.txt);
+    if (c.go !== undefined) { p.pos = c.go; p.money += SALARY; push(p.name + ' zieht zum Los und kassiert ' + SALARY + '.'); resolveLanding(p); return; }
+    if (c.money) pay(p, -c.money, null);
+    if (c.jail) { sendToJail(p); state.phase = 'end'; checkBankrupt(p); sync(); return; }
+    if (c.again) { state.phase = 'roll'; sync(); showCard(c); return; }
+    if (c.invest) { if (p.money >= 100) { p.money -= 100; p.stocks++; push(p.name + ' investiert 100 in ein 🦄 Startup (+1 Aktie).'); } }
+    if (c.stock) { p.stocks++; }
+    if (c.aiDiv) { const n = F.filter((x, j) => x.t === 'werk' && own(j) === p.id).length; if (n) { p.money += 30 * n; push(p.name + ' kassiert ' + 30 * n + ' AI-Dividende.'); } }
+    if (c.collect) { state.players.forEach(q => { if (q.alive && q.id !== p.id) { pay(q, c.collect, p.id); } }); }
+    state.phase = 'end'; checkBankrupt(p); sync(); showCard(c);
+  }
+
+  function pay(p, amount, to) { // amount > 0 = zahlen
+    p.money -= amount;
+    if (to) { const q = state.players.find(x => x.id === to); if (q) q.money += amount; }
+  }
+  function checkBankrupt(p) {
+    if (p.money < 0) {
+      p.alive = false; push('💀 ' + p.name + ' ist pleite und scheidet aus.');
+      const alive = state.players.filter(x => x.alive);
+      if (alive.length === 1) endGame(alive[0].id);
+    }
+  }
+  function buy() {
+    const p = cur(), i = state.pending, f = F[i];
+    if (!p || state.phase !== 'decide' || !f.price) return;
+    if (p.money >= f.price) { p.money -= f.price; state.owners[i] = p.id; push('✅ ' + p.name + ' kauft ' + f.n + ' für ' + f.price + '.'); }
+    state.phase = 'end'; sync();
+  }
+  function skipBuy() { if (state.phase === 'decide') { push(cur().name + ' kauft nicht.'); state.phase = 'end'; sync(); } }
+  function invest() {
+    const p = cur(); if (!p || !myTurn()) return;
+    if (p.money >= 100) { p.money -= 100; p.stocks++; push('📈 ' + p.name + ' kauft 1 Aktie für 100.'); sync(); }
+  }
+  function useOption() {
+    const p = cur(); if (!p || !myTurn() || p.usedOpt) return;
+    const ownsWerk = F.some((f, j) => f.t === 'werk' && own(j) === p.id);
+    if (ownsWerk && p.money >= 100) { p.money -= 100; p.stocks += 2; p.usedOpt = true; push('🦄📈 Stock-Option: ' + p.name + ' kauft 2 Aktien für 100 (AI-Werk-Bonus).'); sync(); }
+  }
+  function endTurn() {
+    if (state.phase !== 'end' || !myTurn()) return;
+    if (state.dice && state.dice[0] === state.dice[1] && state.doubles < 3 && cur().alive && !cur().jail) { state.phase = 'roll'; sync(); return; } // Pasch = nochmal
+    state.turn = (state.turn + 1) % state.players.length;
+    while (!state.players[state.turn].alive) state.turn = (state.turn + 1) % state.players.length;
+    state.phase = 'roll'; state.dice = null; state.pending = null; sync();
+  }
+  function endGame(winnerId) {
+    state.over = true; state.winner = winnerId; state.screen = 'over';
+    state.ranking = [...state.players].sort((a, b) => wealth(b) - wealth(a)).map(p => ({ name: p.name, color: p.color, w: Math.round(wealth(p)), alive: p.alive }));
+    push('🏁 Spiel vorbei!'); sync();
+  }
+
+  // ---------- Networking (WebRTC, manuelles Signaling) ----------
+  const RTC_CFG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+  function send(msg) { if (net) net(msg); }
+  function hostSend(msg) { const s = JSON.stringify(msg); for (const id in peers) { try { peers[id].send(s); } catch (e) {} } }
+  function broadcast() { if (isHost) hostSend({ t: 'state', state }); }
+  function sync() { if (isHost || localMode) { broadcast(); render(); } }
+
+  let peerSeq = 0;
+  async function makeOffer() {
+    const peerId = 'p' + (++peerSeq);
+    pc = new RTCPeerConnection(RTC_CFG);
+    const ch = pc.createDataChannel('game');
+    ch.onopen = () => { peers[peerId] = ch; hostWire(ch, peerId); };
+    pc.onicecandidate = () => { if (pc.iceGatheringState === 'complete') $('#offerOut').value = btoa(JSON.stringify(pc.localDescription)); };
+    await pc.setLocalDescription(await pc.createOffer());
+  }
+  async function applyAnswer() {
+    if (!pc) return;
+    await pc.setRemoteDescription(JSON.parse(atob($('#answerIn').value.trim())));
+  }
+  async function joinWithOffer() {
+    pc = new RTCPeerConnection(RTC_CFG);
+    pc.ondatachannel = e => { dc = e.channel; wireClient(dc); };
+    await pc.setRemoteDescription(JSON.parse(atob($('#offerIn').value.trim())));
+    pc.onicecandidate = () => { if (pc.iceGatheringState === 'complete') $('#answerOut').value = btoa(JSON.stringify(pc.localDescription)); };
+    await pc.setLocalDescription(await pc.createAnswer());
+  }
+  function wireClient(ch) {
+    dc = ch;
+    dc.onopen = () => dc.send(JSON.stringify({ t: 'join', name: $('#name').value.trim() || 'Spieler' }));
+    dc.onmessage = e => onHostMsg(JSON.parse(e.data));
+  }
+  function onHostMsg(m) {
+    if (m.t === 'welcome') { myId = m.id; }
+    else if (m.t === 'state') { state = m.state; render(); }
+    else if (m.t === 'full') { $('#joinStatus').textContent = 'Raum ist voll (max. 4 Spieler).'; }
+  }
+
+  // ---------- Host: Nachrichten von Clients ----------
+  function hostWire(ch, peerId) {
+    ch.onmessage = e => {
+      const m = JSON.parse(e.data);
+      if (m.t === 'join') {
+        if (state.screen !== 'lobby' || state.players.length >= MAXP) { ch.send(JSON.stringify({ t: 'full' })); return; }
+        const p = newPlayer(m.name, 'u' + peerId, state.players.length);
+        state.players.push(p);
+        ch.send(JSON.stringify({ t: 'welcome', id: p.id }));
+        push('👋 ' + p.name + ' ist beigetreten.');
+        sync();
+      } else if (m.t === 'act') {
+        if (cur() && cur().id === m.from) {
+          if (m.a === 'roll') rollDice(); else if (m.a === 'buy') buy(); else if (m.a === 'skip') skipBuy();
+          else if (m.a === 'end') endTurn(); else if (m.a === 'invest') invest(); else if (m.a === 'useOpt') useOption();
+        }
+      }
+    };
+  }
+
+  function act(a) {
+    if (localMode || isHost) { const p = cur(); if (!p) return; if (a === 'roll') rollDice(); else if (a === 'buy') buy(); else if (a === 'skip') skipBuy(); else if (a === 'end') endTurn(); else if (a === 'invest') invest(); else if (a === 'useOpt') useOption(); }
+    else send({ t: 'act', a, from: myId });
+  }
+
+  // ---------- UI ----------
+  function show(id) { ['scr-setup', 'scr-lobby', 'scr-game', 'scr-over'].forEach(s => $('#' + s).classList.toggle('hidden', s !== id)); }
+  function showCard(c) { $('#cardTxt').innerHTML = c.em + '<br>' + esc(c.txt); $('#cardModal').style.display = 'flex'; }
+  $('#cardOk').onclick = () => $('#cardModal').style.display = 'none';
+
+  function buildBoard() {
+    const b = $('#board');
+    F.forEach((f, i) => {
+      const el = document.createElement('div');
+      el.className = 'cell'; el.id = 'cell' + i;
+      const a = (-90 + i * 15) * Math.PI / 180, r = 45;
+      el.style.left = (50 + r * Math.cos(a)) + '%';
+      el.style.top = (50 + r * Math.sin(a)) + '%';
+      el.innerHTML = '<div class="own" id="own' + i + '"></div><span class="em">' + f.em + '</span><span class="nm">' + esc(f.n) + '</span><span class="mo">' + MONTHS[i] + '</span><div class="toks" id="toks' + i + '"></div>';
+      b.appendChild(el);
+    });
+  }
+
+  function render() {
+    if (!state) return;
+    if (state.screen === 'lobby') { renderLobby(); show('scr-lobby'); return; }
+    if (state.screen === 'over') { renderOver(); show('scr-over'); return; }
+    show('scr-game');
+    // Brett
+    F.forEach((f, i) => {
+      const o = own(i);
+      $('#own' + i).style.background = (o && f.price) ? (state.players.find(p => p.id === o) || {}).color || '#888' : 'transparent';
+      $('#toks' + i).innerHTML = state.players.filter(p => p.pos === i && p.alive).map(p => '<span class="tok" style="background:' + p.color + '"></span>').join('');
+    });
+    $('#dice').textContent = state.dice ? ['⚀','⚁','⚂','⚃','⚄','⚅'][state.dice[0]-1] + ' ' + ['⚀','⚁','⚂','⚃','⚄','⚅'][state.dice[1]-1] : '🎲';
+    $('#log').innerHTML = state.log.slice(-6).map(esc).join('<br>');
+    const p = cur();
+    $('#turnInfo').textContent = state.over ? '' : '— Zug: ' + (p ? p.name : '?') + (myTurn() ? ' (du)' : '');
+    // Spieler
+    $('#plist').innerHTML = state.players.map((pl, i) =>
+      '<div class="pl' + (i === state.turn && !state.over ? ' cur' : '') + (pl.alive ? '' : ' dead') + '">' +
+      '<span class="dot" style="background:' + pl.color + '"></span><span class="nm">' + esc(pl.name) + (pl.id === myId ? ' (du)' : '') + (pl.jail ? ' ⛔' : '') + '</span>' +
+      '<span class="st">💰' + pl.money + ' · 📈' + pl.stocks + ' Akt.' + (pl.usedOpt ? '' : ' · 🦄Opt') + '</span></div>').join('');
+    // Aktionen
+    const bar = $('#actions'); bar.innerHTML = '';
+    const addBtn = (txt, fn, cls) => { const b = document.createElement('button'); b.textContent = txt; b.className = cls || ''; b.onclick = fn; bar.appendChild(b); return b; };
+    if (!state.over && myTurn()) {
+      const pl = me();
+      if (state.phase === 'roll') addBtn('🎲 Würfeln', () => act('roll'));
+      if (state.phase === 'decide' && state.pending != null) {
+        const f = F[state.pending];
+        addBtn('✅ Kaufen (' + f.price + ')', () => act('buy'));
+        addBtn('❌ Ablehnen', () => act('skip'), 'ghost');
+      }
+      if (state.phase === 'end') addBtn('➡️ Zug beenden', () => act('end'), 'gold');
+      if (pl && pl.money >= 100) addBtn('📈 Aktie kaufen (100)', () => act('invest'), 'ghost');
+      const ownsWerk = F.some((f, j) => f.t === 'werk' && own(j) === pl.id);
+      if (pl && ownsWerk && !pl.usedOpt && pl.money >= 100) addBtn('🦄 Stock-Option: 2 Aktien (100)', () => act('useOpt'), 'ghost');
+    } else if (!state.over) {
+      bar.innerHTML = '<span class="hint">Warte auf ' + esc(p ? p.name : '') + ' …</span>';
+    }
+  }
+
+  function renderLobby() {
+    $('#lobbyList').innerHTML = state.players.map(p => '<div class="pl"><span class="dot" style="background:' + p.color + '"></span><span class="nm">' + esc(p.name) + (p.id === myId ? ' (du)' : '') + '</span></div>').join('');
+    $('#btnStart').classList.toggle('hidden', !(isHost || localMode));
+    $('#lobbyHint').textContent = isHost || localMode ? state.players.length + '/4 Spieler — starte, wenn alle da sind.' : 'Warte auf den Host …';
+  }
+  function renderOver() {
+    const w = state.players.find(p => p.id === state.winner);
+    $('#overEmo').textContent = w ? '🏆' : '⏰';
+    $('#overList').innerHTML = '<p class="hint">' + (w ? esc(w.name) + ' gewinnt! Endvermögen aller Spieler:' : 'Zeit um! Rangliste nach Vermögen:') + '</p>' +
+      state.ranking.map((r, i) => '<div class="pl"><span class="dot" style="background:' + r.color + '"></span><span class="nm">' + (i + 1) + '. ' + esc(r.name) + '</span><span class="st">' + r.w + ' 💰</span></div>').join('');
+  }
+
+  function tick() {
+    if (state && state.screen === 'game' && !state.over) {
+      const left = Math.max(0, state.tEnd - Date.now());
+      const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
+      $('#timer').textContent = m + ':' + String(s).padStart(2, '0');
+      if (left <= 0 && (isHost || localMode)) endGame(null);
+    }
+    render();
+  }
+
+  // ---------- Setup-Events ----------
+  $('#name').value = localStorage.getItem('xu_name') || '';
+  $('#name').oninput = e => localStorage.setItem('xu_name', e.target.value);
+
+  function newLobby(hostId) {
+    state = { screen: 'lobby', players: [newPlayer($('#name').value.trim() || 'Host', hostId, 0)], owners: {}, log: [] };
+    myId = hostId; isHost = true;
+  }
+  $('#btnLocal').onclick = () => {
+    localMode = true;
+    newLobby('local');
+    const n = 2 + Math.floor(Math.random() * 3); // 2-4 Spieler lokal
+    for (let i = 1; i < n; i++) state.players.push(newPlayer('Spieler ' + (i + 1), 'local' + i, i));
+    startGame();
+  };
+  $('#btnHost').onclick = () => { newLobby('host'); $('#hostBox').classList.remove('hidden'); renderLobby(); show('scr-lobby'); };
+  $('#btnOffer').onclick = () => { makeOffer(); };
+  $('#btnApplyAnswer').onclick = () => { applyAnswer(); };
+  $('#btnJoin').onclick = () => $('#joinBox').classList.remove('hidden');
+  $('#btnMakeAnswer').onclick = async () => { await joinWithOffer(); $('#joinStatus').textContent = 'Antwort oben kopieren und an den Host senden. Dann warten …'; };
+  $('#btnStart').onclick = () => startGame();
+
+  buildBoard();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
