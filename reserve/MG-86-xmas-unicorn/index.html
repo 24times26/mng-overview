@@ -118,11 +118,12 @@
   const COLORS = ['#e63946', '#4ea8de', '#ffd27d', '#b388ff'];
   const MONTHS = ['Jan','Jan','Feb','Feb','Mär','Mär','Apr','Apr','Mai','Mai','Jun','Jun','Jul','Jul','Aug','Aug','Sep','Sep','Okt','Okt','Nov','Nov','Dez','Dez'];
 
-  // 24 Felder im Kreis, 2 pro Monat. t: start|jail|card|werk|prop|gift|tax
-  // 6 Länder: 2-3-3-2-3-2 = 15 Grundstücke
+  // 24 Felder im Kreis, 2 pro Monat. t: start|jail|card|werk|bahn|park|prop|tax
+  // 6 Länder: 2-3-3-2-3-2 = 15 Grundstücke; dazu 2 Bahnhöfe, 2 AI-Werke, Parkpltz, Kasten, Steuer, 1 Chance
   const F = [
     { t:'start', n:'Los', em:'🎄' },
     { t:'prop', g:0, n:'Zürich', em:'🏔️', price:60 },
+    { t:'bahn', n:'Bahnhof Nord', em:'🚂', price:150 },
     { t:'prop', g:1, n:'Berlin', em:'🐻', price:80 },
     { t:'card', n:'Ereignis', em:'🎴' },
     { t:'prop', g:2, n:'Wien', em:'🎻', price:100 },
@@ -130,20 +131,19 @@
     { t:'prop', g:3, n:'Paris', em:'🥐', price:120 },
     { t:'prop', g:4, n:'Rom', em:'🏛️', price:150 },
     { t:'prop', g:5, n:'London', em:'👑', price:180 },
-    { t:'card', n:'Ereignis', em:'🎴' },
+    { t:'park', n:'Parkpltz', em:'🅿️' },
     { t:'prop', g:0, n:'Genf', em:'💎', price:70 },
     { t:'prop', g:1, n:'München', em:'🍺', price:90 },
-    { t:'gift', n:'Geschenk', em:'🎁' },
+    { t:'bahn', n:'Bahnhof Süd', em:'🚂', price:150 },
     { t:'prop', g:2, n:'Salzburg', em:'🎼', price:110 },
     { t:'werk', n:'AI-Werk Süd', em:'🤖', price:150 },
     { t:'prop', g:3, n:'Lyon', em:'🍷', price:130 },
-    { t:'prop', g:4, n:'Mailand', em:'👗', price:160 },
     { t:'jail', n:'Kasten', em:'⛓️' },
     { t:'prop', g:5, n:'Edinburgh', em:'🏰', price:190 },
-    { t:'card', n:'Ereignis', em:'🎴' },
     { t:'tax', n:'Steuern', em:'🧾' },
     { t:'prop', g:1, n:'Hamburg', em:'⚓', price:100 },
     { t:'prop', g:2, n:'Innsbruck', em:'🏔️', price:120 },
+    { t:'prop', g:4, n:'Mailand', em:'👗', price:160 },
     { t:'prop', g:4, n:'Venedig', em:'🛶', price:170 }
   ];
   const GROUPS = [
@@ -221,15 +221,16 @@
     if (f.t === 'start') { /* salary already paid */ state.phase = 'end'; }
     else if (f.t === 'jail') { sendToJail(p); push(p.name + ' muss in den Kasten! ⛓️'); state.phase = 'end'; }
     else if (f.t === 'card') { drawCard(p); }
-    else if (f.t === 'gift') { p.money += 50; push('🎁 ' + p.name + ' findet ein Geschenk: +50.'); state.phase = 'end'; }
+    else if (f.t === 'park') { push('🅿️ ' + p.name + ' parkt gratis.'); state.phase = 'end'; }
     else if (f.t === 'tax') { pay(p, 50, null); push('🧾 ' + p.name + ' zahlt 50 Steuern.'); state.phase = 'end'; checkBankrupt(p); }
-    else if (f.t === 'werk' || f.t === 'prop') {
+    else if (f.t === 'werk' || f.t === 'bahn' || f.t === 'prop') {
       const o = own(i);
       if (o === undefined || o === null) { state.phase = 'decide'; state.pending = i; push(p.name + ' landet auf ' + f.n + ' (' + f.price + ').'); }
       else if (o === p.id) { state.phase = 'end'; }
       else {
         let rent;
         if (f.t === 'werk') { const n = F.filter((x, j) => x.t === 'werk' && own(j) === o).length; rent = (diceSum()) * (n >= 2 ? 10 : 4); }
+        else if (f.t === 'bahn') { const n = F.filter((x, j) => x.t === 'bahn' && own(j) === o).length; rent = n >= 2 ? 100 : 50; }
         else rent = Math.round(f.price / 2) * (hasMonopoly(f.g, o) ? 2 : 1);
         pay(p, rent, o); push(p.name + ' zahlt ' + rent + ' Miete an ' + nameOf(o) + ' für ' + f.n + '.');
         state.phase = 'end'; checkBankrupt(p);
