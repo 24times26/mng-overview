@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Wochen-Menü · Reserve LH-59 · 24times26</title>
+<style>
+  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#f59e0b; --card:#1e293b; --line:rgba(148,163,184,.25); }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:680px; margin:0 auto; padding:16px 14px 60px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  h1 { font-size:21px; margin:0; }
+  h2 { font-size:16px; margin:22px 0 10px; color:var(--acc); }
+  button { font:inherit; font-weight:800; border:0; border-radius:12px; padding:11px 16px; font-size:15px; background:var(--acc); color:#1f2937; cursor:pointer; }
+  button:active { transform:scale(.96); }
+  button.ghost { background:rgba(148,163,184,.16); color:var(--fg); border:1px solid var(--line); }
+  .hint { color:var(--mut); font-size:13px; line-height:1.5; }
+  .panel { background:var(--card); border-radius:16px; padding:14px; margin-bottom:14px; }
+  .goals { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .goals label { font-size:12px; color:var(--mut); font-weight:700; display:flex; flex-direction:column; gap:2px; }
+  input,select { font:inherit; font-size:15px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:#0f172a; color:var(--fg); }
+  .goals input { width:84px; }
+  .bar { height:9px; border-radius:99px; background:rgba(148,163,184,.2); margin:5px 0 10px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--acc); }
+  .bar.bad i { background:#f87171; }
+  .sum { font-size:13px; color:var(--mut); font-weight:700; }
+  .day { background:var(--card); border-radius:16px; padding:12px 14px; margin-bottom:12px; }
+  .day h3 { margin:0 0 8px; font-size:16px; display:flex; justify-content:space-between; align-items:baseline; }
+  .day h3 .tot { font-size:12px; color:var(--mut); font-weight:700; }
+  .meal { padding:8px 0; border-top:1px solid var(--line); }
+  .meal .top { display:flex; align-items:center; gap:8px; }
+  .meal .emo { font-size:24px; flex:none; }
+  .meal .nm { flex:1; font-weight:800; font-size:15px; min-width:0; }
+  .meal .nm small { display:block; color:var(--mut); font-weight:600; font-size:11px; }
+  .meal .nu { font-size:12px; color:var(--mut); font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+  .chips { display:flex; gap:5px; flex-wrap:wrap; margin-top:6px; }
+  .chip { font:inherit; font-size:11px; font-weight:800; padding:5px 9px; border-radius:99px; border:1px solid var(--line); background:transparent; color:var(--mut); cursor:pointer; }
+  .chip.on { background:var(--acc); color:#1f2937; border-color:var(--acc); }
+  .swap { font-size:15px; padding:4px 8px; background:rgba(148,163,184,.16); color:var(--fg); border:1px solid var(--line); border-radius:9px; }
+  .dish { background:rgba(15,23,42,.6); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
+  .dish .top { display:flex; align-items:center; gap:8px; }
+  .dish .emo { font-size:22px; }
+  .dish .nm { flex:1; font-weight:800; font-size:14px; }
+  .dish .nm small { display:block; color:var(--mut); font-weight:600; font-size:11px; }
+  .dish .nu { font-size:12px; color:var(--mut); font-weight:700; font-variant-numeric:tabular-nums; }
+  .libbar { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .libbar input { flex:1; min-width:140px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🍽️ Wochen-Menü <span style="font-size:12px;color:var(--mut)">Reserve LH-59</span></h1>
+    <button id="replan">🔀 Neu planen</button>
+  </header>
+  <p class="hint">Automatischer Wochenplan aus 100 Gerichten aus aller Welt — die meisten mit vegetarischer 🌱, Extra-Ballaststoff- 🌾 oder Extra-Protein-Version 💪. Nährwerte pro Mahlzeit, optimiert auf deine Tagesziele. Alles lokal gespeichert.</p>
+
+  <div class="panel goals">
+    <label>Tagesziel kcal<input id="gK" type="number" min="800" step="50" value="2000"></label>
+    <label>Protein g/Tag<input id="gP" type="number" min="20" step="5" value="80"></label>
+    <label>Ballaststoffe g/Tag<input id="gF" type="number" min="10" step="5" value="30"></label>
+    <button class="ghost" id="applyGoals">Übernehmen</button>
+  </div>
+
+  <h2>Woche im Überblick</h2>
+  <div class="panel" id="weekSum"></div>
+
+  <h2>Dein Wochenplan</h2>
+  <div id="days"></div>
+
+  <h2>Alle 100 Gerichte</h2>
+  <div class="libbar">
+    <input id="q" placeholder="Suche Gericht oder Küche …">
+    <select id="rq"><option value="">Alle Küchen</option></select>
+  </div>
+  <div id="lib"></div>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const KEY = 'wochenMenuV1';
+
+  // [Name, Küche, Emoji, kcal, Protein g, KH g, Fett g, Ballaststoffe g, Varianten-Overrides?, vegetarisch?]
+  const D = [
+    ["Margherita Pizza","Italien","🍕",285,12,36,10,3],
+    ["Spaghetti Carbonara","Italien","🍝",520,22,58,18,3,{v:{k:-70,p:-8,c:6,f:-9,fi:2}}],
+    ["Risotto ai Funghi","Italien","🍄",380,9,62,11,4,0,1],
+    ["Osso Buco","Italien","🍖",410,34,8,26,1],
+    ["Caprese-Salat","Italien","🍅",240,10,8,20,3,0,1],
+    ["Lasagne al Forno","Italien","🧀",480,26,48,22,5],
+    ["Minestrone","Italien","🥣",180,8,28,6,6,0,1],
+    ["Saltimbocca alla Romana","Italien","🥩",350,32,4,20,1],
+    ["Arancini","Italien","🧆",320,10,40,13,3],
+    ["Tiramisù","Italien","🍰",420,8,48,22,2,0,1],
+    ["Tacos al Pastor","Mexiko","🌮",320,18,30,14,5,{p:{k:40,p:12,c:0,f:2,fi:1}}],
+    ["Burrito Bowl","Mexiko","🌯",550,30,62,18,12,{v:{k:-90,p:-8,c:10,f:-6,fi:6}}],
+    ["Quesadillas","Mexiko","🫓",380,18,34,20,4,0,1],
+    ["Chiles Rellenos","Mexiko","🌶️",340,12,28,22,6],
+    ["Guacamole mit Chips","Mexiko","🥑",260,4,22,16,7,0,1],
+    ["Enchiladas","Mexiko","🫘",430,24,44,18,8],
+    ["Pozole","Mexiko","🍲",280,24,26,10,6],
+    ["Tamales","Mexiko","🌽",300,10,42,12,5],
+    ["Sushi-Menu","Japan","🍣",450,20,62,8,3,{v:{k:-40,p:-6,c:6,f:-3,fi:2}}],
+    ["Ramen","Japan","🍜",520,24,64,16,4,{v:{k:-60,p:-8,c:8,f:-4,fi:4}}],
+    ["Teriyaki-Bowl","Japan","🍱",480,34,58,12,4],
+    ["Miso-Suppe mit Tofu","Japan","🥡",90,6,8,4,2,0,1],
+    ["Okonomiyaki","Japan","🥞",450,16,52,20,5],
+    ["Yakitori-Spiesse","Japan","🍢",280,26,10,14,1],
+    ["Gyudon","Japan","🥢",500,28,60,14,3],
+    ["Gyoza","Japan","🥟",240,10,28,10,3],
+    ["Chicken Tikka Masala","Indien","🍛",480,30,14,30,3],
+    ["Chana Masala","Indien","🧆",340,14,44,12,12,0,1],
+    ["Dal Makhani","Indien","🍛",360,14,40,16,12,0,1],
+    ["Palak Paneer","Indien","🥬",380,16,16,28,6,0,1],
+    ["Samosas","Indien","🥟",280,6,34,14,5,0,1],
+    ["Chicken Biryani","Indien","🍚",520,22,72,16,5],
+    ["Aloo Gobi","Indien","🥔",260,6,40,10,8,0,1],
+    ["Butter Chicken","Indien","🍗",450,28,12,30,3],
+    ["Pad Thai","Thailand","🍜",480,18,62,18,5,{v:{k:-50,p:-6,c:8,f:-5,fi:4}}],
+    ["Tom Yum Suppe","Thailand","🍲",120,10,10,4,3],
+    ["Grünes Curry mit Huhn","Thailand","🥥",420,28,18,28,5],
+    ["Som Tam","Thailand","🥗",140,4,18,5,6,0,1],
+    ["Massaman Curry","Thailand","🍛",460,26,30,28,5],
+    ["Satay-Spiesse","Thailand","🍢",260,26,10,14,2],
+    ["Pho Bo","Vietnam","🍜",450,26,58,10,3,{v:{k:-40,p:-10,c:6,f:-2,fi:3}}],
+    ["Banh Mi","Vietnam","🥖",420,16,56,14,5],
+    ["Sommerrollen","Vietnam","🌯",180,6,30,4,4,0,1],
+    ["Bun Cha","Vietnam","🍢",480,28,56,16,4],
+    ["Com Tam","Vietnam","🍚",520,30,64,14,4],
+    ["Kung Pao Chicken","China","🥡",430,30,20,26,5],
+    ["Mapo Tofu","China","🌶️",320,16,14,22,4,0,1],
+    ["Peking-Ente","China","🦆",520,26,12,40,2],
+    ["Dim Sum assortiert","China","🥟",350,12,44,14,4,{v:{k:-30,p:-2,c:6,f:-4,fi:3}}],
+    ["Sweet & Sour Pork","China","🍖",460,20,52,20,3],
+    ["Hotpot","China","🍲",400,30,20,24,6],
+    ["Bibimbap","Korea","🍚",480,22,64,14,6,{v:{k:-80,p:-10,c:8,f:-5,fi:4}}],
+    ["Bulgogi","Korea","🥩",420,30,26,22,4],
+    ["Kimchi-Eintopf","Korea","🍲",260,18,18,14,6,{v:{k:-40,p:-6,c:4,f:-4,fi:2}}],
+    ["Tteokbokki","Korea","🍡",380,8,72,8,3,0,1],
+    ["Korean Fried Chicken","Korea","🍗",560,30,48,26,3],
+    ["Moussaka","Griechenland","🍆",480,22,30,30,6],
+    ["Souvlaki-Teller","Griechenland","🍢",420,34,20,24,3],
+    ["Spanakopita","Griechenland","🥧",320,10,28,20,5,0,1],
+    ["Griechischer Salat mit Feta","Griechenland","🥗",280,8,10,26,4,0,1],
+    ["Giouvetsi","Griechenland","🍲",450,28,44,16,4],
+    ["Iskender Kebab","Türkei","🍢",560,34,44,26,4],
+    ["Lahmacun","Türkei","🫓",320,16,38,12,4],
+    ["Imam Bayildi","Türkei","🍆",240,4,30,14,8,0,1],
+    ["Mercimek-Suppe","Türkei","🥣",200,10,30,6,9,0,1],
+    ["Adana Kebab","Türkei","🍖",480,32,10,34,2],
+    ["Lamm-Tagine","Marokko","🍲",460,32,26,24,6],
+    ["Couscous","Marokko","🍚",380,14,64,10,8,0,1],
+    ["Harira","Marokko","🥣",180,10,26,5,6,0,1],
+    ["Bastilla","Marokko","🥧",420,22,40,20,3],
+    ["Mechoui","Marokko","🍖",440,36,6,28,1],
+    ["Falafel-Teller","Naher Osten","🧆",420,14,48,22,10,0,1],
+    ["Shawarma","Naher Osten","🌯",440,28,44,18,5],
+    ["Hummus-Bowl","Naher Osten","🫘",320,10,40,14,10,0,1],
+    ["Mujaddara","Naher Osten","🍚",340,12,56,10,10,0,1],
+    ["Kibbeh","Naher Osten","🥟",380,24,30,20,4],
+    ["Doro Wat","Äthiopien","🍛",420,32,8,26,2],
+    ["Injera mit Linsen","Äthiopien","🫓",300,12,52,6,12,0,1],
+    ["Shiro","Äthiopien","🍲",280,12,44,8,10,0,1],
+    ["Ceviche","Peru","🐟",180,26,8,4,2],
+    ["Lomo Saltado","Peru","🥩",480,32,52,16,5],
+    ["Aji de Gallina","Peru","🍗",440,30,40,20,4],
+    ["Burger","USA","🍔",550,26,40,28,3,{v:{k:-90,p:-8,c:4,f:-10,fi:3}}],
+    ["BBQ Ribs","USA","🍖",600,36,22,38,2],
+    ["Mac & Cheese","USA","🧀",480,18,52,22,3,0,1],
+    ["Fried Chicken","USA","🍗",520,34,36,26,3],
+    ["Clam Chowder","USA","🥣",320,16,36,12,3],
+    ["Coq au Vin","Frankreich","🍗",420,36,14,22,4],
+    ["Ratatouille","Frankreich","🍆",220,6,30,10,8,0,1],
+    ["Quiche Lorraine","Frankreich","🥧",460,18,30,32,3],
+    ["Bouillabaisse","Frankreich","🐟",380,34,16,20,4],
+    ["Croque Monsieur","Frankreich","🥪",420,20,36,22,3],
+    ["Paella","Spanien","🥘",460,26,64,12,5],
+    ["Gazpacho","Spanien","🥣",140,4,20,6,5,0,1],
+    ["Tortilla Española","Spanien","🍳",320,14,26,20,3,0,1],
+    ["Patatas Bravas","Spanien","🍟",300,6,38,14,4,0,1],
+    ["Gambas al Ajillo","Spanien","🦐",240,26,6,14,1],
+    ["Rösti mit Spiegelei","Schweiz","🍳",420,14,44,20,5,0,1],
+    ["Schnitzel mit Pommes","Schweiz","🍽️",620,36,58,30,4],
+    ["Käsespätzle","Schweiz","🧀",560,22,64,24,3,0,1]
+  ];
+
+  const MEALS = [["Frühstück", .25], ["Mittagessen", .40], ["Abendessen", .35]];
+  const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+  const VLABEL = { "": "Basis", v: "🌱 vegetarisch", f: "🌾 +Ballaststoffe", p: "💪 +Protein" };
+  const DEF = { v: { k: -60, p: -8, c: 8, f: -8, fi: 3 }, f: { k: 30, p: 2, c: 10, f: 0, fi: 6 }, p: { k: 60, p: 15, c: 2, f: 3, fi: 1 } };
+
+  const base = i => { const d = D[i]; return { k: d[3], p: d[4], c: d[5], f: d[6], fi: d[7] }; };
+  const add = (a, b) => ({ k: a.k + b.k, p: a.p + b.p, c: a.c + b.c, f: a.f + b.f, fi: a.fi + b.fi });
+  const mul = (a, s) => ({ k: a.k * s, p: a.p * s, c: a.c * s, f: a.f * s, fi: a.fi * s });
+  const clamp = n => Math.max(0, Math.round(n));
+  function variants(i) {
+    const d = D[i], ov = d[8] || {}, out = {};
+    if (!d[9]) out.v = add(base(i), ov.v || DEF.v);
+    out.f = add(base(i), ov.f || DEF.f);
+    out.p = add(base(i), ov.p || DEF.p);
+    for (const k of Object.keys(out)) { const n = out[k]; for (const m of ["k","p","c","f","fi"]) n[m] = clamp(n[m]); }
+    return out;
+  }
+  const nut = (i, vk) => vk ? variants(i)[vk] : base(i);
+
+  function dist(a, t) {
+    const g = (x, y) => y > 0 ? Math.abs(x - y) / y : Math.abs(x);
+    return g(a.k, t.k) * 1 + g(a.p, t.p) * 2 + g(a.fi, t.fi) * 1.5 + g(a.c, t.c) * .5 + g(a.f, t.f) * .5;
+  }
+
+  function autoPlan(t) {
+    const used = new Set(), week = [];
+    for (let d = 0; d < 7; d++) {
+      const day = [], acc = { k: 0, p: 0, c: 0, f: 0, fi: 0 }, cuis = [];
+      let cum = { k: 0, p: 0, c: 0, f: 0, fi: 0 };
+      MEALS.forEach(([name, share]) => {
+        cum = add(cum, mul(t, share));
+        let best = -1, bs = 1e9;
+        D.forEach((dish, i) => {
+          if (used.has(i)) return;
+          let s = dist(add(acc, base(i)), cum);
+          if (cuis.includes(dish[1])) s += .6;
+          s += Math.random() * .35;
+          if (s < bs) { bs = s; best = i; }
+        });
+        used.add(best);
+        const vs = variants(best); let bk = "", vs2 = 1e9;
+        for (const k of Object.keys(vs)) { const s = dist(add(acc, vs[k]), cum); if (s < vs2) { vs2 = s; bk = k; } }
+        day.push([best, bk]);
+        Object.assign(acc, add(acc, nut(best, bk)));
+        cuis.push(D[best][1]);
+      });
+      week.push(day);
+    }
+    return week;
+  }
+
+  let state = load();
+  function load() {
+    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.plan) && s.plan.length === 21 && s.t) return s; } catch (e) {}
+    return { t: { k: 2000, p: 80, fi: 30 }, plan: autoPlan({ k: 2000, p: 80, fi: 30 }) };
+  }
+  function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  const nuStr = n => n.k + ' kcal · P ' + n.p + 'g · KH ' + n.c + 'g · F ' + n.f + 'g · Fi ' + n.fi + 'g';
+
+  function monday() { const n = new Date(); const d = new Date(n); d.setDate(n.getDate() - ((n.getDay() + 6) % 7)); d.setHours(0, 0, 0, 0); return d; }
+
+  function dayTotals(di) {
+    const t = { k: 0, p: 0, c: 0, f: 0, fi: 0 };
+    state.plan[di * 3 + 0] && [0, 1, 2].forEach(m => Object.assign(t, add(t, nut(state.plan[di * 3 + m][0], state.plan[di * 3 + m][1]))));
+    return t;
+  }
+
+  function render() {
+    save();
+    $('#gK').value = state.t.k; $('#gP').value = state.t.p; $('#gF').value = state.t.fi;
+
+    // Wochenübersicht
+    const wk = { k: 0, p: 0, c: 0, f: 0, fi: 0 };
+    for (let d = 0; d < 7; d++) Object.assign(wk, add(wk, dayTotals(d)));
+    const avg = mul(wk, 1 / 7);
+    const dev = (x, y) => y > 0 ? Math.abs(x - y) / y * 100 : 0;
+    const score = Math.max(0, Math.round(100 - (dev(avg.k, state.t.k) + dev(avg.p, state.t.p) * 1.5 + dev(avg.fi, state.t.fi)) / 3.5));
+    const cuisines = new Set(state.plan.map(([i]) => D[i][1])).size;
+    const bar = (label, val, tgt) => {
+      const pct = tgt > 0 ? Math.min(100, val / tgt * 100) : 0;
+      const bad = tgt > 0 && (val < tgt * .8 || val > tgt * 1.25) ? ' bad' : '';
+      return '<div class="sum">' + label + ': ' + Math.round(val) + ' / ' + tgt + '</div><div class="bar' + bad + '"><i style="width:' + pct + '%"></i></div>';
+    };
+    $('#weekSum').innerHTML = '<div class="sum" style="font-size:15px;color:var(--fg)">Ø pro Tag: <b>' + Math.round(avg.k) + ' kcal</b> · Balance-Score <b>' + score + '/100</b> · ' + cuisines + ' Küchen in der Woche</div>' +
+      bar('kcal', avg.k, state.t.k) + bar('Protein (g)', avg.p, state.t.p) + bar('Ballaststoffe (g)', avg.fi, state.t.fi);
+
+    // Tage
+    const mo = monday(), box = $('#days'); box.innerHTML = '';
+    for (let d = 0; d < 7; d++) {
+      const dt = new Date(mo); dt.setDate(mo.getDate() + d);
+      const tot = dayTotals(d);
+      const el = document.createElement('div');
+      el.className = 'day';
+      let h = '<h3>' + DAYS[d] + ' <span style="font-size:12px;color:var(--mut);font-weight:700">' + dt.getDate() + '.' + (dt.getMonth() + 1) + '.</span>' +
+        '<span class="tot">' + tot.k + ' kcal · P ' + tot.p + 'g · Fi ' + tot.fi + 'g</span></h3>';
+      for (let m = 0; m < 3; m++) {
+        const si = d * 3 + m, [di, vk] = state.plan[si], dish = D[di], vs = variants(di);
+        h += '<div class="meal"><div class="top"><span class="emo">' + dish[2] + '</span>' +
+          '<span class="nm">' + MEALS[m][0] + ': ' + esc(dish[0]) + '<small>' + esc(dish[1]) + (vk ? ' · ' + VLABEL[vk] : '') + '</small></span>' +
+          '<span class="nu">' + nuStr(nut(di, vk)) + '</span>' +
+          '<button class="swap" data-si="' + si + '" title="Gericht tauschen">🔀</button></div>' +
+          '<div class="chips">' +
+          [''].concat(Object.keys(vs)).map(k => '<button class="chip' + (vk === k ? ' on' : '') + '" data-si="' + si + '" data-v="' + k + '">' + VLABEL[k] + '</button>').join('') +
+          '</div></div>';
+      }
+      el.innerHTML = h;
+      box.appendChild(el);
+    }
+    box.querySelectorAll('.chip').forEach(b => b.onclick = () => { state.plan[+b.dataset.si][1] = b.dataset.v; render(); });
+    box.querySelectorAll('.swap').forEach(b => b.onclick = () => {
+      const used = new Set(state.plan.map(([i]) => i));
+      const free = D.map((_, i) => i).filter(i => !used.has(i));
+      const si = +b.dataset.si, pick = free[Math.floor(Math.random() * free.length)];
+      const vs = variants(pick); let bk = "", bs = 1e9;
+      const acc = { k: 0, p: 0, c: 0, f: 0, fi: 0 };
+      for (const k of Object.keys(vs)) { const s = dist(add(acc, vs[k]), mul(state.t, MEALS[si % 3][1])); if (s < bs) { bs = s; bk = k; } }
+      state.plan[si] = [pick, bk]; render();
+    });
+
+    renderLib();
+  }
+
+  function renderLib() {
+    const q = $('#q').value.trim().toLowerCase();
+    const rq = $('#rq').value;
+    const box = $('#lib'); box.innerHTML = '';
+    D.forEach((d, i) => {
+      if (q && !(d[0] + ' ' + d[1]).toLowerCase().includes(q)) return;
+      if (rq && d[1] !== rq) return;
+      const vs = variants(i);
+      const el = document.createElement('div');
+      el.className = 'dish';
+      el.innerHTML = '<div class="top"><span class="emo">' + d[2] + '</span><span class="nm">' + esc(d[0]) + '<small>' + esc(d[1]) + '</small></span>' +
+        '<span class="nu" data-nu="' + i + '">' + nuStr(base(i)) + '</span></div>' +
+        '<div class="chips">' + [''].concat(Object.keys(vs)).map(k => '<button class="chip' + (k === '' ? ' on' : '') + '" data-d="' + i + '" data-v="' + k + '">' + VLABEL[k] + '</button>').join('') + '</div>';
+      el.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+        el.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+        c.classList.add('on');
+        el.querySelector('[data-nu]').textContent = nuStr(nut(+c.dataset.d, c.dataset.v));
+      });
+      box.appendChild(el);
+    });
+    if (!box.children.length) box.innerHTML = '<p class="hint">Keine Gerichte gefunden.</p>';
+  }
+
+  $('#replan').onclick = () => { state.plan = autoPlan(state.t); render(); };
+  $('#applyGoals').onclick = () => {
+    state.t = { k: Math.max(800, +$('#gK').value || 2000), p: Math.max(20, +$('#gP').value || 80), fi: Math.max(10, +$('#gF').value || 30) };
+    state.plan = autoPlan(state.t); render();
+  };
+  $('#q').oninput = renderLib;
+  $('#rq').onchange = renderLib;
+  (() => { const r = new Set(D.map(d => d[1]).sort()); const sel = $('#rq'); r.forEach(x => { const o = document.createElement('option'); o.value = o.textContent = x; sel.appendChild(o); }); })();
+  render();
+})();
+</script>
+</body>
+</html>
