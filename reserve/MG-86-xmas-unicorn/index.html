@@ -62,8 +62,9 @@
     <p class="hint">Monopoly für max. 4 Spieler auf einem runden Kalender-Brett: 24 Felder, 2 pro Monat. 6 Länder, AI-Werke, 🦄 Unicorn-Aktien mit Stock-Optionen, eine Ereigniskartei (Chance = Gemeinschaftsfeld). Spieldauer ca. 15–20 Min. P2P über WebRTC (Code kopieren) oder lokal an einem Gerät.</p>
     <div class="panel">
       <label>Dein Name<input id="name" maxlength="14" placeholder="Name"></label>
+      <label>Lokal: Spielerzahl<select id="localN"><option value="2" selected>2 Spieler</option><option value="3">3 Spieler</option><option value="4">4 Spieler</option></select></label>
       <div class="row">
-        <button class="gold" id="btnLocal">🎮 Lokal 2–4 Spieler</button>
+        <button class="gold" id="btnLocal">🎮 Lokal spielen</button>
         <button id="btnHost">🌐 Online hosten</button>
         <button class="ghost" id="btnJoin">📲 Online beitreten</button>
       </div>
@@ -173,7 +174,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   const me = () => state && state.players.find(p => p.id === myId);
   const cur = () => state && state.players[state.turn];
-  const myTurn = () => !state.over && cur() && cur().id === myId;
+  const myTurn = () => !state.over && cur() && (localMode || cur().id === myId);
   const own = i => state.owners[i];
   const groupFields = g => F.map((f, i) => f.t === 'prop' && f.g === g ? i : -1).filter(i => i >= 0);
   const hasMonopoly = (g, pid) => groupFields(g).every(i => own(i) === pid);
@@ -385,13 +386,14 @@
     // Brett
     F.forEach((f, i) => {
       const o = own(i);
-      $('#own' + i).style.background = (o && f.price) ? (state.players.find(p => p.id === o) || {}).color || '#888' : 'transparent';
+      const oc = o ? (state.players.find(p => p.id === o) || {}).color : null;
+      $('#own' + i).style.background = oc || (f.t === 'prop' ? GROUPS[f.g].c : 'transparent');
       $('#toks' + i).innerHTML = state.players.filter(p => p.pos === i && p.alive).map(p => '<span class="tok" style="background:' + p.color + '"></span>').join('');
     });
     $('#dice').textContent = state.dice ? '🎲 ' + state.dice[0] + ' : ' + state.dice[1] : '🎲';
     $('#log').innerHTML = state.log.slice(-6).map(esc).join('<br>');
     const p = cur();
-    $('#turnInfo').textContent = state.over ? '' : '— Zug: ' + (p ? p.name : '?') + (myTurn() ? ' (du)' : '');
+    $('#turnInfo').textContent = state.over ? '' : '— Zug: ' + (p ? p.name : '?') + (myTurn() && !localMode ? ' (du)' : '');
     // Spieler
     $('#plist').innerHTML = state.players.map((pl, i) =>
       '<div class="pl' + (i === state.turn && !state.over ? ' cur' : '') + (pl.alive ? '' : ' dead') + '">' +
@@ -450,7 +452,7 @@
   $('#btnLocal').onclick = () => {
     localMode = true;
     newLobby('local');
-    const n = 2 + Math.floor(Math.random() * 3); // 2-4 Spieler lokal
+    const n = Math.min(4, Math.max(2, +$('#localN').value || 2));
     for (let i = 1; i < n; i++) state.players.push(newPlayer('Spieler ' + (i + 1), 'local' + i, i));
     startGame();
   };
