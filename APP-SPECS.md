@@ -904,6 +904,27 @@ Reihenfolge und Duplikat-Regel wie in [`KALENDER.md`](KALENDER.md#ersatzliste).
 - Sterne
 - Level-Editor
 
+#### Ersatz 7: X-Mas Unicorn (MG-86) · Ersatz für jede App dieser Kategorie
+
+> P2P-Monopoly für max. 4 Spieler auf einem runden Kalender-Brett (24 Felder, 2 pro Monat): 6 Länder (2-3-3-2-3-2), 2 Bahnhöfe, 2 AI-Werke, Parkpltz, Eiskasten, Steueramt, 1 Chance-Feld. Würfel 0–5 (Doppel-0 = Chance, Doppel-5 = Eiskasten). 🦄 Unicorn-Aktien + Stock-Optionen. 20-Min-Timer. Prototyp: `reserve/MG-86-xmas-unicorn/`.
+
+**Kategorie** 🎮 Minigame · **Aufwand** 1.5h · **Tech** web, WebRTC (P2P, manuelles Signaling) · **Ähnlich** 70% Monopoly · **Risiko** WebRTC-Signaling per Code kopieren
+
+**MVP / PoC (muss)**
+
+- Rundes Brett, 24 Felder, 2 Würfel 0–5
+- Kaufen/Miete, Monopol ×2, Bahnhöfe/Werke mit Sondermiete
+- P2P max. 4 Spieler (WebRTC) oder lokal 2–4 an einem Gerät
+- Aktien + Stock-Option, 20-Min-Timer, Rangliste nach Vermögen
+
+**Fertig, wenn** 2–4 Spieler ein komplettes Spiel bis zum Ende spielen können.
+
+**Optionale Ziel-Funktionen (nach dem MVP)**
+
+- Handel zwischen Spielern
+- Häuser/Hotels
+- QR-Code-Signaling statt Copy-paste
+
 ### 🎨 Art
 
 #### Ersatz 1: Yaku Song (AR-22) · nur als Ersatz für Voice Aurora

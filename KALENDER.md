@@ -58,6 +58,7 @@ Fällt eine App aus (zu aufwändig, Bug, Idee gefällt nicht mehr), springt die 
 | 4 | MG-42 | **Chili-Markt** | Top 24 · 3/3 | 20 / 7 / 23 | 1.5h | 55% Hay Day (Ernte + Boot-Bestellungen) | beliebige App dieser Kategorie |
 | 5 | MG-12 | **Ghost Lap** | Top 24 · 2/3 | 32 / 12 / 17 | 1.5h | 40% Trackmania (Ghost) | beliebige App dieser Kategorie |
 | 6 | MG-65 | **Brot auf Wolken** | Top 24 · 2/3 | 42 / 19 / 10 | 1.5h | 15% Wolken-Puzzles | beliebige App dieser Kategorie |
+| 7 | MG-86 | **X-Mas Unicorn** | neu (nicht simuliert) | – / – / – | 1.5h | 70% Monopoly | beliebige App dieser Kategorie |
 
 ### 🎨 Art
 
