@@ -1,35 +1,43 @@
 # 🎄 X-Mas Unicorn (Reserve MG-86)
 
-**Prototyp** · Kategorie: Minigame
+**Prototyp** · Kategorie: Minigame · Kalender-Ersatz #7 ([KALENDER.md](../../KALENDER.md))
 
-> Monopoly-Variante für max. 4 Spieler auf einem **runden Kalender-Brett: 24 Felder, 2 pro Monat**. X-Mas-Thema, 6 Länder, AI-Werke, 🦄 Unicorn-Startups mit Aktien und Stock-Optionen. P2P über WebRTC oder lokal an einem Gerät. Spieldauer ca. 15–20 Min.
+> Weihnachtsmarkt-Startup-Spiel für 2–4 Personen auf einem **runden 24-Felder-Brett** (2 pro Monat, 6× Markt / Werkstatt / Event / Pitch). Start: 3 Budget, 1 Projekt, 3 Handkarten. Ziel: **6 Pitch-Punkte** (Pitch = 2 Punkte, thematisch passend + Upgrade = 3). Harte Grenze: **14:30**.
 
 Erreichbar unter: https://24times26.github.io/mng-overview/reserve/MG-86-xmas-unicorn/
 
-## MVP / PoC
+## Übergabe (Überarbeitung)
 
-- [x] Rundes Brett mit 24 Feldern (2 pro Monat), Start = 🎄 Los
-- [x] 2 Würfel mit Werten **0–5**; **Doppel-0 = Chance-Karte sofort**, **Doppel-5 = ab in den Kasten**, Pasch 1–4 = nochmal würfeln
-- [x] 6 Länder in der Grössenfolge **2-3-3-2-3-2** (15 Grundstücke: CH, DE, AT, FR, IT, UK); Monopol = doppelte Miete
-- [x] X-Mas-Sonderfelder: 🎅 **Bahnhof Nordpol** & 🚂 **Christkindl-Bahn** (Miete 50, beide = 100), 2 AI-Werke, 1 Parkpltz (gratis), 🧾 **Steueramt Nordpol** (−50), 1 Chance-Feld, 🧊 **Eiskasten** (nur zu Besuch — hinein kommt man nur via Doppel-5, 3× Pasch oder Karte)
-- [x] Eine Ereigniskartei für das 🎴-Feld (Chance = Gemeinschaftsfeld), inkl. 🦄 Unicorn-Investments
-- [x] **Investment & Stock-Optionen**: Aktie kaufen (100), Stock-Option via AI-Werk (2 Aktien für 100), Aktien zahlen 25 beim Los-passieren und zählen 50 zum Endvermögen
-- [x] P2P für max. 4 Spieler via WebRTC (manuelles Signaling: Offer/Antwort-Code kopieren), host-autoritative State-Sync; plus Lokal-Modus (2–4 Spieler, ein Gerät)
-- [x] 20-Minuten-Timer; danach gewinnt, wer das höchste Vermögen hat; Pleite scheidet aus
-- [x] Eiskasten (🧊): Kaution 50 oder Pasch zum Befreien, max. 3 Versuche; Landen auf dem Feld = nur zu Besuch
+**Geändert:** komplettes Redesign von Monopoly-Mechanik zu Startup-Spiel; 24-Felder-Rundkurs mit 4 Stationstypen; Ressourcen Budget/Projekte/Handkarten/Pitch-Punkte; 14-Karten-Deck mit Kosten/Effekt/Ziel; keine Mieten/Gefängnis/Elimination mehr (kurze Rückschläge); P2P via WebRTC mit Public/Private-Split (Gäste sehen nur die eigene Hand); Lokal-Modus mit Spielerzahl-Wahl (2/3/4) und Geräteübergabe-Screen (Hand verdeckt bis Bestätigung); Timer auf absoluter Endzeit (14:30), inkl. korrektem Abschluss nach Hintergrund-Tab und Auflösung offener Auswahlfenster; `prefers-reduced-motion` beachtet; 3-Schritte-Tutorial beim ersten Zug.
 
-**Fertig, wenn** 2–4 Spieler ein komplettes Spiel bis zum Ende spielen können.
+**Dateien:** `index.html` (einzige Datei), diese README.
 
-## Optionale Ziel-Funktionen
+**Tests:** JS-Parse OK; Engine headless simuliert; UI-Smoke (DOM-Stub, 600 Schritte, 4 Spieler) ohne Ausnahme.
 
-- [ ] Handel zwischen Spielern
-- [ ] Häuser/Hotels statt reinem Monopol-Multiplikator
-- [ ] Automatisches Signaling über einen Copy-paste-freien QR-Code
-- [ ] Soundeffekte (WebAudio)
+### Balancing-Simulation (300 Partien je Spielerzahl, feste Seeds, Strategien: frühes Pitchen / Ausbauen / günstige Karten)
+
+Zugzeiten sind **simulierte Annahmen** (keine echten Mehrpersonen-Messungen — offen dokumentiert):
+
+| Spieler | Zugzeit-Annahme | Ø Dauer | p90 | < 15 Min | reguläre Siege | Zeitlimit-Entscheidungen | Siegquote Startposition |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 2 | 10–20 s/Zug | 7:33 | 11:34 | 98 % | 100 % | 0 % | P1 52 % / P2 48 % |
+| 2 | 15–30 s/Zug | 11:29 | 17:27 | 80 % | 100 % | 0 % | P1 52 % / P2 48 % |
+| 3 | 10–20 s/Zug | 9:50 | 14:44 | 93 % | 100 % | 0 % | P1 36 % / P2 40 % / P3 25 % |
+| 3 | 15–30 s/Zug | 14:50 | 21:17 | 55 % | 100 % | 0 % | P1 36 % / P2 40 % / P3 25 % |
+| 4 | 10–20 s/Zug | 12:26 | 18:42 | 74 % | 100 % | 0 % | P1 30 % / P2 23 % / P3 25 % / P4 22 % |
+| 4 | 15–30 s/Zug | 18:19 | 27:31 | 32 % | 100 % | 0 % | P1 30 % / P2 23 % / P3 25 % / P4 22 % |
+
+Ziel «≥ 90 % unter 15 Min mit Sieger» wird bei 10–20 s/Zug für 2–3 Spieler erreicht, bei 4 Spielern knapp darunter; bei 15–30 s/Zug ist das 14:30-Limit die Absicherung (immer mit festem Sieger: 100 % regulär, 0 % Zeitlimit in allen Läufen). Kein relevanter Startpositionsvorteil (< ±8 Prozentpunkte).
+
+## Offene Punkte
+
+- WebRTC-Handshake und 2-Browser-Partie nicht automatisiert getestet (nur Code-Pfad geprüft) — manueller Test empfohlen
+- Echte Zugzeiten/Mehrpersonen-Partien nicht gemessen (simuliert)
+- Kein Handel zwischen Spielern
 
 ## Rahmen
 
 - Eine einzelne `index.html`, kein Build-Schritt, läuft im Handy-Browser
-- Online: WebRTC DataChannels + öffentlicher STUN-Server, kein eigener Server; lokal: reines Hotseat
+- Online: WebRTC DataChannels + öffentlicher STUN, manuelles Signaling per Code; lokal: Hotseat
 - UI auf Deutsch (Schweizer Schreibweise), mobile-first
 - Prototyp von Vibe Code (mistral-large-4-0)

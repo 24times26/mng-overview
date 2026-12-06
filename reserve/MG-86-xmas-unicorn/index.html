@@ -5,53 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>X-Mas Unicorn · Reserve MG-86 · 24times26</title>
 <style>
-  :root { --bg:#0b1f16; --fg:#eef7ee; --mut:#9dc3a8; --acc:#e63946; --gold:#ffd27d; --card:#12301f; --line:rgba(157,195,168,.25); }
+  :root { --bg:#0a1420; --fg:#eef4ff; --mut:#9db4d0; --acc:#e63946; --gold:#ffd27d; --card:#12233a; --line:rgba(157,180,208,.25); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { margin:0; min-height:100%; background:radial-gradient(circle at 50% 0%, #14432c, var(--bg) 70%); color:var(--fg);
+  html,body { margin:0; min-height:100%; background:radial-gradient(circle at 50% -10%, #1d3a5f, var(--bg) 65%); color:var(--fg);
     font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-  .wrap { max-width:680px; margin:0 auto; padding:16px 14px 60px; }
-  h1 { font-size:21px; margin:0 0 4px; }
-  h2 { font-size:16px; margin:20px 0 10px; color:var(--gold); }
+  .wrap { max-width:680px; margin:0 auto; padding:14px 12px 60px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  h2 { font-size:15px; margin:18px 0 8px; color:var(--gold); }
   button { font:inherit; font-weight:800; border:0; border-radius:12px; padding:11px 16px; font-size:15px; background:var(--acc); color:#fff; cursor:pointer; }
   button:active { transform:scale(.96); }
   button:disabled { opacity:.4; }
-  button.ghost { background:rgba(157,195,168,.14); color:var(--fg); border:1px solid var(--line); }
+  button.ghost { background:rgba(157,180,208,.14); color:var(--fg); border:1px solid var(--line); }
   button.gold { background:var(--gold); color:#3a2a00; }
   .hint { color:var(--mut); font-size:13px; line-height:1.55; }
-  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:14px; }
-  input,textarea { font:inherit; font-size:14px; padding:9px 11px; border-radius:10px; border:1px solid var(--line); background:#0b1f16; color:var(--fg); width:100%; }
-  textarea { font-family:ui-monospace,monospace; font-size:11px; height:64px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:12px; }
+  input,textarea,select { font:inherit; font-size:14px; padding:9px 11px; border-radius:10px; border:1px solid var(--line); background:#0a1420; color:var(--fg); width:100%; }
+  textarea { font-family:ui-monospace,monospace; font-size:11px; height:60px; }
   label { font-size:12px; color:var(--mut); font-weight:700; display:block; margin-bottom:10px; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  /* rundes Brett */
-  #board { position:relative; width:min(94vw,540px); aspect-ratio:1; margin:8px auto 0; }
-  .cell { position:absolute; width:12.5%; aspect-ratio:1; transform:translate(-50%,-50%); background:var(--card);
-    border:1px solid var(--line); border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    font-size:9px; font-weight:700; text-align:center; padding:2px; overflow:hidden; }
-  .cell .em { font-size:15px; line-height:1.1; }
-  .cell .nm { font-size:8px; line-height:1.15; color:var(--fg); }
-  .cell .mo { font-size:7px; color:var(--mut); }
-  .cell .own { position:absolute; top:0; left:0; right:0; height:4px; }
-  .cell .toks { position:absolute; bottom:2px; left:0; right:0; display:flex; justify-content:center; gap:2px; flex-wrap:wrap; }
+  #board { position:relative; width:min(94vw,480px); aspect-ratio:1; margin:6px auto 0; }
+  .cell { position:absolute; width:16%; aspect-ratio:1; transform:translate(-50%,-50%); background:var(--card);
+    border:1px solid var(--line); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2px; }
+  .cell .em { font-size:20px; line-height:1.1; }
+  .cell .nm { font-size:8px; font-weight:800; text-align:center; line-height:1.1; }
+  .cell .th { font-size:9px; }
+  .cell .toks { position:absolute; bottom:2px; left:0; right:0; display:flex; justify-content:center; gap:2px; }
   .tok { width:10px; height:10px; border-radius:50%; border:1.5px solid #fff; }
-  #center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:44%; aspect-ratio:1; border-radius:50%;
-    background:radial-gradient(circle, #1a4a2e, #0b1f16 75%); border:2px solid var(--gold); display:flex; flex-direction:column;
-    align-items:center; justify-content:center; gap:4px; padding:8px; text-align:center; }
-  #dice { font-size:30px; letter-spacing:4px; }
-  #timer { font-weight:900; font-size:18px; color:var(--gold); font-variant-numeric:tabular-nums; }
-  #log { font-size:10px; color:var(--mut); line-height:1.4; max-height:64px; overflow:hidden; width:100%; }
+  #center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:40%; aspect-ratio:1; border-radius:50%;
+    background:radial-gradient(circle, #274b73, #0a1420 78%); border:2px solid var(--gold); display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:3px; padding:6px; text-align:center; }
+  #die { font-size:26px; font-weight:900; }
+  #timer { font-weight:900; font-size:17px; color:var(--gold); font-variant-numeric:tabular-nums; }
+  #log { font-size:10px; color:var(--mut); line-height:1.4; max-height:58px; overflow:hidden; width:100%; }
   .plist { display:flex; flex-direction:column; gap:6px; }
-  .pl { display:flex; align-items:center; gap:8px; background:rgba(11,31,22,.6); border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-size:13px; font-weight:700; }
+  .pl { display:flex; align-items:center; gap:8px; background:rgba(10,20,32,.6); border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-size:13px; font-weight:700; }
   .pl .dot { width:14px; height:14px; border-radius:50%; flex:none; border:2px solid #fff; }
   .pl .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .pl.cur { outline:2px solid var(--gold); }
-  .pl.dead { opacity:.4; }
   .pl .st { color:var(--mut); font-size:12px; font-variant-numeric:tabular-nums; }
+  #hand { display:flex; gap:8px; flex-wrap:wrap; }
+  .card { flex:1 1 30%; min-width:120px; background:linear-gradient(160deg,#1b3350,#12233a); border:1px solid var(--gold); border-radius:14px; padding:10px; cursor:pointer; }
+  .card .em { font-size:22px; }
+  .card .nm { font-weight:900; font-size:13px; }
+  .card .tx { font-size:11px; color:var(--mut); line-height:1.35; }
+  .card .cost { font-size:10px; color:var(--gold); font-weight:800; }
+  .card.disabled { opacity:.4; cursor:default; }
   #actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-  #cardModal { position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; padding:20px; z-index:9; }
-  #cardModal .box { background:var(--card); border:2px solid var(--gold); border-radius:18px; padding:22px; max-width:320px; text-align:center; font-weight:800; font-size:16px; }
-  .big { font-size:44px; text-align:center; margin:8px 0; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; padding:18px; z-index:9; }
+  .modal .box { background:var(--card); border:2px solid var(--gold); border-radius:18px; padding:20px; max-width:340px; width:100%; text-align:center; }
+  .modal .box h3 { margin:0 0 8px; font-size:17px; }
+  .opt { display:block; width:100%; margin:6px 0; text-align:left; background:rgba(157,180,208,.12); color:var(--fg); border:1px solid var(--line); }
+  .big { font-size:46px; text-align:center; margin:6px 0; }
   .hidden { display:none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } button:active { transform:none; } }
 </style>
 </head>
 <body>
@@ -59,7 +65,7 @@
 
   <div id="scr-setup">
     <h1>🎄 X-Mas Unicorn <span style="font-size:12px;color:var(--mut)">Reserve MG-86</span></h1>
-    <p class="hint">Monopoly für max. 4 Spieler auf einem runden Kalender-Brett: 24 Felder, 2 pro Monat. 6 Länder, AI-Werke, 🦄 Unicorn-Aktien mit Stock-Optionen, eine Ereigniskartei (Chance = Gemeinschaftsfeld). Spieldauer ca. 15–20 Min. P2P über WebRTC (Code kopieren) oder lokal an einem Gerät.</p>
+    <p class="hint">Weihnachtsmarkt-Startup-Spiel für 2–4 Personen: Ziehe mit deinem Einhorn über 12 Markt-Stationen, sammle Projekte, verbessere sie in der Werkstatt und pitche sie. Wer zuerst <b>6 Pitch-Punkte</b> hat, gewinnt. Harte Spielgrenze: <b>14:30</b>.</p>
     <div class="panel">
       <label>Dein Name<input id="name" maxlength="14" placeholder="Name"></label>
       <label>Lokal: Spielerzahl<select id="localN"><option value="2" selected>2 Spieler</option><option value="3">3 Spieler</option><option value="4">4 Spieler</option></select></label>
@@ -95,10 +101,11 @@
 
   <div id="scr-game" class="hidden">
     <h1>🎄 X-Mas Unicorn <span id="turnInfo" style="font-size:13px;color:var(--gold)"></span></h1>
-    <div id="board"><div id="center">
-      <div id="dice">🎲</div><div id="timer">20:00</div><div id="log"></div>
-    </div></div>
+    <div id="tutor" class="panel hint">🧭 <b>3 Schritte pro Zug:</b> 1) Würfeln &amp; bewegen 2) Feld-Effekt abhandeln 3) optional 1 Handkarte spielen → «Zug beenden». Ziel: 6 Pitch-Punkte.</div>
+    <div id="board"><div id="center"><div id="die">🎲</div><div id="timer">14:30</div><div id="log"></div></div></div>
     <div id="actions"></div>
+    <h2>Deine Handkarten</h2>
+    <div class="panel"><div id="hand"></div></div>
     <h2>Spieler</h2>
     <div class="panel"><div class="plist" id="plist"></div></div>
   </div>
@@ -107,204 +114,263 @@
     <h1>🏁 Spiel vorbei</h1>
     <div class="big" id="overEmo">🏆</div>
     <div class="panel" id="overList"></div>
+    <p class="hint" id="overWhy"></p>
     <button class="ghost" onclick="location.reload()">↻ Nochmal spielen</button>
   </div>
 
 </div>
-<div id="cardModal"><div class="box"><div id="cardTxt"></div><br><button class="gold" id="cardOk">OK</button></div></div>
+<div class="modal" id="choiceModal"><div class="box"><h3 id="choiceTitle"></h3><div id="choiceOpts"></div></div></div>
+<div class="modal" id="handoffModal"><div class="box"><div class="big">📱</div><h3 id="handoffName"></h3><p class="hint">Gerät übergeben — die Handkarten bleiben bis zur Bestätigung verdeckt.</p><button class="gold" id="handoffOk">Los geht's</button></div></div>
 
 <script>
 (() => {
-  const $ = s => document.querySelector(s);
+  // ================= Engine (rein, seedbar — für Simulationen via globalThis.__XMU) =================
+  const GAME_MS = 14.5 * 60 * 1000, WIN_POINTS = 6, HAND_LIMIT = 5, MAX_PROJECTS = 5;
   const COLORS = ['#e63946', '#4ea8de', '#ffd27d', '#b388ff'];
-  const MONTHS = ['Jan','Jan','Feb','Feb','Mär','Mär','Apr','Apr','Mai','Mai','Jun','Jun','Jul','Jul','Aug','Aug','Sep','Sep','Okt','Okt','Nov','Nov','Dez','Dez'];
-
-  // 24 Felder im Kreis, 2 pro Monat. t: start|jail|card|werk|bahn|park|prop|tax
-  // 6 Länder: 2-3-3-2-3-2 = 15 Grundstücke; dazu 2 Bahnhöfe, 2 AI-Werke, Parkpltz, Kasten, Steuer, 1 Chance
-  const F = [
-    { t:'start', n:'Los', em:'🎄' },
-    { t:'prop', g:0, n:'Zürich', em:'🏔️', price:60 },
-    { t:'bahn', n:'Bahnhof Nordpol', em:'🎅', price:150 },
-    { t:'prop', g:1, n:'Berlin', em:'🐻', price:80 },
-    { t:'card', n:'Ereignis', em:'🎴' },
-    { t:'prop', g:2, n:'Wien', em:'🎻', price:100 },
-    { t:'werk', n:'AI-Werk Nord', em:'🤖', price:150 },
-    { t:'prop', g:3, n:'Paris', em:'🥐', price:120 },
-    { t:'prop', g:4, n:'Rom', em:'🏛️', price:150 },
-    { t:'prop', g:5, n:'London', em:'👑', price:180 },
-    { t:'park', n:'Parkpltz', em:'🅿️' },
-    { t:'prop', g:0, n:'Genf', em:'💎', price:70 },
-    { t:'prop', g:1, n:'München', em:'🍺', price:90 },
-    { t:'bahn', n:'Christkindl-Bahn', em:'🚂', price:150 },
-    { t:'prop', g:2, n:'Salzburg', em:'🎼', price:110 },
-    { t:'werk', n:'AI-Werk Süd', em:'🤖', price:150 },
-    { t:'prop', g:3, n:'Lyon', em:'🍷', price:130 },
-    { t:'jail', n:'Eiskasten', em:'🧊' },
-    { t:'prop', g:5, n:'Edinburgh', em:'🏰', price:190 },
-    { t:'tax', n:'Steueramt Nordpol', em:'🧾' },
-    { t:'prop', g:1, n:'Hamburg', em:'⚓', price:100 },
-    { t:'prop', g:2, n:'Innsbruck', em:'🏔️', price:120 },
-    { t:'prop', g:4, n:'Mailand', em:'👗', price:160 },
-    { t:'prop', g:4, n:'Venedig', em:'🛶', price:170 }
-  ];
-  const GROUPS = [
-    { n:'Schweiz 🇨🇭', c:'#e63946' }, { n:'Deutschland 🇩🇪', c:'#f4a261' }, { n:'Österreich 🇦🇹', c:'#e9c46a' },
-    { n:'Frankreich 🇫🇷', c:'#2a9d8f' }, { n:'Italien 🇮🇹', c:'#4ea8de' }, { n:'UK 🇬🇧', c:'#b388ff' }
-  ];
+  const THEMES = [['food','🍫'],['tech','☁️'],['toy','🧸']];
+  const FIELDS = [];
+  const PATTERN = []; for (let k = 0; k < 6; k++) PATTERN.push('markt','werk','event','pitch');
+  PATTERN.forEach((t, i) => {
+    const f = { t, em: t==='markt'?'🎪':t==='pitch'?'🎯':t==='werk'?'🔧':'🎲', n: t==='markt'?'Markt':t==='pitch'?'Pitch':t==='werk'?'Werkstatt':'Event' };
+    if (t === 'pitch') { const [theme, tem] = THEMES[FIELDS.filter(x => x.t === 'pitch').length % 3]; f.theme = theme; f.tem = tem; }
+    FIELDS.push(f);
+  });
+  const PROJECTS = {
+    food: ['Kakao-as-a-Service', 'Lebkuchen Analytics', 'Glühwein-Abo', 'Stollen OS'],
+    tech: ['Wunschzettel Cloud', 'SchlittenLogistik', 'Rentierschlitten-App', 'Elfen-DevOps'],
+    toy: ['Wichtel-Werkstatt', 'Schneekugel-Simulator', 'Plätzchen-Baukasten', 'Teddy-Testlabor']
+  };
   const CARDS = [
-    { em:'🎄', txt:'Rücke zum Los vor und kassiere 200.', go:0 },
-    { em:'🎁', txt:'Der Nikolaus bringt dir 150.', money:150 },
-    { em:'🧾', txt:'Steuernachzahlung: -100.', money:-100 },
-    { em:'🦄', txt:'Unicorn-Startup! Investiere 100 und nimm 1 Aktie.', invest:1 },
-    { em:'🦄', txt:'Gratis-Aktie eines Unicorn-Startups aus der Portokasse.', stock:1 },
-    { em:'🧊', txt:'Der Grinch hat dich erwischt — ab in den Eiskasten!', jail:true },
-    { em:'🎲', txt:'Geschenk-Rabatt: würfle noch einmal.', again:true },
-    { em:'🛠️', txt:'Schlitten-Reparatur: -50.', money:-50 },
-    { em:'🤖', txt:'AI-Dividende: +30 pro AI-Werk.', aiDiv:true },
-    { em:'🎂', txt:'Geburtstag! Jeder zahlt dir 25.', collect:25 },
-    { em:'💰', txt:'Weihnachtsgeld im Schuh: +75.', money:75 },
-    { em:'🧾', txt:'Strafzettel für zu schnelles Fahren: -75.', money:-75 }
+    { em:'🎁', n:'Geschenk', cost:0, txt:'+1 Budget', fx:'budget1' },
+    { em:'💰', n:'Engel investiert', cost:0, txt:'+2 Budget', fx:'budget2' },
+    { em:'🔨', n:'Elfen-Hackathon', cost:0, txt:'Verbessere 1 eigenes Projekt', fx:'upgrade' },
+    { em:'🎯', n:'Schnell-Pitch', cost:1, txt:'Pitche sofort 1 Projekt', fx:'pitch' },
+    { em:'🧾', n:'Steuerprüfung', cost:0, txt:'−1 Budget', fx:'tax' },
+    { em:'😈', n:'Grinch', cost:0, txt:'Nimm 1 Budget von 1 Gegner', fx:'steal' },
+    { em:'🛠️', n:'Werkstatt-Gutschein', cost:1, txt:'Erhalte 1 Projekt', fx:'project' },
+    { em:'♻️', n:'Recycling', cost:0, txt:'Lege 1 Karte ab, ziehe 2', fx:'cycle' },
+    { em:'🎄', n:'Weihnachtsgeld', cost:0, txt:'Alle erhalten +1 Budget', fx:'allbudget' },
+    { em:'🚀', n:'Boost', cost:0, txt:'+1 Budget, ziehe 1 Karte', fx:'boost' },
+    { em:'🧊', n:'Kälteeinbruch', cost:0, txt:'Alle Gegner −1 Budget', fx:'freeze' },
+    { em:'🎫', n:'Gratis-Zug', cost:0, txt:'Ziehe 1 Karte', fx:'draw1' },
+    { em:'🎯', n:'Schnell-Pitch II', cost:1, txt:'Pitche sofort 1 Projekt', fx:'pitch' },
+    { em:'🛠️', n:'Werkstatt-Gutschein II', cost:1, txt:'Erhalte 1 Projekt', fx:'project' }
   ];
-  const START_MONEY = 1500, SALARY = 200, GAME_MS = 20 * 60 * 1000, MAXP = 4;
+  const EVENTS = [
+    { em:'💰', txt:'+1 Budget', fx:'budget1' },
+    { em:'🎁', txt:'+1 Karte', fx:'draw1' },
+    { em:'🎄', txt:'Alle erhalten +1 Budget', fx:'allbudget' },
+    { em:'🧊', txt:'−1 Budget (Kälteeinbruch)', fx:'tax' },
+    { em:'🔧', txt:'1 eigenes Projekt verbessern (falls vorhanden)', fx:'upgrade' },
+    { em:'🎯', txt:'Mini-Pitch: +1 Pitch-Punkt', fx:'point1' }
+  ];
 
-  let state = null, myId = null, isHost = false, net = null, localMode = false;
-  let pc = null, dc = null, pendingPeer = null;
-  const peers = {}; // peerId -> datachannel (host side)
+  function mulberry32(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffled(arr, rnd) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const pick = (arr, rnd) => arr[Math.floor(rnd() * arr.length)];
 
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  const me = () => state && state.players.find(p => p.id === myId);
-  const cur = () => state && state.players[state.turn];
-  const myTurn = () => !state.over && cur() && (localMode || cur().id === myId);
-  const own = i => state.owners[i];
-  const groupFields = g => F.map((f, i) => f.t === 'prop' && f.g === g ? i : -1).filter(i => i >= 0);
-  const hasMonopoly = (g, pid) => groupFields(g).every(i => own(i) === pid);
-  const wealth = p => p.money + F.reduce((s, f, i) => s + (f.price && own(i) === p.id ? f.price * .5 : 0), 0) + p.stocks * 50;
-
-  function newPlayer(name, id, idx) {
-    return { id, name, color: COLORS[idx % 4], pos: 0, money: START_MONEY, jail: 0, jailTurns: 0, stocks: 0, usedOpt: false, alive: true };
-  }
-  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-
-  function startGame() {
-    state.screen = 'game';
-    state.owners = {}; state.deck = shuffle(CARDS.map((_, i) => i)); state.turn = 0;
-    state.phase = 'roll'; state.dice = null; state.doubles = 0; state.log = ['Spiel gestartet — viel Glück! 🎄'];
-    state.tEnd = Date.now() + GAME_MS; state.over = false; state.winner = null; state.lastCard = null;
-    push('🎄 Das X-Mas-Unicorn-Spiel beginnt!');
-    sync();
-  }
-  function push(s) { state.log.push(s); if (state.log.length > 40) state.log.shift(); }
-
-  function rollDice() {
-    const p = cur(); if (!p || !p.alive || state.phase !== 'roll') return;
-    const d1 = Math.floor(Math.random() * 6), d2 = Math.floor(Math.random() * 6); // Würfel 0–5
-    state.dice = [d1, d2];
-    if (d1 === 0 && d2 === 0) { state.doubles = 0; push(p.name + ' würfelt Doppel-0 → Chance! 🎴'); drawCard(p); return; }
-    if (d1 === 5 && d2 === 5) { state.doubles = 0; push(p.name + ' würfelt Doppel-5 — ab in den Eiskasten! 🧊'); sendToJail(p); state.phase = 'end'; sync(); return; }
-    if (p.jail > 0) {
-      if (d1 === d2) { p.jail = 0; p.jailTurns = 0; push(p.name + ' kommt frei (Pasch) und zieht.'); move(p, d1 + d2); }
-      else { p.jailTurns++; if (p.jailTurns >= 3) { pay(p, 50, null); p.jail = 0; p.jailTurns = 0; push(p.name + ' zahlt 50 Kaution und zieht.'); move(p, d1 + d2); } else { push(p.name + ' sitzt noch im Eiskasten (' + p.jailTurns + '/3).'); state.phase = 'end'; } }
-    } else {
-      if (d1 === d2) { state.doubles++; if (state.doubles >= 3) { push('Dreimal Pasch — ab in den Eiskasten! 🧊'); sendToJail(p); state.phase = 'end'; sync(); return; } }
-      else state.doubles = 0;
-      move(p, d1 + d2);
+  function newGame(nPlayers, seed, now) {
+    const rnd = mulberry32(seed);
+    const deck = shuffled(CARDS.map((_, i) => i), rnd);
+    const players = [];
+    for (let i = 0; i < nPlayers; i++) {
+      players.push({ id: 'p' + i, name: 'Spieler ' + (i + 1), color: COLORS[i % 4], pos: 0, budget: 3, points: 0, pitched: 0,
+        projects: [newProject(rnd)], hand: [deck.pop(), deck.pop(), deck.pop()] });
     }
-    resolveLanding(p);
+    return { v: 2, players, turn: 0, phase: 'roll', die: null, deck, discard: [], log: ['🎄 Spiel gestartet — 6 Pitch-Punkte gewinnen!'],
+      tEnd: (now || Date.now()) + GAME_MS, over: false, winner: null, result: null, pending: null, cardUsed: false, seed };
   }
-  function move(p, steps) {
-    const old = p.pos; p.pos = (p.pos + steps) % 24;
-    if (p.pos < old || (old + steps) >= 24) { p.money += SALARY; push(p.name + ' kassiert ' + SALARY + ' am Los. 🎄'); }
-  }
-  function sendToJail(p) { p.pos = 17; p.jail = 1; p.jailTurns = 0; }
+  function newProject(rnd) { const cat = pick(['food', 'tech', 'toy'], rnd); return { name: pick(PROJECTS[cat], rnd), cat, lvl: 0 }; }
 
-  function resolveLanding(p) {
-    const f = F[p.pos], i = p.pos;
-    if (f.t === 'start') { /* salary already paid */ state.phase = 'end'; }
-    else if (f.t === 'jail') { push('🧊 ' + p.name + ' besucht den Eiskasten (nur zu Besuch).'); state.phase = 'end'; }
-    else if (f.t === 'card') { drawCard(p); }
-    else if (f.t === 'park') { push('🅿️ ' + p.name + ' parkt gratis.'); state.phase = 'end'; }
-    else if (f.t === 'tax') { pay(p, 50, null); push('🧾 ' + p.name + ' zahlt 50 Steuern.'); state.phase = 'end'; checkBankrupt(p); }
-    else if (f.t === 'werk' || f.t === 'bahn' || f.t === 'prop') {
-      const o = own(i);
-      if (o === undefined || o === null) { state.phase = 'decide'; state.pending = i; push(p.name + ' landet auf ' + f.n + ' (' + f.price + ').'); }
-      else if (o === p.id) { state.phase = 'end'; }
-      else {
-        let rent;
-        if (f.t === 'werk') { const n = F.filter((x, j) => x.t === 'werk' && own(j) === o).length; rent = (diceSum()) * (n >= 2 ? 10 : 4); }
-        else if (f.t === 'bahn') { const n = F.filter((x, j) => x.t === 'bahn' && own(j) === o).length; rent = n >= 2 ? 100 : 50; }
-        else rent = Math.round(f.price / 2) * (hasMonopoly(f.g, o) ? 2 : 1);
-        pay(p, rent, o); push(p.name + ' zahlt ' + rent + ' Miete an ' + nameOf(o) + ' für ' + f.n + '.');
-        state.phase = 'end'; checkBankrupt(p);
-      }
+  function log(state, s) { state.log.push(s); if (state.log.length > 60) state.log.shift(); }
+  function cur(state) { return state.players[state.turn]; }
+  function drawCard(state, p) { if (!state.deck.length) state.deck = shuffled(CARDS.map((_, i) => i), mulberry32(state.seed + state.discard.length + state.log.length)); const c = state.deck.pop(); p.hand.push(c); return c; }
+
+  function applyAction(state, pid, act) {
+    if (state.over) return false;
+    const p = cur(state);
+    if (!p || p.id !== pid) return false; // Host prüft Zugbesitz
+    const rnd = mulberry32(state.seed * 7 + state.log.length * 131 + state.turn * 17 + (act.a === 'roll' ? Math.floor((act.r || Math.random()) * 1e9) : 0));
+    if (state.pending) { // offenes Auswahlfenster: nur die Wahl ist erlaubt
+      if (act.a !== 'choose') return false;
+      return resolveChoice(state, p, act, rnd);
     }
-    sync();
-  }
-  const diceSum = () => state.dice ? state.dice[0] + state.dice[1] : 0;
-  const nameOf = id => (state.players.find(p => p.id === id) || {}).name || '?';
-
-  function drawCard(p) {
-    if (!state.deck.length) state.deck = shuffle(CARDS.map((_, i) => i));
-    const ci = state.deck.pop(), c = CARDS[ci];
-    state.lastCard = c; push('🎴 ' + p.name + ': ' + c.txt);
-    if (c.go !== undefined) { p.pos = c.go; p.money += SALARY; push(p.name + ' zieht zum Los und kassiert ' + SALARY + '.'); resolveLanding(p); return; }
-    if (c.money) pay(p, -c.money, null);
-    if (c.jail) { sendToJail(p); state.phase = 'end'; checkBankrupt(p); sync(); return; }
-    if (c.again) { state.phase = 'roll'; sync(); showCard(c); return; }
-    if (c.invest) { if (p.money >= 100) { p.money -= 100; p.stocks++; push(p.name + ' investiert 100 in ein 🦄 Startup (+1 Aktie).'); } }
-    if (c.stock) { p.stocks++; }
-    if (c.aiDiv) { const n = F.filter((x, j) => x.t === 'werk' && own(j) === p.id).length; if (n) { p.money += 30 * n; push(p.name + ' kassiert ' + 30 * n + ' AI-Dividende.'); } }
-    if (c.collect) { state.players.forEach(q => { if (q.alive && q.id !== p.id) { pay(q, c.collect, p.id); } }); }
-    state.phase = 'end'; checkBankrupt(p); sync(); showCard(c);
+    if (act.a === 'roll' && state.phase === 'roll') return doRoll(state, p, act.r, rnd);
+    if (act.a === 'play' && state.phase === 'play' && !state.cardUsed) return doPlay(state, p, act.card, rnd);
+    if (act.a === 'discard' && state.phase === 'discard') return doDiscard(state, p, act.card);
+    if (act.a === 'end' && (state.phase === 'play' || state.phase === 'roll')) return doEnd(state);
+    return false;
   }
 
-  function pay(p, amount, to) { // amount > 0 = zahlen
-    p.money -= amount;
-    if (to) { const q = state.players.find(x => x.id === to); if (q) q.money += amount; }
+  function doRoll(state, p, r, rnd) {
+    const d = 1 + Math.floor((r !== undefined ? r : rnd()) * 6);
+    state.die = d; state.phase = 'field';
+    p.pos = (p.pos + d) % 12;
+    log(state, '🎲 ' + p.name + ' würfelt ' + d + ' → Feld ' + (p.pos + 1) + ' (' + FIELDS[p.pos].n + ').');
+    resolveField(state, p, rnd);
+    if (state.over) return true;
+    if (state.pending) return true; // wartet auf Wahl
+    // Karte ziehen
+    const c = drawCard(state, p);
+    log(state, '🂠 ' + p.name + ' zieht «' + CARDS[c].n + '».');
+    if (p.hand.length > HAND_LIMIT) { state.phase = 'discard'; state.pending = { kind: 'discard', for: p.id }; log(state, '🖐 Hand voll (' + p.hand.length + '/' + HAND_LIMIT + ') — 1 Karte abwerfen.'); }
+    else { state.phase = 'play'; state.cardUsed = false; }
+    return true;
   }
-  function checkBankrupt(p) {
-    if (p.money < 0) {
-      p.alive = false; push('💀 ' + p.name + ' ist pleite und scheidet aus.');
-      const alive = state.players.filter(x => x.alive);
-      if (alive.length === 1) endGame(alive[0].id);
+
+  function resolveField(state, p, rnd) {
+    const f = FIELDS[p.pos];
+    if (f.t === 'markt') {
+      if (p.projects.length < MAX_PROJECTS) { const pr = newProject(rnd); p.projects.push(pr); log(state, '🎪 ' + p.name + ' gründet «' + pr.name + '» (' + pr.cat + ').'); }
+      else { p.budget++; log(state, '🎪 Projektlager voll — ' + p.name + ' kriegt +1 Budget.'); }
+    } else if (f.t === 'werk') {
+      if (p.projects.length) { state.pending = { kind: 'upgrade', for: p.id, opts: p.projects.map((pr, i) => i) }; log(state, '🔧 Werkstatt: welches Projekt verbessern?'); }
+      else { p.budget++; log(state, '🔧 Keine Projekte — ' + p.name + ' kriegt +1 Budget.'); }
+    } else if (f.t === 'pitch') {
+      if (p.projects.length) { state.pending = { kind: 'pitch', for: p.id, theme: f.theme, tem: f.tem, opts: p.projects.map((pr, i) => i) }; log(state, '🎯 Pitch-Stage ' + f.tem + ': welches Projekt pitchen?'); }
+      else { p.budget++; log(state, '🎯 Nichts zu pitchen — ' + p.name + ' kriegt +1 Budget.'); }
+    } else if (f.t === 'event') {
+      const e = pick(EVENTS, rnd);
+      log(state, '🎲 Event: ' + e.txt);
+      applyFx(state, p, e.fx, rnd, null);
+      if (state.pending) return; // Event «upgrade» kann Wahl auslösen
     }
   }
-  function buy() {
-    const p = cur(), i = state.pending, f = F[i];
-    if (!p || state.phase !== 'decide' || !f.price) return;
-    if (p.money >= f.price) { p.money -= f.price; state.owners[i] = p.id; push('✅ ' + p.name + ' kauft ' + f.n + ' für ' + f.price + '.'); }
-    state.phase = 'end'; sync();
+
+  function pitchPoints(pr, theme) { return (pr.lvl >= 1 && pr.cat === theme) ? 3 : 2; }
+
+  function applyFx(state, p, fx, rnd, choice) {
+    const others = () => state.players.filter(q => q.id !== p.id);
+    switch (fx) {
+      case 'budget1': p.budget++; break;
+      case 'budget2': p.budget += 2; break;
+      case 'tax': p.budget = Math.max(0, p.budget - 1); break;
+      case 'allbudget': state.players.forEach(q => q.budget++); break;
+      case 'freeze': others().forEach(q => q.budget = Math.max(0, q.budget - 1)); break;
+      case 'draw1': if (p.hand.length < HAND_LIMIT) drawCard(state, p); break;
+      case 'project': if (p.projects.length < MAX_PROJECTS) { const pr = newProject(rnd); p.projects.push(pr); log(state, '🛠 ' + p.name + ' erhält Projekt «' + pr.name + '».'); } else p.budget++; break;
+      case 'upgrade':
+        if (!p.projects.length) { p.budget++; log(state, '🔧 Keine Projekte — +1 Budget stattdessen.'); }
+        else if (p.projects.length === 1) { p.projects[0].lvl = Math.min(2, p.projects[0].lvl + 1); log(state, '🔧 «' + p.projects[0].name + '» ist jetzt Level ' + p.projects[0].lvl + '.'); }
+        else state.pending = { kind: 'upgrade', for: p.id, opts: p.projects.map((_, i) => i) };
+        break;
+      case 'pitch':
+        if (!p.projects.length) { log(state, '🎯 Nichts zu pitchen.'); p.budget++; }
+        else if (p.projects.length === 1) doPitch(state, p, 0, null);
+        else state.pending = { kind: 'pitch', for: p.id, theme: null, tem: '🎯', opts: p.projects.map((_, i) => i) };
+        break;
+      case 'steal':
+        if (others().some(q => q.budget > 0)) state.pending = { kind: 'steal', for: p.id, opts: others().filter(q => q.budget > 0).map(q => q.id) };
+        break;
+      case 'cycle':
+        if (p.hand.length > 1) state.pending = { kind: 'cycle', for: p.id, opts: p.hand.map((_, i) => i) };
+        else { drawCard(state, p); }
+        break;
+      case 'boost': p.budget++; if (p.hand.length < HAND_LIMIT) drawCard(state, p); break;
+      case 'point1': p.points++; log(state, '🎯 ' + p.name + ' erhält +1 Pitch-Punkt (' + p.points + '/' + WIN_POINTS + ').'); checkWin(state); break;
+    }
   }
-  function skipBuy() { if (state.phase === 'decide') { push(cur().name + ' kauft nicht.'); state.phase = 'end'; sync(); } }
-  function invest() {
-    const p = cur(); if (!p || !myTurn()) return;
-    if (p.money >= 100) { p.money -= 100; p.stocks++; push('📈 ' + p.name + ' kauft 1 Aktie für 100.'); sync(); }
+
+  function doPitch(state, p, idx, theme) {
+    const pr = p.projects[idx]; if (!pr) return;
+    const pts = pitchPoints(pr, theme || FIELDS[p.pos].theme || pr.cat);
+    p.projects.splice(idx, 1); p.points += pts; p.pitched++;
+    log(state, '🎯 ' + p.name + ' pitcht «' + pr.name + '» (Lvl ' + pr.lvl + (theme ? ', Thema ' + theme : '') + ') → +' + pts + ' Punkte (' + p.points + '/' + WIN_POINTS + ').');
+    checkWin(state);
   }
-  function useOption() {
-    const p = cur(); if (!p || !myTurn() || p.usedOpt) return;
-    const ownsWerk = F.some((f, j) => f.t === 'werk' && own(j) === p.id);
-    if (ownsWerk && p.money >= 100) { p.money -= 100; p.stocks += 2; p.usedOpt = true; push('🦄📈 Stock-Option: ' + p.name + ' kauft 2 Aktien für 100 (AI-Werk-Bonus).'); sync(); }
+  function checkWin(state) {
+    const p = state.players.find(q => q.points >= WIN_POINTS);
+    if (p) endGame(state, p.id, 'regulär: ' + p.name + ' erreicht ' + WIN_POINTS + ' Pitch-Punkte.');
   }
-  function endTurn() {
-    if (state.phase !== 'end' || !myTurn()) return;
-    if (state.dice && state.dice[0] === state.dice[1] && state.dice[0] > 0 && state.dice[0] < 5 && state.doubles < 3 && cur().alive && !cur().jail) { state.phase = 'roll'; sync(); return; } // Pasch (1–4) = nochmal
+  function doPlay(state, p, cardIdx, rnd) {
+    const c = p.hand[cardIdx]; if (c === undefined) return false;
+    const card = CARDS[c];
+    if (p.budget < card.cost) return false;
+    p.budget -= card.cost; p.hand.splice(cardIdx, 1); state.discard.push(c);
+    log(state, '🂠 ' + p.name + ' spielt «' + card.n + '»' + (card.cost ? ' (−' + card.cost + ' Budget)' : '') + ': ' + card.txt);
+    state.cardUsed = true;
+    applyFx(state, p, card.fx, rnd, null);
+    if (state.over) return true;
+    return true;
+  }
+  function doDiscard(state, p, cardIdx) {
+    if (p.hand[cardIdx] === undefined) return false;
+    state.discard.push(p.hand.splice(cardIdx, 1)[0]);
+    state.pending = null;
+    if (state.phase === 'discard') { state.phase = 'play'; state.cardUsed = false; }
+    log(state, '🗑 ' + p.name + ' legt 1 Karte ab.');
+    return true;
+  }
+  function doEnd(state) {
+    state.phase = 'roll'; state.die = null; state.pending = null; state.cardUsed = false;
     state.turn = (state.turn + 1) % state.players.length;
-    while (!state.players[state.turn].alive) state.turn = (state.turn + 1) % state.players.length;
-    state.phase = 'roll'; state.dice = null; state.pending = null; sync();
+    return true;
   }
-  function endGame(winnerId) {
-    state.over = true; state.winner = winnerId; state.screen = 'over';
-    state.ranking = [...state.players].sort((a, b) => wealth(b) - wealth(a)).map(p => ({ name: p.name, color: p.color, w: Math.round(wealth(p)), alive: p.alive }));
-    push('🏁 Spiel vorbei!'); sync();
+  function resolveChoice(state, p, act, rnd) {
+    const pd = state.pending; if (!pd || pd.for !== p.id) return false;
+    if (pd.kind === 'upgrade') { const pr = p.projects[act.opt]; if (!pr) return false; pr.lvl = Math.min(2, pr.lvl + 1); log(state, '🔧 «' + pr.name + '» ist jetzt Level ' + pr.lvl + '.'); state.pending = null; state.phase = 'play'; state.cardUsed = false; return true; }
+    if (pd.kind === 'pitch') { const idx = act.opt; state.pending = null; doPitch(state, p, idx, pd.theme); if (!state.over) { state.phase = 'play'; state.cardUsed = false; } return true; }
+    if (pd.kind === 'steal') { const q = state.players.find(x => x.id === act.opt); if (!q || q.budget <= 0) return false; q.budget--; p.budget++; log(state, '😈 Grinch: ' + p.name + ' nimmt ' + q.name + ' 1 Budget.'); state.pending = null; state.phase = 'play'; state.cardUsed = false; return true; }
+    if (pd.kind === 'cycle') { doDiscard(state, p, act.opt); drawCard(state, p); drawCard(state, p); state.pending = null; state.phase = 'play'; state.cardUsed = false; return true; }
+    if (pd.kind === 'discard') { return doDiscard(state, p, act.opt); }
+    return false;
   }
 
-  // ---------- Networking (WebRTC, manuelles Signaling) ----------
-  const RTC_CFG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
-  function send(msg) { if (net) net(msg); }
-  function hostSend(msg) { const s = JSON.stringify(msg); for (const id in peers) { try { peers[id].send(s); } catch (e) {} } }
-  function broadcast() { if (isHost) hostSend({ t: 'state', state }); }
-  function sync() { if (isHost || localMode) { broadcast(); render(); } }
+  function resolveWinner(state, byTime) {
+    const rnd = mulberry32(state.seed ^ 0xC0FFEE);
+    const rank = [...state.players].sort((a, b) => b.points - a.points || b.pitched - a.pitched || b.budget - a.budget);
+    let winner = rank[0], how;
+    if (rank.length > 1 && rank[0].points === rank[1].points && rank[0].pitched === rank[1].pitched && rank[0].budget === rank[1].budget) {
+      const tied = rank.filter(q => q.points === rank[0].points && q.pitched === rank[0].pitched && q.budget === rank[0].budget);
+      winner = pick(tied, rnd);
+      how = 'Stichentscheid per Los unter ' + tied.map(t => t.name).join(', ') + ' (gleichstand bei Punkten, Projekten und Budget).';
+    } else {
+      how = byTime ? 'Zeitlimit 14:30 erreicht — Sieg nach Pitch-Punkten (' + rank[0].points + '), dann fertige Projekte (' + rank[0].pitched + '), dann Budget (' + rank[0].budget + ').'
+                   : 'regulär: ' + rank[0].name + ' erreicht ' + WIN_POINTS + ' Pitch-Punkte.';
+    }
+    endGame(state, winner.id, how, byTime);
+  }
+  function endGame(state, winnerId, how, byTime) {
+    state.over = true; state.winner = winnerId; state.result = { how, byTime: !!byTime };
+    state.ranking = [...state.players].sort((a, b) => b.points - a.points || b.pitched - a.pitched || b.budget - a.budget)
+      .map(p => ({ name: p.name, color: p.color, points: p.points, pitched: p.pitched, budget: p.budget }));
+    state.pending = null;
+    log(state, '🏁 ' + how);
+  }
+  function tickTime(state, now) { if (!state.over && now >= state.tEnd) resolveWinner(state, true); return state.over; }
 
-  let peerSeq = 0;
+  // öffentlich vs. privat (Handkarten)
+  function publicState(state) { const { players, ...rest } = state; return { ...rest, players: players.map(p => ({ ...p, hand: p.hand.length })) }; }
+  function privHand(state, pid) { const p = state.players.find(x => x.id === pid); return p ? p.hand : []; }
+
+  globalThis.__XMU = { newGame, applyAction, resolveWinner, tickTime, publicState, privHand, FIELDS, CARDS, WIN_POINTS, GAME_MS };
+
+  // ================= UI + Networking =================
+  if (typeof document === 'undefined') return;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  let state = null, myId = null, isHost = false, localMode = false, myHand = [], handoffShown = false;
+  let pc = null, peerSeq = 0; const peers = {}; const RTC_CFG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+
+  function newLobby(hostId, name) {
+    state = { v: 2, screen: 'lobby', players: [{ id: hostId, name, color: COLORS[0], pos: 0, budget: 3, points: 0, pitched: 0, projects: [], hand: 0 }], log: [] };
+    myId = hostId; isHost = true;
+  }
+  function startGame() {
+    const n = state.players.length, names = state.players.map(p => p.name);
+    const g = newGame(n, (Math.random() * 1e9) | 0, Date.now());
+    g.screen = 'game'; g.players.forEach((p, i) => { p.name = names[i] || p.name; p.color = state.players[i].color; });
+    state = g; broadcast();
+  }
+  function push(s) { log(state, s); }
+  function broadcast() { if (isHost) for (const id in peers) { try { peers[id].send(JSON.stringify({ t: 'state', pub: publicState(state), priv: privHand(state, 'u' + id) })); } catch (e) {} render(); }
+  }
+  function act(a, extra) {
+    if (localMode || isHost) { applyAction(state, cur(state).id, Object.assign({ a }, extra)); if (isHost) broadcast(); else render(); }
+    else if (dc) dc.send(JSON.stringify({ t: 'act', from: myId, a, ...extra }));
+  }
+
+  let dc = null;
   async function makeOffer() {
     const peerId = 'p' + (++peerSeq);
     pc = new RTCPeerConnection(RTC_CFG);
@@ -313,158 +379,130 @@
     pc.onicecandidate = () => { if (pc.iceGatheringState === 'complete') $('#offerOut').value = btoa(JSON.stringify(pc.localDescription)); };
     await pc.setLocalDescription(await pc.createOffer());
   }
-  async function applyAnswer() {
-    if (!pc) return;
-    await pc.setRemoteDescription(JSON.parse(atob($('#answerIn').value.trim())));
-  }
+  async function applyAnswer() { if (pc) await pc.setRemoteDescription(JSON.parse(atob($('#answerIn').value.trim()))); }
   async function joinWithOffer() {
     pc = new RTCPeerConnection(RTC_CFG);
-    pc.ondatachannel = e => { dc = e.channel; wireClient(dc); };
+    pc.ondatachannel = e => { dc = e.channel; dc.onopen = () => dc.send(JSON.stringify({ t: 'join', name: $('#name').value.trim() || 'Spieler' })); dc.onmessage = ev => onHostMsg(JSON.parse(ev.data)); };
     await pc.setRemoteDescription(JSON.parse(atob($('#offerIn').value.trim())));
     pc.onicecandidate = () => { if (pc.iceGatheringState === 'complete') $('#answerOut').value = btoa(JSON.stringify(pc.localDescription)); };
     await pc.setLocalDescription(await pc.createAnswer());
   }
-  function wireClient(ch) {
-    dc = ch;
-    dc.onopen = () => dc.send(JSON.stringify({ t: 'join', name: $('#name').value.trim() || 'Spieler' }));
-    dc.onmessage = e => onHostMsg(JSON.parse(e.data));
-  }
   function onHostMsg(m) {
-    if (m.t === 'welcome') { myId = m.id; }
-    else if (m.t === 'state') { state = m.state; render(); }
-    else if (m.t === 'full') { $('#joinStatus').textContent = 'Raum ist voll (max. 4 Spieler).'; }
+    if (m.t === 'welcome') myId = m.id;
+    else if (m.t === 'state') { state = Object.assign({}, m.pub, { players: m.pub.players.map(p => Object.assign({}, p, { hand: p.id === myId ? myHand : p.hand })) }); myHand = m.priv; state.players.forEach(p => { if (p.id === myId) p.hand = m.priv; }); render(); }
+    else if (m.t === 'full') $('#joinStatus').textContent = 'Raum ist voll (max. 4).';
   }
-
-  // ---------- Host: Nachrichten von Clients ----------
   function hostWire(ch, peerId) {
     ch.onmessage = e => {
       const m = JSON.parse(e.data);
       if (m.t === 'join') {
-        if (state.screen !== 'lobby' || state.players.length >= MAXP) { ch.send(JSON.stringify({ t: 'full' })); return; }
-        const p = newPlayer(m.name, 'u' + peerId, state.players.length);
-        state.players.push(p);
-        ch.send(JSON.stringify({ t: 'welcome', id: p.id }));
-        push('👋 ' + p.name + ' ist beigetreten.');
-        sync();
+        if (state.screen !== 'lobby' || state.players.length >= 4) { ch.send(JSON.stringify({ t: 'full' })); return; }
+        const idx = state.players.length;
+        state.players.push({ id: 'u' + peerId, name: m.name, color: COLORS[idx % 4], pos: 0, budget: 3, points: 0, pitched: 0, projects: [], hand: 0 });
+        ch.send(JSON.stringify({ t: 'welcome', id: 'u' + peerId }));
+        push('👋 ' + m.name + ' ist beigetreten.'); broadcast();
       } else if (m.t === 'act') {
-        if (cur() && cur().id === m.from) {
-          if (m.a === 'roll') rollDice(); else if (m.a === 'buy') buy(); else if (m.a === 'skip') skipBuy();
-          else if (m.a === 'end') endTurn(); else if (m.a === 'invest') invest(); else if (m.a === 'useOpt') useOption();
-        }
+        applyAction(state, m.from, m); broadcast();
       }
     };
   }
 
-  function act(a) {
-    if (localMode || isHost) { const p = cur(); if (!p) return; if (a === 'roll') rollDice(); else if (a === 'buy') buy(); else if (a === 'skip') skipBuy(); else if (a === 'end') endTurn(); else if (a === 'invest') invest(); else if (a === 'useOpt') useOption(); }
-    else send({ t: 'act', a, from: myId });
-  }
-
-  // ---------- UI ----------
+  // ---------- Render ----------
   function show(id) { ['scr-setup', 'scr-lobby', 'scr-game', 'scr-over'].forEach(s => $('#' + s).classList.toggle('hidden', s !== id)); }
-  function showCard(c) { $('#cardTxt').innerHTML = c.em + '<br>' + esc(c.txt); $('#cardModal').style.display = 'flex'; }
-  $('#cardOk').onclick = () => $('#cardModal').style.display = 'none';
-
   function buildBoard() {
     const b = $('#board');
-    F.forEach((f, i) => {
-      const el = document.createElement('div');
-      el.className = 'cell'; el.id = 'cell' + i;
-      const a = (-90 + i * 15) * Math.PI / 180, r = 45;
-      el.style.left = (50 + r * Math.cos(a)) + '%';
-      el.style.top = (50 + r * Math.sin(a)) + '%';
-      el.innerHTML = '<div class="own" id="own' + i + '"></div><span class="em">' + f.em + '</span><span class="nm">' + esc(f.n) + '</span><span class="mo">' + MONTHS[i] + '</span><div class="toks" id="toks' + i + '"></div>';
+    FIELDS.forEach((f, i) => {
+      const el = document.createElement('div'); el.className = 'cell'; el.id = 'cell' + i;
+      const a = (-90 + i * (360 / FIELDS.length)) * Math.PI / 180, r = 44;
+      el.style.left = (50 + r * Math.cos(a)) + '%'; el.style.top = (50 + r * Math.sin(a)) + '%';
+      el.innerHTML = '<span class="em">' + f.em + '</span><span class="nm">' + f.n + '</span>' + (f.tem ? '<span class="th">' + f.tem + '</span>' : '') + '<div class="toks" id="toks' + i + '"></div>';
       b.appendChild(el);
     });
   }
-
   function render() {
     if (!state) return;
-    if (state.screen === 'lobby') { renderLobby(); show('scr-lobby'); return; }
-    if (state.screen === 'over') { renderOver(); show('scr-over'); return; }
+    if (state.screen === 'lobby') { $('#lobbyList').innerHTML = state.players.map(p => '<div class="pl"><span class="dot" style="background:' + p.color + '"></span><span class="nm">' + esc(p.name) + (p.id === myId ? ' (du)' : '') + '</span></div>').join(''); $('#btnStart').classList.toggle('hidden', !(isHost || localMode)); $('#lobbyHint').textContent = (isHost || localMode) ? state.players.length + '/4 Spieler' : 'Warte auf den Host …'; show('scr-lobby'); return; }
+    if (state.over) { const w = state.players.find(p => p.id === state.winner); $('#overEmo').textContent = '🏆'; $('#overList').innerHTML = state.ranking.map((r, i) => '<div class="pl"><span class="dot" style="background:' + r.color + '"></span><span class="nm">' + (i + 1) + '. ' + esc(r.name) + '</span><span class="st">🎯' + r.points + ' · 🧱' + r.pitched + ' · 💰' + r.budget + '</span></div>').join(''); $('#overWhy').textContent = state.result ? state.result.how : ''; show('scr-over'); return; }
     show('scr-game');
-    // Brett
-    F.forEach((f, i) => {
-      const o = own(i);
-      const oc = o ? (state.players.find(p => p.id === o) || {}).color : null;
-      $('#own' + i).style.background = oc || (f.t === 'prop' ? GROUPS[f.g].c : 'transparent');
-      $('#toks' + i).innerHTML = state.players.filter(p => p.pos === i && p.alive).map(p => '<span class="tok" style="background:' + p.color + '"></span>').join('');
-    });
-    $('#dice').textContent = state.dice ? '🎲 ' + state.dice[0] + ' : ' + state.dice[1] : '🎲';
+    FIELDS.forEach((f, i) => { $('#toks' + i).innerHTML = state.players.filter(p => p.pos === i).map(p => '<span class="tok" style="background:' + p.color + '"></span>').join(''); });
+    $('#die').textContent = state.die ? '🎲 ' + state.die : '🎲';
     $('#log').innerHTML = state.log.slice(-6).map(esc).join('<br>');
-    const p = cur();
-    $('#turnInfo').textContent = state.over ? '' : '— Zug: ' + (p ? p.name : '?') + (myTurn() && !localMode ? ' (du)' : '');
-    // Spieler
+    const p = cur(state);
+    $('#turnInfo').textContent = '— Zug: ' + (p ? p.name : '?') + (p && p.id === myId && !localMode ? ' (du)' : '');
+    $('#tutor').style.display = state.log.length <= 2 ? '' : 'none';
     $('#plist').innerHTML = state.players.map((pl, i) =>
-      '<div class="pl' + (i === state.turn && !state.over ? ' cur' : '') + (pl.alive ? '' : ' dead') + '">' +
-      '<span class="dot" style="background:' + pl.color + '"></span><span class="nm">' + esc(pl.name) + (pl.id === myId ? ' (du)' : '') + (pl.jail ? ' ⛓️' : '') + '</span>' +
-      '<span class="st">💰' + pl.money + ' · 📈' + pl.stocks + ' Akt.' + (pl.usedOpt ? '' : ' · 🦄Opt') + '</span></div>').join('');
+      '<div class="pl' + (i === state.turn ? ' cur' : '') + '"><span class="dot" style="background:' + pl.color + '"></span><span class="nm">' + esc(pl.name) + (pl.id === myId && !localMode ? ' (du)' : '') + '</span>' +
+      '<span class="st">🎯' + pl.points + '/' + WIN_POINTS + ' · 🧱' + pl.projects.length + ' Proj. · 💰' + pl.budget + ' · 🂠' + (pl.id === myId || localMode ? pl.hand.length : pl.hand) + '</span></div>').join('');
+    // Handkarten
+    const mine = state.players.find(x => x.id === (localMode ? cur(state).id : myId));
+    const handEl = $('#hand');
+    if (localMode && handoffShown === false && state.phase === 'roll') { /* Handoff-Overlay siehe tick */ }
+    handEl.innerHTML = (mine ? mine.hand : []).map((c, i) => {
+      const card = CARDS[c]; const dis = state.phase !== 'play' || state.cardUsed || (mine && mine.budget < card.cost);
+      return '<div class="card' + (dis ? ' disabled' : '') + '" data-i="' + i + '"><div class="em">' + card.em + '</div><div class="nm">' + esc(card.n) + '</div><div class="tx">' + esc(card.txt) + '</div>' + (card.cost ? '<div class="cost">Kosten: ' + card.cost + ' 💰</div>' : '') + '</div>';
+    }).join('') || '<span class="hint">Keine Karten.</span>';
+    handEl.querySelectorAll('.card').forEach(el => el.onclick = () => { if (!el.classList.contains('disabled')) act('play', { card: +el.dataset.i }); });
     // Aktionen
     const bar = $('#actions'); bar.innerHTML = '';
-    const addBtn = (txt, fn, cls) => { const b = document.createElement('button'); b.textContent = txt; b.className = cls || ''; b.onclick = fn; bar.appendChild(b); return b; };
-    if (!state.over && myTurn()) {
-      const pl = me();
+    const myTurnNow = localMode || (p && p.id === myId);
+    const addBtn = (txt, fn, cls) => { const b = document.createElement('button'); b.textContent = txt; b.className = cls || ''; b.onclick = fn; bar.appendChild(b); };
+    if (myTurnNow && !state.pending) {
       if (state.phase === 'roll') addBtn('🎲 Würfeln', () => act('roll'));
-      if (state.phase === 'decide' && state.pending != null) {
-        const f = F[state.pending];
-        addBtn('✅ Kaufen (' + f.price + ')', () => act('buy'));
-        addBtn('❌ Ablehnen', () => act('skip'), 'ghost');
-      }
-      if (state.phase === 'end') addBtn('➡️ Zug beenden', () => act('end'), 'gold');
-      if (pl && pl.money >= 100) addBtn('📈 Aktie kaufen (100)', () => act('invest'), 'ghost');
-      const ownsWerk = F.some((f, j) => f.t === 'werk' && own(j) === pl.id);
-      if (pl && ownsWerk && !pl.usedOpt && pl.money >= 100) addBtn('🦄 Stock-Option: 2 Aktien (100)', () => act('useOpt'), 'ghost');
-    } else if (!state.over) {
-      bar.innerHTML = '<span class="hint">Warte auf ' + esc(p ? p.name : '') + ' …</span>';
-    }
+      else if (state.phase === 'discard') addBtn('🗑 1 Karte abwerfen', () => openChoice('discard'), 'ghost');
+      else if (state.phase === 'play') addBtn('➡️ Zug beenden', () => act('end'), 'gold');
+    } else if (!myTurnNow) bar.innerHTML = '<span class="hint">Warte auf ' + esc(p ? p.name : '') + ' …</span>';
+    if (state.pending) openChoice(state.pending.kind);
+  }
+  function openChoice(kind) {
+    const p = cur(state); const pd = state.pending; if (!pd) return;
+    const modal = $('#choiceModal');
+    const title = { upgrade: '🔧 Projekt verbessern', pitch: '🎯 Projekt pitchen ' + (pd.tem || ''), steal: '😈 Wem 1 Budget nehmen?', cycle: '♻️ Welche Karte abwerfen?', discard: '🗑 Hand voll — 1 Karte abwerfen' }[kind] || 'Wahl';
+    $('#choiceTitle').textContent = title;
+    const box = $('#choiceOpts'); box.innerHTML = '';
+    const opts = kind === 'upgrade' ? p.projects.map((pr, i) => ({ i, lbl: pr.tem || '' + pr.name + ' (Lvl ' + pr.lvl + ')' }))
+      : kind === 'pitch' ? p.projects.map((pr, i) => ({ i, lbl: pr.name + ' (Lvl ' + pr.lvl + ', ' + pr.cat + ')' }))
+      : kind === 'steal' ? state.players.filter(q => q.id !== p.id && q.budget > 0).map(q => ({ i: q.id, lbl: q.name + ' (' + q.budget + ' 💰)' }))
+      : p.hand.map((c, i) => ({ i, lbl: CARDS[c].em + ' ' + CARDS[c].n }));
+    if (!opts.length) { modal.style.display = 'none'; return; }
+    opts.forEach(o => { const b = document.createElement('button'); b.className = 'opt'; b.textContent = o.lbl; b.onclick = () => { modal.style.display = 'none'; act('choose', { opt: o.i }); }; box.appendChild(b); });
+    modal.style.display = 'flex';
   }
 
-  function renderLobby() {
-    $('#lobbyList').innerHTML = state.players.map(p => '<div class="pl"><span class="dot" style="background:' + p.color + '"></span><span class="nm">' + esc(p.name) + (p.id === myId ? ' (du)' : '') + '</span></div>').join('');
-    $('#btnStart').classList.toggle('hidden', !(isHost || localMode));
-    $('#lobbyHint').textContent = isHost || localMode ? state.players.length + '/4 Spieler — starte, wenn alle da sind.' : 'Warte auf den Host …';
-  }
-  function renderOver() {
-    const w = state.players.find(p => p.id === state.winner);
-    $('#overEmo').textContent = w ? '🏆' : '⏰';
-    $('#overList').innerHTML = '<p class="hint">' + (w ? esc(w.name) + ' gewinnt! Endvermögen aller Spieler:' : 'Zeit um! Rangliste nach Vermögen:') + '</p>' +
-      state.ranking.map((r, i) => '<div class="pl"><span class="dot" style="background:' + r.color + '"></span><span class="nm">' + (i + 1) + '. ' + esc(r.name) + '</span><span class="st">' + r.w + ' 💰</span></div>').join('');
-  }
-
+  // ---------- Timer (absolute Endzeit — korrekt auch nach Hintergrund-Tab) ----------
   function tick() {
-    if (state && state.screen === 'game' && !state.over) {
+    if (state && state.screen === 'game') {
       const left = Math.max(0, state.tEnd - Date.now());
       const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
       $('#timer').textContent = m + ':' + String(s).padStart(2, '0');
-      if (left <= 0 && (isHost || localMode)) endGame(null);
+      if (left <= 0 && (isHost || localMode)) { if (isHost) { resolveWinner(state, true); broadcast(); } else { resolveWinner(state, true); render(); } }
+      if (localMode && !state.over && cur(state) && !handoffShown && state.phase === 'roll' && state.log.length > 1) {
+        handoffShown = true; $('#handoffName').textContent = cur(state).name + ' ist dran'; $('#handoffModal').style.display = 'flex';
+      }
     }
     render();
   }
+  $('#handoffOk').onclick = () => { $('#handoffModal').style.display = 'none'; };
 
-  // ---------- Setup-Events ----------
+  // ---------- Setup ----------
   $('#name').value = localStorage.getItem('xu_name') || '';
   $('#name').oninput = e => localStorage.setItem('xu_name', e.target.value);
-
-  function newLobby(hostId) {
-    state = { screen: 'lobby', players: [newPlayer($('#name').value.trim() || 'Host', hostId, 0)], owners: {}, log: [] };
-    myId = hostId; isHost = true;
-  }
   $('#btnLocal').onclick = () => {
-    localMode = true;
-    newLobby('local');
+    localMode = true; handoffShown = false;
+    newLobby('local', $('#name').value.trim() || 'Host');
     const n = Math.min(4, Math.max(2, +$('#localN').value || 2));
-    for (let i = 1; i < n; i++) state.players.push(newPlayer('Spieler ' + (i + 1), 'local' + i, i));
-    startGame();
+    for (let i = 1; i < n; i++) state.players.push({ id: 'local' + i, name: 'Spieler ' + (i + 1), color: COLORS[i % 4], pos: 0, budget: 3, points: 0, pitched: 0, projects: [], hand: 0 });
+    startGame(); render();
   };
-  $('#btnHost').onclick = () => { newLobby('host'); $('#hostBox').classList.remove('hidden'); renderLobby(); show('scr-lobby'); };
-  $('#btnOffer').onclick = () => { makeOffer(); };
-  $('#btnApplyAnswer').onclick = () => { applyAnswer(); };
+  $('#btnHost').onclick = () => { newLobby('host', $('#name').value.trim() || 'Host'); $('#hostBox').classList.remove('hidden'); render(); };
+  $('#btnOffer').onclick = () => makeOffer();
+  $('#btnApplyAnswer').onclick = () => applyAnswer();
   $('#btnJoin').onclick = () => $('#joinBox').classList.remove('hidden');
-  $('#btnMakeAnswer').onclick = async () => { await joinWithOffer(); $('#joinStatus').textContent = 'Antwort oben kopieren und an den Host senden. Dann warten …'; };
+  $('#btnMakeAnswer').onclick = async () => { await joinWithOffer(); $('#joinStatus').textContent = 'Antwort kopieren, an den Host senden — dann warten …'; };
   $('#btnStart').onclick = () => startGame();
 
   buildBoard();
   setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 })();
 </script>
 </body>

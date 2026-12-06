@@ -9,338 +9,400 @@
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg);
     font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-  .wrap { max-width:680px; margin:0 auto; padding:16px 14px 60px; }
-  header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-  h1 { font-size:21px; margin:0; }
-  h2 { font-size:16px; margin:22px 0 10px; color:var(--acc); }
+  .wrap { max-width:680px; margin:0 auto; padding:14px 12px 60px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  h2 { font-size:15px; margin:18px 0 8px; color:var(--acc); }
   button { font:inherit; font-weight:800; border:0; border-radius:12px; padding:11px 16px; font-size:15px; background:var(--acc); color:#1f2937; cursor:pointer; }
   button:active { transform:scale(.96); }
   button.ghost { background:rgba(148,163,184,.16); color:var(--fg); border:1px solid var(--line); }
-  .hint { color:var(--mut); font-size:13px; line-height:1.5; }
-  .panel { background:var(--card); border-radius:16px; padding:14px; margin-bottom:14px; }
-  .goals { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  .goals label { font-size:12px; color:var(--mut); font-weight:700; display:flex; flex-direction:column; gap:2px; }
+  .hint { color:var(--mut); font-size:13px; line-height:1.55; }
+  .panel { background:var(--card); border-radius:16px; padding:12px; margin-bottom:12px; }
   input,select { font:inherit; font-size:15px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:#0f172a; color:var(--fg); }
-  .goals input { width:84px; }
-  .bar { height:9px; border-radius:99px; background:rgba(148,163,184,.2); margin:5px 0 10px; overflow:hidden; }
+  label { font-size:12px; color:var(--mut); font-weight:700; display:flex; flex-direction:column; gap:3px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; }
+  .goals input { width:80px; }
+  .bar { height:9px; border-radius:99px; background:rgba(148,163,184,.2); margin:4px 0 8px; overflow:hidden; }
   .bar i { display:block; height:100%; background:var(--acc); }
-  .bar.bad i { background:#f87171; }
   .sum { font-size:13px; color:var(--mut); font-weight:700; }
-  .day { background:var(--card); border-radius:16px; padding:12px 14px; margin-bottom:12px; }
-  .day h3 { margin:0 0 8px; font-size:16px; display:flex; justify-content:space-between; align-items:baseline; }
+  .day { background:var(--card); border-radius:16px; padding:10px 12px; margin-bottom:10px; }
+  .day h3 { margin:0 0 6px; font-size:15px; display:flex; justify-content:space-between; }
   .day h3 .tot { font-size:12px; color:var(--mut); font-weight:700; }
-  .meal { padding:8px 0; border-top:1px solid var(--line); }
-  .meal .top { display:flex; align-items:center; gap:8px; }
-  .meal .emo { font-size:24px; flex:none; }
-  .meal .nm { flex:1; font-weight:800; font-size:15px; min-width:0; }
+  .meal { padding:7px 0; border-top:1px solid var(--line); }
+  .meal .top { display:flex; align-items:center; gap:7px; }
+  .meal .emo { font-size:22px; flex:none; }
+  .meal .nm { flex:1; font-weight:800; font-size:14px; min-width:0; }
   .meal .nm small { display:block; color:var(--mut); font-weight:600; font-size:11px; }
-  .meal .nu { font-size:12px; color:var(--mut); font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
-  .chips { display:flex; gap:5px; flex-wrap:wrap; margin-top:6px; }
-  .chip { font:inherit; font-size:11px; font-weight:800; padding:5px 9px; border-radius:99px; border:1px solid var(--line); background:transparent; color:var(--mut); cursor:pointer; }
+  .meal .nu { font-size:11px; color:var(--mut); font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+  .mini { font-size:13px; padding:4px 8px; border-radius:9px; border:1px solid var(--line); background:transparent; color:var(--fg); cursor:pointer; }
+  .mini.on { background:var(--acc); color:#1f2937; border-color:var(--acc); }
+  .chips { display:flex; gap:5px; flex-wrap:wrap; margin-top:5px; }
+  .chip { font:inherit; font-size:11px; font-weight:800; padding:4px 9px; border-radius:99px; border:1px solid var(--line); background:transparent; color:var(--mut); cursor:pointer; }
   .chip.on { background:var(--acc); color:#1f2937; border-color:var(--acc); }
-  .swap { font-size:15px; padding:4px 8px; background:rgba(148,163,184,.16); color:var(--fg); border:1px solid var(--line); border-radius:9px; }
-  .dish { background:rgba(15,23,42,.6); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
+  details { margin-top:5px; font-size:12px; color:var(--mut); }
+  details summary { cursor:pointer; font-weight:700; color:var(--fg); }
+  details ul { margin:6px 0 0; padding-left:16px; line-height:1.5; }
+  .empty { color:#f87171; font-weight:700; font-size:13px; padding:7px 0; border-top:1px solid var(--line); }
+  .dish { background:rgba(15,23,42,.6); border-radius:12px; padding:9px 11px; margin-bottom:8px; }
   .dish .top { display:flex; align-items:center; gap:8px; }
-  .dish .emo { font-size:22px; }
+  .dish .emo { font-size:20px; }
   .dish .nm { flex:1; font-weight:800; font-size:14px; }
   .dish .nm small { display:block; color:var(--mut); font-weight:600; font-size:11px; }
-  .dish .nu { font-size:12px; color:var(--mut); font-weight:700; font-variant-numeric:tabular-nums; }
+  .dish .nu { font-size:11px; color:var(--mut); font-weight:700; font-variant-numeric:tabular-nums; }
   .libbar { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
-  .libbar input { flex:1; min-width:140px; }
+  .libbar input { flex:1; min-width:130px; }
+  #shop { font-size:13px; line-height:1.6; white-space:pre-wrap; word-break:break-word; }
+  .banner { border:1px solid var(--acc); background:rgba(245,158,11,.12); border-radius:14px; padding:10px 12px; margin-bottom:10px; font-size:13px; font-weight:700; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>🍽️ Wochen-Menü <span style="font-size:12px;color:var(--mut)">Reserve LH-59</span></h1>
-    <button id="replan">🔀 Neu planen</button>
-  </header>
-  <p class="hint">Automatischer Wochenplan aus 100 Gerichten aus aller Welt — die meisten mit vegetarischer 🌱, Extra-Ballaststoff- 🌾 oder Extra-Protein-Version 💪. Nährwerte pro Mahlzeit, optimiert auf deine Tagesziele. Alles lokal gespeichert.</p>
+  <h1>🍽️ Wochen-Menü <span style="font-size:12px;color:var(--mut)">Reserve LH-59</span></h1>
+  <p class="hint">Automatischer Wochenplan mit echten Zutaten und Einkaufsliste. Nährwerte sind <b>Schätzwerte pro Portion</b>. Alles lokal gespeichert.</p>
 
-  <div class="panel goals">
-    <label>Tagesziel kcal<input id="gK" type="number" min="800" step="50" value="2000"></label>
-    <label>Protein g/Tag<input id="gP" type="number" min="20" step="5" value="80"></label>
-    <label>Ballaststoffe g/Tag<input id="gF" type="number" min="10" step="5" value="30"></label>
-    <button class="ghost" id="applyGoals">Übernehmen</button>
+  <div class="panel">
+    <div class="row goals">
+      <label>Portionen<input id="gPort" type="number" min="1" max="6" value="1"></label>
+      <label>Essstil<select id="gDiet"><option value="all">Alles</option><option value="veg">Vegetarisch</option></select></label>
+      <label style="flex:1;min-width:150px">Zutaten ausschliessen (Komma-getrennt)<input id="gExcl" placeholder="z. B. Nüsse, Laktose"></label>
+    </div>
+    <div class="row goals" style="margin-top:8px">
+      <label>Tagesziel kcal<input id="gK" type="number" min="800" step="50" value="2000"></label>
+      <label>Protein g/Tag<input id="gP" type="number" min="20" step="5" value="80"></label>
+      <label>Ballaststoffe g/Tag<input id="gF" type="number" min="10" step="5" value="30"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="gen">✨ Wochenplan generieren</button>
+    </div>
   </div>
+  <div id="banner"></div>
 
-  <h2>Woche im Überblick</h2>
+  <h2>Wochenplan</h2>
   <div class="panel" id="weekSum"></div>
-
-  <h2>Dein Wochenplan</h2>
   <div id="days"></div>
 
-  <h2>Alle 100 Gerichte</h2>
+  <h2>Einkaufsliste</h2>
+  <div class="panel">
+    <div id="shop"></div>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="copyShop">📋 Kopieren</button></div>
+  </div>
+
+  <h2>Rezeptbibliothek</h2>
   <div class="libbar">
     <input id="q" placeholder="Suche Gericht oder Küche …">
     <select id="rq"><option value="">Alle Küchen</option></select>
+    <button class="ghost" id="addCustom">＋ Eigenes Gericht</button>
   </div>
   <div id="lib"></div>
 </div>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
-  const KEY = 'wochenMenuV1';
+  const KEY2 = 'wochenMenuV2', KEY1 = 'wochenMenuV1';
 
-  // [Name, Küche, Emoji, kcal, Protein g, KH g, Fett g, Ballaststoffe g, Varianten-Overrides?, vegetarisch?]
+  // ---------- Zutaten-Katalog (gemeinsame IDs, konsistente Einheiten) ----------
+  const ING = {
+    hx:'Hähnchenbrust', sw:'Schweinefleisch', rb:'Rindfleisch', la:'Lachs', th:'Thunfisch', sh:'Garnelen', sc:'Schinken', ba:'Bacon', egg:'Ei(er)',
+    tofu:'Tofu', ch:'Käse', yo:'Joghurt', mk:'Milch', bt:'Butter', cr:'Rahm',
+    tom:'Tomaten', oni:'Zwiebeln', gar:'Knoblauch', pep:'Peperoni', zuc:'Zucchini', aub:'Aubergine', spi:'Spinat', bro:'Brokkoli', cau:'Blumenkohl', car:'Rüebli', pot:'Kartoffeln', swp:'Süsskartoffeln', let:'Blattsalat', cuc:'Gurke', avo:'Avocado', lem:'Zitrone', oni2:'Rote Zwiebeln', mus:'Champignons', oli:'Oliven',
+    ric:'Reis', pas:'Pasta', spa:'Spätzli', brd:'Brot', oat:'Haferflocken', qui:'Quinoa', cous:'Couscous', nud:'Nudeln', tort:'Tortillas', pol:'Polenta', flour:'Mehl', su:'Zucker', hon:'Honig',
+    chic:'Kichererbsen', lent:'Linsen', bean:'Schwarze Bohnen', peas:'Erbsen', corn:'Mais',
+    oil:'Olivenöl', vin:'Essig', soy:'Sojasauce', tomp:'Tomatenmark', coc:'Kokosmilch', curry:'Currypaste', chili:'Chili', cum:'Kreuzkümmel', pap:'Paprikapulver', sal:'Salz', pfe:'Pfeffer',
+    app:'Äpfel', ban:'Bananen', ber:'Beeren', ora:'Orangen', alm:'Mandeln', wal:'Baumnüsse', pea:'Erdnussbutter', brd2:'Brühe', whw:'Weisswein'
+  };
+  // [id, Name, Küche, Emoji, Mahlzeiten(b=Frühstück,l=Mittag,d=Abend), kcal, Prot, KH, Fett, Fi, veg, Zutaten[[id,qty,unit]]]
+  // Die ersten 100 Einträge entsprechen exakt der bisherigen Katalog-Reihenfolge (Migration wochenMenuV1).
   const D = [
-    ["Margherita Pizza","Italien","🍕",285,12,36,10,3],
-    ["Spaghetti Carbonara","Italien","🍝",520,22,58,18,3,{v:{k:-70,p:-8,c:6,f:-9,fi:2}}],
-    ["Risotto ai Funghi","Italien","🍄",380,9,62,11,4,0,1],
-    ["Osso Buco","Italien","🍖",410,34,8,26,1],
-    ["Caprese-Salat","Italien","🍅",240,10,8,20,3,0,1],
-    ["Lasagne al Forno","Italien","🧀",480,26,48,22,5],
-    ["Minestrone","Italien","🥣",180,8,28,6,6,0,1],
-    ["Saltimbocca alla Romana","Italien","🥩",350,32,4,20,1],
-    ["Arancini","Italien","🧆",320,10,40,13,3],
-    ["Tiramisù","Italien","🍰",420,8,48,22,2,0,1],
-    ["Tacos al Pastor","Mexiko","🌮",320,18,30,14,5,{p:{k:40,p:12,c:0,f:2,fi:1}}],
-    ["Burrito Bowl","Mexiko","🌯",550,30,62,18,12,{v:{k:-90,p:-8,c:10,f:-6,fi:6}}],
-    ["Quesadillas","Mexiko","🫓",380,18,34,20,4,0,1],
-    ["Chiles Rellenos","Mexiko","🌶️",340,12,28,22,6],
-    ["Guacamole mit Chips","Mexiko","🥑",260,4,22,16,7,0,1],
-    ["Enchiladas","Mexiko","🫘",430,24,44,18,8],
-    ["Pozole","Mexiko","🍲",280,24,26,10,6],
-    ["Tamales","Mexiko","🌽",300,10,42,12,5],
-    ["Sushi-Menu","Japan","🍣",450,20,62,8,3,{v:{k:-40,p:-6,c:6,f:-3,fi:2}}],
-    ["Ramen","Japan","🍜",520,24,64,16,4,{v:{k:-60,p:-8,c:8,f:-4,fi:4}}],
-    ["Teriyaki-Bowl","Japan","🍱",480,34,58,12,4],
-    ["Miso-Suppe mit Tofu","Japan","🥡",90,6,8,4,2,0,1],
-    ["Okonomiyaki","Japan","🥞",450,16,52,20,5],
-    ["Yakitori-Spiesse","Japan","🍢",280,26,10,14,1],
-    ["Gyudon","Japan","🥢",500,28,60,14,3],
-    ["Gyoza","Japan","🥟",240,10,28,10,3],
-    ["Chicken Tikka Masala","Indien","🍛",480,30,14,30,3],
-    ["Chana Masala","Indien","🧆",340,14,44,12,12,0,1],
-    ["Dal Makhani","Indien","🍛",360,14,40,16,12,0,1],
-    ["Palak Paneer","Indien","🥬",380,16,16,28,6,0,1],
-    ["Samosas","Indien","🥟",280,6,34,14,5,0,1],
-    ["Chicken Biryani","Indien","🍚",520,22,72,16,5],
-    ["Aloo Gobi","Indien","🥔",260,6,40,10,8,0,1],
-    ["Butter Chicken","Indien","🍗",450,28,12,30,3],
-    ["Pad Thai","Thailand","🍜",480,18,62,18,5,{v:{k:-50,p:-6,c:8,f:-5,fi:4}}],
-    ["Tom Yum Suppe","Thailand","🍲",120,10,10,4,3],
-    ["Grünes Curry mit Huhn","Thailand","🥥",420,28,18,28,5],
-    ["Som Tam","Thailand","🥗",140,4,18,5,6,0,1],
-    ["Massaman Curry","Thailand","🍛",460,26,30,28,5],
-    ["Satay-Spiesse","Thailand","🍢",260,26,10,14,2],
-    ["Pho Bo","Vietnam","🍜",450,26,58,10,3,{v:{k:-40,p:-10,c:6,f:-2,fi:3}}],
-    ["Banh Mi","Vietnam","🥖",420,16,56,14,5],
-    ["Sommerrollen","Vietnam","🌯",180,6,30,4,4,0,1],
-    ["Bun Cha","Vietnam","🍢",480,28,56,16,4],
-    ["Com Tam","Vietnam","🍚",520,30,64,14,4],
-    ["Kung Pao Chicken","China","🥡",430,30,20,26,5],
-    ["Mapo Tofu","China","🌶️",320,16,14,22,4,0,1],
-    ["Peking-Ente","China","🦆",520,26,12,40,2],
-    ["Dim Sum assortiert","China","🥟",350,12,44,14,4,{v:{k:-30,p:-2,c:6,f:-4,fi:3}}],
-    ["Sweet & Sour Pork","China","🍖",460,20,52,20,3],
-    ["Hotpot","China","🍲",400,30,20,24,6],
-    ["Bibimbap","Korea","🍚",480,22,64,14,6,{v:{k:-80,p:-10,c:8,f:-5,fi:4}}],
-    ["Bulgogi","Korea","🥩",420,30,26,22,4],
-    ["Kimchi-Eintopf","Korea","🍲",260,18,18,14,6,{v:{k:-40,p:-6,c:4,f:-4,fi:2}}],
-    ["Tteokbokki","Korea","🍡",380,8,72,8,3,0,1],
-    ["Korean Fried Chicken","Korea","🍗",560,30,48,26,3],
-    ["Moussaka","Griechenland","🍆",480,22,30,30,6],
-    ["Souvlaki-Teller","Griechenland","🍢",420,34,20,24,3],
-    ["Spanakopita","Griechenland","🥧",320,10,28,20,5,0,1],
-    ["Griechischer Salat mit Feta","Griechenland","🥗",280,8,10,26,4,0,1],
-    ["Giouvetsi","Griechenland","🍲",450,28,44,16,4],
-    ["Iskender Kebab","Türkei","🍢",560,34,44,26,4],
-    ["Lahmacun","Türkei","🫓",320,16,38,12,4],
-    ["Imam Bayildi","Türkei","🍆",240,4,30,14,8,0,1],
-    ["Mercimek-Suppe","Türkei","🥣",200,10,30,6,9,0,1],
-    ["Adana Kebab","Türkei","🍖",480,32,10,34,2],
-    ["Lamm-Tagine","Marokko","🍲",460,32,26,24,6],
-    ["Couscous","Marokko","🍚",380,14,64,10,8,0,1],
-    ["Harira","Marokko","🥣",180,10,26,5,6,0,1],
-    ["Bastilla","Marokko","🥧",420,22,40,20,3],
-    ["Mechoui","Marokko","🍖",440,36,6,28,1],
-    ["Falafel-Teller","Naher Osten","🧆",420,14,48,22,10,0,1],
-    ["Shawarma","Naher Osten","🌯",440,28,44,18,5],
-    ["Hummus-Bowl","Naher Osten","🫘",320,10,40,14,10,0,1],
-    ["Mujaddara","Naher Osten","🍚",340,12,56,10,10,0,1],
-    ["Kibbeh","Naher Osten","🥟",380,24,30,20,4],
-    ["Doro Wat","Äthiopien","🍛",420,32,8,26,2],
-    ["Injera mit Linsen","Äthiopien","🫓",300,12,52,6,12,0,1],
-    ["Shiro","Äthiopien","🍲",280,12,44,8,10,0,1],
-    ["Ceviche","Peru","🐟",180,26,8,4,2],
-    ["Lomo Saltado","Peru","🥩",480,32,52,16,5],
-    ["Aji de Gallina","Peru","🍗",440,30,40,20,4],
-    ["Burger","USA","🍔",550,26,40,28,3,{v:{k:-90,p:-8,c:4,f:-10,fi:3}}],
-    ["BBQ Ribs","USA","🍖",600,36,22,38,2],
-    ["Mac & Cheese","USA","🧀",480,18,52,22,3,0,1],
-    ["Fried Chicken","USA","🍗",520,34,36,26,3],
-    ["Clam Chowder","USA","🥣",320,16,36,12,3],
-    ["Coq au Vin","Frankreich","🍗",420,36,14,22,4],
-    ["Ratatouille","Frankreich","🍆",220,6,30,10,8,0,1],
-    ["Quiche Lorraine","Frankreich","🥧",460,18,30,32,3],
-    ["Bouillabaisse","Frankreich","🐟",380,34,16,20,4],
-    ["Croque Monsieur","Frankreich","🥪",420,20,36,22,3],
-    ["Paella","Spanien","🥘",460,26,64,12,5],
-    ["Gazpacho","Spanien","🥣",140,4,20,6,5,0,1],
-    ["Tortilla Española","Spanien","🍳",320,14,26,20,3,0,1],
-    ["Patatas Bravas","Spanien","🍟",300,6,38,14,4,0,1],
-    ["Gambas al Ajillo","Spanien","🦐",240,26,6,14,1],
-    ["Rösti mit Spiegelei","Schweiz","🍳",420,14,44,20,5,0,1],
-    ["Schnitzel mit Pommes","Schweiz","🍽️",620,36,58,30,4],
-    ["Käsespätzle","Schweiz","🧀",560,22,64,24,3,0,1]
+    ['d01','Margherita Pizza','Italien','🍕','ld',285,12,36,10,3,0,[['pas',0,'Pck'],['tom',200,'g'],['ch',80,'g'],['oil',10,'ml'],['sal',1,'Prise'],['bas',0,'']]],
+    ['d02','Spaghetti Carbonara','Italien','🍝','ld',520,22,58,18,3,0,[['pas',80,'g'],['egg',2,'Stück'],['ba',50,'g'],['ch',30,'g'],['pfe',1,'Prise']]],
+    ['d03','Risotto ai Funghi','Italien','🍄','ld',380,9,62,11,4,1,[['ric',80,'g'],['mus',150,'g'],['oni',1,'Stück'],['brd2',200,'ml'],['ch',30,'g'],['bt',10,'g']]],
+    ['d04','Osso Buco','Italien','🍖','d',410,34,8,26,1,0,[['rb',300,'g'],['whw',100,'ml'],['car',2,'Stück'],['oni',1,'Stück'],['oil',10,'ml']]],
+    ['d05','Caprese-Salat','Italien','🍅','ld',240,10,8,20,3,1,[['tom',200,'g'],['ch',125,'g'],['oli',1,'EL'],['bas',0,''],['sal',1,'Prise']]],
+    ['d06','Lasagne al Forno','Italien','🧀','d',480,26,48,22,5,0,[['pas',0,'Pck'],['rb',200,'g'],['tom',300,'g'],['ch',50,'g'],['mk',200,'ml'],['oni',1,'Stück']]],
+    ['d07','Minestrone','Italien','🥣','ld',180,8,28,6,6,1,[['pas',60,'g'],['bean',100,'g'],['tom',200,'g'],['car',1,'Stück'],['zuc',1,'Stück'],['oil',10,'ml']]],
+    ['d08','Saltimbocca alla Romana','Italien','🥩','d',350,32,4,20,1,0,[['sw',250,'g'],['sc',4,'Scheiben'],['sal',0,''],['oil',10,'ml'],['whw',50,'ml']]],
+    ['d09','Arancini','Italien','🧆','ld',320,10,40,13,3,0,[['ric',150,'g'],['ch',50,'g'],['egg',1,'Stück'],['oil',20,'ml'],['tomp',1,'EL']]],
+    ['d10','Tiramisù','Italien','🍰','d',420,8,48,22,2,1,[['egg',3,'Stück'],['su',60,'g'],['cr',200,'ml'],['yo',0,''],['coco',0,'']]],
+    ['d11','Tacos al Pastor','Mexiko','🌮','ld',320,18,30,14,5,0,[['sw',200,'g'],['tort',3,'Stück'],['oni',1,'Stück'],['corn',50,'g'],['chili',1,'TL'],['lem',1,'Stück']]],
+    ['d12','Burrito Bowl','Mexiko','🌯','ld',550,30,62,18,12,0,[['ric',80,'g'],['bean',120,'g'],['hx',120,'g'],['avo',1,'Stück'],['tom',100,'g'],['ch',30,'g']]],
+    ['d13','Quesadillas','Mexiko','🫓','ld',380,18,34,20,4,1,[['tort',2,'Stück'],['ch',100,'g'],['pep',1,'Stück'],['oni',1,'Stück']]],
+    ['d14','Chiles Rellenos','Mexiko','🌶️','d',340,12,28,22,6,0,[['pep',2,'Stück'],['ch',100,'g'],['egg',2,'Stück'],['tomp',100,'g'],['oil',10,'ml']]],
+    ['d15','Guacamole mit Chips','Mexiko','🥑','ld',260,4,22,16,7,1,[['avo',2,'Stück'],['lem',1,'Stück'],['tom',1,'Stück'],['oni',1,'Stück'],['chili',1,'TL'],['sal',1,'Prise']]],
+    ['d16','Enchiladas','Mexiko','🫘','d',430,24,44,18,8,0,[['tort',3,'Stück'],['hx',150,'g'],['bean',100,'g'],['ch',50,'g'],['tomp',100,'g']]],
+    ['d17','Pozole','Mexiko','🍲','d',280,24,26,10,6,0,[['sw',200,'g'],['corn',100,'g'],['chili',1,'TL'],['let',50,'g'],['lem',1,'Stück']]],
+    ['d18','Tamales','Mexiko','🌽','ld',300,10,42,12,5,0,[['pol',150,'g'],['sw',100,'g'],['corn',50,'g'],['chili',1,'TL']]],
+    ['d19','Sushi-Menu','Japan','🍣','ld',450,20,62,8,3,0,[['ric',200,'g'],['la',120,'g'],['cuc',1,'Stück'],['avo',1,'Stück'],['soy',20,'ml'],['was',0,'']]],
+    ['d20','Ramen','Japan','🍜','ld',520,24,64,16,4,0,[['nud',0,'Pck'],['sw',150,'g'],['egg',1,'Stück'],['brd2',300,'ml'],['oni2',1,'Stück'],['soy',10,'ml']]],
+    ['d21','Teriyaki-Bowl','Japan','🍱','ld',480,34,58,12,4,0,[['ric',80,'g'],['hx',150,'g'],['soy',20,'ml'],['hon',10,'g'],['spi',100,'g'],['oil',10,'ml']]],
+    ['d22','Miso-Suppe mit Tofu','Japan','🥡','ld',90,6,8,4,2,1,[['tofu',100,'g'],['brd2',300,'ml'],['was',0,''],['oni2',1,'Stück']]],
+    ['d23','Okonomiyaki','Japan','🥞','ld',450,16,52,20,5,0,[['flour',100,'g'],['egg',2,'Stück'],['cau',100,'g'],['ba',50,'g'],['soy',10,'ml']]],
+    ['d24','Yakitori-Spiesse','Japan','🍢','d',280,26,10,14,1,0,[['hx',200,'g'],['soy',20,'ml'],['su',10,'g'],['lem',1,'Stück']]],
+    ['d25','Gyudon','Japan','🥢','d',500,28,60,14,3,0,[['rb',150,'g'],['ric',80,'g'],['egg',1,'Stück'],['oni',1,'Stück'],['soy',10,'ml'],['su',10,'g']]],
+    ['d26','Gyoza','Japan','🥟','ld',240,10,28,10,3,0,[['hx',120,'g'],['cau',150,'g'],['gar',1,'Zehe'],['soy',10,'ml'],['vin',5,'ml']]],
+    ['d27','Chicken Tikka Masala','Indien','🍛','d',480,30,14,30,3,0,[['hx',200,'g'],['cr',200,'ml'],['tomp',100,'g'],['gar',2,'Zehen'],['cum',1,'TL'],['ric',80,'g']]],
+    ['d28','Chana Masala','Indien','🧆','ld',340,14,44,12,12,1,[['chic',200,'g'],['tom',200,'g'],['oni',1,'Stück'],['cum',1,'TL'],['curry',2,'TL'],['ric',80,'g']]],
+    ['d29','Dal Makhani','Indien','🍛','ld',360,14,40,16,12,1,[['lent',150,'g'],['cr',100,'ml'],['tomp',100,'g'],['cum',1,'TL'],['bt',10,'g'],['ric',80,'g']]],
+    ['d30','Palak Paneer','Indien','🥬','ld',380,16,16,28,6,1,[['ch',0,''],['spi',300,'g'],['cr',150,'ml'],['cum',1,'TL'],['gar',1,'Zehe'],['ric',80,'g']]],
+    ['d31','Samosas','Indien','🥟','ld',280,6,34,14,5,1,[['pot',200,'g'],['peas',50,'g'],['flour',100,'g'],['cum',1,'TL'],['oil',20,'ml']]],
+    ['d32','Chicken Biryani','Indien','🍚','d',520,22,72,16,5,0,[['ric',100,'g'],['hx',150,'g'],['yo',100,'g'],['oni',1,'Stück'],['curry',2,'TL'],['oil',10,'ml']]],
+    ['d33','Aloo Gobi','Indien','🥔','ld',260,6,40,10,8,1,[['pot',300,'g'],['cau',200,'g'],['cum',1,'TL'],['tomp',50,'g'],['oil',10,'ml']]],
+    ['d34','Butter Chicken','Indien','🍗','d',450,28,12,30,3,0,[['hx',200,'g'],['bt',30,'g'],['cr',150,'ml'],['tomp',150,'g'],['cum',1,'TL'],['ric',80,'g']]],
+    ['d35','Pad Thai','Thailand','🍜','ld',480,18,62,18,5,0,[['nud',0,'Pck'],['hx',100,'g'],['egg',1,'Stück'],['pea',30,'g'],['gar',1,'Zehe'],['oil',15,'ml'],['lem',1,'Stück']]],
+    ['d36','Tom Yum Suppe','Thailand','🍲','ld',120,10,10,4,3,0,[['sh',100,'g'],['brd2',300,'ml'],['lem',1,'Stück'],['chili',1,'TL'],['gar',1,'Zehe']]],
+    ['d37','Grünes Curry mit Huhn','Thailand','🥥','d',420,28,18,28,5,0,[['hx',150,'g'],['coc',200,'ml'],['curry',2,'TL'],['aub',1,'Stück'],['ric',80,'g']]],
+    ['d38','Som Tam','Thailand','🥗','ld',140,4,18,5,6,1,[['car',2,'Stück'],['tom',2,'Stück'],['lem',1,'Stück'],['pea',20,'g'],['oil',10,'ml']]],
+    ['d39','Massaman Curry','Thailand','🍛','d',460,26,30,28,5,0,[['rb',200,'g'],['coc',200,'ml'],['pot',2,'Stück'],['curry',2,'TL'],['pea',30,'g'],['ric',80,'g']]],
+    ['d40','Satay-Spiesse','Thailand','🍢','ld',260,26,10,14,2,0,[['hx',200,'g'],['pea',30,'g'],['coc',50,'ml'],['soy',10,'ml'],['su',10,'g']]],
+    ['d41','Pho Bo','Vietnam','🍜','ld',450,26,58,10,3,0,[['nud',0,'Pck'],['rb',150,'g'],['brd2',400,'ml'],['oni',1,'Stück'],['let',50,'g'],['lem',1,'Stück']]],
+    ['d42','Banh Mi','Vietnam','🥖','ld',420,16,56,14,5,0,[['brd',1,'Stück'],['sw',150,'g'],['car',1,'Stück'],['cuc',1,'Stück'],['let',50,'g']]],
+    ['d43','Sommerrollen','Vietnam','🌯','ld',180,6,30,4,4,1,[['nud',0,'Pck'],['sh',0,''],['let',100,'g'],['car',1,'Stück'],['pea',10,'g']]],
+    ['d44','Bun Cha','Vietnam','🍢','d',480,28,56,16,4,0,[['sw',200,'g'],['nud',0,'Pck'],['let',100,'g'],['lem',1,'Stück'],['gar',1,'Zehe'],['soy',10,'ml']]],
+    ['d45','Com Tam','Vietnam','🍚','d',520,30,64,14,4,0,[['ric',100,'g'],['sw',150,'g'],['egg',1,'Stück'],['tom',1,'Stück'],['cuc',1,'Stück']]],
+    ['d46','Kung Pao Chicken','China','🥡','d',430,30,20,26,5,0,[['hx',200,'g'],['pea',50,'g'],['chili',2,'TL'],['soy',10,'ml'],['vin',5,'ml'],['ric',80,'g']]],
+    ['d47','Mapo Tofu','China','🌶️','ld',320,16,14,22,4,1,[['tofu',200,'g'],['sw',50,'g'],['chili',1,'TL'],['soy',10,'ml'],['ric',80,'g']]],
+    ['d48','Peking-Ente','China','🦆','d',520,26,12,40,2,0,[['duck',0,''],['cuc',1,'Stück'],['oni2',1,'Stück'],['hon',20,'g'],['pas',0,'Pck']]],
+    ['d49','Dim Sum assortiert','China','🥟','ld',350,12,44,14,4,0,[['flour',150,'g'],['sw',100,'g'],['gar',1,'Zehe'],['soy',10,'ml']]],
+    ['d50','Sweet & Sour Pork','China','🍖','d',460,20,52,20,3,0,[['sw',200,'g'],['pep',1,'Stück'],['oni',1,'Stück'],['su',20,'g'],['vin',10,'ml'],['ric',80,'g']]],
+    ['d51','Hotpot','China','🍲','d',400,30,20,24,6,0,[['rb',150,'g'],['tofu',100,'g'],['mus',100,'g'],['spi',100,'g'],['brd2',400,'ml']]],
+    ['d52','Bibimbap','Korea','🍚','ld',480,22,64,14,6,0,[['ric',80,'g'],['rb',100,'g'],['egg',1,'Stück'],['spi',100,'g'],['car',1,'Stück'],['soy',10,'ml'],['ses',0,'']]],
+    ['d53','Bulgogi','Korea','🥩','d',420,30,26,22,4,0,[['rb',200,'g'],['soy',20,'ml'],['su',15,'g'],['gar',2,'Zehen'],['ses',0,''],['ric',80,'g']]],
+    ['d54','Kimchi-Eintopf','Korea','🍲','ld',260,18,18,14,6,0,[['sw',100,'g'],['tofu',100,'g'],['cau',100,'g'],['chili',1,'TL'],['brd2',300,'ml']]],
+    ['d55','Tteokbokki','Korea','🍡','ld',380,8,72,8,3,1,[['ric',0,''],['su',30,'g'],['chili',2,'TL'],['gar',1,'Zehe']]],
+    ['d56','Korean Fried Chicken','Korea','🍗','d',560,30,48,26,3,0,[['hx',300,'g'],['flour',100,'g'],['su',30,'g'],['soy',15,'ml'],['oil',30,'ml']]],
+    ['d57','Moussaka','Griechenland','🍆','d',480,22,30,30,6,0,[['rb',200,'g'],['aub',2,'Stück'],['tom',200,'g'],['ch',50,'g'],['mk',200,'ml'],['egg',1,'Stück']]],
+    ['d58','Souvlaki-Teller','Griechenland','🍢','d',420,34,20,24,3,0,[['sw',250,'g'],['brd',1,'Stück'],['tom',1,'Stück'],['oni',1,'Stück'],['lem',1,'Stück'],['oil',10,'ml']]],
+    ['d59','Spanakopita','Griechenland','🥧','ld',320,10,28,20,5,1,[['flour',100,'g'],['spi',200,'g'],['ch',0,''],['egg',1,'Stück'],['oil',10,'ml']]],
+    ['d60','Griechischer Salat mit Feta','Griechenland','🥗','ld',280,8,10,26,4,1,[['let',100,'g'],['tom',2,'Stück'],['cuc',1,'Stück'],['oni',1,'Stück'],['ch',0,''],['oli',1,'EL']]],
+    ['d61','Giouvetsi','Griechenland','🍲','d',450,28,44,16,4,0,[['rb',200,'g'],['pas',80,'g'],['tom',200,'g'],['ch',50,'g'],['oil',10,'ml']]],
+    ['d62','Iskender Kebab','Türkei','🍢','d',560,34,44,26,4,0,[['rb',200,'g'],['brd',1,'Stück'],['yo',100,'g'],['tomp',50,'g'],['bt',20,'g']]],
+    ['d63','Lahmacun','Türkei','🫓','ld',320,16,38,12,4,0,[['flour',150,'g'],['rb',150,'g'],['tom',1,'Stück'],['let',50,'g'],['lem',1,'Stück']]],
+    ['d64','Imam Bayildi','Türkei','🍆','ld',240,4,30,14,8,1,[['aub',2,'Stück'],['tom',200,'g'],['oni',1,'Stück'],['gar',1,'Zehe'],['oil',20,'ml']]],
+    ['d65','Mercimek-Suppe','Türkei','🥣','ld',200,10,30,6,9,1,[['lent',120,'g'],['oni',1,'Stück'],['car',1,'Stück'],['cum',1,'TL'],['lem',1,'Stück'],['oil',10,'ml']]],
+    ['d66','Adana Kebab','Türkei','🍖','d',480,32,10,34,2,0,[['rb',250,'g'],['pep',1,'Stück'],['oni',1,'Stück'],['chili',1,'TL'],['brd',1,'Stück']]],
+    ['d67','Lamm-Tagine','Marokko','🍲','d',460,32,26,24,6,0,[['rb',0,''],['lem',1,'Stück'],['hon',10,'g'],['cum',1,'TL'],['car',2,'Stück'],['cous',80,'g']]],
+    ['d68','Couscous','Marokko','🍚','ld',380,14,64,10,8,1,[['cous',100,'g'],['car',2,'Stück'],['zuc',1,'Stück'],['chic',100,'g'],['oil',10,'ml']]],
+    ['d69','Harira','Marokko','🥣','ld',180,10,26,5,6,1,[['lent',80,'g'],['chic',80,'g'],['tom',150,'g'],['oni',1,'Stück'],['car',1,'Stück'],['lem',1,'Stück']]],
+    ['d70','Bastilla','Marokko','🥧','d',420,22,40,20,3,0,[['hx',200,'g'],['flour',100,'g'],['egg',2,'Stück'],['alm',30,'g'],['su',20,'g']]],
+    ['d71','Mechoui','Marokko','🍖','d',440,36,6,28,1,0,[['rb',0,''],['cum',1,'TL'],['pap',1,'TL'],['lem',1,'Stück'],['oil',10,'ml']]],
+    ['d72','Falafel-Teller','Naher Osten','🧆','ld',420,14,48,22,10,1,[['chic',200,'g'],['brd',1,'Stück'],['tom',1,'Stück'],['let',50,'g'],['oil',15,'ml']]],
+    ['d73','Shawarma','Naher Osten','🌯','ld',440,28,44,18,5,0,[['hx',150,'g'],['brd',1,'Stück'],['gar',0,''],['yo',50,'g'],['lem',1,'Stück']]],
+    ['d74','Hummus-Bowl','Naher Osten','🫘','ld',320,10,40,14,10,1,[['chic',200,'g'],['tah',0,''],['lem',1,'Stück'],['oil',15,'ml'],['brd',1,'Stück']]],
+    ['d75','Mujaddara','Naher Osten','🍚','ld',340,12,56,10,10,1,[['lent',120,'g'],['ric',80,'g'],['oni',2,'Stück'],['oil',10,'ml'],['cum',1,'TL']]],
+    ['d76','Kibbeh','Naher Osten','🥟','d',380,24,30,20,4,0,[['bul',0,''],['rb',200,'g'],['oni',1,'Stück'],['wal',20,'g'],['cum',1,'TL']]],
+    ['d77','Doro Wat','Äthiopien','🍛','d',420,32,8,26,2,0,[['hx',250,'g'],['chili',2,'TL'],['ber',0,''],['oni',1,'Stück'],['oil',15,'ml']]],
+    ['d78','Injera mit Linsen','Äthiopien','🫓','ld',300,12,52,6,12,1,[['lent',150,'g'],['oni',1,'Stück'],['chili',1,'TL'],['oil',10,'ml']]],
+    ['d79','Shiro','Äthiopien','🍲','ld',280,12,44,8,10,1,[['chic',150,'g'],['oni',2,'Stück'],['tomp',50,'g'],['cum',1,'TL'],['oil',10,'ml']]],
+    ['d80','Ceviche','Peru','🐟','ld',180,26,8,4,2,0,[['la',200,'g'],['lem',2,'Stück'],['oni2',1,'Stück'],['chili',1,'TL'],['corn',50,'g']]],
+    ['d81','Lomo Saltado','Peru','🥩','d',480,32,52,16,5,0,[['rb',200,'g'],['tom',2,'Stück'],['oni',1,'Stück'],['soy',10,'ml'],['pot',200,'g']]],
+    ['d82','Aji de Gallina','Peru','🍗','d',440,30,40,20,4,0,[['hx',200,'g'],['brd',1,'Stück'],['cr',150,'ml'],['ch',30,'g'],['ric',80,'g']]],
+    ['d83','Burger','USA','🍔','d',550,26,40,28,3,0,[['brd',1,'Stück'],['rb',150,'g'],['ch',30,'g'],['tom',1,'Stück'],['let',30,'g'],['oil',5,'ml']]],
+    ['d84','BBQ Ribs','USA','🍖','d',600,36,22,38,2,0,[['rb',0,''],['su',30,'g'],['tomp',100,'g'],['pap',1,'TL'],['pot',300,'g']]],
+    ['d85','Mac & Cheese','USA','🧀','ld',480,18,52,22,3,1,[['pas',80,'g'],['ch',100,'g'],['mk',150,'ml'],['bt',10,'g'],['pap',1,'Prise']]],
+    ['d86','Fried Chicken','USA','🍗','d',520,34,36,26,3,0,[['hx',250,'g'],['flour',100,'g'],['oil',30,'ml'],['pap',1,'TL'],['sal',1,'Prise'],['pot',200,'g']]],
+    ['d87','Clam Chowder','USA','🥣','ld',320,16,36,12,3,0,[['sh',0,''],['pot',200,'g'],['cr',100,'ml'],['oni',1,'Stück'],['brd',1,'Stück']]],
+    ['d88','Coq au Vin','Frankreich','🍗','d',420,36,14,22,4,0,[['hx',300,'g'],['whw',150,'ml'],['mus',100,'g'],['car',2,'Stück'],['oni',1,'Stück'],['bt',10,'g']]],
+    ['d89','Ratatouille','Frankreich','🍆','ld',220,6,30,10,8,1,[['aub',1,'Stück'],['zuc',1,'Stück'],['pep',1,'Stück'],['tom',200,'g'],['gar',1,'Zehe'],['oil',15,'ml']]],
+    ['d90','Quiche Lorraine','Frankreich','🥧','ld',460,18,30,32,3,0,[['flour',100,'g'],['egg',2,'Stück'],['cr',100,'ml'],['ba',50,'g'],['oni',1,'Stück']]],
+    ['d91','Bouillabaisse','Frankreich','🐟','d',380,34,16,20,4,0,[['th',200,'g'],['la',100,'g'],['tomp',100,'g'],['gar',2,'Zehen'],['brd',1,'Stück'],['oil',10,'ml']]],
+    ['d92','Croque Monsieur','Frankreich','🥪','ld',420,20,36,22,3,0,[['brd',2,'Scheiben'],['sc',2,'Scheiben'],['ch',50,'g'],['bt',10,'g'],['mk',50,'ml']]],
+    ['d93','Paella','Spanien','🥘','d',460,26,64,12,5,0,[['ric',100,'g'],['sh',150,'g'],['hx',100,'g'],['pep',1,'Stück'],['tom',100,'g'],['oil',15,'ml']]],
+    ['d94','Gazpacho','Spanien','🥣','ld',140,4,20,6,5,1,[['tom',400,'g'],['cuc',1,'Stück'],['pep',1,'Stück'],['brd',1,'Stück'],['oil',10,'ml'],['vin',5,'ml']]],
+    ['d95','Tortilla Española','Spanien','🍳','ld',320,14,26,20,3,1,[['egg',4,'Stück'],['pot',300,'g'],['oni',1,'Stück'],['oil',20,'ml'],['sal',1,'Prise']]],
+    ['d96','Patatas Bravas','Spanien','🍟','ld',300,6,38,14,4,1,[['pot',300,'g'],['tomp',100,'g'],['pap',1,'TL'],['oil',15,'ml'],['gar',1,'Zehe']]],
+    ['d97','Gambas al Ajillo','Spanien','🦐','ld',240,26,6,14,1,0,[['sh',200,'g'],['gar',3,'Zehen'],['oil',20,'ml'],['chili',1,'TL'],['lem',1,'Stück']]],
+    ['d98','Rösti mit Spiegelei','Schweiz','🍳','bld',420,14,44,20,5,1,[['pot',400,'g'],['egg',2,'Stück'],['oni',1,'Stück'],['bt',10,'g'],['sal',1,'Prise']]],
+    ['d99','Schnitzel mit Pommes','Schweiz','🍽️','d',620,36,58,30,4,0,[['sw',250,'g'],['flour',50,'g'],['egg',1,'Stück'],['pot',300,'g'],['oil',20,'ml'],['lem',1,'Stück']]],
+    ['d100','Käsespätzle','Schweiz','🧀','ld',560,22,64,24,3,1,[['spa',80,'g'],['ch',100,'g'],['oni',2,'Stück'],['bt',10,'g']]],
+    // --- gezielte Frühstücks-Ergänzungen ---
+    ['d101','Birchermüesli','Schweiz','🥣','b',320,10,48,10,8,1,[['oat',60,'g'],['yo',150,'g'],['app',1,'Stück'],['ber',50,'g'],['hon',10,'g'],['wal',20,'g']]],
+    ['d102','Pancakes','USA','🥞','b',420,12,58,16,3,1,[['flour',120,'g'],['egg',2,'Stück'],['mk',200,'ml'],['bt',10,'g'],['hon',20,'g'],['ber',80,'g']]],
+    ['d103','Shakshuka','Naher Osten','🍳','bl',260,12,14,16,5,1,[['egg',3,'Stück'],['tom',300,'g'],['pep',1,'Stück'],['oni',1,'Stück'],['cum',1,'TL'],['brd',1,'Stück']]],
+    ['d104','Haferbrei','Schweiz','🥣','b',290,9,44,8,7,1,[['oat',60,'g'],['mk',250,'ml'],['ban',1,'Stück'],['hon',10,'g'],['sal',1,'Prise']]],
+    ['d105','Avocado-Toast','USA','🥑','bl',340,8,32,18,8,1,[['brd',2,'Scheiben'],['avo',1,'Stück'],['egg',1,'Stück'],['chili',1,'Prise'],['lem',1,'Stück']]],
+    ['d106','Omelett mit Kräutern','Frankreich','🍳','bl',280,18,4,20,2,1,[['egg',3,'Stück'],['bt',10,'g'],['ch',30,'g'],['let',30,'g']]],
+    ['d107','Congee','China','🍚','bl',220,8,38,4,5,1,[['ric',80,'g'],['brd2',400,'ml'],['hx',80,'g'],['oni2',1,'Stück'],['soy',5,'ml']]],
+    ['d108','Smoothie-Bowl','USA','🫐','b',260,6,42,6,7,1,[['ban',1,'Stück'],['ber',100,'g'],['yo',100,'g'],['oat',30,'g'],['hon',10,'g']]]
   ];
-
-  const MEALS = [["Frühstück", .25], ["Mittagessen", .40], ["Abendessen", .35]];
-  const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
-  const VLABEL = { "": "Basis", v: "🌱 vegetarisch", f: "🌾 +Ballaststoffe", p: "💪 +Protein" };
-  const DEF = { v: { k: -60, p: -8, c: 8, f: -8, fi: 3 }, f: { k: 30, p: 2, c: 10, f: 0, fi: 6 }, p: { k: 60, p: 15, c: 2, f: 3, fi: 1 } };
-
-  const base = i => { const d = D[i]; return { k: d[3], p: d[4], c: d[5], f: d[6], fi: d[7] }; };
-  const add = (a, b) => ({ k: a.k + b.k, p: a.p + b.p, c: a.c + b.c, f: a.f + b.f, fi: a.fi + b.fi });
-  const mul = (a, s) => ({ k: a.k * s, p: a.p * s, c: a.c * s, f: a.f * s, fi: a.fi * s });
-  const clamp = n => Math.max(0, Math.round(n));
-  function variants(i) {
-    const d = D[i], ov = d[8] || {}, out = {};
-    if (!d[9]) out.v = add(base(i), ov.v || DEF.v);
-    out.f = add(base(i), ov.f || DEF.f);
-    out.p = add(base(i), ov.p || DEF.p);
-    for (const k of Object.keys(out)) { const n = out[k]; for (const m of ["k","p","c","f","fi"]) n[m] = clamp(n[m]); }
-    return out;
+  const dish = id => D.find(d => d[0] === id);
+  const MEALS = [['b','Frühstück'],['l','Mittagessen'],['d','Abendessen']];
+  const DEF = { v: { k:-60,p:-8,c:8,f:-8,fi:3 }, f: { k:30,p:2,c:10,f:0,fi:6 }, p: { k:60,p:15,c:2,f:3,fi:1 } };
+  const MEAT = ['hx','sw','rb','la','th','sh','sc','ba'];
+  const base = d => ({ k:d[5], p:d[6], c:d[7], f:d[8], fi:d[9] });
+  const variants = d => { const out = {};
+    if (!d[10]) out.v = add(base(d), DEF.v);
+    out.f = add(base(d), DEF.f); out.p = add(base(d), DEF.p); return out; };
+  function add(a,b){ return { k:a.k+b.k, p:a.p+b.p, c:a.c+b.c, f:a.f+b.f, fi:a.fi+b.fi }; }
+  const nut = (d, vk) => vk ? add(base(d), DEF[vk]) : base(d);
+  // Zutaten inkl. Varianten-Änderung (pro Basisportion)
+  function ings(d, vk) {
+    let list = d[11].filter(x => x[1] > 0).map(x => ({ id: x[0], qty: x[1], unit: x[2] }));
+    if (vk === 'v') { const mi = list.findIndex(x => MEAT.includes(x.id)); if (mi >= 0) list.splice(mi, 1); list.push({ id:'tofu', qty:150, unit:'g' }); }
+    if (vk === 'p') { const mi = list.findIndex(x => MEAT.includes(x.id)); if (mi >= 0) list[mi] = { ...list[mi], qty: list[mi].qty + 50 }; else list.push({ id:'hx', qty:100, unit:'g' }); }
+    if (vk === 'f') { list.push({ id: d[4].includes('b') ? 'oat' : 'spi', qty: d[4].includes('b') ? 40 : 100, unit:'g' }); }
+    return list;
   }
-  const nut = (i, vk) => vk ? variants(i)[vk] : base(i);
+  const nuStr = n => n.k + ' kcal · P ' + n.p + 'g · KH ' + n.c + 'g · F ' + n.f + 'g · Fi ' + n.fi + 'g';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
-  function dist(a, t) {
-    const g = (x, y) => y > 0 ? Math.abs(x - y) / y : Math.abs(x);
-    return g(a.k, t.k) * 1 + g(a.p, t.p) * 2 + g(a.fi, t.fi) * 1.5 + g(a.c, t.c) * .5 + g(a.f, t.f) * .5;
+  // ---------- Speicher: v2 + Migration von wochenMenuV1 (Katalog-Positionen) ----------
+  function load() {
+    try { const s = JSON.parse(localStorage.getItem(KEY2)); if (s && Array.isArray(s.plan) && s.plan.length === 21 && s.t) return s; } catch (e) {}
+    let plan = autoPlan({ k:2000, p:80, fi:30 }, 'all', [], Array(21).fill(false), null, []).plan;
+    let t = { k:2000, p:80, fi:30 };
+    try { // Migration: alte Positionen -> stabile IDs (Reihenfolge der ersten 100 Einträge ist identisch)
+      const old = JSON.parse(localStorage.getItem(KEY1));
+      if (old && Array.isArray(old.plan) && old.plan.length === 21 && old.t) {
+        t = old.t;
+        plan = old.plan.map(([idx, vk]) => (D[idx] ? [D[idx][0], vk || ''] : null));
+      }
+    } catch (e) {}
+    return { t, portions: 1, diet: 'all', excl: [], plan, locked: Array(21).fill(false), custom: [], draft: null };
   }
-
-  function autoPlan(t) {
-    const used = new Set(), week = [];
-    for (let d = 0; d < 7; d++) {
-      const day = [], acc = { k: 0, p: 0, c: 0, f: 0, fi: 0 }, cuis = [];
-      let cum = { k: 0, p: 0, c: 0, f: 0, fi: 0 };
-      MEALS.forEach(([name, share]) => {
-        cum = add(cum, mul(t, share));
-        let best = -1, bs = 1e9;
-        D.forEach((dish, i) => {
-          if (used.has(i)) return;
-          let s = dist(add(acc, base(i)), cum);
-          if (cuis.includes(dish[1])) s += .6;
-          s += Math.random() * .35;
-          if (s < bs) { bs = s; best = i; }
-        });
-        used.add(best);
-        const vs = variants(best); let bk = "", vs2 = 1e9;
-        for (const k of Object.keys(vs)) { const s = dist(add(acc, vs[k]), cum); if (s < vs2) { vs2 = s; bk = k; } }
-        day.push([best, bk]);
-        Object.assign(acc, add(acc, nut(best, bk)));
-        cuis.push(D[best][1]);
-      });
-      week.push(day);
+  // ---------- Planung ----------
+  const slotMeal = i => MEALS[i % 3][0];
+  const exclIdsOf = list => (list || []).map(s => String(s).trim().toLowerCase()).filter(Boolean)
+    .map(s => Object.keys(ING).find(id => ING[id].toLowerCase().includes(s)));
+  function allowed(d, vk, slot, diet, exclList) {
+    if (!d[4].includes(slotMeal(slot))) return false;
+    if (diet === 'veg' && !(d[10] || vk === 'v')) return false;
+    const ex = exclIdsOf(exclList);
+    if (ex.some(e => e && ings(d, vk).some(x => x.id === e))) return false;
+    return true;
+  }
+  function autoPlan(t, diet, excl, locked, keepPlan, custom) {
+    const plan = keepPlan ? keepPlan.map(x => x ? x.slice() : null) : Array(21).fill(null);
+    const used = new Set(plan.filter((x, i) => locked[i] && x).map(([id]) => id));
+    const notes = Array(21).fill('');
+    const all = D.concat(custom || []);
+    for (let s = 0; s < 21; s++) {
+      if (locked[s] && plan[s]) continue;
+      const acc = dayAcc(plan, s);
+      const share = MEALS[s % 3][0] === 'b' ? .25 : MEALS[s % 3][0] === 'l' ? .4 : .35;
+      const target = { k: t.k * share, p: t.p * share, fi: t.fi * share };
+      let best = null, bs = 1e9;
+      const cand = all.filter(d => allowed(d, '', s, diet, excl) || Object.keys(variants(d)).some(vk => allowed(d, vk, s, diet, excl)));
+      const fresh = cand.filter(d => !used.has(d[0]));
+      const pool = fresh.length ? fresh : cand; // bei zu kleiner Auswahl: Wiederholungen vorschlagen
+      if (!pool.length) { notes[s] = 'Kein zulässiges Gericht für ' + MEALS[s % 3][1] + ' (Filter/Essstil/Ausschlüsse).'; plan[s] = null; continue; }
+      for (const d of pool) {
+        for (const vk of [''].concat(Object.keys(variants(d)))) {
+          if (!allowed(d, vk, s, diet, excl)) continue;
+          const n = nut(d, vk);
+          const dist = Math.abs(acc.k + n.k - target.k) / Math.max(1, target.k) + 2 * Math.abs(acc.p + n.p - target.p) / Math.max(1, target.p) + 1.5 * Math.abs(acc.fi + n.fi - target.fi) / Math.max(1, target.fi);
+          let score = dist - (fresh.includes(d) ? 0.8 : 0) - (new Set(plan.filter(Boolean).map(([id]) => dish(id)[2])).has(d[2]) ? 0 : 0.4) + Math.random() * .4;
+          if (score < bs) { bs = score; best = [d[0], vk]; }
+        }
+      }
+      plan[s] = best; used.add(best[0]);
     }
-    return week;
+    return { plan, notes };
+  }
+  function dayAcc(plan, slot) { // laufende Tagessummen vor diesem Slot
+    const day = Math.floor(slot / 3), acc = { k:0, p:0, fi:0 };
+    for (let s = day * 3; s < slot; s++) { const e = plan[s]; if (e) { const n = nut(dish(e[0]), e[1]); acc.k += n.k; acc.p += n.p; acc.fi += n.fi; } }
+    return acc;
   }
 
   let state = load();
-  function load() {
-    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.plan) && s.plan.length === 21 && s.t) return s; } catch (e) {}
-    return { t: { k: 2000, p: 80, fi: 30 }, plan: autoPlan({ k: 2000, p: 80, fi: 30 }) };
-  }
-  function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-  const nuStr = n => n.k + ' kcal · P ' + n.p + 'g · KH ' + n.c + 'g · F ' + n.f + 'g · Fi ' + n.fi + 'g';
+  const save = () => localStorage.setItem(KEY2, JSON.stringify(state));
 
-  function monday() { const n = new Date(); const d = new Date(n); d.setDate(n.getDate() - ((n.getDay() + 6) % 7)); d.setHours(0, 0, 0, 0); return d; }
-
-  function dayTotals(di) {
-    const t = { k: 0, p: 0, c: 0, f: 0, fi: 0 };
-    state.plan[di * 3 + 0] && [0, 1, 2].forEach(m => Object.assign(t, add(t, nut(state.plan[di * 3 + m][0], state.plan[di * 3 + m][1]))));
-    return t;
-  }
-
+  // ---------- Render ----------
   function render() {
     save();
+    $('#gPort').value = state.portions; $('#gDiet').value = state.diet; $('#gExcl').value = state.excl.join(', ');
     $('#gK').value = state.t.k; $('#gP').value = state.t.p; $('#gF').value = state.t.fi;
-
+    // Banner für Vorschlag
+    const b = $('#banner');
+    if (state.draft) { b.innerHTML = '<div class="banner">✨ Neuer Vorschlag generiert. <button id="accDraft" style="padding:6px 10px;font-size:13px">Übernehmen</button> <button class="ghost" id="rejDraft" style="padding:6px 10px;font-size:13px">Verwerfen</button></div>'; $('#accDraft').onclick = () => { state.plan = state.draft.plan; state.draft = null; render(); }; $('#rejDraft').onclick = () => { state.draft = null; render(); }; }
+    else b.innerHTML = '';
     // Wochenübersicht
-    const wk = { k: 0, p: 0, c: 0, f: 0, fi: 0 };
-    for (let d = 0; d < 7; d++) Object.assign(wk, add(wk, dayTotals(d)));
-    const avg = mul(wk, 1 / 7);
-    const dev = (x, y) => y > 0 ? Math.abs(x - y) / y * 100 : 0;
-    const score = Math.max(0, Math.round(100 - (dev(avg.k, state.t.k) + dev(avg.p, state.t.p) * 1.5 + dev(avg.fi, state.t.fi)) / 3.5));
-    const cuisines = new Set(state.plan.map(([i]) => D[i][1])).size;
-    const bar = (label, val, tgt) => {
-      const pct = tgt > 0 ? Math.min(100, val / tgt * 100) : 0;
-      const bad = tgt > 0 && (val < tgt * .8 || val > tgt * 1.25) ? ' bad' : '';
-      return '<div class="sum">' + label + ': ' + Math.round(val) + ' / ' + tgt + '</div><div class="bar' + bad + '"><i style="width:' + pct + '%"></i></div>';
-    };
-    $('#weekSum').innerHTML = '<div class="sum" style="font-size:15px;color:var(--fg)">Ø pro Tag: <b>' + Math.round(avg.k) + ' kcal</b> · Balance-Score <b>' + score + '/100</b> · ' + cuisines + ' Küchen in der Woche</div>' +
-      bar('kcal', avg.k, state.t.k) + bar('Protein (g)', avg.p, state.t.p) + bar('Ballaststoffe (g)', avg.fi, state.t.fi);
-
+    const wk = { k:0,p:0,fi:0 };
+    for (let d = 0; d < 7; d++) for (let m = 0; m < 3; m++) { const e = state.plan[d*3+m]; if (e) { const n = nut(dish(e[0]), e[1]); wk.k += n.k; wk.p += n.p; wk.fi += n.fi; } }
+    const avg = { k: wk.k/7, p: wk.p/7, fi: wk.fi/7 };
+    const bar = (l, v, t) => '<div class="sum">' + l + ': ' + Math.round(v) + ' / ' + t + '</div><div class="bar"><i style="width:' + Math.min(100, v/t*100) + '%"></i></div>';
+    $('#weekSum').innerHTML = '<div class="sum" style="color:var(--fg);font-size:14px">Ø pro Tag (pro Person): <b>' + Math.round(avg.k) + ' kcal</b> · P ' + Math.round(avg.p) + 'g · Fi ' + Math.round(avg.fi) + 'g</div>' + bar('kcal', avg.k, state.t.k) + bar('Protein (g)', avg.p, state.t.p) + bar('Ballaststoffe (g)', avg.fi, state.t.fi);
     // Tage
-    const mo = monday(), box = $('#days'); box.innerHTML = '';
+    const DAYS = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+    const box = $('#days'); box.innerHTML = '';
     for (let d = 0; d < 7; d++) {
-      const dt = new Date(mo); dt.setDate(mo.getDate() + d);
-      const tot = dayTotals(d);
-      const el = document.createElement('div');
-      el.className = 'day';
-      let h = '<h3>' + DAYS[d] + ' <span style="font-size:12px;color:var(--mut);font-weight:700">' + dt.getDate() + '.' + (dt.getMonth() + 1) + '.</span>' +
-        '<span class="tot">' + tot.k + ' kcal · P ' + tot.p + 'g · Fi ' + tot.fi + 'g</span></h3>';
+      let h = '<div class="day"><h3>' + DAYS[d] + '<span class="tot">' + dayTot(d) + '</span></h3>';
       for (let m = 0; m < 3; m++) {
-        const si = d * 3 + m, [di, vk] = state.plan[si], dish = D[di], vs = variants(di);
-        h += '<div class="meal"><div class="top"><span class="emo">' + dish[2] + '</span>' +
-          '<span class="nm">' + MEALS[m][0] + ': ' + esc(dish[0]) + '<small>' + esc(dish[1]) + (vk ? ' · ' + VLABEL[vk] : '') + '</small></span>' +
-          '<span class="nu">' + nuStr(nut(di, vk)) + '</span>' +
-          '<button class="swap" data-si="' + si + '" title="Gericht tauschen">🔀</button></div>' +
-          '<div class="chips">' +
-          [''].concat(Object.keys(vs)).map(k => '<button class="chip' + (vk === k ? ' on' : '') + '" data-si="' + si + '" data-v="' + k + '">' + VLABEL[k] + '</button>').join('') +
-          '</div></div>';
+        const si = d*3+m, e = state.plan[si];
+        if (!e) { h += '<div class="empty">⚠ ' + MEALS[m][1] + ': ' + (state.draftNotes && state.draftNotes[si] || 'nicht befüllt') + ' <button class="mini" data-swap="' + si + '">🔀</button></div>'; continue; }
+        const dd = dish(e[0]); const vs = variants(dd); const n = nut(dd, e[1]);
+        const ingList = ings(dd, e[1]).map(x => (x.qty * state.portions) + ' ' + x.unit + ' ' + ING[x.id]).join(', ');
+        h += '<div class="meal"><div class="top"><span class="emo">' + dd[3] + '</span>' +
+          '<span class="nm">' + MEALS[m][1] + ': ' + esc(dd[1]) + '<small>' + esc(dd[2]) + (e[1] ? ' · ' + { v:'🌱 vegetarisch', f:'🌾 +Ballaststoffe', p:'💪 +Protein' }[e[1]] : '') + '</small></span>' +
+          '<span class="nu">' + n.k + ' kcal · P ' + n.p + 'g</span>' +
+          '<button class="mini' + (state.locked[si] ? ' on' : '') + '" data-lock="' + si + '" title="Slot sperren">🔒</button>' +
+          '<button class="mini" data-swap="' + si + '" title="Gericht tauschen">🔀</button></div>' +
+          '<div class="chips">' + [''].concat(Object.keys(vs)).map(k => '<button class="chip' + (e[1] === k ? ' on' : '') + '" data-si="' + si + '" data-v="' + k + '">' + { '':'Basis', v:'🌱', f:'🌾', p:'💪' }[k] + '</button>').join('') + '</div>' +
+          '<details><summary>Zutaten & Nährwerte</summary><ul><li>Zutaten (' + state.portions + ' Port.): ' + esc(ingList) + '</li><li>Schätzwerte pro Portion: ' + nuStr(n) + '</li></ul></details></div>';
       }
-      el.innerHTML = h;
-      box.appendChild(el);
+      box.innerHTML += h + '</div>';
     }
-    box.querySelectorAll('.chip').forEach(b => b.onclick = () => { state.plan[+b.dataset.si][1] = b.dataset.v; render(); });
-    box.querySelectorAll('.swap').forEach(b => b.onclick = () => {
-      const used = new Set(state.plan.map(([i]) => i));
-      const free = D.map((_, i) => i).filter(i => !used.has(i));
-      const si = +b.dataset.si, pick = free[Math.floor(Math.random() * free.length)];
-      const vs = variants(pick); let bk = "", bs = 1e9;
-      const acc = { k: 0, p: 0, c: 0, f: 0, fi: 0 };
-      for (const k of Object.keys(vs)) { const s = dist(add(acc, vs[k]), mul(state.t, MEALS[si % 3][1])); if (s < bs) { bs = s; bk = k; } }
-      state.plan[si] = [pick, bk]; render();
-    });
-
-    renderLib();
+    box.querySelectorAll('.chip').forEach(c => c.onclick = () => { state.plan[+c.dataset.si][1] = c.dataset.v; render(); });
+    box.querySelectorAll('[data-lock]').forEach(b => b.onclick = () => { state.locked[+b.dataset.lock] = !state.locked[+b.dataset.lock]; render(); });
+    box.querySelectorAll('[data-swap]').forEach(b => b.onclick = () => swapSlot(+b.dataset.swap));
+    renderShop(); renderLib();
   }
-
+  function dayTot(d) { let k=0,p=0,fi=0; for (let m=0;m<3;m++){ const e=state.plan[d*3+m]; if(e){ const n=nut(dish(e[0]),e[1]); k+=n.k;p+=n.p;fi+=n.fi; } } return k+' kcal · P '+p+'g · Fi '+fi+'g'; }
+  function swapSlot(si) {
+    const all = D.concat(state.custom || []);
+    const cand = all.filter(d => allowed(d, '', si, state.diet, state.excl) && !state.plan.some((e, j) => j !== si && e && e[0] === d[0]));
+    if (!cand.length) return;
+    const d = cand[Math.floor(Math.random() * cand.length)];
+    state.plan[si] = [d[0], '']; render();
+  }
+  function renderShop() {
+    const agg = {};
+    state.plan.forEach(e => { if (!e) return; ings(dish(e[0]), e[1]).forEach(x => { const key = x.id + '|' + x.unit; agg[key] = agg[key] || { id: x.id, unit: x.unit, qty: 0 }; agg[key].qty += x.qty * state.portions; }); });
+    const lines = Object.values(agg).sort((a,b) => ING[a.id].localeCompare(ING[b.id])).map(a => '• ' + a.qty + ' ' + a.unit + ' ' + ING[a.id]);
+    $('#shop').textContent = lines.length ? lines.join('\n') : 'Noch nichts geplant.';
+  }
   function renderLib() {
-    const q = $('#q').value.trim().toLowerCase();
-    const rq = $('#rq').value;
+    const q = $('#q').value.trim().toLowerCase(), rq = $('#rq').value;
+    const all = D.concat(state.custom || []);
     const box = $('#lib'); box.innerHTML = '';
-    D.forEach((d, i) => {
-      if (q && !(d[0] + ' ' + d[1]).toLowerCase().includes(q)) return;
-      if (rq && d[1] !== rq) return;
-      const vs = variants(i);
-      const el = document.createElement('div');
-      el.className = 'dish';
-      el.innerHTML = '<div class="top"><span class="emo">' + d[2] + '</span><span class="nm">' + esc(d[0]) + '<small>' + esc(d[1]) + '</small></span>' +
-        '<span class="nu" data-nu="' + i + '">' + nuStr(base(i)) + '</span></div>' +
-        '<div class="chips">' + [''].concat(Object.keys(vs)).map(k => '<button class="chip' + (k === '' ? ' on' : '') + '" data-d="' + i + '" data-v="' + k + '">' + VLABEL[k] + '</button>').join('') + '</div>';
+    all.forEach(d => {
+      if (q && !(d[1] + ' ' + d[2]).toLowerCase().includes(q)) return;
+      if (rq && d[2] !== rq) return;
+      const vs = variants(d);
+      const el = document.createElement('div'); el.className = 'dish';
+      el.innerHTML = '<div class="top"><span class="emo">' + d[3] + '</span><span class="nm">' + esc(d[1]) + '<small>' + esc(d[2]) + ' · ' + d[4].split('').map(m => ({b:'Frühstück',l:'Mittag',d:'Abend'}[m])).join(', ') + '</small></span>' +
+        '<span class="nu" data-nu>' + nuStr(base(d)) + '</span></div>' +
+        '<div class="chips">' + [''].concat(Object.keys(vs)).map(k => '<button class="chip' + (k===''?' on':'') + '" data-v="' + k + '">' + {'':'Basis',v:'🌱 veg',f:'🌾 +Fi',p:'💪 +P'}[k] + '</button>').join('') + '</div>' +
+        '<details><summary>Zutaten & Nährwerte</summary><ul><li>' + esc(ings(d,'').map(x=>x.qty+' '+x.unit+' '+ING[x.id]).join(', ')) + '</li><li>Schätzwerte pro Portion: ' + nuStr(base(d)) + '</li></ul></details>';
       el.querySelectorAll('.chip').forEach(c => c.onclick = () => {
-        el.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
-        c.classList.add('on');
-        el.querySelector('[data-nu]').textContent = nuStr(nut(+c.dataset.d, c.dataset.v));
+        el.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on');
+        el.querySelector('[data-nu]').textContent = nuStr(nut(d, c.dataset.v));
       });
       box.appendChild(el);
     });
     if (!box.children.length) box.innerHTML = '<p class="hint">Keine Gerichte gefunden.</p>';
   }
 
-  $('#replan').onclick = () => { state.plan = autoPlan(state.t); render(); };
-  $('#applyGoals').onclick = () => {
+  $('#gen').onclick = () => {
     state.t = { k: Math.max(800, +$('#gK').value || 2000), p: Math.max(20, +$('#gP').value || 80), fi: Math.max(10, +$('#gF').value || 30) };
-    state.plan = autoPlan(state.t); render();
+    state.portions = Math.min(6, Math.max(1, +$('#gPort').value || 1));
+    state.diet = $('#gDiet').value;
+    state.excl = $('#gExcl').value.split(',').map(s => s.trim()).filter(Boolean);
+    const r = autoPlan(state.t, state.diet, state.excl, state.locked, state.plan, state.custom);
+    state.draft = { plan: r.plan }; state.draftNotes = r.notes; render();
   };
-  $('#q').oninput = renderLib;
-  $('#rq').onchange = renderLib;
-  (() => { const r = new Set(D.map(d => d[1]).sort()); const sel = $('#rq'); r.forEach(x => { const o = document.createElement('option'); o.value = o.textContent = x; sel.appendChild(o); }); })();
+  $('#copyShop').onclick = () => { const t = $('#shop').textContent; if (navigator.clipboard) navigator.clipboard.writeText(t); else { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } };
+  $('#q').oninput = renderLib; $('#rq').onchange = renderLib;
+  $('#addCustom').onclick = () => {
+    const name = prompt('Name des Gerichts:'); if (!name) return;
+    const meals = prompt('Mahlzeiten: b=Frühstück, l=Mittag, d=Abend (z. B. "ld"):', 'ld'); if (!meals) return;
+    const kcal = +prompt('Schätzwert kcal pro Portion:', '400') || 400;
+    const ingTxt = prompt('Zutaten, eine pro Zeile: "Menge Einheit Name" (z. B. "200 g Tomaten"):', ''); if (ingTxt === null) return;
+    const ing = ingTxt.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^([\d.]+)\s*(\S+)\s+(.+)$/); if (!m) return null; const name = m[3].toLowerCase(); const id = Object.keys(ING).find(k => ING[k].toLowerCase() === name) || ('c' + Math.abs([...name].reduce((a,c)=>a+c.charCodeAt(0),0))); ING[id] = ING[id] || m[3]; return [id, +m[1], m[2]]; }).filter(Boolean);
+    state.custom.push(['c' + Date.now(), name, 'Eigen', '🍽️', meals, kcal, 10, 40, 15, 5, 1, ing]);
+    render();
+  };
+  (() => { const r = [...new Set(D.map(d => d[2]))].sort(); const sel = $('#rq'); r.forEach(x => { const o = document.createElement('option'); o.value = o.textContent = x; sel.appendChild(o); }); })();
   render();
+  globalThis.__WM = { D, ING, ings, nut, variants, allowed, autoPlan, slotMeal };
 })();
 </script>
 </body>
