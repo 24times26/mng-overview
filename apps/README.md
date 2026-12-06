@@ -12,7 +12,7 @@ Vorlagen für die 24 App-Repositories. `scripts/create-repos.sh` legt daraus im 
 | 6 | [`bitrot-garden`](https://github.com/24times26/bitrot-garden) | 🌱 Bitrot Garden | Art | https://24times26.github.io/bitrot-garden/ |
 | 7 | [`07-muede-koch`](07-muede-koch/) | ⏲️ Müde-Koch | Lifehelp | https://24times26.github.io/07-muede-koch/ |
 | 8 | [`08-alpaka-treck`](08-alpaka-treck/) | 🦙 Alpaka-Treck | Minigame | https://24times26.github.io/08-alpaka-treck/ |
-| 9 | [`09-challwa`](09-challwa/) | 🐟 Challwa | Art | https://24times26.github.io/09-challwa/ |
+| 9 | [`06-verwechsel-portraet`](https://github.com/24times26/06-verwechsel-portraet) | 🧩 Foto aus Fotos | Art | https://24times26.github.io/06-verwechsel-portraet/ |
 | 10 | [`10-lama-bettzeit`](10-lama-bettzeit/) | 🛏️ Lama-Bettzeit | Lifehelp | https://24times26.github.io/10-lama-bettzeit/ |
 | 11 | [`11-fake-artist`](11-fake-artist/) | 🎨 Fake Artist | Minigame | https://24times26.github.io/11-fake-artist/ |
 | 12 | [`12-odd-clocks`](12-odd-clocks/) | 🕰️ Odd Clocks | Art | https://24times26.github.io/12-odd-clocks/ |

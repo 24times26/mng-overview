@@ -12,7 +12,7 @@ Kategorien im Wechsel 🧭 Lifehelp → 🎮 Minigame → 🎨 Art. Die Apps sta
 | 6 | **So 6.12.** | 🎨 Art | 🌱 **Bitrot Garden** | Live-Visual-Instrument: sechs generative Welten am Mischpult. | Vier Kanäle plus Master, Welten (liquid light, mitosis, fibonacci, bitrot, snakes, pyramid, paint) übereinander gelegt, EQ, Beat-Dynamik und FX pro Kanal. | – | WebGL2, Desktop-Chrome empfohlen | Sonntag; ersetzt Verwechsel-Porträt (AR-57) |
 | 7 | Mo 7.12. | 🧭 Lifehelp | ⏲️ **Müde-Koch** (LH-21) | Mehrere Koch-Timer mit eigener Farbe, eigenem Ton und Sprachansage. | Beliebig viele Timer mit Farbe, Ton und Name, Vollbild-Kacheln, Sprachansage bei Ablauf, Wake Lock. | 1h | – | Montag: einfacher Build, Wochenstart |
 | 8 | Di 8.12. | 🎮 Minigame | 🦙 **Alpaka-Treck** (MG-45) | Hüte die Alpaka-Herde mit dem Finger über den Bergpass. | Herde als Schwarm (Boids), Finger als Hirte, Abgründe, Schlüssel finden, mindestens X Alpakas ins Ziel. | 1.5h | – | Gesetzt |
-| 9 | Mi 9.12. | 🎨 Art | 🐟 **Challwa** (AR-38) | Ein Koi-Schwarm folgt deinem Finger, das Licht folgt der Tageszeit. | Koi aus runden Formen, Schwarm folgt dem Finger, Ripples, Licht nach Uhrzeit. | 1h | – | Bei allen drei Modellen in der Top 16 |
+| 9 | Mi 9.12. | 🎨 Art | 🧩 **Foto aus Fotos** | Dein Foto, zusammengesetzt aus deinen Galerie-Fotos, zerfällt in immer kleinere Stücke. | Hauptbild plus 30–400 Galerie-Fotos, Mosaik in 5 Stufen (6 bis 96 Kacheln pro Zeile) mit Zerfall-Animation, Farb-Mogelei, Zoom, Speichern; ohne Galerie aus sich selbst. | 1.5h | Speicher bei vielen Fotos | Ersetzt Challwa (AR-38); aus dem Verwechsel-Porträt weiterentwickelt |
 | 10 | Do 10.12. | 🧭 Lifehelp | 🛏️ **Lama-Bettzeit** (LH-28) | Bettgeh-Routine mit Bildkarten und Timer, das Lama feiert am Ende. | Routine-Karten mit Emoji-Bildern, Timer pro Karte, Lama feiert am Ende, Eltern bearbeiten die Karten. | 1h | – | Donnerstag: Eltern-Abend |
 | 11 | Fr 11.12. | 🎮 Minigame | 🎨 **Fake Artist** (MG-28) | Alle zeichnen dasselbe Wort, einer weiss es nicht. Wer ist der Fake? | Rollen verdeckt zeigen (Wort / «?»), jeder zieht einen Strich in eigener Farbe, 2 Runden, Abstimmung. | 1h | Wortliste | Freitag: Spieleabend |
 | 12 | **Sa 12.12.** | 🎨 Art | 🕰️ **Odd Clocks** (AR-13) | Ungewöhnliche Uhren, darunter eine Wortuhr auf Schweizerdeutsch. | 5 Uhren (Schweizerdeutsche Wortuhr, Sanduhr, Farbuhr, Strichuhr, Kreisuhr), Wischen wechselt. | 1.5h | 5 Uhren = 5 Mini-Projekte → auf 3 kürzen | Samstag: 1.5h, mehrere Uhren |
@@ -29,7 +29,7 @@ Kategorien im Wechsel 🧭 Lifehelp → 🎮 Minigame → 🎨 Art. Die Apps sta
 | 23 | Mi 23.12. | 🎮 Minigame | 🎄 **Stack the Tree** (MG-09) | Staple wackelige Christbaumkugeln so hoch wie möglich. | Ornament pendelt, Tap lässt fallen, Physik-Stapel, Höhe = Score, Turm fällt = Ende. | 1h | Physik-Tuning | Tag vor Heiligabend |
 | 24 | Do 24.12. | 🎨 Art | 🎶 **Music Box** (AR-02) | Setz Punkte auf die Walze, die Spieluhr spielt deine Melodie. | Rotierender Zylinder, Punkte setzen, Spieluhr-Ton (WebAudio), Teilen per URL. | 1h | – | Heiligabend: die Spieluhr zum Schluss |
 
-Wochenenden sind fett: 5./6., 12./13., 19./20. Dezember. Tür 5 und 6 wurden durch die eigenen Apps Bob Run und Bitrot Garden ersetzt; Lach nicht! und Verwechsel-Porträt bleiben als Repos bestehen. Ausführliche MVP-Specs und Ziel-Funktionen für alle Apps inkl. Ersatz: [`APP-SPECS.md`](APP-SPECS.md).
+Wochenenden sind fett: 5./6., 12./13., 19./20. Dezember. Tür 5 und 6 wurden durch die eigenen Apps Bob Run und Bitrot Garden ersetzt; Lach nicht! und Verwechsel-Porträt bleiben als Repos bestehen. Tür 9 ist Foto aus Fotos, entstanden aus dem Verwechsel-Porträt (Repo `06-verwechsel-portraet`); Challwa steht seither auf der Ersatzliste und bleibt als Repo bestehen. Ausführliche MVP-Specs und Ziel-Funktionen für alle Apps inkl. Ersatz: [`APP-SPECS.md`](APP-SPECS.md).
 
 ## Ersatzliste
 
@@ -70,6 +70,7 @@ Fällt eine App aus (zu aufwändig, Bug, Idee gefällt nicht mehr), springt die 
 | 4 | AR-50 | **Blubber** | Top 16 · 2/3 | 38 / 16 / 7 | 1h | 20% Seifenblasen-Toys | Challwa (AR-38) |
 | 5 | AR-26 | **Allpa Script** | Top 16 · 2/3 | 39 / 9 / 15 | 1h | 15% Text-Landschaft-Demos | Frost-Worte (AR-54) |
 | 6 | AR-53 | **Gedanken-Netz** | Top 24 · 3/3 | 21 / 2 / 21 | 1.5h | 35% Obsidian Graph View | beliebige App dieser Kategorie |
+| 7 | AR-38 | **Challwa** (gebaut, [`09-challwa`](https://github.com/24times26/09-challwa), braucht noch Feinschliff) | Top 16 · 3/3 | – | 1h | 55% Koi-Teich-Apps | beliebige App dieser Kategorie |
 
 ## Reproduzieren
 
