@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101e18">
+  <meta name="description" content="Drei Winterfälle, geheime Rollen und ein Handy für den ganzen Tisch. Das weihnachtliche Bluffspiel für 4 bis 8 Plätze.">
+  <title>Catch the Grinch · 24times26</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preload" as="image" href="winterdorf.webp">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="bar shell">
+      <a class="brand" href="../../" aria-label="24times26 Adventskalender"><span class="brand-mark" aria-hidden="true">✧</span> 24times26</a>
+      <button type="button" class="button line" id="speech" aria-pressed="false" hidden>Stimme aus</button>
+      <button type="button" class="button line" id="rules">Spielregeln</button>
+    </div>
+  </header>
+  <main id="screen" class="shell" tabindex="-1"></main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div id="dialog-body"></div>
+    <form method="dialog"><button class="button primary" value="close" autofocus>Schliessen</button></form>
+  </dialog>
+  <template id="lobby">
+    <section class="cover">
+      <div class="cover-text">
+        <p class="eyebrow"><span aria-hidden="true">✦</span> Das Weihnachtsspiel für einen Tisch</p>
+        <h1><span>Catch the</span> Grinch<span class="title-dot">.</span></h1>
+        <p class="lede">Im Winterdorf verschwinden die Geschenke.<br class="wide"> Und irgendwer am Tisch weiss, warum.</p>
+        <ul class="facts" aria-label="Spielinfos"><li>4–8 Plätze</li><li>1 Handy</li><li>Vor Ort</li></ul>
+      </div>
+    </section>
+    <section class="choose" aria-labelledby="choose-title">
+      <div class="section-head"><h2 id="choose-title">Wählt euren Fall</h2><a class="jump-link" href="#table">Zur Spielrunde <span aria-hidden="true">↓</span></a></div>
+      <div class="case-grid" role="group" aria-label="Spielmodus"></div>
+    </section>
+    <section class="table" id="table" aria-labelledby="table-title">
+      <div>
+        <p class="eyebrow">Die Besetzung</p>
+        <h2 id="table-title" tabindex="-1">Wer sitzt am Tisch?</h2>
+        <p class="table-intro">Gebt das Handy weiter, wenn euer Name erscheint. Rollen und Decknamen seht ihr am Anfang einzeln.</p>
+      </div>
+      <form id="setup">
+        <div class="table-top">
+          <div id="seats" aria-label="Anzahl Plätze"></div>
+          <div class="steppers" aria-label="Plätze ändern">
+            <button type="button" class="button line" id="remove" aria-label="Platz entfernen">−</button>
+            <button type="button" class="button line" id="add" aria-label="Platz hinzufügen">+</button>
+          </div>
+        </div>
+        <div id="names" class="name-grid"></div>
+        <label class="toggle"><input name="bot" type="checkbox"><span><strong>Funk spielt mit</strong><small>Das Handy übernimmt einen Platz samt geheimer Rolle.</small></span></label>
+        <p id="setup-error" role="alert"></p>
+        <button type="submit" class="button primary start">Rollen austeilen <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+  </template>
+</body>
+</html>

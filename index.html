@@ -80,6 +80,12 @@
 
   /* ---------- snow + list ---------- */
   .ground { flex: 1; position: relative; z-index: 0; margin-top: -40px; padding-top: 60px; background: var(--snow); color: var(--ink); border-radius: 50% 50% 0 0 / 30px 30px 0 0; }
+  .ground .bonus-game { display: flex; align-items: center; gap: 12px; margin: 6px 0 20px; padding: 12px 16px; border: 1px solid #2f7a4866; border-radius: 10px; color: #f3eee4; background: #244b39; text-decoration: none; }
+  .bonus-game:hover strong { text-decoration: underline; }
+  .bonus-game .bonus-icon { color: #ffd27d; font-size: 1.55rem; }
+  .bonus-game strong, .bonus-game small { display: block; }
+  .bonus-game small { color: #e0e8da; }
+  .bonus-game .bonus-arrow { margin-left: auto; color: #ffd27d; }
   .hint { margin: 0; min-height: 1.5em; font-weight: 700; text-align: center; }
   .ground h2 { font-size: 1.6rem; font-weight: 900; margin: 18px 0 12px; letter-spacing: -.01em; }
   .ground a { color: var(--ink); }
@@ -147,6 +153,11 @@
 <section class="ground">
   <div class="wrap">
     <p class="hint" id="hint" aria-live="polite"></p>
+    <a class="bonus-game" href="reserve/catch-the-grinch/">
+      <span class="bonus-icon" aria-hidden="true">✧</span>
+      <span><strong>Bonusspiel · Catch the Grinch</strong><small>Geheime Rollen, drei Fälle und ein Handy für den ganzen Tisch.</small></span>
+      <span class="bonus-arrow" aria-hidden="true">→</span>
+    </a>
     <h2>Schon offen</h2>
     <ul class="list" id="list"></ul>
     <footer>
