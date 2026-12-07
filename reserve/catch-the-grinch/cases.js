@@ -3,6 +3,7 @@ export const modes = {
     title: 'Nachtwache', symbol: 'moon', flavor: 'Leuchtet dorthin, wo der Grinch zuschlägt.',
     time: 'ca. 12–18 Min.', type: 'Geheime Wege',
     rules: [
+      'In der ersten Nacht schliessen alle die Augen. Das Handy ruft zwei Decknamen. Nur die beiden Mitglieder des Winterbunds öffnen die Augen und erkennen sich. Beide spielen weiter für ihre jeweilige Seite.',
       'Nachts markiert jede Person heimlich einen Ort. Der Grinch wählt sein Ziel. Die Stimmen des Dorfes bestimmen, wo die Laternen leuchten. Treffen die Laternen seinen Ort, ist das Paket gerettet.',
       'Am Morgen stimmt ihr heimlich über einen Verdacht ab. Wer allein die meisten Stimmen hat, bekommt ein Siegel. Beim zweiten Siegel wird die Person überprüft. Bei Gleichstand gibt es kein Siegel.',
       'Das Dorf gewinnt mit drei geretteten Paketen oder wenn es den Grinch enttarnt. Drei gestohlene Pakete gewinnen für den Grinch.',
@@ -34,6 +35,7 @@ export const aliases = [
   'Rote Flocke', 'Kupferfuchs', 'Blaue Laterne', 'Mooskrone',
   'Silberspur', 'Kalter Zimt', 'Nachtbirne', 'Bernstein',
   'Wilde Tanne', 'Frostfeder', 'Mohnmond', 'Goldschnee',
+  'Nebelwolf', 'Sternapfel', 'Rauhreif', 'Eisblume',
 ];
 
 export const words = [

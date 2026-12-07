@@ -2,7 +2,7 @@
 
 Bonusspiel für den Adventskalender 24times26. Vier bis acht Plätze teilen sich ein Handy. Bei aktiviertem Funk kann eine Person weniger mitspielen. Funk trifft seine Entscheidungen anhand seiner eigenen Rolle und der öffentlichen Ergebnisse. In der Bluffrunde spricht die Gruppe ihre Hinweise am Tisch, Funk steuert vorbereitete Hinweise bei.
 
-- **Nachtwache** – Dorf und Grinch wählen verdeckte Orte. Tagsüber können die Dorfleute Verdächtige überprüfen.
+- **Nachtwache** – In der ersten Nacht lernen sich zwei zufällig ausgewählte Menschen als Winterbund kennen. Das Handy ruft ihre Decknamen. Beide bleiben auf ihrer ursprünglichen Seite. Danach wählen Dorf und Grinch verdeckte Orte. Tagsüber kann die Runde Verdächtige überprüfen.
 - **Der Geschenkrat** – Der wechselnde Vorsitz stellt eine Route zur Wahl. Zwei Kuriere entscheiden über die Lieferung.
 - **Wer ist der Grinch?** – Zwei mündliche Hinweisrunden führen zu einer geheimen Wahl. Ein enttarnter Grinch kann das Geheimwort erraten.
 

@@ -16,6 +16,7 @@ let settings = { mode: 'night', seats: 4, names: [], bot: false, speech: false, 
 let revealed = false;
 let selection = [];
 let timerId;
+let wakeRun;
 
 try {
   const stored = JSON.parse(sessionStorage.getItem(storeKey));
@@ -46,10 +47,7 @@ const button = (text, onClick, kind = 'primary') => node('button', { type: 'butt
 const mark = symbol => node('span', { class: 'mark', 'data-symbol': symbol, 'aria-hidden': 'true' });
 const actionRow = (...buttons) => node('div', { class: 'actions' }, ...buttons);
 
-function speak(text) {
-  if (!supportsSpeech) return;
-  window.speechSynthesis.cancel();
-  if (!settings.speech || !text) return;
+function makeUtterance(text) {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'de-CH';
   const voices = window.speechSynthesis.getVoices();
@@ -57,11 +55,18 @@ function speak(text) {
     voices.find(item => item.lang.toLowerCase().startsWith('de'));
   if (voice) utterance.voice = voice;
   utterance.rate = 0.93;
-  window.speechSynthesis.speak(utterance);
+  return utterance;
+}
+
+function speak(text) {
+  if (!supportsSpeech) return;
+  window.speechSynthesis.cancel();
+  if (settings.speech && text) window.speechSynthesis.speak(makeUtterance(text));
 }
 
 function announce() {
-  if (!game || isPrivate(game)) return speak('');
+  if (game?.phase === 'wake' && wakeRun) return;
+  if (!game || isPrivate(game) || game.phase === 'wake') return speak('');
   const board = screen.querySelector('.board');
   const voiceText = [board?.querySelector('h2')?.textContent, board?.querySelector('.detail')?.textContent,
     board?.querySelector('.clue')?.textContent].filter(Boolean).join('. ');
@@ -78,6 +83,7 @@ function change(action, value) {
 }
 
 function openRules() {
+  if (stopWake()) renderGame(false);
   dialogBody.replaceChildren(node('h2', { id: 'dialog-title' }, 'Spielregeln'), description(rulesIntro));
   for (const [id, mode] of Object.entries(modes)) {
     const detail = node('details', { open: id === (game?.mode ?? settings.mode) ? '' : undefined },
@@ -104,6 +110,7 @@ function refreshSpeechButton() {
 }
 
 function closeRound(keepPlayers) {
+  stopWake();
   settings.lastCase = game.wordCase ?? settings.lastCase;
   if (keepPlayers) {
     game = createGame({ ...settings, names: activeNames() }, undefined, settings.lastCase);
@@ -125,6 +132,7 @@ function closeRound(keepPlayers) {
 }
 
 function confirmExit() {
+  if (stopWake()) renderGame(false);
   const leave = button('Partie beenden', () => {
     dialog.close();
     closeRound(false);
@@ -230,6 +238,8 @@ function roleCard(task) {
     label('Dein Deckname'), node('p', { class: 'alias' }, task.player.alias),
     description(text));
   if (task.partner) card.append(node('p', {}, node('strong', {}, 'Dein Komplize: '), task.partner.name + ' (' + task.partner.alias + ')'));
+  if (task.winterBond) card.append(node('p', {}, node('strong', {}, 'Winterbund. '),
+    'In der ersten Nacht öffnest du die Augen, wenn dein Deckname fällt oder du «Winterbund, wacht auf» hörst.'));
   if (task.category) card.append(node('p', {}, node('strong', {}, 'Kategorie: '), task.category));
   if (task.word) card.append(node('p', {}, 'Dein Geheimwort', node('strong', { class: 'secret-word' }, task.word)));
   return card;
@@ -297,6 +307,77 @@ function teams() {
     node('div', { class: 'team' }, node('small', {}, 'Route B'), node('strong', {}, teamNames(game, game.teamB))));
 }
 
+function stopWake() {
+  if (!wakeRun) return false;
+  clearTimeout(wakeRun.timer);
+  wakeRun = null;
+  window.speechSynthesis.cancel();
+  return true;
+}
+
+function runWake(status, start, next, script) {
+  window.speechSynthesis.cancel();
+  const run = {};
+  wakeRun = run;
+  start.disabled = true;
+  next.disabled = true;
+  status.hidden = false;
+  status.textContent = 'Die Ansage läuft.';
+  const aliases = game.winterBond.map(id => game.players[id].alias);
+  const cues = [
+    ['Alle schliessen jetzt die Augen.', 1800],
+    [aliases.join(' und ') + ', wacht auf und schaut euch an.', 5000],
+    ['Winterbund, schliesst wieder die Augen.', 1500],
+    ['Jetzt darf das ganze Dorf die Augen öffnen.', 0],
+  ];
+
+  function fail() {
+    if (wakeRun !== run) return;
+    stopWake();
+    status.textContent = 'Die Ansage wurde unterbrochen. Öffnet alle die Augen und verwendet den Weckruf ohne Stimme.';
+    start.disabled = false;
+    next.disabled = false;
+    script.open = true;
+  }
+
+  function say(index) {
+    if (wakeRun !== run) return;
+    if (index === cues.length) {
+      stopWake();
+      change('next');
+      return;
+    }
+    const [text, pause] = cues[index];
+    const utterance = makeUtterance(text);
+    utterance.onend = () => {
+      if (wakeRun !== run) return;
+      clearTimeout(run.timer);
+      run.timer = setTimeout(() => say(index + 1), pause);
+    };
+    utterance.onerror = fail;
+    run.timer = setTimeout(fail, 12000);
+    window.speechSynthesis.speak(utterance);
+  }
+  say(0);
+}
+
+function wakePanel() {
+  const status = node('p', { class: 'aside', role: 'status', hidden: '' });
+  const script = node('details', { class: 'history', open: supportsSpeech ? undefined : '' },
+    node('summary', {}, 'Weckruf ohne Stimme'),
+    node('p', {}, 'Eine Person merkt sich diese drei Rufe und schliesst beim ersten Ruf selbst die Augen.'),
+    node('ol', {},
+      node('li', {}, '«Alle schliessen die Augen. Winterbund, wacht auf.» Wartet fünf Sekunden.'),
+      node('li', {}, '«Winterbund, Augen wieder zu.» Wartet kurz.'),
+      node('li', {}, '«Alle dürfen die Augen öffnen.»')));
+  const next = button('Weiter zur Ortswahl', () => change('next'), supportsSpeech ? 'line' : 'primary');
+  const start = supportsSpeech ? button('Decknamen vorlesen', () => runWake(status, start, next, script)) : null;
+  return panel('Der Winterbund erwacht', 'Erste Nacht', [
+    description('Legt das Handy in die Mitte. Alle schliessen die Augen. Nur die beiden aufgerufenen Personen schauen sich kurz an.'),
+    script, status,
+  ], [start, next]);
+}
+
 function publicPanel() {
   const mode = modes[game.mode];
   const phase = game.phase;
@@ -304,6 +385,8 @@ function publicPanel() {
   const next = text => button(text, () => change('next'));
   const round = 'Runde ' + game.round;
   switch (phase) {
+    case 'wake':
+      return wakePanel();
     case 'night': {
       const priority = nightPriority(game).map(id => places[id]);
       return panel('Das Dorf wird dunkel', round + ' · Nacht', [
@@ -363,6 +446,7 @@ function publicPanel() {
       return panel(outcome.title, 'Auflösung', [
         description(outcome.text),
         game.mode === 'quick' ? node('p', {}, 'Das Geheimwort war ', node('strong', {}, words[game.wordCase].entries[game.wordIndex][0]), '.') : null,
+        game.winterBond ? node('p', {}, 'Im Winterbund waren ', node('strong', {}, teamNames(game, game.winterBond)), '.') : null,
         reveal,
       ], [button('Revanche', () => closeRound(true)), button('Runde einrichten', () => closeRound(false), 'line')],
       { shadow: outcome.winner === 'shadow' });
@@ -395,24 +479,19 @@ function renderGame(focus = true) {
   }
 }
 
-window.addEventListener('pagehide', () => {
+function coverSecrets() {
+  const stopped = stopWake();
   speak('');
-  if (game && revealed) {
+  if (game && (revealed || stopped)) {
     revealed = false;
     selection = [];
     renderGame(false);
   }
-});
+}
 
+window.addEventListener('pagehide', coverSecrets);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && game) {
-    speak('');
-    if (revealed) {
-      revealed = false;
-      selection = [];
-      renderGame(false);
-    }
-  }
+  if (document.hidden) coverSecrets();
 });
 
 refreshSpeechButton();

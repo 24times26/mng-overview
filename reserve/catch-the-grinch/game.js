@@ -24,13 +24,14 @@ export function createGame({ mode, names, bot }, random = Math.random, previousC
   if (seats < 4 || seats > 8) throw new Error('Ihr braucht 4 bis 8 Plätze.');
   const roster = names.map((name, index) => name.trim() || `Person ${index + 1}`);
   if (bot) roster.push(BOT_NAME);
-  if (new Set(roster.map(name => name.toLocaleLowerCase('de-CH'))).size !== seats) {
+  const namesInUse = new Set(roster.map(name => name.toLocaleLowerCase('de-CH')));
+  if (namesInUse.size !== seats) {
     throw new Error('Jeder Platz braucht einen eigenen Namen.');
   }
   const roles = ['grinch', ...Array(seats - 1).fill('town')];
   if (mode === 'council' && seats >= 7) roles[1] = 'shadow';
   const deck = shuffle(roles, random);
-  const undercover = shuffle(aliases, random);
+  const undercover = shuffle(aliases.filter(alias => !namesInUse.has(alias.toLocaleLowerCase('de-CH'))), random);
   const options = words.map((_, index) => index).filter(index => index !== previousCase);
   const wordCase = mode === 'quick' ? sample(options, random) : null;
   const players = roster.map((name, id) => ({
@@ -42,6 +43,10 @@ export function createGame({ mode, names, bot }, random = Math.random, previousC
     leaders: [], teamA: [], teamB: [], chosen: [], clueIndex: 0, wordCase,
     wordIndex: mode === 'quick' ? Math.floor(random() * words[wordCase].entries.length) : null,
   };
+  if (mode === 'night') {
+    const humans = players.filter(player => !player.bot).map(player => player.id);
+    state.winterBond = shuffle(humans, random).slice(0, 2);
+  }
   setPrivate(state, 'briefing', playerIds(state));
   return state;
 }
@@ -64,7 +69,8 @@ export function currentTask(state) {
   switch (state.phase) {
     case 'briefing':
       return { player, title: 'Geheime Rollenkarte', partner: player.role !== 'town' ? shadows(state).find(other => id !== other.id) : null,
-        category: wordCase?.category, word: player.role === 'town' ? wordCase?.entries[state.wordIndex][0] : undefined };
+        winterBond: state.winterBond?.includes(id), category: wordCase?.category,
+        word: player.role === 'town' ? wordCase?.entries[state.wordIndex][0] : undefined };
     case 'watch':
       return { player, title: 'Dein Ort in der Nacht', text: player.role === 'grinch' ? 'Wo willst du das Paket stehlen?' : 'Wo soll das Dorf die Laternen aufstellen?',
         options: places.map((label, value) => ({ value, label })) };
@@ -119,7 +125,7 @@ function scorePackage(state, team, item) {
 function beginRound(state) {
   state.answers = {};
   if (state.mode === 'night') {
-    state.phase = 'night';
+    state.phase = state.round === 1 && state.winterBond?.length === 2 ? 'wake' : 'night';
     return;
   }
   if (state.mode === 'quick') {
@@ -315,6 +321,9 @@ export function advance(state, action, value, { now = Date.now(), random = Math.
     nextDiscussion(state, now);
   } else if (action === 'next') {
     switch (state.phase) {
+      case 'wake':
+        state.phase = 'night';
+        break;
       case 'night':
         setPrivate(state, 'watch', playerIds(state));
         break;
