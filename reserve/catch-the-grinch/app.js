@@ -1,4 +1,4 @@
-import { modes, places, words } from './cases.js';
+import { bondProtection, modes, nightRoles, places, words } from './cases.js';
 import { advance, BOT_NAME, clueTurn, createGame, currentTask, isPrivate, nightPriority, teamNames, VERSION } from './game.js';
 
 const screen = document.querySelector('#screen');
@@ -9,6 +9,7 @@ const speechButton = document.querySelector('#speech');
 const storeKey = '24times26.catch-the-grinch.v1';
 const supportsSpeech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 const roleNames = { town: 'Dorfwichtel', shadow: 'Schattenwichtel', grinch: 'Der Grinch' };
+const roleName = player => nightRoles[player.power]?.title ?? roleNames[player.role];
 const rulesIntro = 'Ein Handy wandert um den Tisch. Wartet beim Weiterreichen auf den verdeckten Bildschirm. Die Stimme des Handys liest auf Wunsch öffentliche Ansagen vor. Funk kann als Mitspieler dazukommen und reagiert auf das, was die App mitbekommt.';
 
 let game = null;
@@ -232,14 +233,20 @@ function roleCard(task) {
   const text = game.mode === 'quick'
     ? role === 'town' ? 'Gib Hinweise zum Geheimwort und finde den Grinch.' : 'Bluffe dich durch die Runde. Du kennst nur die Kategorie.'
     : game.mode === 'night'
-      ? role === 'town' ? 'Lenke die Laternen zum richtigen Ort und enttarne den Grinch.' : 'Stiehl drei Pakete und bleib unentdeckt.'
+      ? role === 'town' ? 'Du spielst fürs Dorf. Lenke die Laternen zum richtigen Ort und enttarne den Grinch.' : 'Stiehl drei Pakete und bleib unentdeckt.'
       : role === 'town' ? 'Sorge dafür, dass drei Pakete sicher ankommen.' : 'Gewinnt mit drei umgeleiteten Paketen. Du entscheidest, wann du sabotierst.';
   const card = node('div', { class: 'role-card' },
     label('Dein Deckname'), node('p', { class: 'alias' }, task.player.alias),
     description(text));
   if (task.partner) card.append(node('p', {}, node('strong', {}, 'Dein Komplize: '), task.partner.name + ' (' + task.partner.alias + ')'));
-  if (task.winterBond) card.append(node('p', {}, node('strong', {}, 'Winterbund. '),
-    'In der ersten Nacht öffnest du die Augen, wenn dein Deckname fällt oder du «Winterbund, wacht auf» hörst.'));
+  const power = nightRoles[task.player.power];
+  if (power) card.append(node('p', {}, power.detail));
+  if (task.player.trail) card.append(node('p', {}, node('strong', {}, teamNames(game, task.player.trail))));
+  if (task.winterBond) {
+    card.append(node('p', {}, node('strong', {}, 'Winterbund. '),
+      'In der ersten Nacht öffnest du die Augen, wenn dein Deckname fällt oder du «Winterbund, wacht auf» hörst.'));
+    if (game.bondUsed === false) card.append(node('p', {}, bondProtection));
+  }
   if (task.category) card.append(node('p', {}, node('strong', {}, 'Kategorie: '), task.category));
   if (task.word) card.append(node('p', {}, 'Dein Geheimwort', node('strong', { class: 'secret-word' }, task.word)));
   return card;
@@ -275,11 +282,13 @@ function privatePanel() {
       [button('Karte öffnen', () => { revealed = true; renderGame(); })], { secret: true, symbol: 'lock' });
   }
   if (game.phase === 'briefing') {
-    return panel(roleNames[task.player.role], 'Nur für ' + name, [roleCard(task)],
+    return panel(roleName(task.player), 'Nur für ' + name, [roleCard(task)],
       [button('Gemerkt & verdecken', () => change('submit'))], { secret: true });
   }
   const [options, confirm] = choices(task.options, value => change('submit', value));
   const details = [description(task.text)];
+  if (task.powerHint) details.push(node('p', { class: 'aside' }, task.powerHint));
+  if (task.bondProtection) details.push(node('p', { class: 'aside' }, bondProtection));
   if (game.phase === 'delivery') {
     details.push(node('p', { class: 'aside' }, 'Wähle entsprechend deiner Rolle. Eine Umleitung genügt.'));
   }
@@ -442,7 +451,7 @@ function publicPanel() {
       const outcome = game.outcome;
       const reveal = node('div', { class: 'reveals', 'aria-label': 'Auflösung' }, ...game.players.map(player => node('div', {
         class: player.role === 'town' ? 'reveal' : 'reveal shadow',
-      }, node('strong', {}, player.name), node('small', {}, roleNames[player.role] + ' · ' + player.alias))));
+      }, node('strong', {}, player.name), node('small', {}, roleName(player) + ' · ' + player.alias))));
       return panel(outcome.title, 'Auflösung', [
         description(outcome.text),
         game.mode === 'quick' ? node('p', {}, 'Das Geheimwort war ', node('strong', {}, words[game.wordCase].entries[game.wordIndex][0]), '.') : null,

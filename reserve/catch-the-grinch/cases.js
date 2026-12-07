@@ -1,12 +1,21 @@
+export const nightRoles = {
+  bell: { title: 'Glockenwache', seats: 4, detail: 'Einmal darfst du deine Ortsstimme mit der Glocke verdoppeln.' },
+  tracker: { title: 'Spurenleser', seats: 5, detail: 'Du erhältst zwei Namen. Einer davon gehört dem Grinch.' },
+  keeper: { title: 'Siegelhüter', seats: 7, detail: 'Einmal darfst du beim Dorfentscheid ein erstes Siegel entfernen. Dafür gibst du in diesem Zug keine Verdachtsstimme ab.' },
+};
+
+export const bondProtection = 'Wählt ihr in derselben Nacht denselben Ort, springt eure Laterne dort beim ersten drohenden Diebstahl ein. Danach ist sie verbraucht.';
+
 export const modes = {
   night: {
     title: 'Nachtwache', symbol: 'moon', flavor: 'Leuchtet dorthin, wo der Grinch zuschlägt.',
     time: 'ca. 12–18 Min.', type: 'Geheime Wege',
     rules: [
-      'In der ersten Nacht schliessen alle die Augen. Das Handy ruft zwei Decknamen. Nur die beiden Mitglieder des Winterbunds öffnen die Augen und erkennen sich. Beide spielen weiter für ihre jeweilige Seite.',
+      'In der ersten Nacht schliessen alle die Augen. Das Handy ruft zwei Decknamen. Nur die beiden Mitglieder des Winterbunds öffnen die Augen und erkennen sich. Beide spielen weiter für ihre jeweilige Seite. ' + bondProtection,
       'Nachts markiert jede Person heimlich einen Ort. Der Grinch wählt sein Ziel. Die Stimmen des Dorfes bestimmen, wo die Laternen leuchten. Treffen die Laternen seinen Ort, ist das Paket gerettet.',
       'Am Morgen stimmt ihr heimlich über einen Verdacht ab. Wer allein die meisten Stimmen hat, bekommt ein Siegel. Beim zweiten Siegel wird die Person überprüft. Bei Gleichstand gibt es kein Siegel.',
       'Das Dorf gewinnt mit drei geretteten Paketen oder wenn es den Grinch enttarnt. Drei gestohlene Pakete gewinnen für den Grinch.',
+      ...Object.values(nightRoles).map(role => 'Ab ' + role.seats + ' Plätzen gibt es die Rolle «' + role.title + '» im Dorf. ' + role.detail),
     ],
   },
   council: {

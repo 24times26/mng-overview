@@ -1,4 +1,4 @@
-import { aliases, modes, places, words } from './cases.js';
+import { aliases, modes, nightRoles, places, words } from './cases.js';
 
 export const VERSION = 1;
 export const BOT_NAME = 'Funk';
@@ -44,8 +44,18 @@ export function createGame({ mode, names, bot }, random = Math.random, previousC
     wordIndex: mode === 'quick' ? Math.floor(random() * words[wordCase].entries.length) : null,
   };
   if (mode === 'night') {
-    const humans = players.filter(player => !player.bot).map(player => player.id);
-    state.winterBond = shuffle(humans, random).slice(0, 2);
+    const humans = players.filter(player => !player.bot);
+    state.winterBond = shuffle(humans.map(player => player.id), random).slice(0, 2);
+    state.bondUsed = false;
+
+    const village = shuffle(humans.filter(player => player.role === 'town'), random);
+    const powers = Object.keys(nightRoles).filter(power => seats >= nightRoles[power].seats);
+    powers.forEach((power, index) => { village[index].power = power; });
+    const tracker = village.find(player => player.power === 'tracker');
+    if (tracker) {
+      const decoys = players.filter(player => player.role === 'town' && player.id !== tracker.id);
+      tracker.trail = shuffle([grinch(state).id, sample(decoys, random).id], random);
+    }
   }
   setPrivate(state, 'briefing', playerIds(state));
   return state;
@@ -71,9 +81,17 @@ export function currentTask(state) {
       return { player, title: 'Geheime Rollenkarte', partner: player.role !== 'town' ? shadows(state).find(other => id !== other.id) : null,
         winterBond: state.winterBond?.includes(id), category: wordCase?.category,
         word: player.role === 'town' ? wordCase?.entries[state.wordIndex][0] : undefined };
-    case 'watch':
-      return { player, title: 'Dein Ort in der Nacht', text: player.role === 'grinch' ? 'Wo willst du das Paket stehlen?' : 'Wo soll das Dorf die Laternen aufstellen?',
-        options: places.map((label, value) => ({ value, label })) };
+    case 'watch': {
+      const options = places.map((label, value) => ({ value, label }));
+      const canRing = player.power === 'bell' && !player.powerUsed;
+      if (canRing) options.push(...places.map((label, place) => ({
+        value: place + places.length, label, detail: 'Mit Glocke · doppelte Stimme',
+      })));
+      return { player, title: 'Dein Ort in der Nacht',
+        text: player.role === 'grinch' ? 'Wo willst du das Paket stehlen?' : 'Wo soll das Dorf die Laternen aufstellen?',
+        bondProtection: state.bondUsed === false && state.winterBond.includes(id),
+        powerHint: canRing ? nightRoles.bell.detail : undefined, options };
+    }
     case 'delivery':
       return { player, title: 'Das Paket ist bei dir', text: 'Wie behandelst du die Lieferung?',
         options: [{ value: 'secure', label: 'Paket sichern' }, { value: 'reroute', label: 'Paket umleiten' }] };
@@ -88,8 +106,13 @@ export function currentTask(state) {
         .filter(other => other !== id);
       const options = namesAsOptions(state, eligible);
       if (state.mode === 'night' || options.length === 0) options.push({ value: 'skip', label: 'Enthalten' });
+      const seals = player.power === 'keeper' && !player.powerUsed
+        ? playerIds(state).filter(other => state.evidence[other] === 1) : [];
+      options.push(...seals.map(other => ({
+        value: 'erase:' + other, label: state.players[other].name, detail: 'Erstes Siegel entfernen',
+      })));
       return { player, title: state.runoff ? 'Deine Stimme in der Stichwahl' : 'Dein Verdacht', text: 'Wen verdächtigst du?',
-        options };
+        powerHint: seals.length ? nightRoles.keeper.detail : undefined, options };
     }
   }
 }
@@ -158,15 +181,25 @@ function nextDiscussion(state, now) {
 }
 
 function resolveSearch(state) {
-  const votes = Object.values(state.answers).filter(value => value !== 'skip');
+  const ballots = Object.entries(state.answers);
+  const votes = ballots.map(([, value]) => value).filter(Number.isInteger);
   const { leaders, max } = mostVotes(votes);
   if (state.mode === 'night') {
+    const sealRemoval = ballots.find(([, value]) => typeof value === 'string' && value.startsWith('erase:'));
+    let removalNotice = '';
+    if (sealRemoval) {
+      const [keeper, action] = sealRemoval;
+      const person = state.players[Number(action.slice('erase:'.length))];
+      delete state.evidence[person.id];
+      state.players[keeper].powerUsed = true;
+      removalNotice = `Das erste Siegel für ${person.name} wurde entfernt. `;
+    }
     let detail = 'Kein Siegel. Es gab einen Gleichstand oder keine gültige Stimme.';
     if (leaders.length === 1) {
       const player = state.players[leaders[0]];
       const seals = state.evidence[player.id] = (state.evidence[player.id] ?? 0) + 1;
       if (seals === 2 && player.role === 'grinch') {
-        state.history.at(-1).followup = `${player.name} bekam das zweite Siegel.`;
+        state.history.at(-1).followup = removalNotice + `${player.name} bekam das zweite Siegel.`;
         finish(state, 'town', 'Der Grinch ist enttarnt', `${player.name} wurde beim zweiten Siegel überprüft. Das Dorf rettet das Fest.`);
         return;
       }
@@ -175,7 +208,7 @@ function resolveSearch(state) {
         detail = `${player.name} hat zwei Siegel und ist überprüft. Diese Person gehört zum Dorf.`;
       } else detail = `${player.name} hat das erste Siegel (${max} Stimmen).`;
     }
-    state.history.at(-1).followup = detail;
+    state.history.at(-1).followup = removalNotice + detail;
     state.phase = 'verdict';
     return;
   }
@@ -200,13 +233,28 @@ function resolvePrivate(state) {
     case 'watch': {
       const thief = grinch(state);
       const target = state.answers[thief.id];
-      const votes = state.players.filter(player => player.id !== thief.id).map(player => state.answers[player.id]);
+      const votes = [];
+      for (const player of state.players) {
+        if (player.id === thief.id) continue;
+        const answer = state.answers[player.id];
+        const place = answer % places.length;
+        votes.push(place);
+        if (answer >= places.length) {
+          player.powerUsed = true;
+          votes.push(place);
+        }
+      }
       const { leaders } = mostVotes(votes);
       const guarded = nightPriority(state).find(place => leaders.includes(place));
-      const saved = target === guarded;
+      const bondSaved = target !== guarded && state.bondUsed === false &&
+        state.winterBond.every(id => state.answers[id] % places.length === target);
+      if (bondSaved) state.bondUsed = true;
+      const saved = target === guarded || bondSaved;
+      const report = `Die Laternen standen beim Ort «${places[guarded]}». Der Grinch schlug beim Ort «${places[target]}» zu.`;
       scorePackage(state, saved ? 'town' : 'shadow', {
         title: saved ? 'Das Paket ist gerettet' : 'Das Paket ist gestohlen',
-        detail: `Die Laternen standen beim Ort «${places[guarded]}». Der Grinch schlug beim Ort «${places[target]}» zu.`, target, guarded,
+        detail: bondSaved ? report + ' Die zusätzliche Laterne des Winterbunds hat das Paket gerettet.' : report,
+        target, guarded,
       });
       break;
     }
