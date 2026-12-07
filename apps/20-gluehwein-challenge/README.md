@@ -1,6 +1,6 @@
 # 🍷 Glühwein-Challenge
 
-**Tür 20** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Sonntag, 20. Dezember 2026 · Minigame
+**Tür 8** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Dienstag, 8. Dezember 2026 · Minigame
 
 > Über den Weihnachtsmarkt flanieren und trinken, ohne zu verschütten und ohne zu frieren; nebenbei essen und den Wunschzettel abarbeiten. Glühwein macht betrunken, Kinderpunsch gibt einen Zuckerschock.
 

@@ -65,11 +65,11 @@
   {
     "door": 8,
     "category": "Minigame",
-    "title": "Alpaka-Treck",
-    "description": "Hüte die Alpaka-Herde mit dem Finger über den Bergpass.",
-    "logo": "🦙",
-    "link": "https://24times26.github.io/08-alpaka-treck/",
-    "repo": "08-alpaka-treck"
+    "title": "Glühwein-Challenge",
+    "description": "Laufen und trinken auf dem Weihnachtsmarkt: nicht verschütten, nicht verbrennen, nicht frieren.",
+    "logo": "🍷",
+    "link": "https://24times26.github.io/mng-overview/apps/20-gluehwein-challenge/",
+    "repo": "mng-overview#apps/20-gluehwein-challenge"
   },
   {
     "door": 9,
@@ -83,20 +83,20 @@
   {
     "door": 10,
     "category": "Lifehelp",
-    "title": "Lama-Bettzeit",
-    "description": "Bettgeh-Routine mit Bildkarten und Timer, das Lama feiert am Ende.",
-    "logo": "🛏️",
-    "link": "https://24times26.github.io/10-lama-bettzeit/",
-    "repo": "10-lama-bettzeit"
+    "title": "Brunnen-Finder",
+    "description": "Der nächste Trinkbrunnen in deiner Nähe.",
+    "logo": "⛲",
+    "link": "https://24times26.github.io/16-brunnen-finder/",
+    "repo": "16-brunnen-finder"
   },
   {
     "door": 11,
     "category": "Minigame",
-    "title": "Fake Artist",
-    "description": "Alle zeichnen dasselbe Wort, einer weiss es nicht. Wer ist der Fake?",
-    "logo": "🎨",
-    "link": "https://24times26.github.io/11-fake-artist/",
-    "repo": "11-fake-artist"
+    "title": "Alpaka-Treck",
+    "description": "Hüte die Alpaka-Herde über den Bergpass.",
+    "logo": "🦙",
+    "link": "https://24times26.github.io/08-alpaka-treck/",
+    "repo": "08-alpaka-treck"
   },
   {
     "door": 12,
@@ -137,11 +137,11 @@
   {
     "door": 16,
     "category": "Lifehelp",
-    "title": "Brunnen-Finder",
-    "description": "Der nächste Trinkbrunnen in deiner Nähe.",
-    "logo": "⛲",
-    "link": "https://24times26.github.io/16-brunnen-finder/",
-    "repo": "16-brunnen-finder"
+    "title": "Lama-Bettzeit",
+    "description": "Bettgeh-Routine mit Bildkarten und Timer; das Lama feiert am Ende.",
+    "logo": "🦙️",
+    "link": "https://24times26.github.io/10-lama-bettzeit/",
+    "repo": "10-lama-bettzeit"
   },
   {
     "door": 17,
@@ -173,11 +173,11 @@
   {
     "door": 20,
     "category": "Minigame",
-    "title": "Glühwein-Challenge",
-    "description": "Laufen und trinken auf dem Weihnachtsmarkt: nicht verschütten, nicht verbrennen, nicht frieren.",
-    "logo": "🍷",
-    "link": "https://24times26.github.io/20-gluehwein-challenge/",
-    "repo": "20-gluehwein-challenge"
+    "title": "Fake Artist",
+    "description": "Alle zeichnen dasselbe Wort, einer weiss es nicht. Wer ist der Fake?",
+    "logo": "🎨",
+    "link": "https://24times26.github.io/11-fake-artist/",
+    "repo": "11-fake-artist"
   },
   {
     "door": 21,

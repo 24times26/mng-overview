@@ -13,19 +13,19 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Tür 5, Sa 5.12.: 😹 [Lach nicht!](#tür-5) (MG-31)
 - Tür 6, So 6.12.: 🧩 [Verwechsel-Porträt](#tür-6) (AR-57)
 - Tür 7, Mo 7.12.: ⏲️ [Müde-Koch](#tür-7) (LH-21)
-- Tür 8, Di 8.12.: 🦙 [Alpaka-Treck](#tür-8) (MG-45)
+- Tür 8, Di 8.12.: 🍷 [Glühwein-Challenge](#tür-8) (MG-85)
 - Tür 9, Mi 9.12.: 🧩 Foto aus Fotos (ersetzt 🐟 [Challwa](#tür-9), AR-38, jetzt auf der Ersatzliste)
-- Tür 10, Do 10.12.: 🛏️ [Lama-Bettzeit](#tür-10) (LH-28)
-- Tür 11, Fr 11.12.: 🎨 [Fake Artist](#tür-11) (MG-28)
+- Tür 10, Do 10.12.: ⛲ [Brunnen-Finder](#tür-10) (LH-46)
+- Tür 11, Fr 11.12.: 🦙 [Alpaka-Treck](#tür-11) (MG-45)
 - Tür 12, Sa 12.12.: 🕰️ [Odd Clocks](#tür-12) (AR-13)
 - Tür 13, So 13.12.: 🏔️ [Familien-Höhenmeter](#tür-13) (LH-35)
 - Tür 14, Mo 14.12.: ⚔️ [Geschwister-Duell](#tür-14) (MG-53)
 - Tür 15, Di 15.12.: ❄️ [Frost-Worte](#tür-15) (AR-54)
-- Tür 16, Mi 16.12.: ⛲ [Brunnen-Finder](#tür-16) (LH-46)
+- Tür 16, Mi 16.12.: 🦙️ [Lama-Bettzeit](#tür-16) (LH-28)
 - Tür 17, Do 17.12.: 🛷 [Sleigh Run](#tür-17) (MG-02)
 - Tür 18, Fr 18.12.: 🔥 [Ninan](#tür-18) (AR-24)
 - Tür 19, Sa 19.12.: 🧹 [Putz-Pegel](#tür-19) (LH-22)
-- Tür 20, So 20.12.: 🍷 [Glühwein-Challenge](#tür-20) (MG-85)
+- Tür 20, So 20.12.: 🎨 [Fake Artist](#tür-20) (MG-28)
 - Tür 21, Mo 21.12.: 🎆 [Fireworks Composer](#tür-21) (AR-16)
 - Tür 22, Di 22.12.: 🎵 [Aufräum-Song](#tür-22) (LH-52)
 - Tür 23, Mi 23.12.: 🎄 [Stack the Tree](#tür-23) (MG-09)
@@ -215,7 +215,36 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Countdown im Tab-Titel
 - Sprachbefehl «Nudeln 9 Minuten»
 
-<a id="tür-8"></a>
+<a id="tür-8"></a>### Tür 8 · Di 8.12. · 🍷 Glühwein-Challenge (MG-85)
+
+> Über den Weihnachtsmarkt flanieren und trinken, ohne zu verschütten und ohne zu frieren; nebenbei essen und den Wunschzettel abarbeiten. Glühwein macht betrunken, Kinderpunsch gibt einen Zuckerschock.
+
+**Kategorie** 🎮 Minigame · **Aufwand** 1.5h · **Tech** web · **Ähnlich** 25% Kellner-/Tablett-Balance-Spiele · **Risiko** Umfang (Figuren, Stände, Musik), Balancing
+
+**Warum dieser Tag** Rückt für morgen (Di 8.12.) vor — Glühwein-Challenge; Alpaka-Treck wandert auf Tür 11
+
+**MVP / PoC (muss)**
+
+- Figur wählen: Frau oder Mann, je 3 Haare, Jacke/Mantel, Hose
+- Getränk: Glühwein (ab 18, optional mit Amaretto) oder Kinderpunsch (optional mit Rahm)
+- 2D-Markt mit Holzhäuschen, Feuerschalen, Minikarte; bis 150 flanierende Leute (Paare, Familien, Kinderwagen, viele mit Glühwein)
+- Joystick links, Trink-Knopf rechts; Schwapp-Physik, Rempler nur wenn man drängelt
+- Temperaturfenster: über 65 °C verbrannt, 50–65 °C wärmt
+- Körperwärme sinkt immer schneller; Laufen, Feuer, warmes Essen und Trinken helfen; bei 0 nach Hause
+- Budget Fr. 100.–; Stände: nachschenken, essen (jede Sorte 1×, wärmt, bremst den Schwips), Geschenke vom Wunschzettel
+- Jederzeit freiwillig heimgehen; mit erfülltem Wunschzettel zählt die restliche Wärme als Bonus
+- Weihnachtsmusik als Spieluhr (gemeinfreie Melodien), betrunken schief, Zucker schneller
+
+**Fertig, wenn** Eine Runde dauert 3–5 Minuten, und nach jeder Tasse fühlt sich die Steuerung anders an.
+
+**Optionale Ziel-Funktionen (nach dem MVP)**
+
+- Multiplayer: zwei Spieler auf einem Gerät oder Rangliste per Link
+- Neigungssteuerung
+- Ins Handy pusten kühlt das Getränk
+- Depot-Tasse zurückbringen
+- Rangliste per Link
+
 ### Tür 8 · Di 8.12. · 🦙 Alpaka-Treck (MG-45)
 
 > Hüte die Alpaka-Herde mit dem Finger über den Bergpass.
@@ -266,7 +295,30 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Regen-Modus nach Live-Wetter
 - Wasser-Atmo als Sound
 
-<a id="tür-10"></a>
+<a id="tür-10"></a>### Tür 10 · Do 10.12. · ⛲ Brunnen-Finder (LH-46)
+
+> Der nächste Trinkbrunnen in deiner Nähe.
+
+**Kategorie** 🩷 Lifehelp · **Aufwand** 1h · **Tech** api, gps · **Ähnlich** 50% Refill (Trinkwasser-Karte) · **Risiko** Overpass manchmal langsam
+
+**Warum dieser Tag** Tausch mit Lama-Bettzeit (Tür 16)
+
+**MVP / PoC (muss)**
+
+- Standort
+- Overpass-Abfrage `amenity=drinking_water` im Umkreis 1 km
+- Die 5 nächsten mit Distanz und Richtungspfeil
+- Leaflet-Karte, Link zur Navigation
+
+**Fertig, wenn** In Zürich erscheinen die nächsten Brunnen in unter 5 s.
+
+**Optionale Ziel-Funktionen (nach dem MVP)**
+
+- Filter (Trinkwasser ja/nein, im Winter in Betrieb)
+- Offline-Cache für die eigene Stadt
+- Favoriten
+- Brunnen-Infos und Fotos aus OSM/Wikimedia
+
 ### Tür 10 · Do 10.12. · 🛏️ Lama-Bettzeit (LH-28)
 
 > Bettgeh-Routine mit Bildkarten und Timer; das Lama feiert am Ende.
@@ -291,7 +343,31 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Belohnung nach 7 Sternen
 - Karten vorlesen (Sprachausgabe)
 
-<a id="tür-11"></a>
+<a id="tür-11"></a>### Tür 11 · Fr 11.12. · 🦙 Alpaka-Treck (MG-45)
+
+> Hüte die Alpaka-Herde mit dem Finger über den Bergpass.
+
+**Kategorie** 🎮 Minigame · **Aufwand** 1.5h · **Tech** web · **Ähnlich** 40% Flock!
+
+**Warum dieser Tag** Alpaka-Treck anstelle von Fake Artist
+
+**MVP / PoC (muss)**
+
+- Herde mit 10 Alpakas (Boids), weicht dem Finger aus
+- Level mit Abgründen als Polygone
+- Schlüssel einsammeln öffnet das Tor
+- Ziel: mindestens 6 Alpakas durchbringen
+- 3 Levels
+
+**Fertig, wenn** Level 1–3 sind spielbar, die Herde verhält sich glaubwürdig.
+
+**Optionale Ziel-Funktionen (nach dem MVP)**
+
+- Hütehund-Modus
+- Wind und Schnee
+- Levels 4–10
+- Sterne-Wertung nach Zeit und Anzahl
+
 ### Tür 11 · Fr 11.12. · 🎨 Fake Artist (MG-28)
 
 > Alle zeichnen dasselbe Wort, einer kennt es nicht. Wer ist der Fake?
@@ -415,7 +491,30 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Anhauchen ins Mikrofon lässt die Scheibe beschlagen
 - Nacht- und Morgenfarben
 
-<a id="tür-16"></a>
+<a id="tür-16"></a>### Tür 16 · Mi 16.12. · 🦙️ Lama-Bettzeit (LH-28)
+
+> Bettgeh-Routine mit Bildkarten und Timer; das Lama feiert am Ende.
+
+**Kategorie** 🩷 Lifehelp · **Aufwand** 1h · **Tech** web · **Ähnlich** 50% Brili Routines
+
+**Warum dieser Tag** Tausch mit Brunnen-Finder (Tür 10)
+
+**MVP / PoC (muss)**
+
+- Karten: Emoji, Text, Minuten; Eltern-Editor
+- Kind-Modus: eine grosse Karte, Timer-Ring, «Fertig»-Knopf
+- Abschluss: Lama-Animation + Stern
+- Sterne-Sammlung
+
+**Fertig, wenn** Eine Routine mit 4 Karten läuft durch und das Kind bedient sie allein.
+
+**Optionale Ziel-Funktionen (nach dem MVP)**
+
+- Mehrere Kinder
+- Morgen-Routine
+- Belohnung nach 7 Sternen
+- Karten vorlesen (Sprachausgabe)
+
 ### Tür 16 · Mi 16.12. · ⛲ Brunnen-Finder (LH-46)
 
 > Der nächste Trinkbrunnen in deiner Nähe.
@@ -516,7 +615,30 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Weihnachtsputz-Modus: alles bis 24.12.
 - Statistik
 
-<a id="tür-20"></a>
+<a id="tür-20"></a>### Tür 20 · So 20.12. · 🎨 Fake Artist (MG-28)
+
+> Alle zeichnen dasselbe Wort, einer kennt es nicht. Wer ist der Fake?
+
+**Kategorie** 🎮 Minigame · **Aufwand** 1h · **Tech** web · **Ähnlich** 90% A Fake Artist Goes to New York · **Risiko** Wortliste
+
+**Warum dieser Tag** Fake Artist übernimmt den Glühwein-Slot (4. Advent)
+
+**MVP / PoC (muss)**
+
+- 4–8 Spieler mit Namen und Farbe
+- Kategorie + Wort; Rollen einzeln verdeckt zeigen (Handy weiterreichen)
+- Gemeinsames Canvas, jeder ein Strich pro Runde, 2 Runden
+- Abstimmung; der Fake darf das Wort raten
+
+**Fertig, wenn** Eine Partie zu fünft auf einem Handy funktioniert.
+
+**Optionale Ziel-Funktionen (nach dem MVP)**
+
+- Wortlisten auf DE, FR und IT
+- Punktestand über mehrere Runden
+- Zeichnung speichern
+- Timer pro Strich
+
 ### Tür 20 · So 20.12. · 🍷 Glühwein-Challenge (MG-85)
 
 > Über den Weihnachtsmarkt flanieren und trinken, ohne zu verschütten und ohne zu frieren; nebenbei essen und den Wunschzettel abarbeiten. Glühwein macht betrunken, Kinderpunsch gibt einen Zuckerschock.
