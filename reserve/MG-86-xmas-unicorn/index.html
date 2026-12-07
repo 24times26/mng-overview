@@ -23,33 +23,33 @@
   textarea { font-family:ui-monospace,monospace; font-size:11px; height:60px; }
   label { font-size:12px; color:var(--mut); font-weight:700; display:block; margin-bottom:10px; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  #board { position:relative; width:min(94vw,480px); aspect-ratio:1; margin:6px auto 0; }
-  .cell { position:absolute; width:16%; aspect-ratio:1; transform:translate(-50%,-50%); background:var(--card);
-    border:1px solid var(--line); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2px; }
-  .cell .em { font-size:20px; line-height:1.1; }
-  .cell .nm { font-size:8px; font-weight:800; text-align:center; line-height:1.1; }
-  .cell .th { font-size:9px; }
-  .cell .toks { position:absolute; bottom:2px; left:0; right:0; display:flex; justify-content:center; gap:2px; }
-  .tok { width:10px; height:10px; border-radius:50%; border:1.5px solid #fff; }
-  #center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:40%; aspect-ratio:1; border-radius:50%;
+  /* rundes Brett: 24 Felder,大小 justiert ohne Überlappung */
+  #board { position:relative; width:min(94vw,520px); aspect-ratio:1; margin:6px auto 0; }
+  .cell { position:absolute; width:11%; aspect-ratio:1; transform:translate(-50%,-50%); background:var(--card);
+    border:1px solid var(--line); border-radius:9px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1px; overflow:hidden; }
+  .cell .em { font-size:14px; line-height:1; }
+  .cell .nm { font-size:7px; font-weight:800; text-align:center; line-height:1.05; }
+  .cell .pr { font-size:7px; color:var(--gold); font-weight:800; }
+  .cell .own { position:absolute; top:0; left:0; right:0; height:4px; }
+  .cell .toks { position:absolute; bottom:1px; left:0; right:0; display:flex; justify-content:center; gap:1px; }
+  .tok { font-size:10px; line-height:1; filter:drop-shadow(0 0 2px #000); }
+  #center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:38%; aspect-ratio:1; border-radius:50%;
     background:radial-gradient(circle, #274b73, #0a1420 78%); border:2px solid var(--gold); display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:3px; padding:6px; text-align:center; }
-  #die { font-size:26px; font-weight:900; }
-  #timer { font-weight:900; font-size:17px; color:var(--gold); font-variant-numeric:tabular-nums; }
-  #log { font-size:10px; color:var(--mut); line-height:1.4; max-height:58px; overflow:hidden; width:100%; }
+  #wheel { width:86%; aspect-ratio:1; border-radius:50%; border:2px solid var(--gold);
+    background:conic-gradient(#274b73 0 45deg, #1d3a5f 45deg 90deg, #274b73 90deg 135deg, #1d3a5f 135deg 180deg, #274b73 180deg 225deg, #1d3a5f 225deg 270deg, #274b73 270deg 315deg, #1d3a5f 315deg 360deg);
+    position:relative; transition:transform 2.2s cubic-bezier(.2,.8,.2,1); }
+  #wheel .lbl { position:absolute; left:50%; top:50%; font-size:11px; font-weight:900; color:var(--gold); }
+  #die { font-size:20px; font-weight:900; min-height:22px; }
+  #timer { font-weight:900; font-size:16px; color:var(--gold); font-variant-numeric:tabular-nums; }
+  #log { font-size:10px; color:var(--mut); line-height:1.4; max-height:56px; overflow:hidden; width:100%; }
   .plist { display:flex; flex-direction:column; gap:6px; }
   .pl { display:flex; align-items:center; gap:8px; background:rgba(10,20,32,.6); border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-size:13px; font-weight:700; }
-  .pl .dot { width:14px; height:14px; border-radius:50%; flex:none; border:2px solid #fff; }
+  .pl .dot { font-size:16px; }
   .pl .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .pl.cur { outline:2px solid var(--gold); }
-  .pl .st { color:var(--mut); font-size:12px; font-variant-numeric:tabular-nums; }
-  #hand { display:flex; gap:8px; flex-wrap:wrap; }
-  .card { flex:1 1 30%; min-width:120px; background:linear-gradient(160deg,#1b3350,#12233a); border:1px solid var(--gold); border-radius:14px; padding:10px; cursor:pointer; }
-  .card .em { font-size:22px; }
-  .card .nm { font-weight:900; font-size:13px; }
-  .card .tx { font-size:11px; color:var(--mut); line-height:1.35; }
-  .card .cost { font-size:10px; color:var(--gold); font-weight:800; }
-  .card.disabled { opacity:.4; cursor:default; }
+  .pl.dead { opacity:.35; }
+  .pl .st { color:var(--mut); font-size:11px; font-variant-numeric:tabular-nums; text-align:right; }
   #actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
   .modal { position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; padding:18px; z-index:9; }
   .modal .box { background:var(--card); border:2px solid var(--gold); border-radius:18px; padding:20px; max-width:340px; width:100%; text-align:center; }
@@ -57,7 +57,7 @@
   .opt { display:block; width:100%; margin:6px 0; text-align:left; background:rgba(157,180,208,.12); color:var(--fg); border:1px solid var(--line); }
   .big { font-size:46px; text-align:center; margin:6px 0; }
   .hidden { display:none !important; }
-  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } button:active { transform:none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } button:active { transform:none; } #wheel { transition:none !important; } }
 </style>
 </head>
 <body>
@@ -65,7 +65,7 @@
 
   <div id="scr-setup">
     <h1>🎄 X-Mas Unicorn <span style="font-size:12px;color:var(--mut)">Reserve MG-86</span></h1>
-    <p class="hint">Weihnachtsmarkt-Startup-Spiel für 2–4 Personen: Ziehe mit deinem Einhorn über 12 Markt-Stationen, sammle Projekte, verbessere sie in der Werkstatt und pitche sie. Wer zuerst <b>6 Pitch-Punkte</b> hat, gewinnt. Harte Spielgrenze: <b>14:30</b>.</p>
+    <p class="hint">Monopoly auf dem runden Weihnachtsmarkt: 24 Felder (2 pro Monat), 6 Kontinente mit je 2–3 Ländern. Scheine: 1, 2, 3, 4, 5, 10 M — kein Retourgeld. Glücksrad mit Sektoren 0–5, 🎴 (Chance) und ⛓️ (Kasten). Wer zuerst alles besitzt oder am meisten M hat (Limit 14:30), gewinnt.</p>
     <div class="panel">
       <label>Dein Name<input id="name" maxlength="14" placeholder="Name"></label>
       <label>Lokal: Spielerzahl<select id="localN"><option value="2" selected>2 Spieler</option><option value="3">3 Spieler</option><option value="4">4 Spieler</option></select></label>
@@ -101,12 +101,10 @@
 
   <div id="scr-game" class="hidden">
     <h1>🎄 X-Mas Unicorn <span id="turnInfo" style="font-size:13px;color:var(--gold)"></span></h1>
-    <div id="tutor" class="panel hint">🧭 <b>3 Schritte pro Zug:</b> 1) Würfeln &amp; bewegen 2) Feld-Effekt abhandeln 3) optional 1 Handkarte spielen → «Zug beenden». Ziel: 6 Pitch-Punkte.</div>
-    <div id="board"><div id="center"><div id="die">🎲</div><div id="timer">14:30</div><div id="log"></div></div></div>
+    <div id="tutor" class="panel hint">🧭 <b>Zug:</b> 1) Glücksrad drehen (0–5 ziehen, 🎴 = Chance, ⛓️ = Kasten) 2) Feld-Effekt: kaufen oder Miete zahlen 3) «Zug beenden». Kontinent komplett = doppelte Miete.</div>
+    <div id="board"><div id="center"><div id="wheel"></div><div id="die">🎡</div><div id="timer">14:30</div><div id="log"></div></div></div>
     <div id="actions"></div>
-    <h2>Deine Handkarten</h2>
-    <div class="panel"><div id="hand"></div></div>
-    <h2>Spieler</h2>
+    <h2>Spieler & Besitz</h2>
     <div class="panel"><div class="plist" id="plist"></div></div>
   </div>
 
@@ -120,257 +118,203 @@
 
 </div>
 <div class="modal" id="choiceModal"><div class="box"><h3 id="choiceTitle"></h3><div id="choiceOpts"></div></div></div>
-<div class="modal" id="handoffModal"><div class="box"><div class="big">📱</div><h3 id="handoffName"></h3><p class="hint">Gerät übergeben — die Handkarten bleiben bis zur Bestätigung verdeckt.</p><button class="gold" id="handoffOk">Los geht's</button></div></div>
+<div class="modal" id="handoffModal"><div class="box"><div class="big">📱</div><h3 id="handoffName"></h3><p class="hint">Gerät übergeben.</p><button class="gold" id="handoffOk">Los geht's</button></div></div>
 
 <script>
 (() => {
-  // ================= Engine (rein, seedbar — für Simulationen via globalThis.__XMU) =================
-  const GAME_MS = 14.5 * 60 * 1000, WIN_POINTS = 6, HAND_LIMIT = 5, MAX_PROJECTS = 5;
-  const COLORS = ['#e63946', '#4ea8de', '#ffd27d', '#b388ff'];
-  const THEMES = [['food','🍫'],['tech','☁️'],['toy','🧸']];
-  const FIELDS = [];
-  const PATTERN = []; for (let k = 0; k < 6; k++) PATTERN.push('markt','werk','event','pitch');
-  PATTERN.forEach((t, i) => {
-    const f = { t, em: t==='markt'?'🎪':t==='pitch'?'🎯':t==='werk'?'🔧':'🎲', n: t==='markt'?'Markt':t==='pitch'?'Pitch':t==='werk'?'Werkstatt':'Event' };
-    if (t === 'pitch') { const [theme, tem] = THEMES[FIELDS.filter(x => x.t === 'pitch').length % 3]; f.theme = theme; f.tem = tem; }
-    FIELDS.push(f);
-  });
-  const PROJECTS = {
-    food: ['Kakao-as-a-Service', 'Lebkuchen Analytics', 'Glühwein-Abo', 'Stollen OS'],
-    tech: ['Wunschzettel Cloud', 'SchlittenLogistik', 'Rentierschlitten-App', 'Elfen-DevOps'],
-    toy: ['Wichtel-Werkstatt', 'Schneekugel-Simulator', 'Plätzchen-Baukasten', 'Teddy-Testlabor']
-  };
-  const CARDS = [
-    { em:'🎁', n:'Geschenk', cost:0, txt:'+1 Budget', fx:'budget1' },
-    { em:'💰', n:'Engel investiert', cost:0, txt:'+2 Budget', fx:'budget2' },
-    { em:'🔨', n:'Elfen-Hackathon', cost:0, txt:'Verbessere 1 eigenes Projekt', fx:'upgrade' },
-    { em:'🎯', n:'Schnell-Pitch', cost:1, txt:'Pitche sofort 1 Projekt', fx:'pitch' },
-    { em:'🧾', n:'Steuerprüfung', cost:0, txt:'−1 Budget', fx:'tax' },
-    { em:'😈', n:'Grinch', cost:0, txt:'Nimm 1 Budget von 1 Gegner', fx:'steal' },
-    { em:'🛠️', n:'Werkstatt-Gutschein', cost:1, txt:'Erhalte 1 Projekt', fx:'project' },
-    { em:'♻️', n:'Recycling', cost:0, txt:'Lege 1 Karte ab, ziehe 2', fx:'cycle' },
-    { em:'🎄', n:'Weihnachtsgeld', cost:0, txt:'Alle erhalten +1 Budget', fx:'allbudget' },
-    { em:'🚀', n:'Boost', cost:0, txt:'+1 Budget, ziehe 1 Karte', fx:'boost' },
-    { em:'🧊', n:'Kälteeinbruch', cost:0, txt:'Alle Gegner −1 Budget', fx:'freeze' },
-    { em:'🎫', n:'Gratis-Zug', cost:0, txt:'Ziehe 1 Karte', fx:'draw1' },
-    { em:'🎯', n:'Schnell-Pitch II', cost:1, txt:'Pitche sofort 1 Projekt', fx:'pitch' },
-    { em:'🛠️', n:'Werkstatt-Gutschein II', cost:1, txt:'Erhalte 1 Projekt', fx:'project' }
+  // ================= Engine (rein, seedbar — Simulation via globalThis.__XMU) =================
+  const GAME_MS = 14.5 * 60 * 1000, START_MONEY = 15, SALARY = 2, KILO = 'M';
+  const FIGS = ['🦄', '🎅', '🤶', '🦌'];
+  const MONTHS = ['Jan','Jan','Feb','Feb','Mär','Mär','Apr','Apr','Mai','Mai','Jun','Jun','Jul','Jul','Aug','Aug','Sep','Sep','Okt','Okt','Nov','Nov','Dez','Dez'];
+  const CONT = [
+    { n:'Europa', c:'#e63946' }, { n:'Asien', c:'#f4a261' }, { n:'Afrika', c:'#e9c46a' },
+    { n:'Amerika', c:'#2a9d8f' }, { n:'Ozeanien', c:'#4ea8de' }, { n:'Antarktis', c:'#b388ff' }
   ];
-  const EVENTS = [
-    { em:'💰', txt:'+1 Budget', fx:'budget1' },
-    { em:'🎁', txt:'+1 Karte', fx:'draw1' },
-    { em:'🎄', txt:'Alle erhalten +1 Budget', fx:'allbudget' },
-    { em:'🧊', txt:'−1 Budget (Kälteeinbruch)', fx:'tax' },
-    { em:'🔧', txt:'1 eigenes Projekt verbessern (falls vorhanden)', fx:'upgrade' },
-    { em:'🎯', txt:'Mini-Pitch: +1 Pitch-Punkt', fx:'point1' }
+  // 24 Felder im Kreis, 2 pro Monat: 16 Länder in 6 Kontinenten (3,3,3,3,2,2) + Los, Kasten, 4× Chance, Grinch, Parkpltz
+  const F = [
+    { t:'los', em:'🎄', n:'Los' },
+    { t:'land', g:0, em:'🏔️', n:'Schweiz', price:2 },
+    { t:'chance', em:'🎴', n:'Chance' },
+    { t:'land', g:0, em:'🐻', n:'Deutschland', price:2 },
+    { t:'land', g:1, em:'🗾', n:'Japan', price:3 },
+    { t:'grinch', em:'😈', n:'Grinch' },
+    { t:'land', g:1, em:'🏮', n:'China', price:3 },
+    { t:'land', g:2, em:'🐫', n:'Ägypten', price:4 },
+    { t:'chance', em:'🎴', n:'Chance' },
+    { t:'land', g:2, em:'🦁', n:'Südafrika', price:4 },
+    { t:'park', em:'🅿️', n:'Parkpltz' },
+    { t:'land', g:3, em:'🗽', n:'USA', price:5 },
+    { t:'land', g:3, em:'🪅', n:'Brasilien', price:5 },
+    { t:'chance', em:'🎴', n:'Chance' },
+    { t:'land', g:4, em:'🦘', n:'Australien', price:6 },
+    { t:'kasten', em:'⛓️', n:'Kasten' },
+    { t:'land', g:4, em:'🥝', n:'Neuseeland', price:6 },
+    { t:'chance', em:'🎴', n:'Chance' },
+    { t:'land', g:5, em:'🐧', n:'Antarktis', price:8 },
+    { t:'land', g:5, em:'🎅', n:'Nordpol', price:10 },
+    { t:'land', g:0, em:'🎻', n:'Österreich', price:3 },
+    { t:'land', g:1, em:'🕌', n:'Indien', price:4 },
+    { t:'land', g:2, em:'🦒', n:'Kenia', price:5 },
+    { t:'land', g:3, em:'🌮', n:'Mexiko', price:6 },
+    { t:'chance', em:'🎴', n:'Chance' }
+  ];
+  const CHANCE = [
+    { em:'🎄', txt:'Rücke zum Los vor (+2 M).', go:0 },
+    { em:'💰', txt:'Ein Engel zahlt: +2 M.', money:2 },
+    { em:'🧾', txt:'Steuern: −1 M.', money:-1 },
+    { em:'⛓️', txt:'Ab in den Kasten!', jail:true },
+    { em:'🔀', txt:'Tausche 1 Land mit 1 Gegner (deins wählst du, seins zufällig).', trade:true },
+    { em:'😈', txt:'Stibitze 1 zufälliges Land von 1 Gegner.', steal:true },
+    { em:'🎁', txt:'Alle zahlen dir 1 M.', collect:1 },
+    { em:'🛠️', txt:'Schlitten kaputt: −2 M.', money:-2 },
+    { em:'💰', txt:'Weihnachtsgeld: +3 M.', money:3 },
+    { em:'🎲', txt:'Würfle noch einmal.', again:true }
   ];
 
   function mulberry32(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  function shuffled(arr, rnd) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  const pick = (arr, rnd) => arr[Math.floor(rnd() * arr.length)];
+  function shuffled(a, rnd) { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
 
-  function newGame(nPlayers, seed, now) {
+  function newGame(n, seed, now) {
     const rnd = mulberry32(seed);
-    const deck = shuffled(CARDS.map((_, i) => i), rnd);
     const players = [];
-    for (let i = 0; i < nPlayers; i++) {
-      players.push({ id: 'p' + i, name: 'Spieler ' + (i + 1), color: COLORS[i % 4], pos: 0, budget: 3, points: 0, pitched: 0,
-        projects: [newProject(rnd)], hand: [deck.pop(), deck.pop(), deck.pop()] });
-    }
-    return { v: 2, players, turn: 0, phase: 'roll', die: null, deck, discard: [], log: ['🎄 Spiel gestartet — 6 Pitch-Punkte gewinnen!'],
-      tEnd: (now || Date.now()) + GAME_MS, over: false, winner: null, result: null, pending: null, cardUsed: false, seed };
+    for (let i = 0; i < n; i++) players.push({ id:'p'+i, name:'Spieler '+(i+1), fig:FIGS[i%4], color:CONT[i%4] && ['#e63946','#4ea8de','#ffd27d','#b388ff'][i%4], pos:0, money:START_MONEY, jail:0, jailTurns:0, alive:true });
+    return { v:3, players, turn:0, phase:'roll', die:null, doubles:0, deck:shuffled(CHANCE.map((_,i)=>i), rnd), owners:{}, log:['🎄 Spiel gestartet — Scheine 1/2/3/4/5/10 M, kein Retourgeld.'],
+      tEnd:(now||Date.now())+GAME_MS, over:false, winner:null, result:null, pending:null, seed };
   }
-  function newProject(rnd) { const cat = pick(['food', 'tech', 'toy'], rnd); return { name: pick(PROJECTS[cat], rnd), cat, lvl: 0 }; }
+  const log = (s, m) => { s.log.push(m); if (s.log.length > 60) s.log.shift(); };
+  const cur = s => s.players[s.turn];
+  const contFields = g => F.map((f,i)=>f.t==='land'&&f.g===g?i:-1).filter(i=>i>=0);
+  const hasCont = (s,g,pid) => contFields(g).every(i => s.owners[i] === pid);
+  const wealth = (s,p) => p.money + F.reduce((a,f,i)=>a+(f.price&&s.owners[i]===p.id?f.price:0),0);
+  const nameOf = (s,id) => (s.players.find(p=>p.id===id)||{}).name || '?';
 
-  function log(state, s) { state.log.push(s); if (state.log.length > 60) state.log.shift(); }
-  function cur(state) { return state.players[state.turn]; }
-  function drawCard(state, p) { if (!state.deck.length) state.deck = shuffled(CARDS.map((_, i) => i), mulberry32(state.seed + state.discard.length + state.log.length)); const c = state.deck.pop(); p.hand.push(c); return c; }
-
-  function applyAction(state, pid, act) {
-    if (state.over) return false;
-    const p = cur(state);
-    if (!p || p.id !== pid) return false; // Host prüft Zugbesitz
-    const rnd = mulberry32(state.seed * 7 + state.log.length * 131 + state.turn * 17 + (act.a === 'roll' ? Math.floor((act.r || Math.random()) * 1e9) : 0));
-    if (state.pending) { // offenes Auswahlfenster: nur die Wahl ist erlaubt
-      if (act.a !== 'choose') return false;
-      return resolveChoice(state, p, act, rnd);
-    }
-    if (act.a === 'roll' && state.phase === 'roll') return doRoll(state, p, act.r, rnd);
-    if (act.a === 'play' && state.phase === 'play' && !state.cardUsed) return doPlay(state, p, act.card, rnd);
-    if (act.a === 'discard' && state.phase === 'discard') return doDiscard(state, p, act.card);
-    if (act.a === 'end' && (state.phase === 'play' || state.phase === 'roll')) return doEnd(state);
+  function applyAction(s, pid, act) {
+    if (s.over) return false;
+    const p = cur(s); if (!p || p.id !== pid || !p.alive) return false;
+    const rnd = mulberry32((s.seed ^ (s.log.length * 2654435761)) >>> 0);
+    if (s.pending) { if (act.a !== 'choose') return false; return resolveChoice(s, p, act, rnd); }
+    if (act.a === 'roll' && s.phase === 'roll') return doRoll(s, p, act.r, rnd);
+    if (act.a === 'buy' && s.phase === 'decide') return doBuy(s, p);
+    if (act.a === 'skip' && s.phase === 'decide') return doSkip(s, p);
+    if (act.a === 'end' && s.phase === 'end') return doEnd(s);
     return false;
   }
-
-  function doRoll(state, p, r, rnd) {
-    const d = 1 + Math.floor((r !== undefined ? r : rnd()) * 6);
-    state.die = d; state.phase = 'field';
-    p.pos = (p.pos + d) % 12;
-    log(state, '🎲 ' + p.name + ' würfelt ' + d + ' → Feld ' + (p.pos + 1) + ' (' + FIELDS[p.pos].n + ').');
-    resolveField(state, p, rnd);
-    if (state.over) return true;
-    if (state.pending) return true; // wartet auf Wahl
-    // Karte ziehen
-    const c = drawCard(state, p);
-    log(state, '🂠 ' + p.name + ' zieht «' + CARDS[c].n + '».');
-    if (p.hand.length > HAND_LIMIT) { state.phase = 'discard'; state.pending = { kind: 'discard', for: p.id }; log(state, '🖐 Hand voll (' + p.hand.length + '/' + HAND_LIMIT + ') — 1 Karte abwerfen.'); }
-    else { state.phase = 'play'; state.cardUsed = false; }
-    return true;
-  }
-
-  function resolveField(state, p, rnd) {
-    const f = FIELDS[p.pos];
-    if (f.t === 'markt') {
-      if (p.projects.length < MAX_PROJECTS) { const pr = newProject(rnd); p.projects.push(pr); log(state, '🎪 ' + p.name + ' gründet «' + pr.name + '» (' + pr.cat + ').'); }
-      else { p.budget++; log(state, '🎪 Projektlager voll — ' + p.name + ' kriegt +1 Budget.'); }
-    } else if (f.t === 'werk') {
-      if (p.projects.length) { state.pending = { kind: 'upgrade', for: p.id, opts: p.projects.map((pr, i) => i) }; log(state, '🔧 Werkstatt: welches Projekt verbessern?'); }
-      else { p.budget++; log(state, '🔧 Keine Projekte — ' + p.name + ' kriegt +1 Budget.'); }
-    } else if (f.t === 'pitch') {
-      if (p.projects.length) { state.pending = { kind: 'pitch', for: p.id, theme: f.theme, tem: f.tem, opts: p.projects.map((pr, i) => i) }; log(state, '🎯 Pitch-Stage ' + f.tem + ': welches Projekt pitchen?'); }
-      else { p.budget++; log(state, '🎯 Nichts zu pitchen — ' + p.name + ' kriegt +1 Budget.'); }
-    } else if (f.t === 'event') {
-      const e = pick(EVENTS, rnd);
-      log(state, '🎲 Event: ' + e.txt);
-      applyFx(state, p, e.fx, rnd, null);
-      if (state.pending) return; // Event «upgrade» kann Wahl auslösen
-    }
-  }
-
-  function pitchPoints(pr, theme) { return (pr.lvl >= 1 && pr.cat === theme) ? 3 : 2; }
-
-  function applyFx(state, p, fx, rnd, choice) {
-    const others = () => state.players.filter(q => q.id !== p.id);
-    switch (fx) {
-      case 'budget1': p.budget++; break;
-      case 'budget2': p.budget += 2; break;
-      case 'tax': p.budget = Math.max(0, p.budget - 1); break;
-      case 'allbudget': state.players.forEach(q => q.budget++); break;
-      case 'freeze': others().forEach(q => q.budget = Math.max(0, q.budget - 1)); break;
-      case 'draw1': if (p.hand.length < HAND_LIMIT) drawCard(state, p); break;
-      case 'project': if (p.projects.length < MAX_PROJECTS) { const pr = newProject(rnd); p.projects.push(pr); log(state, '🛠 ' + p.name + ' erhält Projekt «' + pr.name + '».'); } else p.budget++; break;
-      case 'upgrade':
-        if (!p.projects.length) { p.budget++; log(state, '🔧 Keine Projekte — +1 Budget stattdessen.'); }
-        else if (p.projects.length === 1) { p.projects[0].lvl = Math.min(2, p.projects[0].lvl + 1); log(state, '🔧 «' + p.projects[0].name + '» ist jetzt Level ' + p.projects[0].lvl + '.'); }
-        else state.pending = { kind: 'upgrade', for: p.id, opts: p.projects.map((_, i) => i) };
-        break;
-      case 'pitch':
-        if (!p.projects.length) { log(state, '🎯 Nichts zu pitchen.'); p.budget++; }
-        else if (p.projects.length === 1) doPitch(state, p, 0, null);
-        else state.pending = { kind: 'pitch', for: p.id, theme: null, tem: '🎯', opts: p.projects.map((_, i) => i) };
-        break;
-      case 'steal':
-        if (others().some(q => q.budget > 0)) state.pending = { kind: 'steal', for: p.id, opts: others().filter(q => q.budget > 0).map(q => q.id) };
-        break;
-      case 'cycle':
-        if (p.hand.length > 1) state.pending = { kind: 'cycle', for: p.id, opts: p.hand.map((_, i) => i) };
-        else { drawCard(state, p); }
-        break;
-      case 'boost': p.budget++; if (p.hand.length < HAND_LIMIT) drawCard(state, p); break;
-      case 'point1': p.points++; log(state, '🎯 ' + p.name + ' erhält +1 Pitch-Punkt (' + p.points + '/' + WIN_POINTS + ').'); checkWin(state); break;
-    }
-  }
-
-  function doPitch(state, p, idx, theme) {
-    const pr = p.projects[idx]; if (!pr) return;
-    const pts = pitchPoints(pr, theme || FIELDS[p.pos].theme || pr.cat);
-    p.projects.splice(idx, 1); p.points += pts; p.pitched++;
-    log(state, '🎯 ' + p.name + ' pitcht «' + pr.name + '» (Lvl ' + pr.lvl + (theme ? ', Thema ' + theme : '') + ') → +' + pts + ' Punkte (' + p.points + '/' + WIN_POINTS + ').');
-    checkWin(state);
-  }
-  function checkWin(state) {
-    const p = state.players.find(q => q.points >= WIN_POINTS);
-    if (p) endGame(state, p.id, 'regulär: ' + p.name + ' erreicht ' + WIN_POINTS + ' Pitch-Punkte.');
-  }
-  function doPlay(state, p, cardIdx, rnd) {
-    const c = p.hand[cardIdx]; if (c === undefined) return false;
-    const card = CARDS[c];
-    if (p.budget < card.cost) return false;
-    p.budget -= card.cost; p.hand.splice(cardIdx, 1); state.discard.push(c);
-    log(state, '🂠 ' + p.name + ' spielt «' + card.n + '»' + (card.cost ? ' (−' + card.cost + ' Budget)' : '') + ': ' + card.txt);
-    state.cardUsed = true;
-    applyFx(state, p, card.fx, rnd, null);
-    if (state.over) return true;
-    return true;
-  }
-  function doDiscard(state, p, cardIdx) {
-    if (p.hand[cardIdx] === undefined) return false;
-    state.discard.push(p.hand.splice(cardIdx, 1)[0]);
-    state.pending = null;
-    if (state.phase === 'discard') { state.phase = 'play'; state.cardUsed = false; }
-    log(state, '🗑 ' + p.name + ' legt 1 Karte ab.');
-    return true;
-  }
-  function doEnd(state) {
-    state.phase = 'roll'; state.die = null; state.pending = null; state.cardUsed = false;
-    state.turn = (state.turn + 1) % state.players.length;
-    return true;
-  }
-  function resolveChoice(state, p, act, rnd) {
-    const pd = state.pending; if (!pd || pd.for !== p.id) return false;
-    if (pd.kind === 'upgrade') { const pr = p.projects[act.opt]; if (!pr) return false; pr.lvl = Math.min(2, pr.lvl + 1); log(state, '🔧 «' + pr.name + '» ist jetzt Level ' + pr.lvl + '.'); state.pending = null; state.phase = 'play'; state.cardUsed = false; return true; }
-    if (pd.kind === 'pitch') { const idx = act.opt; state.pending = null; doPitch(state, p, idx, pd.theme); if (!state.over) { state.phase = 'play'; state.cardUsed = false; } return true; }
-    if (pd.kind === 'steal') { const q = state.players.find(x => x.id === act.opt); if (!q || q.budget <= 0) return false; q.budget--; p.budget++; log(state, '😈 Grinch: ' + p.name + ' nimmt ' + q.name + ' 1 Budget.'); state.pending = null; state.phase = 'play'; state.cardUsed = false; return true; }
-    if (pd.kind === 'cycle') { doDiscard(state, p, act.opt); drawCard(state, p); drawCard(state, p); state.pending = null; state.phase = 'play'; state.cardUsed = false; return true; }
-    if (pd.kind === 'discard') { return doDiscard(state, p, act.opt); }
-    return false;
-  }
-
-  function resolveWinner(state, byTime) {
-    const rnd = mulberry32(state.seed ^ 0xC0FFEE);
-    const rank = [...state.players].sort((a, b) => b.points - a.points || b.pitched - a.pitched || b.budget - a.budget);
-    let winner = rank[0], how;
-    if (rank.length > 1 && rank[0].points === rank[1].points && rank[0].pitched === rank[1].pitched && rank[0].budget === rank[1].budget) {
-      const tied = rank.filter(q => q.points === rank[0].points && q.pitched === rank[0].pitched && q.budget === rank[0].budget);
-      winner = pick(tied, rnd);
-      how = 'Stichentscheid per Los unter ' + tied.map(t => t.name).join(', ') + ' (gleichstand bei Punkten, Projekten und Budget).';
+  // Glücksrad: 8 Sektoren — 0..5 ziehen, 6 = Chance, 7 = Kasten
+  const SECTORS = ['0','1','2','3','4','5','🎴','⛓️'];
+  function doRoll(s, p, r, rnd) {
+    const sec = Math.floor((r !== undefined ? r : rnd()) * 8);
+    s.die = sec; s.lastSector = sec;
+    if (sec === 6) { log(s, '🎡 ' + p.name + ': 🎴 Chance!'); drawChance(s, p, rnd); return true; }
+    if (sec === 7) { log(s, '🎡 ' + p.name + ': ⛓️ Kasten!'); sendToJail(s, p); s.phase = 'end'; return true; }
+    if (p.jail > 0) {
+      if (sec >= 1 && sec <= 5) { p.jail = 0; p.jailTurns = 0; log(s, p.name + ' kommt frei und zieht ' + sec + '.'); move(s, p, sec, rnd); }
+      else { p.jailTurns++; if (p.jailTurns >= 3) { pay(s, p, 2, null); p.jail = 0; p.jailTurns = 0; log(s, p.name + ' zahlt 2 M Kaution und zieht ' + sec + '.'); move(s, p, sec, rnd); } else { log(s, p.name + ' sitzt noch im Kasten (' + p.jailTurns + '/3).'); s.phase = 'end'; } }
     } else {
-      how = byTime ? 'Zeitlimit 14:30 erreicht — Sieg nach Pitch-Punkten (' + rank[0].points + '), dann fertige Projekte (' + rank[0].pitched + '), dann Budget (' + rank[0].budget + ').'
-                   : 'regulär: ' + rank[0].name + ' erreicht ' + WIN_POINTS + ' Pitch-Punkte.';
+      move(s, p, sec, rnd);
     }
-    endGame(state, winner.id, how, byTime);
+    land(s, p, rnd);
+    return true;
   }
-  function endGame(state, winnerId, how, byTime) {
-    state.over = true; state.winner = winnerId; state.result = { how, byTime: !!byTime };
-    state.ranking = [...state.players].sort((a, b) => b.points - a.points || b.pitched - a.pitched || b.budget - a.budget)
-      .map(p => ({ name: p.name, color: p.color, points: p.points, pitched: p.pitched, budget: p.budget }));
-    state.pending = null;
-    log(state, '🏁 ' + how);
+  function move(s, p, steps, rnd) { const old = p.pos; p.pos = (p.pos + steps) % 24; if (p.pos < old) { p.money += SALARY; log(s, p.name + ' kassiert ' + SALARY + ' M am Los.'); } }
+  function sendToJail(s, p) { p.pos = 15; p.jail = 1; p.jailTurns = 0; }
+  function pay(s, p, amt, to) { p.money -= amt; if (to) { const q = s.players.find(x => x.id === to); if (q) q.money += amt; } }
+
+  function land(s, p, rnd) {
+    const f = F[p.pos], i = p.pos;
+    if (f.t === 'los') { s.phase = 'end'; }
+    else if (f.t === 'kasten') { log(s, '⛓️ ' + p.name + ' besucht den Kasten (nur zu Besuch).'); s.phase = 'end'; }
+    else if (f.t === 'park') { log(s, '🅿️ ' + p.name + ' parkt gratis.'); s.phase = 'end'; }
+    else if (f.t === 'grinch') { pay(s, p, 2, null); log(s, '😈 Der Grinch klaut ' + p.name + ' 2 M.'); s.phase = 'end'; bankrupt(s, p); }
+    else if (f.t === 'chance') { drawChance(s, p, rnd); }
+    else if (f.t === 'land') {
+      const o = s.owners[i];
+      if (o === undefined || o === null) { s.phase = 'decide'; s.pendingBuy = i; log(s, p.name + ' landet auf ' + f.n + ' (' + f.price + ' M).'); }
+      else if (o === p.id) { s.phase = 'end'; }
+      else {
+        const rent = f.price * (hasCont(s, f.g, o) ? 2 : 1);
+        pay(s, p, rent, o); log(s, p.name + ' zahlt ' + rent + ' M Miete an ' + nameOf(s, o) + ' (' + f.n + (hasCont(s, f.g, o) ? ', Kontinent komplett ×2' : '') + ').');
+        s.phase = 'end'; bankrupt(s, p);
+      }
+    }
   }
-  function tickTime(state, now) { if (!state.over && now >= state.tEnd) resolveWinner(state, true); return state.over; }
+  function drawChance(s, p, rnd) {
+    if (!s.deck.length) s.deck = shuffled(CHANCE.map((_, i) => i), rnd);
+    const c = CHANCE[s.deck.pop()];
+    log(s, '🎴 ' + p.name + ': ' + c.txt);
+    if (c.go !== undefined) { p.pos = c.go; p.money += SALARY; log(s, p.name + ' zieht zum Los (+2 M).'); land(s, p, rnd); return; }
+    if (c.money) { pay(s, p, -c.money, null); bankrupt(s, p); }
+    if (c.jail) { sendToJail(s, p); s.phase = 'end'; return; }
+    if (c.again) { s.phase = 'roll'; return; }
+    if (c.collect) { s.players.forEach(q => { if (q.alive && q.id !== p.id) pay(s, q, c.collect, p.id); }); s.phase = 'end'; return; }
+    if (c.trade) { const foes = s.players.filter(q => q.alive && q.id !== p.id && contFieldsOwned(s, q.id).length); if (foes.length) { s.pending = { kind:'trade', for:p.id, step:1, opts: foes.map(q => q.id) }; s.phase = 'end'; return; } s.phase = 'end'; return; }
+    if (c.steal) { const foes = s.players.filter(q => q.alive && q.id !== p.id && contFieldsOwned(s, q.id).length); if (foes.length) { s.pending = { kind:'steal', for:p.id, opts: foes.map(q => q.id) }; s.phase = 'end'; return; } s.phase = 'end'; return; }
+    s.phase = 'end';
+  }
+  const contFieldsOwned = (s, pid) => F.map((f, i) => f.t === 'land' && s.owners[i] === pid ? i : -1).filter(i => i >= 0);
 
-  // öffentlich vs. privat (Handkarten)
-  function publicState(state) { const { players, ...rest } = state; return { ...rest, players: players.map(p => ({ ...p, hand: p.hand.length })) }; }
-  function privHand(state, pid) { const p = state.players.find(x => x.id === pid); return p ? p.hand : []; }
+  function doBuy(s, p) {
+    const i = s.pendingBuy, f = F[i];
+    if (p.money >= f.price) { p.money -= f.price; s.owners[i] = p.id; log(s, '✅ ' + p.name + ' kauft ' + f.n + ' für ' + f.price + ' M.' + (hasCont(s, f.g, p.id) ? ' — Kontinent ' + CONT[f.g].n + ' komplett! ×2 Miete.' : '')); }
+    s.phase = 'end'; s.pendingBuy = null;
+  }
+  function doSkip(s, p) { log(s, p.name + ' kauft nicht.'); s.phase = 'end'; s.pendingBuy = null; }
+  function doEnd(s) {
+    s.phase = 'roll'; s.die = null; s.pendingBuy = null;
+    s.turn = (s.turn + 1) % s.players.length;
+    while (!s.players[s.turn].alive) s.turn = (s.turn + 1) % s.players.length;
+    const alive = s.players.filter(p => p.alive);
+    if (alive.length === 1) endGame(s, alive[0].id, 'regulär: ' + alive[0].name + ' ist als Einziger übrig.');
+    return true;
+  }
+  function bankrupt(s, p) {
+    if (p.money < 0 && p.alive) {
+      p.alive = false; log(s, '💀 ' + p.name + ' ist pleite und scheidet aus.');
+      const alive = s.players.filter(q => q.alive);
+      if (alive.length === 1) { endGame(s, alive[0].id, 'regulär: ' + alive[0].name + ' ist als Einziger übrig.'); return; }
+      if (alive.length === 0) { resolveWinner(s, false); return; }
+      if (cur(s) && cur(s).id === p.id) { // Pleite im eigenen Zug: Zug überspringen
+        s.turn = (s.turn + 1) % s.players.length;
+        while (!s.players[s.turn].alive) s.turn = (s.turn + 1) % s.players.length;
+        s.phase = 'roll'; s.pending = null; s.pendingBuy = null;
+      }
+    }
+  }
+  function resolveChoice(s, p, act, rnd) {
+    const pd = s.pending; if (!pd || pd.for !== p.id) return false;
+    if (pd.kind === 'trade' && pd.step === 1) { const q = s.players.find(x => x.id === act.opt); if (!q) return false; const mine = contFieldsOwned(s, p.id); if (!mine.length) { s.pending = null; return true; } s.pending = { kind:'trade', for:p.id, step:2, foe:q.id, opts: mine }; return true; }
+    if (pd.kind === 'trade' && pd.step === 2) { const mine = act.opt, foeFields = contFieldsOwned(s, pd.foe); const theirs = foeFields[Math.floor(rnd() * foeFields.length)]; const tmp = s.owners[mine]; s.owners[mine] = s.owners[theirs]; s.owners[theirs] = tmp; log(s, '🔀 Tausch: ' + p.name + ' ↔ ' + nameOf(s, pd.foe) + ' (' + F[mine].n + ' ↔ ' + F[theirs].n + ').'); s.pending = null; return true; }
+    if (pd.kind === 'steal') { const q = s.players.find(x => x.id === act.opt); const fs = contFieldsOwned(s, q.id); if (!fs.length) { s.pending = null; return true; } const f = fs[Math.floor(rnd() * fs.length)]; s.owners[f] = p.id; log(s, '😈 ' + p.name + ' stibitzt ' + F[f].n + ' von ' + q.name + '!'); s.pending = null; return true; }
+    return false;
+  }
+  function endGame(s, wid, how) { s.over = true; s.winner = wid; s.result = { how }; s.pending = null; s.ranking = [...s.players].sort((a,b) => wealth(s,b) - wealth(s,a)).map(p => ({ name:p.name, fig:p.fig, money:p.money, lands: contFieldsOwned(s,p.id).length, wealth: wealth(s,p), alive:p.alive })); log(s, '🏁 ' + how); }
+  function resolveWinner(s, byTime) {
+    const rank = [...s.players].sort((a,b) => wealth(s,b) - wealth(s,a));
+    endGame(s, rank[0].id, byTime ? 'Zeitlimit 14:30 — Sieg nach Vermögen (' + rank[0].name + ', ' + wealth(s, rank[0]) + ' M).' : 'regulär gewonnen.');
+  }
+  function tickTime(s, now) { if (!s.over && now >= s.tEnd) resolveWinner(s, true); return s.over; }
 
-  globalThis.__XMU = { newGame, applyAction, resolveWinner, tickTime, publicState, privHand, FIELDS, CARDS, WIN_POINTS, GAME_MS };
+  globalThis.__XMU = { newGame, applyAction, resolveWinner, tickTime, F, CONT, CHANCE, GAME_MS, wealth };
 
   // ================= UI + Networking =================
   if (typeof document === 'undefined') return;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  let state = null, myId = null, isHost = false, localMode = false, myHand = [], handoffShown = false;
+  let state = null, myId = null, isHost = false, localMode = false, handoffShown = false;
   let pc = null, peerSeq = 0; const peers = {}; const RTC_CFG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+  let dc = null;
 
-  function newLobby(hostId, name) {
-    state = { v: 2, screen: 'lobby', players: [{ id: hostId, name, color: COLORS[0], pos: 0, budget: 3, points: 0, pitched: 0, projects: [], hand: 0 }], log: [] };
-    myId = hostId; isHost = true;
-  }
+  function newLobby(hostId, name) { state = { screen:'lobby', players:[{ id:hostId, name, fig:FIGS[0] }] }; myId = hostId; isHost = true; }
   function startGame() {
-    const n = state.players.length, names = state.players.map(p => p.name);
-    const g = newGame(n, (Math.random() * 1e9) | 0, Date.now());
-    g.screen = 'game'; g.players.forEach((p, i) => { p.name = names[i] || p.name; p.color = state.players[i].color; });
+    const names = state.players.map(p => p.name);
+    const g = newGame(state.players.length, (Math.random() * 1e9) | 0, Date.now());
+    g.screen = 'game'; g.players.forEach((p, i) => { p.name = names[i]; p.fig = FIGS[i % 4]; });
     state = g; broadcast();
   }
-  function push(s) { log(state, s); }
-  function broadcast() { if (isHost) for (const id in peers) { try { peers[id].send(JSON.stringify({ t: 'state', pub: publicState(state), priv: privHand(state, 'u' + id) })); } catch (e) {} render(); }
-  }
+  function broadcast() { if (isHost) for (const id in peers) { try { peers[id].send(JSON.stringify({ t:'state', state })); } catch (e) {} } render(); }
   function act(a, extra) {
     if (localMode || isHost) { applyAction(state, cur(state).id, Object.assign({ a }, extra)); if (isHost) broadcast(); else render(); }
-    else if (dc) dc.send(JSON.stringify({ t: 'act', from: myId, a, ...extra }));
+    else if (dc) dc.send(JSON.stringify({ t:'act', from: myId, a, ...extra }));
   }
-
-  let dc = null;
   async function makeOffer() {
     const peerId = 'p' + (++peerSeq);
     pc = new RTCPeerConnection(RTC_CFG);
@@ -382,116 +326,100 @@
   async function applyAnswer() { if (pc) await pc.setRemoteDescription(JSON.parse(atob($('#answerIn').value.trim()))); }
   async function joinWithOffer() {
     pc = new RTCPeerConnection(RTC_CFG);
-    pc.ondatachannel = e => { dc = e.channel; dc.onopen = () => dc.send(JSON.stringify({ t: 'join', name: $('#name').value.trim() || 'Spieler' })); dc.onmessage = ev => onHostMsg(JSON.parse(ev.data)); };
+    pc.ondatachannel = e => { dc = e.channel; dc.onopen = () => dc.send(JSON.stringify({ t:'join', name: $('#name').value.trim() || 'Spieler' })); dc.onmessage = ev => { const m = JSON.parse(ev.data); if (m.t === 'welcome') myId = m.id; else if (m.t === 'state') { state = m.state; render(); } else if (m.t === 'full') $('#joinStatus').textContent = 'Raum ist voll (max. 4).'; }; };
     await pc.setRemoteDescription(JSON.parse(atob($('#offerIn').value.trim())));
     pc.onicecandidate = () => { if (pc.iceGatheringState === 'complete') $('#answerOut').value = btoa(JSON.stringify(pc.localDescription)); };
     await pc.setLocalDescription(await pc.createAnswer());
-  }
-  function onHostMsg(m) {
-    if (m.t === 'welcome') myId = m.id;
-    else if (m.t === 'state') { state = Object.assign({}, m.pub, { players: m.pub.players.map(p => Object.assign({}, p, { hand: p.id === myId ? myHand : p.hand })) }); myHand = m.priv; state.players.forEach(p => { if (p.id === myId) p.hand = m.priv; }); render(); }
-    else if (m.t === 'full') $('#joinStatus').textContent = 'Raum ist voll (max. 4).';
   }
   function hostWire(ch, peerId) {
     ch.onmessage = e => {
       const m = JSON.parse(e.data);
       if (m.t === 'join') {
-        if (state.screen !== 'lobby' || state.players.length >= 4) { ch.send(JSON.stringify({ t: 'full' })); return; }
-        const idx = state.players.length;
-        state.players.push({ id: 'u' + peerId, name: m.name, color: COLORS[idx % 4], pos: 0, budget: 3, points: 0, pitched: 0, projects: [], hand: 0 });
-        ch.send(JSON.stringify({ t: 'welcome', id: 'u' + peerId }));
-        push('👋 ' + m.name + ' ist beigetreten.'); broadcast();
-      } else if (m.t === 'act') {
-        applyAction(state, m.from, m); broadcast();
-      }
+        if (state.screen !== 'lobby' || state.players.length >= 4) { ch.send(JSON.stringify({ t:'full' })); return; }
+        const id = 'u' + peerId;
+        state.players.push({ id, name: m.name, fig: FIGS[state.players.length % 4] });
+        ch.send(JSON.stringify({ t:'welcome', id })); broadcast();
+      } else if (m.t === 'act') { applyAction(state, m.from, m); broadcast(); }
     };
   }
 
-  // ---------- Render ----------
-  function show(id) { ['scr-setup', 'scr-lobby', 'scr-game', 'scr-over'].forEach(s => $('#' + s).classList.toggle('hidden', s !== id)); }
+  function show(id) { ['scr-setup','scr-lobby','scr-game','scr-over'].forEach(s => $('#' + s).classList.toggle('hidden', s !== id)); }
   function buildBoard() {
     const b = $('#board');
-    FIELDS.forEach((f, i) => {
+    F.forEach((f, i) => {
       const el = document.createElement('div'); el.className = 'cell'; el.id = 'cell' + i;
-      const a = (-90 + i * (360 / FIELDS.length)) * Math.PI / 180, r = 44;
+      const a = (-90 + i * 15) * Math.PI / 180, r = 45;
       el.style.left = (50 + r * Math.cos(a)) + '%'; el.style.top = (50 + r * Math.sin(a)) + '%';
-      el.innerHTML = '<span class="em">' + f.em + '</span><span class="nm">' + f.n + '</span>' + (f.tem ? '<span class="th">' + f.tem + '</span>' : '') + '<div class="toks" id="toks' + i + '"></div>';
+      el.innerHTML = '<div class="own" id="own' + i + '"></div><span class="em">' + f.em + '</span><span class="nm">' + esc(f.n) + '</span>' + (f.price ? '<span class="pr">' + f.price + ' M</span>' : '') + '<span class="mo" style="font-size:6px;color:var(--mut)">' + MONTHS[i] + '</span><div class="toks" id="toks' + i + '"></div>';
       b.appendChild(el);
     });
   }
   function render() {
     if (!state) return;
-    if (state.screen === 'lobby') { $('#lobbyList').innerHTML = state.players.map(p => '<div class="pl"><span class="dot" style="background:' + p.color + '"></span><span class="nm">' + esc(p.name) + (p.id === myId ? ' (du)' : '') + '</span></div>').join(''); $('#btnStart').classList.toggle('hidden', !(isHost || localMode)); $('#lobbyHint').textContent = (isHost || localMode) ? state.players.length + '/4 Spieler' : 'Warte auf den Host …'; show('scr-lobby'); return; }
-    if (state.over) { const w = state.players.find(p => p.id === state.winner); $('#overEmo').textContent = '🏆'; $('#overList').innerHTML = state.ranking.map((r, i) => '<div class="pl"><span class="dot" style="background:' + r.color + '"></span><span class="nm">' + (i + 1) + '. ' + esc(r.name) + '</span><span class="st">🎯' + r.points + ' · 🧱' + r.pitched + ' · 💰' + r.budget + '</span></div>').join(''); $('#overWhy').textContent = state.result ? state.result.how : ''; show('scr-over'); return; }
+    if (state.screen === 'lobby') { $('#lobbyList').innerHTML = state.players.map(p => '<div class="pl"><span class="dot">' + p.fig + '</span><span class="nm">' + esc(p.name) + (p.id === myId ? ' (du)' : '') + '</span></div>').join(''); $('#btnStart').classList.toggle('hidden', !(isHost || localMode)); $('#lobbyHint').textContent = (isHost || localMode) ? state.players.length + '/4 Spieler' : 'Warte auf den Host …'; show('scr-lobby'); return; }
+    if (state.over) { const w = state.players.find(p => p.id === state.winner); $('#overEmo').textContent = w ? w.fig : '🏆'; $('#overList').innerHTML = state.ranking.map((r, i) => '<div class="pl"><span class="dot">' + r.fig + '</span><span class="nm">' + (i+1) + '. ' + esc(r.name) + '</span><span class="st">' + r.wealth + ' M · ' + r.lands + ' Länder</span></div>').join(''); $('#overWhy').textContent = state.result ? state.result.how : ''; show('scr-over'); return; }
     show('scr-game');
-    FIELDS.forEach((f, i) => { $('#toks' + i).innerHTML = state.players.filter(p => p.pos === i).map(p => '<span class="tok" style="background:' + p.color + '"></span>').join(''); });
-    $('#die').textContent = state.die ? '🎲 ' + state.die : '🎲';
+    F.forEach((f, i) => {
+      const o = state.owners[i];
+      $('#own' + i).style.background = o ? (state.players.find(p => p.id === o) || {}).color || '#888' : (f.t === 'land' ? CONT[f.g].c : 'transparent');
+      $('#toks' + i).innerHTML = state.players.filter(p => p.pos === i && p.alive).map(p => '<span class="tok">' + p.fig + '</span>').join('');
+    });
+    $('#die').textContent = state.die !== null && state.die !== undefined ? '🎡 ' + SECTORS[state.die] : '🎡';
+    const w = $('#wheel');
+    if (state.die !== null && state.die !== undefined && state.lastSector !== undefined && state.lastSector === state.die && state.phase !== 'roll') {
+      w.style.transform = 'rotate(' + (360 - state.die * 45 + 22.5 + 360 * 4) + 'deg)';
+    }
     $('#log').innerHTML = state.log.slice(-6).map(esc).join('<br>');
     const p = cur(state);
-    $('#turnInfo').textContent = '— Zug: ' + (p ? p.name : '?') + (p && p.id === myId && !localMode ? ' (du)' : '');
+    $('#turnInfo').textContent = '— Zug: ' + (p ? p.fig + ' ' + p.name : '?') + (p && p.id === myId && !localMode ? ' (du)' : '');
     $('#tutor').style.display = state.log.length <= 2 ? '' : 'none';
-    $('#plist').innerHTML = state.players.map((pl, i) =>
-      '<div class="pl' + (i === state.turn ? ' cur' : '') + '"><span class="dot" style="background:' + pl.color + '"></span><span class="nm">' + esc(pl.name) + (pl.id === myId && !localMode ? ' (du)' : '') + '</span>' +
-      '<span class="st">🎯' + pl.points + '/' + WIN_POINTS + ' · 🧱' + pl.projects.length + ' Proj. · 💰' + pl.budget + ' · 🂠' + (pl.id === myId || localMode ? pl.hand.length : pl.hand) + '</span></div>').join('');
-    // Handkarten
-    const mine = state.players.find(x => x.id === (localMode ? cur(state).id : myId));
-    const handEl = $('#hand');
-    if (localMode && handoffShown === false && state.phase === 'roll') { /* Handoff-Overlay siehe tick */ }
-    handEl.innerHTML = (mine ? mine.hand : []).map((c, i) => {
-      const card = CARDS[c]; const dis = state.phase !== 'play' || state.cardUsed || (mine && mine.budget < card.cost);
-      return '<div class="card' + (dis ? ' disabled' : '') + '" data-i="' + i + '"><div class="em">' + card.em + '</div><div class="nm">' + esc(card.n) + '</div><div class="tx">' + esc(card.txt) + '</div>' + (card.cost ? '<div class="cost">Kosten: ' + card.cost + ' 💰</div>' : '') + '</div>';
-    }).join('') || '<span class="hint">Keine Karten.</span>';
-    handEl.querySelectorAll('.card').forEach(el => el.onclick = () => { if (!el.classList.contains('disabled')) act('play', { card: +el.dataset.i }); });
-    // Aktionen
+    $('#plist').innerHTML = state.players.map((pl, i) => {
+      const mine = F.map((f, j) => f.t === 'land' && state.owners[j] === pl.id ? f : null).filter(Boolean);
+      const byCont = CONT.map((c, g) => { const n = mine.filter(f => f.g === g).length; return n ? '<span style="color:' + c.c + '">' + c.n + ' ' + n + '/' + contFields(g).length + '</span>' : null; }).filter(Boolean).join(' · ');
+      return '<div class="pl' + (i === state.turn && !state.over ? ' cur' : '') + (pl.alive ? '' : ' dead') + '"><span class="dot">' + pl.fig + '</span><span class="nm">' + esc(pl.name) + (pl.id === myId && !localMode ? ' (du)' : '') + (pl.jail ? ' ⛓️' : '') + '</span><span class="st">' + pl.money + ' M' + (byCont ? '<br>' + byCont : '') + '</span></div>';
+    }).join('');
     const bar = $('#actions'); bar.innerHTML = '';
     const myTurnNow = localMode || (p && p.id === myId);
     const addBtn = (txt, fn, cls) => { const b = document.createElement('button'); b.textContent = txt; b.className = cls || ''; b.onclick = fn; bar.appendChild(b); };
     if (myTurnNow && !state.pending) {
-      if (state.phase === 'roll') addBtn('🎲 Würfeln', () => act('roll'));
-      else if (state.phase === 'discard') addBtn('🗑 1 Karte abwerfen', () => openChoice('discard'), 'ghost');
-      else if (state.phase === 'play') addBtn('➡️ Zug beenden', () => act('end'), 'gold');
+      if (state.phase === 'roll') addBtn('🎡 Glücksrad drehen', () => act('roll'));
+      else if (state.phase === 'decide') { const f = F[state.pendingBuy]; addBtn('✅ ' + f.n + ' kaufen (' + f.price + ' M)', () => act('buy')); addBtn('❌ Ablehnen', () => act('skip'), 'ghost'); }
+      else if (state.phase === 'end') addBtn('➡️ Zug beenden', () => act('end'), 'gold');
     } else if (!myTurnNow) bar.innerHTML = '<span class="hint">Warte auf ' + esc(p ? p.name : '') + ' …</span>';
-    if (state.pending) openChoice(state.pending.kind);
+    if (state.pending) openChoice(state.pending);
   }
-  function openChoice(kind) {
-    const p = cur(state); const pd = state.pending; if (!pd) return;
-    const modal = $('#choiceModal');
-    const title = { upgrade: '🔧 Projekt verbessern', pitch: '🎯 Projekt pitchen ' + (pd.tem || ''), steal: '😈 Wem 1 Budget nehmen?', cycle: '♻️ Welche Karte abwerfen?', discard: '🗑 Hand voll — 1 Karte abwerfen' }[kind] || 'Wahl';
+  function openChoice(pd) {
+    const p = cur(state);
+    const modal = $('#choiceModal'), box = $('#choiceOpts');
+    let title = '', opts = [];
+    if (pd.kind === 'trade' && pd.step === 1) { title = '🔀 Mit wem tauschen?'; opts = pd.opts.map(id => ({ opt: id, lbl: nameOf(state, id) })); }
+    if (pd.kind === 'trade' && pd.step === 2) { title = '🔀 Welches deiner Länder tauschen?'; opts = pd.opts.map(i => ({ opt: i, lbl: F[i].em + ' ' + F[i].n + ' (' + F[i].price + ' M)' })); }
+    if (pd.kind === 'steal') { title = '😈 Wem ein Land stibitzen?'; opts = pd.opts.map(id => ({ opt: id, lbl: nameOf(state, id) })); }
     $('#choiceTitle').textContent = title;
-    const box = $('#choiceOpts'); box.innerHTML = '';
-    const opts = kind === 'upgrade' ? p.projects.map((pr, i) => ({ i, lbl: pr.tem || '' + pr.name + ' (Lvl ' + pr.lvl + ')' }))
-      : kind === 'pitch' ? p.projects.map((pr, i) => ({ i, lbl: pr.name + ' (Lvl ' + pr.lvl + ', ' + pr.cat + ')' }))
-      : kind === 'steal' ? state.players.filter(q => q.id !== p.id && q.budget > 0).map(q => ({ i: q.id, lbl: q.name + ' (' + q.budget + ' 💰)' }))
-      : p.hand.map((c, i) => ({ i, lbl: CARDS[c].em + ' ' + CARDS[c].n }));
-    if (!opts.length) { modal.style.display = 'none'; return; }
-    opts.forEach(o => { const b = document.createElement('button'); b.className = 'opt'; b.textContent = o.lbl; b.onclick = () => { modal.style.display = 'none'; act('choose', { opt: o.i }); }; box.appendChild(b); });
-    modal.style.display = 'flex';
+    box.innerHTML = '';
+    opts.forEach(o => { const b = document.createElement('button'); b.className = 'opt'; b.textContent = o.lbl; b.onclick = () => { modal.style.display = 'none'; act('choose', { opt: o.opt }); }; box.appendChild(b); });
+    modal.style.display = opts.length ? 'flex' : 'none';
   }
 
-  // ---------- Timer (absolute Endzeit — korrekt auch nach Hintergrund-Tab) ----------
   function tick() {
     if (state && state.screen === 'game') {
       const left = Math.max(0, state.tEnd - Date.now());
-      const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
-      $('#timer').textContent = m + ':' + String(s).padStart(2, '0');
+      $('#timer').textContent = Math.floor(left / 60000) + ':' + String(Math.floor(left % 60000 / 1000)).padStart(2, '0');
       if (left <= 0 && (isHost || localMode)) { if (isHost) { resolveWinner(state, true); broadcast(); } else { resolveWinner(state, true); render(); } }
-      if (localMode && !state.over && cur(state) && !handoffShown && state.phase === 'roll' && state.log.length > 1) {
-        handoffShown = true; $('#handoffName').textContent = cur(state).name + ' ist dran'; $('#handoffModal').style.display = 'flex';
-      }
+      if (localMode && !state.over && cur(state) && state.phase === 'roll' && state.log.length > 1 && !handoffShown) { handoffShown = true; $('#handoffName').textContent = cur(state).fig + ' ' + cur(state).name + ' ist dran'; $('#handoffModal').style.display = 'flex'; }
     }
     render();
   }
   $('#handoffOk').onclick = () => { $('#handoffModal').style.display = 'none'; };
 
-  // ---------- Setup ----------
   $('#name').value = localStorage.getItem('xu_name') || '';
   $('#name').oninput = e => localStorage.setItem('xu_name', e.target.value);
   $('#btnLocal').onclick = () => {
     localMode = true; handoffShown = false;
     newLobby('local', $('#name').value.trim() || 'Host');
     const n = Math.min(4, Math.max(2, +$('#localN').value || 2));
-    for (let i = 1; i < n; i++) state.players.push({ id: 'local' + i, name: 'Spieler ' + (i + 1), color: COLORS[i % 4], pos: 0, budget: 3, points: 0, pitched: 0, projects: [], hand: 0 });
-    startGame(); render();
+    for (let i = 1; i < n; i++) state.players.push({ id:'local'+i, name:'Spieler '+(i+1), fig:FIGS[i%4] });
+    startGame();
   };
   $('#btnHost').onclick = () => { newLobby('host', $('#name').value.trim() || 'Host'); $('#hostBox').classList.remove('hidden'); render(); };
   $('#btnOffer').onclick = () => makeOffer();
