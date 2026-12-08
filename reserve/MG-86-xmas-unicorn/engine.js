@@ -16,9 +16,9 @@
     { t: 'los', em: '★', n: 'Los' },
     { t: 'land', g: 0, em: '🥝', n: 'Neuseeland', short: 'Neuseel.', price: 2 },
     { t: 'land', g: 0, em: '🦘', n: 'Australien', price: 3 },
+    { t: 'train', em: '🚂', n: 'Lichter-Express', short: 'Lichterzug', price: 5, campaign: 'Mobile Lichtershow' },
     { t: 'land', g: 1, em: '🐪', n: 'Ägypten', price: 3 },
     { t: 'land', g: 1, em: '🦒', n: 'Kenia', price: 4 },
-    { t: 'train', em: '🚂', n: 'Lichter-Express', short: 'Lichterzug', price: 5, campaign: 'Mobile Lichtershow' },
     { t: 'land', g: 1, em: '🦁', n: 'Südafrika', price: 5 },
     { t: 'chance', em: '✦', n: 'Chance' },
     { t: 'jail', em: '⛏', n: 'North Pole Mines', short: 'Nordpol-Mine' },
@@ -28,18 +28,18 @@
     { t: 'train', em: '🚂', n: 'Geschenke-Express', short: 'Paket-Zug', price: 5, campaign: 'Geschenkproben auf Tour' },
     { t: 'land', g: 3, em: '🏔️', n: 'Schweiz', price: 7 },
     { t: 'land', g: 3, em: '🐻', n: 'Deutschland', short: 'Deutschl.', price: 8 },
-    { t: 'grinch', em: '👹', n: 'Grinch' },
-    { t: 'park', em: '🅿', n: 'Freies Parken' },
+    { t: 'chance', em: '✦', n: 'Chance' },
+    { t: 'go-jail', em: '⛏', n: 'Ab an den Nordpol', short: 'Zum Nordpol' },
     { t: 'land', g: 4, em: '🦙', n: 'Peru', price: 8 },
     { t: 'land', g: 4, em: '🧉', n: 'Argentinien', short: 'Argent.', price: 9 },
     { t: 'land', g: 4, em: '🪅', n: 'Brasilien', price: 10 },
     { t: 'train', em: '🚂', n: 'Nordlicht-Express', short: 'Nordlicht', price: 5, campaign: 'Polarlicht-Werbetour' },
     { t: 'land', g: 5, em: '🍁', n: 'Kanada', price: 11 },
-    { t: 'chance', em: '✦', n: 'Chance' },
+    { t: 'grinch', em: '👹', n: 'Grinch' },
     { t: 'land', g: 5, em: '🗽', n: 'USA', price: 12 },
   ];
   const JAIL = F.findIndex(field => field.t === 'jail');
-  const SECTORS = ['1', '2', '3', '4', '5', '6', '7', '8', '✦', '⛏'];
+  const SECTORS = [1, 6, '✦', 4, 9, 5, 2, 7, '✦', 3, 8, 5];
   const LEVELS = [
     { name: 'Marktstand', bonus: 0 },
     { name: '1 Store', bonus: 2 },
@@ -209,6 +209,7 @@
     s.phase = 'end';
     log(s, p.name + ' landet auf ' + f.n + '.');
     if (f.t === 'chance') drawChance(s, p);
+    else if (f.t === 'go-jail') sendToJail(s, p);
     else if (f.t === 'grinch') {
       log(s, 'Der Grinch kassiert 2 M.');
       charge(s, p, 2);
@@ -364,9 +365,9 @@
       s.movement = { id: p.id, path: [{ i: p.pos }] };
       s.card = null;
       s.phase = 'end';
-      if (s.die < 8) move(s, p, s.die + 1);
-      else if (s.die === 8) drawChance(s, p);
-      else sendToJail(s, p);
+      const sector = SECTORS[s.die];
+      if (typeof sector === 'number') move(s, p, sector);
+      else drawChance(s, p);
       return true;
     }
     if (s.phase === 'decide' && (act.a === 'buy' || act.a === 'skip')) {
