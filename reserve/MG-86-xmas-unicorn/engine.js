@@ -2,42 +2,44 @@
   'use strict';
 
   const GAME_MS = 14.5 * 60 * 1000;
-  const SALARY = 2;
+  const SALARY = 6;
+  const START_MONEY = 30;
+  const MINE_FEE = 1;
   const FIGS = ['🦄', '🎅', '🤶', '🦌'];
   const PLAYER_COLORS = ['#b12e3d', '#246887', '#895516', '#7758a1'];
   const CONT = [
-    { n: 'Europa', c: '#bd3547' }, { n: 'Asien', c: '#bb6329' },
-    { n: 'Afrika', c: '#9b7418' }, { n: 'Amerika', c: '#24816d' },
-    { n: 'Ozeanien', c: '#377da9' }, { n: 'Polarregionen', c: '#8867a8' },
+    { n: 'Ozeanien', c: '#377da9' }, { n: 'Afrika', c: '#9b7418' },
+    { n: 'Asien', c: '#bb6329' }, { n: 'Europa', c: '#bd3547' },
+    { n: 'Südamerika', c: '#24816d' }, { n: 'Nordamerika', c: '#8867a8' },
   ];
   const F = [
     { t: 'los', em: '★', n: 'Los' },
-    { t: 'land', g: 0, em: '🏔️', n: 'Schweiz', price: 2 },
-    { t: 'train', em: '🚂', n: 'Lichter-Express', short: 'Lichterzug', price: 4, campaign: 'Mobile Lichtershow' },
-    { t: 'land', g: 0, em: '🐻', n: 'Deutschland', short: 'Deutschl.', price: 2 },
-    { t: 'land', g: 1, em: '🗾', n: 'Japan', price: 3 },
+    { t: 'land', g: 0, em: '🥝', n: 'Neuseeland', short: 'Neuseel.', price: 2 },
+    { t: 'land', g: 0, em: '🦘', n: 'Australien', price: 3 },
+    { t: 'land', g: 1, em: '🐪', n: 'Ägypten', price: 3 },
+    { t: 'land', g: 1, em: '🦒', n: 'Kenia', price: 4 },
+    { t: 'land', g: 1, em: '🦁', n: 'Südafrika', price: 5 },
+    { t: 'jail', em: '⛏', n: 'North Pole Mines', short: 'Nordpol-Mine' },
+    { t: 'train', em: '🚂', n: 'Lichter-Express', short: 'Lichterzug', price: 5, campaign: 'Mobile Lichtershow' },
+    { t: 'land', g: 2, em: '🪔', n: 'Indien', price: 5 },
+    { t: 'land', g: 2, em: '🏮', n: 'China', price: 6 },
+    { t: 'land', g: 2, em: '🗾', n: 'Japan', price: 7 },
     { t: 'grinch', em: '👹', n: 'Grinch' },
-    { t: 'land', g: 1, em: '🏮', n: 'China', price: 3 },
-    { t: 'land', g: 2, em: '🐫', n: 'Ägypten', price: 4 },
-    { t: 'train', em: '🚂', n: 'Geschenke-Express', short: 'Paket-Zug', price: 4, campaign: 'Geschenkproben auf Tour' },
-    { t: 'land', g: 2, em: '🦁', n: 'Südafrika', price: 4 },
+    { t: 'park', em: '☕', n: 'Winterpause' },
+    { t: 'land', g: 3, em: '🏔️', n: 'Schweiz', price: 7 },
+    { t: 'land', g: 3, em: '🐻', n: 'Deutschland', short: 'Deutschl.', price: 8 },
+    { t: 'train', em: '🚂', n: 'Geschenke-Express', short: 'Paket-Zug', price: 5, campaign: 'Geschenkproben auf Tour' },
+    { t: 'land', g: 4, em: '🦙', n: 'Peru', price: 8 },
+    { t: 'land', g: 4, em: '🧉', n: 'Argentinien', short: 'Argent.', price: 9 },
+    { t: 'land', g: 4, em: '🪅', n: 'Brasilien', price: 10 },
     { t: 'chance', em: '✦', n: 'Chance' },
-    { t: 'land', g: 3, em: '🗽', n: 'USA', price: 5 },
-    { t: 'land', g: 3, em: '🪅', n: 'Brasilien', price: 5 },
-    { t: 'train', em: '🚂', n: 'Kakao-Express', short: 'Kakaozug', price: 4, campaign: 'Kakaobar auf Schienen' },
-    { t: 'land', g: 4, em: '🦘', n: 'Australien', price: 6 },
-    { t: 'jail', em: '❄', n: 'Eiskasten' },
-    { t: 'land', g: 4, em: '🥝', n: 'Neuseeland', short: 'Neuseel.', price: 6 },
-    { t: 'train', em: '🚂', n: 'Nordlicht-Express', short: 'Nordlicht', price: 4, campaign: 'Polarlicht-Werbetour' },
-    { t: 'land', g: 5, em: '🐧', n: 'Antarktis', price: 8 },
-    { t: 'land', g: 5, em: '🎅', n: 'Nordpol', price: 10 },
-    { t: 'land', g: 0, em: '🎻', n: 'Österreich', short: 'Österr.', price: 3 },
-    { t: 'land', g: 1, em: '🕌', n: 'Indien', price: 4 },
-    { t: 'land', g: 2, em: '🦒', n: 'Kenia', price: 5 },
-    { t: 'land', g: 3, em: '🌮', n: 'Mexiko', price: 6 },
+    { t: 'train', em: '🚂', n: 'Nordlicht-Express', short: 'Nordlicht', price: 5, campaign: 'Polarlicht-Werbetour' },
+    { t: 'land', g: 5, em: '🍁', n: 'Kanada', price: 11 },
+    { t: 'chance', em: '✦', n: 'Chance' },
+    { t: 'land', g: 5, em: '🗽', n: 'USA', price: 12 },
   ];
   const JAIL = F.findIndex(field => field.t === 'jail');
-  const SECTORS = ['1', '2', '3', '4', '5', '6', '7', '8', '✦', '❄'];
+  const SECTORS = ['1', '2', '3', '4', '5', '6', '7', '8', '✦', '⛏'];
   const LEVELS = [
     { name: 'Marktstand', bonus: 0 },
     { name: '1 Store', bonus: 2 },
@@ -45,10 +47,10 @@
     { name: 'Shopping-Mall', bonus: 8 },
   ];
   const CHANCE = [
-    { title: 'Zurück zum Weihnachtsmarkt', txt: 'Rücke zum Los vor und kassiere 2 M.', effect: 'start' },
+    { title: 'Zurück zum Weihnachtsmarkt', txt: 'Rücke zum Los vor und kassiere ' + SALARY + ' M.', effect: 'start' },
     { title: 'Weihnachtsengel', txt: 'Ein Engel schenkt dir 2 M.', effect: 'money', amount: 2 },
     { title: 'Marktgebühr', txt: 'Zahle 1 M an die Bank.', effect: 'money', amount: -1 },
-    { title: 'Schneesturm', txt: 'Ab in den Eiskasten.', effect: 'jail' },
+    { title: 'Schneesturm', txt: 'Ab in die North Pole Mines.', effect: 'jail' },
     { title: 'Blinder Wichteltausch', txt: 'Tausche optional einen unbebauten Markt gegen einen zufälligen unbebauten Markt eines Mitspielers.', effect: 'swap' },
     { title: 'Grinch-Coup', txt: 'Wähle einen Mitspieler und übernimm einen seiner zufälligen unbebauten Märkte.', effect: 'steal' },
     { title: 'Geschenkrunde', txt: 'Alle anderen zahlen dir je 1 M.', effect: 'collect' },
@@ -58,7 +60,7 @@
     { title: 'Nächster Halt', txt: 'Fahre zum nächsten Weihnachtszug und handle das Feld ab.', effect: 'train' },
     { title: 'Pop-up-Gelegenheit', txt: 'Ziehe zum nächsten freien Markt. Sind alle belegt, erhältst du 2 M.', effect: 'market' },
     { title: 'Baugutschein', txt: 'Dein nächster Ausbau kostet bis zu 2 M weniger.', effect: 'voucher' },
-    { title: 'Warmer Empfang', txt: 'Du erhältst einen Pass, der dich einmal vor dem Eiskasten schützt.', effect: 'pass' },
+    { title: 'Warmer Empfang', txt: 'Du erhältst einen Pass, der dich einmal vor den North Pole Mines schützt.', effect: 'pass' },
     { title: 'Sponsorenfahrt', txt: 'Erhalte 1 M je Weihnachtszug. Ohne Zug erhältst du 1 M.', effect: 'sponsor' },
     { title: 'Advent vor Ladenschluss', txt: 'Erhalte 1 M je ausgebautem Markt, mindestens 1 M und höchstens 3 M.', effect: 'shops' },
     { title: 'Festbeleuchtung', txt: 'Zahle 1 M je ausgebautem Markt, insgesamt höchstens 3 M.', effect: 'maintenance' },
@@ -88,12 +90,12 @@
   function newGame(n, seed, now, roster = []) {
     const players = Array.from({ length: n }, (_, i) => ({
       id: roster[i]?.id ?? 'p' + i, name: roster[i]?.name ?? 'Spieler ' + (i + 1),
-      fig: FIGS[i], color: PLAYER_COLORS[i], pos: 0, money: 15, jail: false,
+      fig: FIGS[i], color: PLAYER_COLORS[i], pos: 0, money: START_MONEY, jail: false,
       voucher: false, pass: false, alive: true,
     }));
     const state = {
-      v: 4, screen: 'game', players, turn: 0, turnNo: 0, phase: 'roll',
-      rng: seed >>> 0, rollCount: 0, tradeCount: 0, die: null, lastCard: null, card: null, deck: [],
+      v: 5, screen: 'game', players, turn: 0, turnNo: 0, phase: 'roll',
+      rng: seed >>> 0, rollCount: 0, spinTurn: null, movement: null, tradeCount: 0, die: null, lastCard: null, card: null, deck: [],
       owners: {}, levels: {}, built: false, trade: null, pending: null, pendingBuy: null,
       log: ['Der Weihnachtsmarkt ist eröffnet.'], tEnd: (now ?? Date.now()) + GAME_MS, over: false,
     };
@@ -120,7 +122,7 @@
     const f = F[i], owner = s.owners[i];
     if (!owner) return 0;
     if (f.t === 'train') return 2 * owned(s, owner, 'train').length;
-    return Math.ceil(f.price / 2) * (hasCont(s, f.g, owner) ? 2 : 1) + LEVELS[level(s, i)].bonus;
+    return Math.ceil(f.price / 3) * (hasCont(s, f.g, owner) ? 2 : 1) + LEVELS[level(s, i)].bonus;
   }
 
   function wealth(s, p) {
@@ -182,20 +184,22 @@
   function sendToJail(s, p) {
     if (p.pass) {
       p.pass = false;
-      log(s, p.name + ' löst den Eiskasten-Pass ein.');
+      log(s, p.name + ' löst den Minenpass ein.');
       return;
     }
+    if (p.pos !== JAIL) s.movement.path.push({ i: JAIL, jump: true });
     p.pos = JAIL;
     p.jail = true;
-    log(s, p.name + ' muss in den Eiskasten und setzt den nächsten Zug aus.');
+    log(s, p.name + ' kommt in die North Pole Mines. Der nächste Zug fällt aus, danach kostet die Freilassung 1 M.');
   }
 
   function move(s, p, steps) {
     const destination = p.pos + steps;
     if (destination >= F.length) {
       p.money += SALARY;
-      log(s, p.name + ' erhält 2 M beim Los.');
+      log(s, p.name + ' erhält ' + SALARY + ' M beim Los.');
     }
+    for (let step = 1; step <= steps; step++) s.movement.path.push({ i: (p.pos + step) % F.length });
     p.pos = destination % F.length;
     land(s, p);
   }
@@ -347,14 +351,17 @@
     if (act.a === 'roll' && s.phase === 'roll') {
       if (p.jail) {
         p.jail = false;
-        s.phase = 'end';
-        log(s, p.name + ' setzt aus und verlässt den Eiskasten.');
+        log(s, p.name + ' setzt aus. Die Freilassung aus der Mine kostet ' + MINE_FEE + ' M.');
+        charge(s, p, MINE_FEE);
+        if (!s.over && p.alive) nextTurn(s);
         return true;
       }
       const spin = act.r ?? random(s);
       if (!Number.isFinite(spin) || spin < 0 || spin >= 1) return false;
       s.die = Math.floor(spin * SECTORS.length);
       s.rollCount++;
+      s.spinTurn = s.turnNo;
+      s.movement = { id: p.id, path: [{ i: p.pos }] };
       s.card = null;
       s.phase = 'end';
       if (s.die < 8) move(s, p, s.die + 1);
@@ -397,7 +404,7 @@
   }
 
   globalThis.__XMU = {
-    newGame, applyAction, tickTime, F, CONT, CHANCE, FIGS, SECTORS, LEVELS, GAME_MS,
+    newGame, applyAction, tickTime, F, CONT, CHANCE, FIGS, SECTORS, LEVELS, GAME_MS, SALARY, START_MONEY, MINE_FEE,
     cur, player, owned, contFields, hasCont, level, rent, wealth, buildCost, canBuild, tradeTerms,
   };
 })();
