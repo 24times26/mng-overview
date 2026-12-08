@@ -11,6 +11,7 @@
   const peers = new Set();
   const rtcConfig = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
   let state, myId, mode, hostConnection, guestChannel;
+  const degreesPerSector = 360 / SECTORS.length;
   let peerIndex = 0, renderedSpin = 0, wheelAngle = 0, modalKind = null;
   const tiles = [];
   let movingPawn;
@@ -63,12 +64,18 @@
       $('board').append(tile);
       tiles.push({ tile, meta, owner, stage, pawns });
     });
-    SECTORS.forEach((text, i) => {
+    const wheel = $('wheel'), palette = ['#efe4c7', '#9c3442', '#efe4c7', '#33634c'];
+    const wedges = SECTORS.map((sector, i) => {
+      const chance = typeof sector !== 'number';
       const label = node('span', undefined, 'wheel-slice');
-      label.append(node('span', text));
-      label.style.setProperty('--angle', i * 36 + 'deg');
-      $('wheel').append(label);
+      label.append(node('span', sector));
+      label.classList.toggle('dark-ink', chance || i % 2 === 0);
+      label.style.setProperty('--angle', i * degreesPerSector + 'deg');
+      wheel.append(label);
+      const colour = chance ? '#cc9447' : palette[i % palette.length];
+      return colour + ' ' + i * degreesPerSector + 'deg ' + (i + 1) * degreesPerSector + 'deg';
     });
+    wheel.style.backgroundImage = 'conic-gradient(from ' + -degreesPerSector / 2 + 'deg, ' + wedges.join(', ') + ')';
   }
 
   function showScreen(screen) {
@@ -94,7 +101,7 @@
       }));
     }
     if (state.rollCount !== renderedSpin) {
-      const target = (360 - state.die * 36) % 360;
+      const target = (360 - state.die * degreesPerSector) % 360;
       const previous = wheelAngle % 360;
       wheelAngle += 1080 + (target - previous + 360) % 360;
       $('wheel').style.setProperty('--wheel-rotation', wheelAngle + 'deg');
@@ -171,9 +178,12 @@
     $('turn-summary').textContent = state.log.at(-1);
     const rolled = state.spinTurn === state.turnNo;
     $('wheel-outcome').hidden = !rolled;
-    if (rolled) $('wheel-outcome').textContent = state.die < 8
-      ? 'Rad · ' + (state.die + 1) + ((state.die === 0) ? ' Feld vorwärts' : ' Felder vorwärts')
-      : 'Rad · ' + (state.die === 8 ? 'Chance-Karte ziehen' : 'North Pole Mines');
+    if (rolled) {
+      const sector = SECTORS[state.die];
+      $('wheel-outcome').textContent = typeof sector === 'number'
+        ? 'Rad · ' + sector + (sector === 1 ? ' Feld vorwärts' : ' Felder vorwärts')
+        : 'Rad · Chance-Karte ziehen';
+    }
     $('card').hidden = !card;
     if (card) {
       $('card-title').textContent = card.title;
@@ -278,7 +288,7 @@
   function showRules() {
     const rules = node('ul', undefined, 'rules');
     const lines = [
-      'Das Rad zeigt 1–8 Felder vorwärts, eine Chance-Karte oder die North Pole Mines. Wer in die Mine geschickt wird, setzt einen ganzen Zug aus und zahlt danach ' + money(MINE_FEE) + ' für die Freilassung.',
+      'Das Rad hat zwölf gleich grosse Sektoren. Die Zahlen 1–9 geben an, wie viele Felder du ziehst. Die 5 und Chance sind je zweimal vertreten. «Ab an den Nordpol» schickt dich direkt in die Mine. Du setzt einen ganzen Zug aus und zahlst danach ' + money(MINE_FEE) + ' für die Freilassung.',
       'Jedes Team startet mit ' + money(START_MONEY) + '. Beim Los erhältst du ' + money(SALARY) + '.',
       'Kaufe freie Märkte und Weihnachtszüge, wenn du darauf landest. Auf fremdem Besitz zahlst du Miete. Wer nicht zahlen kann, scheidet aus.',
       'Ein ganzer Kontinent verdoppelt die Grundmiete. Danach kannst du einmal pro Zug einen Markt ausbauen: 1 Store, 2 Stores, Shopping-Mall. Die Stufen erhöhen die Miete um 2, 4 oder 8 M.',
@@ -296,7 +306,7 @@
     if (f.t === 'train') info.push(node('p', f.campaign + ' · 2 M Werbeeinnahmen pro eigenem Weihnachtszug.'));
     if (f.t === 'land') info.push(node('p', CONT[f.g].n + ' · ' + LEVELS[level(state, i)].name));
     if (f.price) info.push(node('p', owner ? 'Besitz: ' + owner.name + ' · Miete: ' + money(rent(state, i)) : 'Kaufpreis: ' + money(f.price)));
-    const descriptions = { los: 'Beim Vorbeiziehen oder Landen erhältst du ' + money(SALARY) + '.', chance: 'Ziehe eine Karte vom gemischten Stapel.', jail: 'Wer hier normal landet, ist zu Besuch. Wer hierher geschickt wird, setzt einen Zug aus und zahlt danach ' + money(MINE_FEE) + '.', park: 'Hier ist das Parken gratis. Dein Zug endet ohne Gebühr.', grinch: 'Der Grinch nimmt dir 2 M ab.' };
+    const descriptions = { los: 'Beim Vorbeiziehen oder Landen erhältst du ' + money(SALARY) + '.', chance: 'Ziehe eine Karte vom gemischten Stapel.', jail: 'Wer hier normal landet, ist zu Besuch. Wer hierher geschickt wird, setzt einen Zug aus und zahlt danach ' + money(MINE_FEE) + '.', 'go-jail': 'Ziehe direkt zur Nordpol-Mine. Beim Versetzen erhältst du kein Geld am Los.', grinch: 'Der Grinch nimmt dir 2 M ab.' };
     if (descriptions[f.t]) info.push(node('p', descriptions[f.t]));
     if (canControl(p.id) && !state.trade && !state.pending && canBuild(state, p, i)) info.push(actions(buildButton(p, i)));
     openDialog(f.em + ' ' + f.n, 'property', ...info);
