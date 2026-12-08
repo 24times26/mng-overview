@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#113a30">
   <meta name="description" content="Das Weihnachtsspiel für zwei bis vier Personen von 24times26. Eröffne Stores, sammle Weihnachtszüge und handle um deine Marktanteile.">
   <title>X-Mas Unicorn · 24times26</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="engine.js"></script>
-  <script defer src="game.js"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="engine.js?v=5"></script>
+  <script defer src="game.js?v=5"></script>
 </head>
 <body>
   <header class="masthead">
@@ -80,11 +80,13 @@
               <div class="board-sign" aria-hidden="true">X-Mas Unicorn</div>
             </div>
           </div>
+          <p class="board-key"><span>Im Uhrzeigersinn ab Los</span><span>Ohne Punkt: Kaufpreis</span><span>Mit Teampunkt: Miete</span></p>
         </div>
         <aside class="dashboard" aria-label="Spielzug und Besitz">
           <section class="paper turn-panel">
             <p class="edition" id="turn-label">Am Zug</p>
             <h2 id="turn-name"></h2>
+            <p id="wheel-outcome" class="wheel-outcome" aria-live="polite" hidden></p>
             <p class="turn-summary" id="turn-summary"></p>
             <div id="card" class="chance-card" hidden>
               <span aria-hidden="true">✦</span><div><strong id="card-title"></strong><p id="card-copy"></p></div>

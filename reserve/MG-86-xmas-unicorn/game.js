@@ -2,7 +2,7 @@
   'use strict';
 
   const {
-    newGame, applyAction, tickTime, F, CONT, CHANCE, FIGS, SECTORS, LEVELS,
+    newGame, applyAction, tickTime, F, CONT, CHANCE, FIGS, SECTORS, LEVELS, SALARY, START_MONEY, MINE_FEE,
     cur, player, owned, contFields, hasCont, level, rent, wealth, buildCost, canBuild, tradeTerms,
   } = globalThis.__XMU;
   const $ = id => document.getElementById(id);
@@ -13,6 +13,8 @@
   let state, myId, mode, hostConnection, guestChannel;
   let peerIndex = 0, renderedSpin = 0, wheelAngle = 0, modalKind = null;
   const tiles = [];
+  let movingPawn;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const money = value => value + ' M';
   const nameInput = $('name');
   const readName = () => nameInput.value.trim() || 'Spieler 1';
@@ -32,10 +34,10 @@
   }
 
   function boardPosition(i) {
-    if (i < 6) return [7, i + 1];
-    if (i < 12) return [13 - i, 7];
-    if (i < 18) return [1, 19 - i];
-    return [i - 17, 1];
+    if (i < 6) return [7, 7 - i];
+    if (i < 12) return [13 - i, 1];
+    if (i < 18) return [1, i - 11];
+    return [i - 17, 7];
   }
 
   function buildBoard() {
@@ -73,14 +75,19 @@
     for (const [i, view] of tiles.entries()) {
       const f = F[i], owner = player(state, state.owners[i]);
       const stage = level(state, i);
-      view.meta.textContent = f.price ? money(owner ? rent(state, i) : f.price) : i === 0 ? '+2 M' : '';
+      view.meta.textContent = f.price ? money(owner ? rent(state, i) : f.price) : i === 0 ? '+' + money(SALARY) : '';
       view.owner.hidden = !owner;
       if (owner) view.owner.style.setProperty('--owner', owner.color);
       view.stage.textContent = stage === 3 ? 'M' : stage || '';
       view.tile.classList.toggle('active', cur(state).pos === i);
       view.tile.setAttribute('aria-label', f.n + (owner ? ', ' + owner.name + ', Miete ' + money(rent(state, i)) : f.price ? ', Kaufpreis ' + money(f.price) : ''));
       const here = state.players.filter(p => p.alive && p.pos === i);
-      view.pawns.replaceChildren(...here.map(p => node('span', p.fig, 'pawn')));
+      view.pawns.replaceChildren(...here.map(p => {
+        const pawn = node('span', p.fig, 'pawn');
+        pawn.dataset.team = p.id;
+        pawn.hidden = movingPawn?.team === p.id;
+        return pawn;
+      }));
     }
     if (state.rollCount !== renderedSpin) {
       const target = (360 - state.die * 36) % 360;
@@ -88,8 +95,40 @@
       wheelAngle += 1080 + (target - previous + 360) % 360;
       $('wheel').style.setProperty('--wheel-rotation', wheelAngle + 'deg');
       renderedSpin = state.rollCount;
+      animatePawn();
     }
     $('spin-result').textContent = state.die === null ? '★' : SECTORS[state.die];
+  }
+
+  function animatePawn() {
+    movingPawn?.animation.cancel();
+    movingPawn?.finish();
+    const move = state.movement;
+    if (!move || move.path.length < 2 || reducedMotion.matches) return;
+    const team = player(state, move.id);
+    const board = $('board'), origin = board.getBoundingClientRect();
+    const pawns = () => board.querySelectorAll('.pawn[data-team="' + CSS.escape(team.id) + '"]');
+    const marker = node('span', team.fig, 'moving-pawn');
+    marker.setAttribute('aria-hidden', 'true');
+    const frames = [];
+    for (const step of move.path) {
+      const rect = tiles[step.i].tile.getBoundingClientRect();
+      const transform = 'translate(' + (rect.x - origin.x + rect.width / 2) + 'px, ' +
+        (rect.y - origin.y + rect.height * .72) + 'px) translate(-50%, -50%)';
+      if (step.jump) frames.push({ transform: frames.at(-1).transform, opacity: 0 }, { transform, opacity: 0 });
+      frames.push({ transform, opacity: 1 });
+    }
+    board.append(marker);
+    pawns().forEach(pawn => { pawn.hidden = true; });
+    const animation = marker.animate(frames, { duration: Math.max(210, (frames.length - 1) * 85), delay: 150, fill: 'backwards' });
+    const finish = () => {
+      marker.remove();
+      if (movingPawn?.animation !== animation) return;
+      movingPawn = undefined;
+      pawns().forEach(pawn => { pawn.hidden = false; });
+    };
+    movingPawn = { team: team.id, animation, finish };
+    animation.onfinish = finish;
   }
 
   function renderPlayers() {
@@ -106,8 +145,8 @@
       });
       if (trains) notes.push(trains + (trains === 1 ? ' Zug' : ' Züge'));
       if (p.voucher) notes.push('Baugutschein');
-      if (p.pass) notes.push('Eiskasten-Pass');
-      if (p.jail) notes.push('Im Eiskasten');
+      if (p.pass) notes.push('Minenpass');
+      if (p.jail) notes.push('In der Nordpol-Mine');
       if (!p.alive) notes.push('Ausgeschieden');
       card.append(node('span', p.fig), node('strong', p.name + (p.id === myId ? ' (du)' : ''), 'player-name'),
         node('span', money(p.money), 'player-money'),
@@ -126,6 +165,11 @@
     $('turn-name').textContent = p.fig + ' ' + p.name;
     $('turn-label').textContent = p.id === myId ? 'Du bist am Zug' : 'Am Zug';
     $('turn-summary').textContent = state.log.at(-1);
+    const rolled = state.spinTurn === state.turnNo;
+    $('wheel-outcome').hidden = !rolled;
+    if (rolled) $('wheel-outcome').textContent = state.die < 8
+      ? 'Rad · ' + (state.die + 1) + ((state.die === 0) ? ' Feld vorwärts' : ' Felder vorwärts')
+      : 'Rad · ' + (state.die === 8 ? 'Chance-Karte ziehen' : 'North Pole Mines');
     $('card').hidden = !card;
     if (card) {
       $('card-title').textContent = card.title;
@@ -152,11 +196,14 @@
     }
     if (state.phase === 'roll') {
       if (!p.jail && !state.rollCount) $('turn-summary').textContent = 'Dreh das Rad, um loszuziehen.';
-      add(p.jail ? 'Zug aussetzen' : 'Glücksrad drehen', () => act('roll'), 'primary');
+      add(p.jail ? 'Aussetzen · Freikauf ' + money(MINE_FEE) : 'Glücksrad drehen', () => act('roll'), 'primary');
     } else if (state.phase === 'decide') {
       const f = F[state.pendingBuy];
       add(f.n + ' kaufen · ' + money(f.price), () => act('buy'), 'primary', p.money < f.price);
       add('Weiter', () => act('skip'));
+      const remaining = p.money - f.price;
+      $('turn-summary').textContent = remaining < 0 ? 'Dafür reicht dein Bargeld nicht.'
+        : 'Nach dem Kauf bleiben ' + money(remaining) + '.' + (remaining < 6 ? ' Unter 6 M wird es bei der nächsten Miete knapp.' : '');
     } else {
       add('Zug beenden', () => act('end'), 'primary');
       if (owned(state, p.id, 'land').some(i => canBuild(state, p, i))) add('Ausbauen', showBuildMenu);
@@ -227,10 +274,11 @@
   function showRules() {
     const rules = node('ul', undefined, 'rules');
     const lines = [
-      'Drehe das Rad. Es hat zehn gleich grosse Felder: die Zahlen 1–8, Chance und Eiskasten. Im Eiskasten setzt du deinen nächsten Zug aus. Beim Los erhältst du 2 M.',
+      'Das Rad zeigt 1–8 Felder vorwärts, eine Chance-Karte oder die North Pole Mines. Wer in die Mine geschickt wird, setzt einen ganzen Zug aus und zahlt danach ' + money(MINE_FEE) + ' für die Freilassung.',
+      'Jedes Team startet mit ' + money(START_MONEY) + '. Beim Los erhältst du ' + money(SALARY) + '.',
       'Kaufe freie Märkte und Weihnachtszüge, wenn du darauf landest. Auf fremdem Besitz zahlst du Miete. Wer nicht zahlen kann, scheidet aus.',
       'Ein ganzer Kontinent verdoppelt die Grundmiete. Danach kannst du einmal pro Zug einen Markt ausbauen: 1 Store, 2 Stores, Shopping-Mall. Die Stufen erhöhen die Miete um 2, 4 oder 8 M.',
-      'Weihnachtszüge vermarkten deine Firma. Je mehr du hast, desto mehr wirft jede einzelne Strecke ab: 2 M pro eigenem Zug.',
+      'Drei Weihnachtszüge vermarkten deine Firma. Je mehr du hast, desto mehr wirft jede einzelne Strecke ab: 2 M pro eigenem Zug.',
       'Nach dem Drehen und dem Feldeffekt kannst du Land oder Züge verkaufen und tauschen, auch mit Geld drauf. Das andere Team muss zustimmen. Ausbauten reisen beim Handel mit.',
       'Die 20 Chance-Karten werden zu Beginn gemischt. Wer nach 14:30 Minuten das höchste Vermögen aus Bargeld, Besitz und Ausbauten hat oder als letztes Team übrig bleibt, gewinnt. Bei gleichem Vermögen entscheidet mehr Bargeld.',
     ];
@@ -244,7 +292,7 @@
     if (f.t === 'train') info.push(node('p', f.campaign + ' · 2 M Werbeeinnahmen pro eigenem Weihnachtszug.'));
     if (f.t === 'land') info.push(node('p', CONT[f.g].n + ' · ' + LEVELS[level(state, i)].name));
     if (f.price) info.push(node('p', owner ? 'Besitz: ' + owner.name + ' · Miete: ' + money(rent(state, i)) : 'Kaufpreis: ' + money(f.price)));
-    const descriptions = { los: 'Beim Vorbeiziehen oder Landen erhältst du 2 M.', chance: 'Ziehe eine Karte vom gemischten Stapel.', jail: 'Wer hier landet, ist zu Besuch. Wer hierher geschickt wird, setzt den nächsten Zug aus.', grinch: 'Der Grinch nimmt dir 2 M ab.' };
+    const descriptions = { los: 'Beim Vorbeiziehen oder Landen erhältst du ' + money(SALARY) + '.', chance: 'Ziehe eine Karte vom gemischten Stapel.', jail: 'Wer hier normal landet, ist zu Besuch. Wer hierher geschickt wird, setzt einen Zug aus und zahlt danach ' + money(MINE_FEE) + '.', park: 'Hier machst du eine kostenlose Winterpause.', grinch: 'Der Grinch nimmt dir 2 M ab.' };
     if (descriptions[f.t]) info.push(node('p', descriptions[f.t]));
     if (canControl(p.id) && !state.trade && !state.pending && canBuild(state, p, i)) info.push(actions(buildButton(p, i)));
     openDialog(f.em + ' ' + f.n, 'property', ...info);

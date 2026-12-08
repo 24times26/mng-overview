@@ -156,3 +156,9 @@ dialog::backdrop { background: #122f28a8; }
 @media (prefers-reduced-motion: reduce) {
   .wheel, .wheel-slice > span { transition: none; }
 }
+
+.board-key { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 7px 2px 1px; color: #fff0cf; font-size: .67rem; }
+.tile[data-type="park"] { color: #fff6df; background: #265045; }
+.tile[data-type="jail"] .tile-icon { color: #f8e3b0; }
+.wheel-outcome { color: var(--forest); font-size: .8rem; font-weight: 750; margin-bottom: 4px; }
+.moving-pawn { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; font-size: clamp(.9rem, 4cqw, 1.65rem); line-height: 1; filter: drop-shadow(0 2px 2px #202018a0); }
