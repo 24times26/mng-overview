@@ -34,17 +34,21 @@
   }
 
   function boardPosition(i) {
-    if (i < 6) return [7, 7 - i];
-    if (i < 12) return [13 - i, 1];
-    if (i < 18) return [1, i - 11];
-    return [i - 17, 7];
+    const corners = [[94, 92], [6, 92], [50, 6]];
+    const edge = Math.floor(i / 8);
+    const progress = (i % 8) / 8;
+    const [x, y] = corners[edge];
+    const [nextX, nextY] = corners[(edge + 1) % corners.length];
+    return [x + (nextX - x) * progress, y + (nextY - y) * progress];
   }
 
   function buildBoard() {
     F.forEach((f, i) => {
       const tile = button('', () => showProperty(i), 'tile');
-      const [row, col] = boardPosition(i);
-      tile.style.gridArea = row + ' / ' + col;
+      const [x, y] = boardPosition(i);
+      tile.style.left = x + '%';
+      tile.style.top = y + '%';
+      tile.classList.toggle('corner', i % 8 === 0);
       tile.dataset.type = f.t;
       if (f.t === 'land') tile.style.setProperty('--group', CONT[f.g].c);
       const icon = node('span', f.em, 'tile-icon');
@@ -292,7 +296,7 @@
     if (f.t === 'train') info.push(node('p', f.campaign + ' · 2 M Werbeeinnahmen pro eigenem Weihnachtszug.'));
     if (f.t === 'land') info.push(node('p', CONT[f.g].n + ' · ' + LEVELS[level(state, i)].name));
     if (f.price) info.push(node('p', owner ? 'Besitz: ' + owner.name + ' · Miete: ' + money(rent(state, i)) : 'Kaufpreis: ' + money(f.price)));
-    const descriptions = { los: 'Beim Vorbeiziehen oder Landen erhältst du ' + money(SALARY) + '.', chance: 'Ziehe eine Karte vom gemischten Stapel.', jail: 'Wer hier normal landet, ist zu Besuch. Wer hierher geschickt wird, setzt einen Zug aus und zahlt danach ' + money(MINE_FEE) + '.', park: 'Hier machst du eine kostenlose Winterpause.', grinch: 'Der Grinch nimmt dir 2 M ab.' };
+    const descriptions = { los: 'Beim Vorbeiziehen oder Landen erhältst du ' + money(SALARY) + '.', chance: 'Ziehe eine Karte vom gemischten Stapel.', jail: 'Wer hier normal landet, ist zu Besuch. Wer hierher geschickt wird, setzt einen Zug aus und zahlt danach ' + money(MINE_FEE) + '.', park: 'Hier ist das Parken gratis. Dein Zug endet ohne Gebühr.', grinch: 'Der Grinch nimmt dir 2 M ab.' };
     if (descriptions[f.t]) info.push(node('p', descriptions[f.t]));
     if (canControl(p.id) && !state.trade && !state.pending && canBuild(state, p, i)) info.push(actions(buildButton(p, i)));
     openDialog(f.em + ' ' + f.n, 'property', ...info);
