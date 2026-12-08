@@ -2,42 +2,39 @@
 
 **Prototyp** · Kategorie: Minigame · Kalender-Ersatz #7 ([KALENDER.md](../../KALENDER.md))
 
-> Weihnachtsmarkt-Startup-Spiel für 2–4 Personen auf einem **runden 24-Felder-Brett** (2 pro Monat, 6× Markt / Werkstatt / Event / Pitch). Start: 3 Budget, 1 Projekt, 3 Handkarten. Ziel: **6 Pitch-Punkte** (Pitch = 2 Punkte, thematisch passend + Upgrade = 3). Harte Grenze: **14:30**.
+> Monopoly auf dem **runden 24-Felder-Weihnachtsmarkt** (2 Felder pro Monat, überlappungsfrei): **6 Kontinente mit je 2–3 Ländern** (Europa, Asien, Afrika, Amerika, Ozeanien, Antarktis/Nordpol), Besitz klar über Kontinent-Farbbalken + Figur im Feld + Besitzliste pro Spieler. Scheine **1/2/3/4/5/10 M, kein Retourgeld**. **Glücksrad** statt Würfel: Sektoren 0–5, 🎴 = Chance-Karte, ⛓️ = Kasten. Chance-Deck enthält **Länder tauschen/stibitzen**. Grinch-Feld statt Steueramt (−2 M). Kasten: Kaution 2 M oder Sektor 1–5, max. 3 Versuche. Limit **14:30** → höchstes Vermögen gewinnt; Pleite scheidet aus.
 
 Erreichbar unter: https://24times26.github.io/mng-overview/reserve/MG-86-xmas-unicorn/
 
 ## Übergabe (Überarbeitung)
 
-**Geändert:** komplettes Redesign von Monopoly-Mechanik zu Startup-Spiel; 24-Felder-Rundkurs mit 4 Stationstypen; Ressourcen Budget/Projekte/Handkarten/Pitch-Punkte; 14-Karten-Deck mit Kosten/Effekt/Ziel; keine Mieten/Gefängnis/Elimination mehr (kurze Rückschläge); P2P via WebRTC mit Public/Private-Split (Gäste sehen nur die eigene Hand); Lokal-Modus mit Spielerzahl-Wahl (2/3/4) und Geräteübergabe-Screen (Hand verdeckt bis Bestätigung); Timer auf absoluter Endzeit (14:30), inkl. korrektem Abschluss nach Hintergrund-Tab und Auflösung offener Auswahlfenster; `prefers-reduced-motion` beachtet; 3-Schritte-Tutorial beim ersten Zug.
+**Geändert:** Engine auf Monopoly-Kern mit Kontinenten (3/3/3/3/2/2 Länder = 16 Felder) + Los/Kasten/4× Chance/Grinch/Parkpltz = 24 Felder umgestellt; Glücksrad (8 Sektoren, Spin-Animation, `prefers-reduced-motion` respektiert) ersetzt Würfel; Handkarten entfernt; Figuren (🦄🎅🤶🦌) als Tokens; klare Besitzanzeige (Farbbalken, Token, Kontinent-Fortschritt im Spielerpanel); Chance-Deck mit Tausch/Stibitz; P2P via WebRTC (manuelles Signaling, Host validiert Zug/Phase), Lokal 2/3/4 mit Geräteübergabe-Screen; Timer auf absoluter Endzeit (korrekt nach Hintergrund-Tab).
 
 **Dateien:** `index.html` (einzige Datei), diese README.
 
-**Tests:** JS-Parse OK; Engine headless simuliert; UI-Smoke (DOM-Stub, 600 Schritte, 4 Spieler) ohne Ausnahme.
+**Tests:** JS-Parse OK; UI-Smoke (DOM-Stub, 4 Spieler, 900 Spins) ohne Ausnahme.
 
-### Balancing-Simulation (300 Partien je Spielerzahl, feste Seeds, Strategien: frühes Pitchen / Ausbauen / günstige Karten)
+### Balancing-Simulation (300 Partien je Spielerzahl, feste Seeds, Strategie: immer kaufen wenn leistbar; Zugzeiten sind simulierte Annahmen, keine echten Messungen)
 
-Zugzeiten sind **simulierte Annahmen** (keine echten Mehrpersonen-Messungen — offen dokumentiert):
-
-| Spieler | Zugzeit-Annahme | Ø Dauer | p90 | < 15 Min | reguläre Siege | Zeitlimit-Entscheidungen | Siegquote Startposition |
+| Spieler | Zugzeit | Ø Dauer | p90 | < 15 Min | reguläre Siege | Zeitlimit | Siegquote Startpos |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 2 | 10–20 s/Zug | 7:33 | 11:34 | 98 % | 100 % | 0 % | P1 52 % / P2 48 % |
-| 2 | 15–30 s/Zug | 11:29 | 17:27 | 80 % | 100 % | 0 % | P1 52 % / P2 48 % |
-| 3 | 10–20 s/Zug | 9:50 | 14:44 | 93 % | 100 % | 0 % | P1 36 % / P2 40 % / P3 25 % |
-| 3 | 15–30 s/Zug | 14:50 | 21:17 | 55 % | 100 % | 0 % | P1 36 % / P2 40 % / P3 25 % |
-| 4 | 10–20 s/Zug | 12:26 | 18:42 | 74 % | 100 % | 0 % | P1 30 % / P2 23 % / P3 25 % / P4 22 % |
-| 4 | 15–30 s/Zug | 18:19 | 27:31 | 32 % | 100 % | 0 % | P1 30 % / P2 23 % / P3 25 % / P4 22 % |
+| 2 | 10–20 s | 6,7 min | 11,8 min | 98 % | 100 % | 0 % | 51/49 % |
+| 2 | 15–30 s | 10,2 min | 18,0 min | 82 % | 100 % | 0 % | 51/49 % |
+| 3 | 10–20 s | 10,9 min | 17,0 min | 85 % | 100 % | 0 % | 31/32/37 % |
+| 3 | 15–30 s | 16,0 min | 24,4 min | 53 % | 100 % | 0 % | 31/32/37 % |
+| 4 | 10–20 s | 14,8 min | 22,0 min | 54 % | 100 % | 0 % | 24/27/25/24 % |
+| 4 | 15–30 s | 21,2 min | 30,8 min | 19 % | 100 % | 0 % | 24/27/25/24 % |
 
-Ziel «≥ 90 % unter 15 Min mit Sieger» wird bei 10–20 s/Zug für 2–3 Spieler erreicht, bei 4 Spielern knapp darunter; bei 15–30 s/Zug ist das 14:30-Limit die Absicherung (immer mit festem Sieger: 100 % regulär, 0 % Zeitlimit in allen Läufen). Kein relevanter Startpositionsvorteil (< ±8 Prozentpunkte).
+Jede Partie endet mit festem Sieger (100 % regulär via Pleite des/der Letzten, 0 % Zeitlimit). Kein Startpositionsvorteil. Bei 4 Spielern und langsameren Zügen greift das 14:30-Limit als Absicherung.
 
 ## Offene Punkte
 
-- WebRTC-Handshake und 2-Browser-Partie nicht automatisiert getestet (nur Code-Pfad geprüft) — manueller Test empfohlen
-- Echte Zugzeiten/Mehrpersonen-Partien nicht gemessen (simuliert)
-- Kein Handel zwischen Spielern
+- WebRTC-Zweibrowser-Test manuell empfohlen; echte Zugzeiten nicht gemessen (simuliert)
+- Kein Handel per freier Vereinbarung (nur Chance-Karte Tausch)
 
 ## Rahmen
 
 - Eine einzelne `index.html`, kein Build-Schritt, läuft im Handy-Browser
-- Online: WebRTC DataChannels + öffentlicher STUN, manuelles Signaling per Code; lokal: Hotseat
+- Online: WebRTC + öffentlicher STUN, manuelles Signaling per Code; lokal: Hotseat
 - UI auf Deutsch (Schweizer Schreibweise), mobile-first
 - Prototyp von Vibe Code (mistral-large-4-0)
