@@ -34,22 +34,15 @@
     return control;
   }
 
-  function boardPosition(i) {
-    const corners = [[94, 92], [6, 92], [50, 6]];
-    const edge = Math.floor(i / 8);
-    const progress = (i % 8) / 8;
-    const [x, y] = corners[edge];
-    const [nextX, nextY] = corners[(edge + 1) % corners.length];
-    return [x + (nextX - x) * progress, y + (nextY - y) * progress];
-  }
-
   function buildBoard() {
     F.forEach((f, i) => {
       const tile = button('', () => showProperty(i), 'tile');
-      const [x, y] = boardPosition(i);
-      tile.style.left = x + '%';
-      tile.style.top = y + '%';
-      tile.classList.toggle('corner', i % 8 === 0);
+      const degrees = i * 360 / F.length;
+      const angle = degrees * Math.PI / 180;
+      const radius = 42;
+      tile.style.left = 50 + Math.sin(angle) * radius + '%';
+      tile.style.top = 50 - Math.cos(angle) * radius + '%';
+      tile.style.setProperty('--field-angle', degrees + 'deg');
       tile.dataset.type = f.t;
       if (f.t === 'land') tile.style.setProperty('--group', CONT[f.g].c);
       const icon = node('span', f.em, 'tile-icon');
@@ -60,7 +53,9 @@
       const stage = node('span', '', 'tile-level');
       const pawns = node('span', '', 'tile-pawns');
       pawns.setAttribute('aria-hidden', 'true');
-      tile.append(icon, label, meta, owner, stage, pawns);
+      const details = node('span', undefined, 'tile-details');
+      details.append(icon, label, meta, owner, stage, pawns);
+      tile.append(details);
       $('board').append(tile);
       tiles.push({ tile, meta, owner, stage, pawns });
     });
@@ -123,9 +118,9 @@
     marker.setAttribute('aria-hidden', 'true');
     const frames = [];
     for (const step of move.path) {
-      const rect = tiles[step.i].tile.getBoundingClientRect();
+      const rect = tiles[step.i].pawns.getBoundingClientRect();
       const transform = 'translate(' + (rect.x - origin.x + rect.width / 2) + 'px, ' +
-        (rect.y - origin.y + rect.height * .72) + 'px) translate(-50%, -50%)';
+        (rect.y - origin.y + rect.height / 2) + 'px) translate(-50%, -50%)';
       if (step.jump) frames.push({ transform: frames.at(-1).transform, opacity: 0 }, { transform, opacity: 0 });
       frames.push({ transform, opacity: 1 });
     }
