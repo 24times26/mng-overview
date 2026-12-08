@@ -2,7 +2,7 @@
 
 Weihnachtsspiel für 2–4 Personen, lokal an einem Gerät oder online per WebRTC.
 
-- Das Brett hat 24 Felder mit 15 Märkten, drei Weihnachts-Werbezügen, zwei Chance-Feldern, Los, North Pole Mines, Grinch und das Feld «Ab an den Nordpol». Die drei Ecken sind Los, North Pole Mines und Ab an den Nordpol, jeweils acht Schritte auseinander. Die Märkte steigen von 2 M (Neuseeland) bis 12 M (USA).
+- Das kreisrunde Brett hat 24 Felder mit 15 Märkten, drei Weihnachts-Werbezügen, zwei Chance-Feldern, Los, North Pole Mines, Grinch und das Feld «Ab an den Nordpol». Los, North Pole Mines und «Ab an den Nordpol» liegen jeweils acht Schritte auseinander. Ab Los steigen die Kaufpreise der Länder im Uhrzeigersinn von 2 M (Neuseeland) bis 12 M (USA). Benachbarte Länder können gleich viel kosten.
 - Das Rad hat zwölf gleich grosse Sektoren. Die Zahlen 1–9 (5 zweimal) und zwei Chance-Felder sind gemischt. Wer auf «Ab an den Nordpol» landet, wird in die Mine versetzt. Wer in die Mine geschickt wird, setzt einen ganzen Zug aus und zahlt danach 1 M. Normales Landen ist ein Besuch.
 - Startguthaben sind 30 M. Beim Los gibt es 6 M. Die Grundmiete beträgt ein Drittel des Kaufpreises, aufgerundet.
 - Eigene Weihnachtszüge bringen pro Zug im Portfolio je 2 M Werbeeinnahmen, wenn jemand auf einer dieser Strecken landet.

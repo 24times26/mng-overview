@@ -15,7 +15,7 @@
   const F = [
     { t: 'los', em: '★', n: 'Los' },
     { t: 'land', g: 0, em: '🥝', n: 'Neuseeland', short: 'Neuseel.', price: 2 },
-    { t: 'land', g: 0, em: '🦘', n: 'Australien', price: 3 },
+    { t: 'land', g: 0, em: '🦘', n: 'Australien', short: 'Austral.', price: 3 },
     { t: 'train', em: '🚂', n: 'Lichter-Express', short: 'Lichterzug', price: 5, campaign: 'Mobile Lichtershow' },
     { t: 'land', g: 1, em: '🐪', n: 'Ägypten', price: 3 },
     { t: 'land', g: 1, em: '🦒', n: 'Kenia', price: 4 },
