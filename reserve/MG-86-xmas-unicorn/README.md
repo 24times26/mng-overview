@@ -2,7 +2,7 @@
 
 Weihnachtsspiel für 2–4 Personen, lokal an einem Gerät oder online per WebRTC.
 
-- Das Brett hat 24 Felder mit 15 Märkten, drei Weihnachts-Werbezügen, zwei Chance-Feldern, Los, North Pole Mines, Grinch und Winterpause. Die Märkte steigen von 2 M (Neuseeland) bis 12 M (USA).
+- Das Brett hat 24 Felder mit 15 Märkten, drei Weihnachts-Werbezügen, zwei Chance-Feldern, Los, North Pole Mines, Grinch und Freies Parken. Die drei Ecken sind Los, North Pole Mines und Freies Parken, jeweils acht Schritte auseinander. Die Märkte steigen von 2 M (Neuseeland) bis 12 M (USA).
 - Das Rad hat zehn gleich grosse Sektoren. 1–8 zeigen die Anzahl Felder vorwärts. Dazu kommen Chance und North Pole Mines. Wer in die Mine geschickt wird, setzt einen ganzen Zug aus und zahlt danach 1 M. Normales Landen ist ein Besuch.
 - Startguthaben sind 30 M. Beim Los gibt es 6 M. Die Grundmiete beträgt ein Drittel des Kaufpreises, aufgerundet.
 - Eigene Weihnachtszüge bringen pro Zug im Portfolio je 2 M Werbeeinnahmen, wenn jemand auf einer dieser Strecken landet.
@@ -17,10 +17,10 @@ Die App braucht keinen Build-Schritt. Für lokale Tests das Verzeichnis per HTTP
 
 ### Balancing
 
-Je Version wurden 6’000 Partien mit festen Seeds simuliert, je 1’000 pro Kombination aus Spielerzahl (2–4) und Kaufstrategie. Die aggressive Strategie kauft, solange das Geld reicht, bei durchschnittlich 12 simulierten Sekunden pro Zug. Die zweite Strategie hält nach dem Kauf mindestens 6 M zurück, bei durchschnittlich 20 Sekunden pro Zug. Die Simulation berücksichtigt Karteneffekte und Ausbauten. Freie Handelsangebote und menschliche Zugzeiten sind in diesen Zahlen nicht modelliert.
+Je Version (vor der Balance-Überarbeitung und mit dem Dreieck) wurden 6’000 Partien mit festen Seeds simuliert, je 1’000 pro Kombination aus Spielerzahl (2–4) und Kaufstrategie. Die aggressive Strategie kauft, solange das Geld reicht, bei durchschnittlich 12 simulierten Sekunden pro Zug. Die zweite Strategie hält nach dem Kauf mindestens 6 M zurück, bei durchschnittlich 20 Sekunden pro Zug. Die Simulation berücksichtigt Karteneffekte und Ausbauten. Freie Handelsangebote und menschliche Zugzeiten sind in diesen Zahlen nicht modelliert.
 
 | Personen | Erste Pleite vor Minute 5, aggressiv, vorher | Nachher |
 | --- | ---: | ---: |
-| 2 | 47,0 % | 18,3 % |
-| 3 | 35,7 % | 4,3 % |
-| 4 | 19,7 % | 0,8 % |
+| 2 | 47,0 % | 18,0 % |
+| 3 | 35,7 % | 3,1 % |
+| 4 | 19,7 % | 0,1 % |
