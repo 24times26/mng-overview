@@ -31,3 +31,13 @@ Erreichbar unter: https://24times26.github.io/mng-overview/reserve/LH-59-wochen-
 - Eine einzelne `index.html`, kein Build-Schritt, localStorage, kein Login/Server
 - UI auf Deutsch (Schweizer Schreibweise), mobile-first
 - Prototyp von Vibe Code (mistral-large-4-0)
+
+## V3 – Haushaltsplaner
+
+- Persistente Rezept-, Zutaten-, Metadaten- und Haushaltsmodelle. Migration der V1/V2-Pläne, eigene Zutaten in V3 gespeichert; unbekannte alte Zutaten werden zur Korrektur markiert.
+- Gemeinsame Validierung für Generieren, Tauschen und Varianten. Vegetarische Umwandlung ersetzt alle bekannten Fleisch-/Fischzutaten sowie generische Bouillon; die Proteinvariante verwendet Tofu. Unbekannte Ausschlüsse blockieren die Generierung, unpassende gesperrte Gerichte werden im Vorschlag neu geplant. Daten sind unvollständig und keine geprüfte Allergenliste.
+- Vorschläge lassen sich prüfen, übernehmen oder verwerfen. Planung bevorzugt Zeitlimits je Gericht, Vorlieben, Vorräte, Resteverwertung und geschätztes Budget. Budget ist ein weiches Kriterium. Nährwert-Orientierung ist informativ; veränderte Rezepte ohne belastbare Werte werden als unvollständig angezeigt.
+- Vier Ansichten: Plan, Einkauf (Vorräte abziehen und Positionen abhaken), Rezepte (eigene Rezepte inkl. Formular, Zeit, Kosten und Zubereitung) und Haushalt (lokal, keine Gerätesynchronisierung). Import/Export als JSON.
+- 108 bestehende Gerichte; fehlende offensichtliche Zutatenmengen wurden ergänzt. Der vorhandene Katalog und die Nährwerte sind weiterhin Schätzungen, die Zubereitungen sind nur für ausgewählte Gerichte hinterlegt und erweiterbar.
+
+**Test**: `node test.mjs` prüft Katalog, vegetarische Varianten, Filter, Sperren, Vorschlag und eigene Rezepte. Browser-Smoke-Checks für Generierung, Speicherung und Einkaufsliste durchgeführt.

@@ -2,14 +2,14 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Slingshot Orbit · Reserve MG-17 · 24times26</title>
 <style>
   :root { --bg:#050914; --fg:#e2e8f0; --acc:#fbbf24; --mut:#94a3b8; --ink:#0b1020; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--fg);
-    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; touch-action:none; user-select:none; -webkit-user-select:none; }
-  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; touch-action:auto; user-select:none; -webkit-user-select:none; }
+  canvas { touch-action:none; position:fixed; inset:0; width:100%; height:100%; display:block; }
   #hud { position:fixed; top:10px; left:12px; right:12px; display:flex; gap:8px; align-items:center; z-index:5; pointer-events:none; flex-wrap:wrap; }
   .pill { background:rgba(15,23,42,.85); border:2px solid rgba(148,163,184,.4); border-radius:999px; padding:7px 13px; font-size:15px; font-weight:800; }
   #hud button { pointer-events:auto; font:inherit; font-weight:800; font-size:14px; border-radius:10px; padding:7px 12px; border:2px solid rgba(148,163,184,.4); background:rgba(15,23,42,.85); color:var(--fg); cursor:pointer; }
@@ -27,7 +27,24 @@
   #aimInfo { position:fixed; z-index:5; pointer-events:none; font-weight:900; font-size:15px; color:var(--acc); text-shadow:0 1px 3px #000; display:none; }
   #mmBtns { position:fixed; right:14px; top:178px; z-index:6; display:flex; flex-direction:column; gap:6px; }
   #mmBtns button { font:inherit; font-weight:900; font-size:14px; width:40px; height:34px; border-radius:10px; border:2px solid rgba(148,163,184,.5); background:rgba(15,23,42,.9); color:var(--fg); cursor:pointer; }
-</style>
+
+  #hud { top:max(8px,env(safe-area-inset-top)); left:max(8px,env(safe-area-inset-left)); right:max(8px,env(safe-area-inset-right)); gap:5px; }
+  .pill { font-size:12px; padding:5px 9px; }
+  #hud button,#mmBtns button { min-height:44px; min-width:44px; font-size:12px; }
+  #overlay { touch-action:pan-y; overflow:auto; justify-content:safe center; padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom)); }
+  #ovBtns { max-width:630px; }
+  .lvlBtn { min-width:0; min-height:44px; font-size:13px; padding:8px 10px; }
+  .lvlBtn:disabled { cursor:default; }
+  #editor { position:fixed; z-index:12; inset:0; background:#090f20; padding:20px; overflow:auto; color:white; touch-action:auto; }
+  #editor[hidden] { display:none; }
+  #editor label { display:flex; flex-direction:column; gap:5px; }
+  #editor input { min-height:44px; font:inherit; max-width:100%; }
+  #editor .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:34rem; }
+  #editor button { min-height:44px; margin-top:10px; }
+  #editor p { color:#c8d4e6; }
+  button:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  #mmBtns { top:auto; bottom:max(18px,env(safe-area-inset-bottom)); }
+  </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -36,6 +53,7 @@
   <span class="pill" id="shots">🛰️ 3</span>
   <span class="pill" id="speed">0 km/s</span>
   <span class="pill" id="power">Kraft 0 %</span>
+  <button id="overviewBtn">Übersicht</button>
   <button id="retryBtn">↺ Level</button>
   <button id="menuBtn">☰ Level</button>
 </div>
@@ -48,6 +66,21 @@
   <div class="score" id="ovScore"></div>
   <div id="ovBtns" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"></div>
 </div>
+<section id="editor" hidden>
+  <h1>Eigenes Level</h1><p>Platziere den Zielkreis und zwei Planeten in einer Welt von 1400 × 1000. Teste dein Puzzle und teile es per Link.</p>
+  <div class="fields">
+    <label>Ziel X <input id="targetX" type="number" min="80" max="1320" value="1210"></label>
+    <label>Ziel Y <input id="targetY" type="number" min="80" max="920" value="230"></label>
+    <label>Planet 1 X <input id="planetX" type="number" min="80" max="1320" value="700"></label>
+    <label>Planet 1 Y <input id="planetY" type="number" min="80" max="920" value="545"></label>
+    <label>Planet 2 X <input id="planet2X" type="number" min="80" max="1320" value="990"></label>
+    <label>Planet 2 Y <input id="planet2Y" type="number" min="80" max="920" value="760"></label>
+    <label>Gravitation <input id="mass" type="range" min="0.5" max="4" step=".1" value="2.4"></label>
+    <label>Versuche <input id="attempts" type="number" min="1" max="10" value="5"></label>
+  </div>
+  <button class="big" id="testLevel">Testen</button> <button class="big" id="shareLevel">Link kopieren</button> <button class="big" id="closeEditor">Zurück</button>
+  <p id="editorMsg" role="status"></p><input id="levelLink" hidden readonly aria-label="Level-Link" style="width:100%">
+</section>
 <script>
 (() => {
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
@@ -60,8 +93,9 @@
   const WORLD_W = 1400, WORLD_H = 1000;
   const G = 220000;                 // Gravitation — kräftig
   const DOCK_MAX = 320;             // max. Landegeschwindigkeit fürs Einpädeln
-  const MAX_PULL_PX = 76;           // ≈ 2 cm (96 dpi)
-  const LEVELS = [
+  const MAX_PULL_PX = 100;
+  const STEP = 1 / 60;           // ≈ 2 cm (96 dpi)
+  const ORIGINAL_LEVELS = [
     { name: '1 · Erster Orbit', sling: [160, 880],
       planets: [{ x: 700, y: 545, m: 2.4, r: 36, hue: 210 }],   // Wand-Planet blockt die direkte Linie
       target: { type: 'zone', x: 1210, y: 230, r: 46 }, shots: 3 },
@@ -91,6 +125,42 @@
       hazards: [{ kind: 'comet', x: 920, y: 880, vx: -42, vy: -58, r: 15 }],
       target: { type: 'zone', x: 1320, y: 150, r: 42 }, shots: 4 },
   ];
+  const SYSTEMS = ['Trainingsorbit','Doppelsterne','Schwarze Löcher','Kometenfeld','Mondsystem'];
+  function variant(base, index, world) {
+    const level = structuredClone(base);
+    const flip = index % 2 === 1;
+    const vertical = index % 4 >= 2;
+    function reflect(p) {
+      if (flip) p.x = WORLD_W - p.x;
+      if (vertical) p.y = WORLD_H - p.y;
+      return p;
+    }
+    const start = reflect({x:level.sling[0],y:level.sling[1]});
+    level.sling = [start.x,start.y];
+    for (const p of level.planets) {
+      if (p.orbit) {
+        const o = p.orbit;
+        const center = reflect({x:o.cx,y:o.cy});
+        o.cx=center.x; o.cy=center.y;
+        if (flip) { o.a0=Math.PI-o.a0; o.w=-o.w; }
+        if (vertical) { o.a0=-o.a0; o.w=-o.w; }
+        o.a0 += index * .17;
+      } else reflect(p);
+      p.hue=(p.hue+index*38)%360;
+      p.m *= 1 + (index - 2) * .045;
+      if (p.target) p.r += 9;
+    }
+    for (const b of level.holes || []) reflect(b);
+    for (const h of level.hazards || []) {
+      reflect(h); if (flip) h.vx=-h.vx; if (vertical) h.vy=-h.vy;
+      h.vx *= 1 + index*.04;
+    }
+    if (level.target) { reflect(level.target); level.target.r += world===0 ? 44-index*3 : 15; }
+    level.shots=world===0 ? 6 : 5;
+    level.name=SYSTEMS[world]+' · '+(index+1);
+    return level;
+  }
+  const LEVELS = SYSTEMS.flatMap((_,world) => Array.from({length:6},(_,i)=>variant(ORIGINAL_LEVELS[world],i,world)));
   function planetPos(p, t) {
     return p.orbit
       ? { x: p.orbit.cx + Math.cos(p.orbit.a0 + p.orbit.w * t) * p.orbit.r, y: p.orbit.cy + Math.sin(p.orbit.a0 + p.orbit.w * t) * p.orbit.r }
@@ -141,14 +211,14 @@
     return null;
   }
   // komplette Simulation (für Vorschau & Tests)
-  function simulate(level, t0, x, y, vx, vy, maxT) {
+  function simulate(level, t0, x, y, vx, vy, maxT = 12) {
     const st = { x, y, vx, vy };
     const pts = [[x, y]];
-    const dt = 1 / 60;
-    for (let t = t0; t < t0 + maxT; t += dt) {
-      const r = stepProbe(level, t, st, dt);
-      if (r) return { result: r, points: pts, tEnd: t };
-      if (pts.length % 3 === 0 || pts.length < 2) pts.push([st.x, st.y]);
+    for (let i = 0; i < Math.ceil(maxT / STEP); i++) {
+      const t = t0 + i * STEP;
+      const result = stepProbe(level, t, st, STEP);
+      if (i % 3 === 0 || result) pts.push([st.x, st.y]);
+      if (result) return { result, points: pts, tEnd: t + STEP };
     }
     return { result: 'lost', points: pts, tEnd: t0 + maxT };
   }
@@ -156,7 +226,21 @@
 
   // ---------- Zustand ----------
   const KEY = 'slingshotOrbitUnlocked';
-  let unlocked = Math.max(1, Math.min(LEVELS.length, +(localStorage.getItem(KEY) || 1)));
+  let records = {};
+  try { records = JSON.parse(localStorage.getItem('slingshotOrbitRecordsV2')) || {}; } catch {}
+  if (!records || typeof records !== 'object' || Array.isArray(records)) records={};
+  records=Object.fromEntries(Object.entries(records).filter(([,v])=>Number.isInteger(v)&&v>=1&&v<=3));
+  let unlocked = 1;
+  try { const old=Number(localStorage.getItem(KEY)); if(Number.isInteger(old)&&old>0) unlocked=Math.min(LEVELS.length,1+(Math.min(5,old)-1)*6); const v=Number(localStorage.getItem('slingshotOrbitUnlockedV2')); if(Number.isInteger(v)&&v>0) unlocked=Math.min(LEVELS.length,v); } catch {}
+  const persist=()=>{try {localStorage.setItem('slingshotOrbitRecordsV2',JSON.stringify(records));localStorage.setItem('slingshotOrbitUnlockedV2',String(unlocked));}catch{}};
+  let special=null, specialKey='', overview=true, scale=1, viewX=0, viewY=0, flightTime=0, accumulator=0, preview=null, aimStart=null;
+  const dateKey=()=>new Date().toISOString().slice(0,10);
+  function dailyLevel() {
+    const seed=Number(dateKey().replaceAll('-',''));
+    const daily=structuredClone(LEVELS[seed%LEVELS.length]);
+    daily.name='Tagesmission · '+dateKey();
+    return daily;
+  }
   let lvlIdx = 0, level = LEVELS[0];
   let tLevel = 0, probe = null, shots = 3, flying = false, trail = [];
   let cam = { x: 0, y: 0 };
@@ -178,7 +262,9 @@
   }
 
   function loadLevel(i) {
-    lvlIdx = i; level = LEVELS[i];
+    lvlIdx = i; level = special || LEVELS[i];
+    overview=true; preview=null; flightTime=0; accumulator=0;
+    cancelAim();
     tLevel = 0; shots = level.shots; flying = false; trail = []; aiming = false;
     const s = sling();
     probe = { x: s.x, y: s.y, vx: 0, vy: 0 };
@@ -201,116 +287,97 @@
     overlay.classList.remove('hidden');
   }
   function showMenu() {
-    ovTitle.textContent = 'Level wählen';
-    ovText.innerHTML = '5 Level — Gravitation, schwarze Löcher, Kometen, Aliens und der Schlitten warten.';
-    ovScore.textContent = '';
-    ovBtns.innerHTML = '';
-    LEVELS.forEach((l, i) => {
-      const open = i <= unlocked - 1; // Level 0..unlocked-1 sind offen
-      const b = document.createElement('button');
-      b.className = 'lvlBtn' + (open ? ' done' : ' locked');
-      b.textContent = (open ? '✅ ' : '🔒 ') + l.name;
-      b.onclick = () => { if (open) loadLevel(i); };
-      ovBtns.appendChild(b);
-    });
+    cancelAim(); flying=false;
+    ovTitle.textContent = 'Slingshot Orbit';
+    ovText.textContent = '30 Missionen · Ziehe irgendwo auf dem Spielfeld entgegen der Flugrichtung. Grün zeigt eine erfolgreiche Vorschau. Im Flug kannst du jederzeit neu starten.';
+    ovScore.textContent = Object.values(records).filter(x=>x>=1).length + ' Rekorde';
+    ovBtns.replaceChildren();
+    function button(label,fn,disabled=false) {
+      const b=document.createElement('button');b.className='lvlBtn';b.textContent=label;b.disabled=disabled;
+      b.onclick=fn;ovBtns.append(b);
+    }
+    button('Tagesmission',()=>{special=dailyLevel();specialKey='daily-'+dateKey();loadLevel(0);});
+    button('Eigenes Level',()=>{document.getElementById('editor').hidden=false;});
+    LEVELS.forEach((l,i)=>button((records[i]?'★'.repeat(records[i])+' ':i>=unlocked?'🔒 ':'')+(i+1)+' · '+l.name,()=>{special=null;specialKey='';loadLevel(i);},i>=unlocked));
     overlay.classList.remove('hidden');
   }
 
   // ---------- Eingabe: Zurückziehen (0.5–2 cm) ----------
-  function toWorld(e) { return { x: e.clientX + cam.x, y: e.clientY + cam.y }; }
-  cv.addEventListener('pointerdown', e => {
-    if (!overlay.classList.contains('hidden')) return;
-    if (flying || !probe) return;
-    const p = toWorld(e);
-    if (Math.hypot(p.x - probe.x, p.y - probe.y) < 50) { aiming = true; aimId = e.pointerId; pull = { x: 0, y: 0 }; cv.setPointerCapture(e.pointerId); }
+  function cancelAim() {
+    aiming=false; aimId=null; aimStart=null; preview=null; pull={x:0,y:0};
+    aimInfo.style.display='none'; powerEl.textContent='Kraft 0 %';
+  }
+  cv.addEventListener('pointerdown',e=>{
+    if (!overlay.classList.contains('hidden')||flying||aiming||!probe) return;
+    // The screen drag vector aims the probe even if it is close to an edge.
+    aiming=true;aimId=e.pointerId;aimStart={x:e.clientX,y:e.clientY};pull={x:0,y:0};
+    cv.setPointerCapture(e.pointerId);
   });
-  cv.addEventListener('pointermove', e => {
-    if (!aiming || e.pointerId !== aimId || !probe) return;
-    const p = toWorld(e), s = sling();
-    let dx = s.x - p.x, dy = s.y - p.y;             // zurückziehen
-    const len = Math.hypot(dx, dy);
-    if (len > MAX_PULL_PX) { dx = dx / len * MAX_PULL_PX; dy = dy / len * MAX_PULL_PX; }
-    pull = { x: dx, y: dy };
-    const power = Math.min(1, len / MAX_PULL_PX);
-    const spd = 110 + power * 500;
-    powerEl.textContent = 'Kraft ' + Math.round(power * 100) + ' % · ' + (spd / 10).toFixed(0) + ' km/s';
-    aimInfo.style.display = 'block';
-    aimInfo.style.left = (e.clientX + 14) + 'px'; aimInfo.style.top = (e.clientY - 30) + 'px';
-    aimInfo.textContent = '↗ ' + Math.round(power * 100) + ' %';
-    draw();
+  cv.addEventListener('pointermove',e=>{
+    if(!aiming||e.pointerId!==aimId) return;
+    let dx=aimStart.x-e.clientX,dy=aimStart.y-e.clientY;
+    const len=Math.hypot(dx,dy), power=Math.min(1,len/MAX_PULL_PX);
+    if(len>MAX_PULL_PX){dx*=MAX_PULL_PX/len;dy*=MAX_PULL_PX/len;}
+    pull={x:dx,y:dy}; preview=null;
+    powerEl.textContent='Kraft '+Math.round(power*100)+' %';
+    aimInfo.style.display='block';
+    aimInfo.style.left=Math.min(W-100,e.clientX+14)+'px';aimInfo.style.top=Math.max(70,e.clientY-30)+'px';
+    aimInfo.textContent=Math.round(power*100)+' %';
   });
   function endAim(e) {
-    if (e.pointerId !== aimId) return;
-    aiming = false; aimId = null;
-    aimInfo.style.display = 'none';
-    const len = Math.hypot(pull.x, pull.y);
-    if (len < 14 || !probe) { pull = { x: 0, y: 0 }; powerEl.textContent = 'Kraft 0 %'; draw(); return; } // < ~0.4 cm: abgebrochen
-    const power = Math.min(1, len / MAX_PULL_PX);
-    const dir = { x: pull.x / len, y: pull.y / len };
-    const speed = 110 + power * 500;                 // px/s — defensiver (max ~610)
-    probe.vx = dir.x * speed; probe.vy = dir.y * speed;
-    probe.x = sling().x; probe.y = sling().y;
-    flying = true; trail = []; shots--;
-    shotsEl.textContent = '🛰️ ' + shots;
-    pull = { x: 0, y: 0 }; powerEl.textContent = 'Kraft 0 %';
+    if(e.pointerId!==aimId) return;
+    const len=Math.hypot(pull.x,pull.y), direction={...pull};
+    cancelAim();
+    if(len<8||!probe) return;
+    const speed=110+Math.min(1,len/MAX_PULL_PX)*500;
+    probe.vx=direction.x/len*speed;probe.vy=direction.y/len*speed;
+    probe.x=sling().x;probe.y=sling().y;
+    flying=true; flightTime=0;accumulator=0;trail=[];shots--;
+    shotsEl.textContent='🛰️ '+shots;
   }
-  cv.addEventListener('pointerup', endAim);
-  cv.addEventListener('pointercancel', endAim);
+  cv.addEventListener('pointerup',endAim);
+  for(const event of ['pointercancel','lostpointercapture'])cv.addEventListener(event,e=>{if(e.pointerId===aimId)cancelAim();});
 
   // ---------- Loop ----------
   let last = 0, raf = 0;
   function loop(now) {
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
-    tLevel += dt; // Welt läuft immer (bewegende Planeten/Kometen), auch im Menü/Idle
-    if (probe) {
-      if (flying) {
-        const res = stepProbe(level, tLevel, probe, dt);
-        trail.push([probe.x, probe.y]);
-        if (trail.length > 500) trail.shift();
-        speedEl.textContent = (Math.hypot(probe.vx, probe.vy) / 10).toFixed(0) + ' km/s';
-        if (res) handleResult(res);
+    const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+    if(flying && overlay.classList.contains('hidden')){
+      accumulator+=dt;
+      while(flying && accumulator>=STEP){
+        accumulator-=STEP;
+        const result=stepProbe(level,tLevel,probe,STEP);
+        tLevel+=STEP;flightTime+=STEP;
+        trail.push([probe.x,probe.y]);if(trail.length>500)trail.shift();
+        if(result||flightTime>=12)handleResult(result||'lost');
       }
-      // Kamera folgt der Sonde (Bildbewegung)
-      cam.x += (clampCam(probe.x - W / 2) - cam.x) * 0.08;
-      cam.y += (clampCamY(probe.y - H / 2) - cam.y) * 0.08;
+      speedEl.textContent=Math.round(Math.hypot(probe.vx,probe.vy)/10)+' km/s';
     }
-    draw();
-    raf = requestAnimationFrame(loop);
-  }
-  function handleResult(res) {
-    flying = false;
-    if (res === 'win') {
-      if (lvlIdx + 1 < LEVELS.length) {
-        if (lvlIdx + 1 >= unlocked) { unlocked = lvlIdx + 2; localStorage.setItem(KEY, String(unlocked)); }
-        showOverlay('✅ Level geschafft!', LEVELS[lvlIdx].name + ' gemeistert — ' + shots + ' Schuss/Schüsse übrig.', '', [
-          { label: '▶ Nächstes Level', fn: () => loadLevel(lvlIdx + 1) },
-          { label: '☰ Level wählen', fn: showMenu },
-        ]);
-      } else {
-        showOverlay('🏆 Weihnachten gerettet!', 'Alle 5 Level geschafft — die Sonde ist sicher angekommen.', 'Letzter Schuss: ' + shots + ' übrig', [
-          { label: '↺ Nochmal von Level 1', fn: () => { unlocked = 1; localStorage.setItem(KEY, '1'); loadLevel(0); } },
-          { label: '☰ Level wählen', fn: showMenu },
-        ]);
-      }
-    } else if (shots > 0) {
-      const why = res === 'dead' ? (probeNearHole() ? 'Im schwarzen Loch / bei Komet oder Alien verschwunden.' : 'Zerstört.') : 'Ins All hinausgeflogen.';
-      probe = { x: sling().x, y: sling().y, vx: 0, vy: 0 }; trail = [];
-      shotsEl.textContent = '🛰️ ' + shots;
-      speedEl.textContent = '0 km/s';
-      showOverlay('💥 Schuss daneben', why + ' Noch ' + shots + ' Schuss/Schüsse.', '', [
-        { label: '↺ Nochmal (Schuss)', fn: () => overlay.classList.add('hidden') },
-      ]);
-    } else {
-      showOverlay('❌ Level gescheitert', 'Keine Schüsse mehr. Die Gravitation lässt sich nicht täuschen.', '', [
-        { label: '↺ Level wiederholen', fn: () => loadLevel(lvlIdx) },
-        { label: '☰ Level wählen', fn: showMenu },
-      ]);
+    if(probe&&!overview){
+      cam.x+=(clampCam(probe.x-W/2)-cam.x)*.12;
+      cam.y+=(clampCamY(probe.y-H/2)-cam.y)*.12;
     }
+    draw(now);
+    raf=requestAnimationFrame(loop);
   }
-  function probeNearHole() {
-    for (const b of (level.holes || [])) if (Math.hypot(b.x - probe.x, b.y - probe.y) < b.r + 60) return true;
-    for (const hz of (level.hazards || [])) { const hp = hazardPos(hz, tLevel); if (Math.hypot(hp.x - probe.x, hp.y - probe.y) < 90) return true; }
-    return false;
+  function restartShot(){
+    tLevel=0;flightTime=0;accumulator=0;probe={...sling(),vx:0,vy:0};trail=[];
+    cancelAim();overlay.classList.add('hidden');overview=true;
+  }
+  function handleResult(result) {
+    flying=false;
+    if(result==='win'){
+      const key=special?specialKey:String(lvlIdx);
+      const stars=shots>=level.shots-1?3:shots>=level.shots-2?2:1;
+      if(specialKey!=='custom')records[key]=Math.max(records[key]||0,stars);
+      if(!special)unlocked=Math.min(LEVELS.length,Math.max(unlocked,lvlIdx+2));
+      persist();
+      const buttons=[{label:'Level wiederholen',fn:()=>loadLevel(lvlIdx)},{label:'Menü',fn:showMenu}];
+      if(!special&&lvlIdx+1<LEVELS.length)buttons.unshift({label:'Weiter',fn:()=>loadLevel(lvlIdx+1)});
+      showOverlay('Mission geschafft!',level.name,'★'.repeat(stars)+' · '+shots+' Versuche übrig',buttons);
+    } else if(shots>0){
+      showOverlay('Knapp daneben',result==='dead'?'Die Sonde ist mit einer Gefahr kollidiert.':'Das Ziel wurde verfehlt.','Noch '+shots+' Versuche',[{label:'Erneut versuchen',fn:restartShot},{label:'Menü',fn:showMenu}]);
+    } else showOverlay('Mission wiederholen','Versuche eine andere Richtung oder Kraft.','',[{label:'Neustart',fn:()=>loadLevel(lvlIdx)},{label:'Menü',fn:showMenu}]);
   }
 
   // ---------- Zeichnen ----------
@@ -329,15 +396,21 @@
     }
     return pp;
   }
-  function draw(now) {
-    ctx.clearRect(0, 0, W, H);
+  function draw(now=performance.now()) {
+    if(!probe)return;
+    ctx.fillStyle='#070d1f';ctx.fillRect(0,0,W,H);
+    scale=overview?Math.min(W/WORLD_W,(H-110)/WORLD_H):1;
+    scale=Math.max(.1,scale);
+    if(overview){cam.x=0;cam.y=0;}
+    viewX=overview?(W-WORLD_W*scale)/2:0;
+    viewY=overview?90+(H-110-WORLD_H*scale)/2:0;
     // Welt
     ctx.save();
-    ctx.translate(-cam.x, -cam.y);
+    ctx.translate(viewX,viewY);ctx.scale(scale,scale);ctx.translate(-cam.x, -cam.y);
     // Hintergrund
     const bg = ctx.createLinearGradient(0, 0, 0, WORLD_H);
     bg.addColorStop(0, '#070d1f'); bg.addColorStop(1, '#0d1530');
-    ctx.fillStyle = bg; ctx.fillRect(cam.x, cam.y, W, H);
+    ctx.fillStyle = bg; ctx.fillRect(cam.x,cam.y,W/scale,H/scale);
     ctx.fillStyle = '#fff';
     for (const s of stars) {
       ctx.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(now / 900 + s.tw));
@@ -349,7 +422,8 @@
     ctx.beginPath(); ctx.ellipse(400, 300, 260, 140, 0.4, 0, 6.29); ctx.fill();
     ctx.beginPath(); ctx.ellipse(1100, 700, 300, 160, -0.3, 0, 6.29); ctx.fill();
     // Ziel-Zone / Santa
-    const tg = level.target;
+    const dock=level.planets.find(p=>p.target);
+    const tg=level.target||(dock?{...planetPos(dock,tLevel),r:dock.r,type:'dock'}:null);
     if (tg) {
       if (tg.type === 'zone') {
         ctx.setLineDash([8, 8]); ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3;
@@ -390,7 +464,7 @@
     // Gummiband + Zielpfeil beim Zielen
     if (aiming && Math.hypot(pull.x, pull.y) > 4) {
       ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(s.x - 14, s.y + 22); ctx.lineTo(s.x - pull.x, s.y - pull.y); ctx.lineTo(s.x + 14, s.y + 22); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(s.x - 14, s.y + 22); ctx.lineTo(s.x - pull.x/Math.max(scale,.4), s.y - pull.y/Math.max(scale,.4)); ctx.lineTo(s.x + 14, s.y + 22); ctx.stroke();
       // Schussrichtung + Stärke als Pfeil
       const len = Math.hypot(pull.x, pull.y), dir = { x: pull.x / len, y: pull.y / len };
       const alen = 40 + Math.min(1, len / MAX_PULL_PX) * 110;
@@ -406,9 +480,9 @@
       // Parabel-Vorschau
       const power = Math.min(1, len / MAX_PULL_PX);
       const sp = 110 + power * 500;
-      const sim = simulate(level, tLevel, s.x, s.y, dir.x * sp, dir.y * sp, 9);
+      const sim = preview ??= simulate(level,tLevel,s.x,s.y,dir.x*sp,dir.y*sp,12);
       ctx.fillStyle = sim.result === 'win' ? 'rgba(74,222,128,.9)' : 'rgba(251,191,36,.75)';
-      for (const p of sim.points) { ctx.beginPath(); ctx.arc(p[0], p[1], 2.6, 0, 6.29); ctx.fill(); }
+      for (const p of sim.points) { ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(2.6,1.4/scale), 0, 6.29); ctx.fill(); }
       if (sim.result === 'win') { ctx.font = '20px serif'; ctx.fillText('🎯', sim.points[sim.points.length - 1][0], sim.points[sim.points.length - 1][1] - 12); }
     }
     // Trail
@@ -420,16 +494,18 @@
     ctx.save();
     ctx.translate(probe.x, probe.y);
     ctx.rotate(Math.atan2(probe.vy, probe.vx) + Math.PI / 2);
-    ctx.font = '30px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = Math.max(30,20/scale)+'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('🛰️', 0, 0);
     ctx.restore();
     ctx.restore();
 
+    document.getElementById("mmBtns").hidden=overview;
+    if(overview)return;
     // ---------- Minimap (zoombar, mit Kraftanzeige) ----------
-    const mw = 150, mh = 108, mx = W - mw - 12, my = 58;
+    const mw = 150, mh = 108, mx = W - mw - 12, my = 104;
     const base = Math.min(mw / WORLD_W, mh / WORLD_H);
     const sc = base * mmZoom;
-    const vc = probe ? { x: probe.x, y: probe.y } : { x: WORLD_W / 2, y: WORLD_H / 2 }; // Zoom zentriert auf Sonde
+    const vc = mmZoom===1?{x:WORLD_W/2,y:WORLD_H/2}:{x:probe.x,y:probe.y}; // Zoom zentriert auf Sonde
     ctx.fillStyle = 'rgba(5,9,20,.8)'; ctx.fillRect(mx, my, mw, mh);
     ctx.strokeStyle = 'rgba(148,163,184,.5)'; ctx.lineWidth = 2; ctx.strokeRect(mx, my, mw, mh);
     ctx.save(); ctx.beginPath(); ctx.rect(mx, my, mw, mh); ctx.clip();
@@ -474,12 +550,38 @@
     if (nh) edgeArrow(nh.hp.x, nh.hp.y, '#f87171', (nh.hz.kind === 'comet' ? '☄️ ' : '🛸 ') + Math.round(nd / 10) + ' m');
   }
 
+  document.getElementById('overviewBtn').onclick=()=>{overview=!overview;cancelAim();};
+  const editor=document.getElementById('editor');
+  function customLevel(){
+    const read=(id,min,max,def)=>{const value=Number(document.getElementById(id).value);return Number.isFinite(value)?Math.max(min,Math.min(max,value)):def;};
+    return {name:'Eigenes Level',sling:[160,880],shots:Math.round(read('attempts',1,10,5)),
+      planets:[{x:read('planetX',80,1320,700),y:read('planetY',80,920,545),m:read('mass',.5,4,2.4),r:35,hue:210},{x:read('planet2X',80,1320,990),y:read('planet2Y',80,920,760),m:1.5,r:30,hue:32}],
+      target:{type:'zone',x:read('targetX',80,1320,1210),y:read('targetY',80,920,230),r:65}};
+  }
+  function showCustom(){special=customLevel();specialKey='custom';editor.hidden=true;loadLevel(0);}
+  document.getElementById('testLevel').onclick=showCustom;
+  document.getElementById('closeEditor').onclick=()=>{editor.hidden=true;showMenu();};
+  document.getElementById('shareLevel').onclick=async()=>{
+    const l=customLevel();
+    const values=[l.target.x,l.target.y,l.planets[0].x,l.planets[0].y,l.planets[1].x,l.planets[1].y,l.planets[0].m,l.shots];
+    const url=location.href.split('#')[0]+'#level='+values.join(',');
+    const field=document.getElementById('levelLink');field.hidden=false;field.value=url;field.select();
+    try{await navigator.clipboard.writeText(url);document.getElementById('editorMsg').textContent='Link kopiert.';}catch{document.getElementById('editorMsg').textContent='Kopiere den markierten Link.';}
+  };
   document.getElementById('retryBtn').onclick = () => loadLevel(lvlIdx);
   document.getElementById('menuBtn').onclick = showMenu;
   document.getElementById('mmPlus').onclick = () => { mmZoom = Math.min(4, mmZoom * 2); draw(); };
   document.getElementById('mmMinus').onclick = () => { mmZoom = Math.max(1, mmZoom / 2); draw(); };
   loadLevel(0);   // probe initialisieren, sonst crasht der erste Frame
   showMenu();
+  if(location.hash.startsWith('#level=')){
+    const values=location.hash.slice(7).split(',').map(Number);
+    if(values.length===8&&values.every(Number.isFinite)){
+      ['targetX','targetY','planetX','planetY','planet2X','planet2Y','mass','attempts'].forEach((id,i)=>document.getElementById(id).value=values[i]);
+      showCustom();
+    }
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAim();accumulator=0;last=performance.now();}});
   last = performance.now();
   raf = requestAnimationFrame(loop);
 })();

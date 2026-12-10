@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochen-Menü · Reserve LH-59 · 24times26</title>
 <style>
   :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#f59e0b; --card:#1e293b; --line:rgba(148,163,184,.25); }
@@ -52,26 +52,61 @@
   .libbar input { flex:1; min-width:130px; }
   #shop { font-size:13px; line-height:1.6; white-space:pre-wrap; word-break:break-word; }
   .banner { border:1px solid var(--acc); background:rgba(245,158,11,.12); border-radius:14px; padding:10px 12px; margin-bottom:10px; font-size:13px; font-weight:700; }
-</style>
+
+  :root { --bg:#f5f2e8; --fg:#202c26; --mut:#4e5b51; --acc:#dcab62; --card:#fffdf5; --line:#d9dacf; color-scheme:light; }
+  .wrap { max-width:760px; padding:max(18px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
+  h1 { font-size:clamp(1.7rem,7vw,2.7rem); letter-spacing:-.04em; }
+  h2 { color:var(--fg); font-size:1.2rem; margin:20px 0 10px; }
+  .panel,.day { border:1px solid var(--line); }
+  input,select,textarea { background:#fff; color:var(--fg); border:1px solid var(--line); border-radius:10px; min-height:44px; padding:8px; min-width:0; font:inherit; max-width:100%; }
+  button,.mini,.chip,summary { min-height:44px; }
+  button:disabled { opacity:.45; cursor:default; }
+  button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #315b47; outline-offset:2px; }
+  button.ghost,.mini,.chip { background:#f0eee4; color:var(--fg); }
+  .mini.on,.chip.on { background:#315b47; color:white; }
+  .dish { background:#f5f2e8; }
+  .meal .top { flex-wrap:wrap; }
+  .meal .nm { min-width:110px; font-size:1rem; }
+  .meal .nu { font-size:.75rem; }
+  .empty { color:#a13b27; }
+  #tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin:16px 0; }
+  #tabs button { padding:8px 3px; font-size:.85rem; }
+  #tabs button[aria-selected="true"] { background:#315b47; color:white; }
+  #status { color:#713422; }
+  .shopping-row { display:flex; align-items:center; gap:8px; min-height:44px; border-bottom:1px solid var(--line); }
+  .shopping-row input { min-width:24px; min-height:24px; }
+  .shopping-row span { flex:1; }
+  .shopping-row:has(input:checked) span { text-decoration:line-through; opacity:.65; }
+  .recipe-editor { max-width:34rem; width:calc(100% - 20px); border:1px solid var(--line); border-radius:18px; padding:16px; max-height:90dvh; color:var(--fg); background:var(--card); }
+  .recipe-editor::backdrop { background:#18282077; }
+  #recipeForm { display:grid; gap:8px; }
+  #recipeForm .row>* { flex:1; }
+  [hidden] { display:none!important; }
+  </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🍽️ Wochen-Menü <span style="font-size:12px;color:var(--mut)">Reserve LH-59</span></h1>
-  <p class="hint">Automatischer Wochenplan mit echten Zutaten und Einkaufsliste. Nährwerte sind <b>Schätzwerte pro Portion</b>. Alles lokal gespeichert.</p>
+  <h1>Wochen-Menü</h1>
+  <p class="hint">Plane deine Mahlzeiten, verwende Vorräte und erstelle die Einkaufsliste. Angaben zu Preisen, Kochzeit und Nährwerten sind Schätzwerte. Zutatenlisten können unvollständig sein. Bei Allergien Zutaten und Produktetiketten selbst prüfen.</p>
+  <nav id="tabs" aria-label="Bereiche"><button data-tab="plan" aria-selected="true">Plan</button><button data-tab="shopView">Einkauf</button><button data-tab="library">Rezepte</button><button data-tab="home">Haushalt</button></nav>
+  <p id="status" role="status"></p>
+  <section id="plan">
 
   <div class="panel">
     <div class="row goals">
-      <label>Portionen<input id="gPort" type="number" min="1" max="6" value="1"></label>
+      <label>Portionen<input id="gPort" type="number" min="1" max="12" value="1"></label>
       <label>Essstil<select id="gDiet"><option value="all">Alles</option><option value="veg">Vegetarisch</option></select></label>
       <label style="flex:1;min-width:150px">Zutaten ausschliessen (Komma-getrennt)<input id="gExcl" placeholder="z. B. Nüsse, Laktose"></label>
     </div>
     <div class="row goals" style="margin-top:8px">
-      <label>Tagesziel kcal<input id="gK" type="number" min="800" step="50" value="2000"></label>
+      <label>Orientierung (kcal, Erwachsene)<input id="gK" type="number" min="1500" step="50" value="2000"></label>
       <label>Protein g/Tag<input id="gP" type="number" min="20" step="5" value="80"></label>
       <label>Ballaststoffe g/Tag<input id="gF" type="number" min="10" step="5" value="30"></label>
     </div>
     <div class="row" style="margin-top:10px">
-      <button id="gen">✨ Wochenplan generieren</button>
+      <button id="gen">Wochenplan vorschlagen</button>
+      <button class="ghost" id="export">Daten sichern</button>
+      <label class="hint">Import<input type="file" id="import" accept="application/json"></label>
     </div>
   </div>
   <div id="banner"></div>
@@ -80,19 +115,45 @@
   <div class="panel" id="weekSum"></div>
   <div id="days"></div>
 
-  <h2>Einkaufsliste</h2>
+  </section>
+  <section id="shopView" hidden><h2>Einkaufsliste</h2>
   <div class="panel">
     <div id="shop"></div>
     <div class="row" style="margin-top:8px"><button class="ghost" id="copyShop">📋 Kopieren</button></div>
   </div>
 
-  <h2>Rezeptbibliothek</h2>
+  </section>
+  <section id="library" hidden><h2>Rezeptbibliothek</h2>
   <div class="libbar">
     <input id="q" placeholder="Suche Gericht oder Küche …">
     <select id="rq"><option value="">Alle Küchen</option></select>
     <button class="ghost" id="addCustom">＋ Eigenes Gericht</button>
   </div>
-  <div id="lib"></div>
+  <div id="lib"></div></section>
+  <section id="home" hidden>
+    <h2>Haushalt</h2><div class="panel">
+    <label>Haushaltsname<input id="familyName" placeholder="Familie"></label>
+    <label>Geschätztes Wochenbudget CHF (0 = offen)<input type="number" min="0" id="budget"></label>
+    <label>Maximale Kochzeit pro Gericht unter der Woche (Minuten)<input type="number" min="5" max="180" id="cookTime"></label>
+    <label>Maximale Kochzeit je Gericht (optional pro Tag Mo–So, Kommas)<input id="dailyTimes" placeholder="20, 40, 20, 30, 30, 60, 60"></label>
+    <label>Vorlieben (Gerichtsnamen oder Küchen, Kommas)<input id="preferences"></label>
+    <label>Vorräte (je Zeile: Menge Einheit Zutat)<textarea id="pantry" rows="5" placeholder="500 g Reis"></textarea></label>
+    <label><span><input type="checkbox" id="leftovers"> Mittagessen aus dem Vorabend bevorzugen</span></label>
+    <p class="hint">Vorräte werden nur bei genau passender Zutat und Einheit von der Einkaufsliste abgezogen. Der Generator bevorzugt sie; Preis und Zeit bleiben grobe Planungswerte.</p>
+    <button id="saveHome">Haushalt speichern</button></div>
+  </section>
+  <dialog class="recipe-editor" id="recipeDialog">
+    <form id="recipeForm">
+      <h2 id="recipeTitle">Eigenes Gericht</h2>
+      <label>Name<input required id="rName" maxlength="80"></label>
+      <label>Mahlzeiten<select id="rMeals"><option value="ld">Mittag / Abend</option><option value="b">Frühstück</option><option value="bld">Alle</option><option value="d">Abend</option><option value="l">Mittag</option></select></label>
+      <div class="row"><label>Minuten<input type="number" min="1" max="300" id="rTime" value="25" required></label><label>CHF / Portion (geschätzt)<input type="number" min="0" max="200" step=".1" id="rCost" value="5" required></label></div>
+      <label>Zutaten (Menge Einheit Name, je Zeile)<textarea id="rIngredients" rows="5" required></textarea></label>
+      <label>Zubereitung / Notizen<textarea id="rMethod" rows="4"></textarea></label>
+      <label><span><input id="rVeg" type="checkbox"> Alle Zutaten als vegetarisch geprüft</span></label>
+      <div class="row"><button type="submit">Speichern</button><button type="button" class="ghost" id="cancelRecipe">Abbrechen</button></div>
+    </form>
+  </dialog>
 </div>
 <script>
 (() => {
@@ -222,187 +283,312 @@
     ['d107','Congee','China','🍚','bl',220,8,38,4,5,1,[['ric',80,'g'],['brd2',400,'ml'],['hx',80,'g'],['oni2',1,'Stück'],['soy',5,'ml']]],
     ['d108','Smoothie-Bowl','USA','🫐','b',260,6,42,6,7,1,[['ban',1,'Stück'],['ber',100,'g'],['yo',100,'g'],['oat',30,'g'],['hon',10,'g']]]
   ];
-  const dish = id => D.find(d => d[0] === id);
-  const MEALS = [['b','Frühstück'],['l','Mittagessen'],['d','Abendessen']];
-  const DEF = { v: { k:-60,p:-8,c:8,f:-8,fi:3 }, f: { k:30,p:2,c:10,f:0,fi:6 }, p: { k:60,p:15,c:2,f:3,fi:1 } };
-  const MEAT = ['hx','sw','rb','la','th','sh','sc','ba'];
-  const base = d => ({ k:d[5], p:d[6], c:d[7], f:d[8], fi:d[9] });
-  const variants = d => { const out = {};
-    if (!d[10]) out.v = add(base(d), DEF.v);
-    out.f = add(base(d), DEF.f); out.p = add(base(d), DEF.p); return out; };
-  function add(a,b){ return { k:a.k+b.k, p:a.p+b.p, c:a.c+b.c, f:a.f+b.f, fi:a.fi+b.fi }; }
-  const nut = (d, vk) => vk ? add(base(d), DEF[vk]) : base(d);
-  // Zutaten inkl. Varianten-Änderung (pro Basisportion)
-  function ings(d, vk) {
-    let list = d[11].filter(x => x[1] > 0).map(x => ({ id: x[0], qty: x[1], unit: x[2] }));
-    if (vk === 'v') { const mi = list.findIndex(x => MEAT.includes(x.id)); if (mi >= 0) list.splice(mi, 1); list.push({ id:'tofu', qty:150, unit:'g' }); }
-    if (vk === 'p') { const mi = list.findIndex(x => MEAT.includes(x.id)); if (mi >= 0) list[mi] = { ...list[mi], qty: list[mi].qty + 50 }; else list.push({ id:'hx', qty:100, unit:'g' }); }
-    if (vk === 'f') { list.push({ id: d[4].includes('b') ? 'oat' : 'spi', qty: d[4].includes('b') ? 40 : 100, unit:'g' }); }
+  // ---------- Recipe catalog and versioned local state ----------
+  Object.assign(ING, {bas:'Basilikum',coco:'Kakao',was:'Wasabi',duck:'Ente',ses:'Sesam',tah:'Tahin',bul:'Bulgur',dough:'Pizzateig',las:'Lasagneblätter',lamb:'Lammfleisch',clams:'Muscheln',vstock:'Gemüsebouillon',mstock:'Fleischbouillon',ricecake:'Reiskuchen',paneer:'Paneer'});
+  const corrected = {
+    d01:[['pas','dough',200,'g'],['bas','bas',5,'g']],d05:[['bas','bas',5,'g']],
+    d06:[['pas','las',80,'g']],d08:[['sal','sal',1,'Prise']],d10:[['yo','yo',100,'g'],['coco','coco',5,'g']],
+    d19:[['was','was',5,'g']],d20:[['nud','nud',80,'g']],d22:[['was','was',3,'g']],d30:[['ch','paneer',150,'g']],
+    d35:[['nud','nud',80,'g']],d41:[['nud','nud',80,'g']],d43:[['nud','nud',50,'g'],['sh','sh',100,'g']],
+    d44:[['nud','nud',80,'g']],d48:[['duck','duck',250,'g'],['pas','tort',2,'Stück']],
+    d52:[['ses','ses',5,'g']],d53:[['ses','ses',5,'g']],d55:[['ric','ricecake',180,'g']],
+    d59:[['ch','ch',80,'g']],d60:[['ch','ch',100,'g']],d67:[['rb','lamb',200,'g']],d71:[['rb','lamb',250,'g']],
+    d73:[['gar','gar',1,'Zehe']],d74:[['tah','tah',20,'g']],d76:[['bul','bul',80,'g']],d77:[['ber','ber',0,'']],
+    d84:[['rb','rb',250,'g']],d87:[['sh','clams',150,'g']]
+  };
+  D.forEach(d=>{for(const [old,key,qty,unit] of corrected[d[0]]||[]){const i=d[11].findIndex(v=>v[0]===old&&v[1]===0);if(i>=0)d[11][i]=[key,qty,unit];}
+    d[11]=d[11].filter(v=>v[1]>0&&ING[v[0]]);
+  });
+  D[0][10]=1; // the corrected Margherita ingredient list contains no meat
+  const MEALS=[['b','Frühstück'],['l','Mittagessen'],['d','Abendessen']];
+  const ANIMAL=new Set(['hx','sw','rb','la','th','sh','sc','ba','duck','lamb','clams','mstock']);
+  const ALIASES={nüsse:['alm','wal','pea'],nuss:['alm','wal','pea'],laktose:['mk','bt','cr','yo','ch','paneer'],milch:['mk','bt','cr','yo','ch','paneer'],milchprodukte:['mk','bt','cr','yo','ch','paneer'],gluten:['pas','spa','brd','flour','cous','nud','tort','dough','las','bul','soy'],fisch:['la','th'],meeresfrüchte:['sh','clams'],fleisch:[...ANIMAL],soja:['tofu','soy'],sesam:['ses','tah'],eier:['egg'],poulet:['hx']};
+  const base=d=>({k:d[5],p:d[6],c:d[7],f:d[8],fi:d[9]});
+  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const KEY='wochenMenuV3';
+  const defaults={t:{k:2000,p:80,fi:30},portions:1,diet:'all',excl:[],plan:Array(21).fill(null),locked:Array(21).fill(false),custom:[],ingredients:{},meta:{},home:{name:'',budget:0,time:40,days:[],preferences:'',pantry:'',leftovers:false},checked:[]};
+  let state;
+  const allRecipes=()=>D.concat(state?.custom||[]);
+  const dish=id=>allRecipes().find(d=>d[0]===id);
+  function ingredients(d,v=''){
+    let list=d[11].map(x=>({id:x[0],qty:x[1],unit:x[2]}));
+    if(v==='v'){
+      const hadAnimal=list.some(x=>ANIMAL.has(x.id));
+      list=list.filter(x=>!ANIMAL.has(x.id)).map(x=>x.id==='brd2'?{...x,id:'vstock'}:x);
+      if(hadAnimal)list.push({id:'tofu',qty:150,unit:'g'});
+    } else if(v==='p')list.push({id:'tofu',qty:100,unit:'g'});
+    else if(v==='f')list.push({id:d[4]==='b'?'oat':'lent',qty:40,unit:'g'});
     return list;
   }
-  const nuStr = n => n.k + ' kcal · P ' + n.p + 'g · KH ' + n.c + 'g · F ' + n.f + 'g · Fi ' + n.fi + 'g';
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-
-  // ---------- Speicher: v2 + Migration von wochenMenuV1 (Katalog-Positionen) ----------
-  function load() {
-    try { const s = JSON.parse(localStorage.getItem(KEY2)); if (s && Array.isArray(s.plan) && s.plan.length === 21 && s.t) return s; } catch (e) {}
-    let plan = autoPlan({ k:2000, p:80, fi:30 }, 'all', [], Array(21).fill(false), null, []).plan;
-    let t = { k:2000, p:80, fi:30 };
-    try { // Migration: alte Positionen -> stabile IDs (Reihenfolge der ersten 100 Einträge ist identisch)
-      const old = JSON.parse(localStorage.getItem(KEY1));
-      if (old && Array.isArray(old.plan) && old.plan.length === 21 && old.t) {
-        t = old.t;
-        plan = old.plan.map(([idx, vk]) => (D[idx] ? [D[idx][0], vk || ''] : null));
-      }
-    } catch (e) {}
-    return { t, portions: 1, diet: 'all', excl: [], plan, locked: Array(21).fill(false), custom: [], draft: null };
+  function variants(d){
+    const list=ingredients(d);
+    const knownVeg=isVeg(d,'');
+    const canConvert=Number(d[10])===0||list.some(x=>ANIMAL.has(x.id)||x.id==='brd2');
+    // Offer explicit recipe modifications only when the ingredients change.
+    const out=[''];
+    if(canConvert&&!knownVeg&&list.some(x=>ANIMAL.has(x.id)||x.id==='brd2'))out.push('v');
+    out.push('p','f');
+    return out;
   }
-  // ---------- Planung ----------
-  const slotMeal = i => MEALS[i % 3][0];
-  const exclIdsOf = list => (list || []).map(s => String(s).trim().toLowerCase()).filter(Boolean)
-    .map(s => Object.keys(ING).find(id => ING[id].toLowerCase().includes(s)));
-  function allowed(d, vk, slot, diet, exclList) {
-    if (!d[4].includes(slotMeal(slot))) return false;
-    if (diet === 'veg' && !(d[10] || vk === 'v')) return false;
-    const ex = exclIdsOf(exclList);
-    if (ex.some(e => e && ings(d, vk).some(x => x.id === e))) return false;
-    return true;
+  function isVeg(d,v){
+    if(!d[10]&&v!=='v')return false;
+    const list=ingredients(d,v);
+    return !list.some(x=>ANIMAL.has(x.id)||x.id==='brd2');
   }
-  function autoPlan(t, diet, excl, locked, keepPlan, custom) {
-    const plan = keepPlan ? keepPlan.map(x => x ? x.slice() : null) : Array(21).fill(null);
-    const used = new Set(plan.filter((x, i) => locked[i] && x).map(([id]) => id));
-    const notes = Array(21).fill('');
-    const all = D.concat(custom || []);
-    for (let s = 0; s < 21; s++) {
-      if (locked[s] && plan[s]) continue;
-      const acc = dayAcc(plan, s);
-      const share = MEALS[s % 3][0] === 'b' ? .25 : MEALS[s % 3][0] === 'l' ? .4 : .35;
-      const target = { k: t.k * share, p: t.p * share, fi: t.fi * share };
-      let best = null, bs = 1e9;
-      const cand = all.filter(d => allowed(d, '', s, diet, excl) || Object.keys(variants(d)).some(vk => allowed(d, vk, s, diet, excl)));
-      const fresh = cand.filter(d => !used.has(d[0]));
-      const pool = fresh.length ? fresh : cand; // bei zu kleiner Auswahl: Wiederholungen vorschlagen
-      if (!pool.length) { notes[s] = 'Kein zulässiges Gericht für ' + MEALS[s % 3][1] + ' (Filter/Essstil/Ausschlüsse).'; plan[s] = null; continue; }
-      for (const d of pool) {
-        for (const vk of [''].concat(Object.keys(variants(d)))) {
-          if (!allowed(d, vk, s, diet, excl)) continue;
-          const n = nut(d, vk);
-          const dist = Math.abs(acc.k + n.k - target.k) / Math.max(1, target.k) + 2 * Math.abs(acc.p + n.p - target.p) / Math.max(1, target.p) + 1.5 * Math.abs(acc.fi + n.fi - target.fi) / Math.max(1, target.fi);
-          let score = dist - (fresh.includes(d) ? 0.8 : 0) - (new Set(plan.filter(Boolean).map(([id]) => dish(id)[2])).has(d[2]) ? 0 : 0.4) + Math.random() * .4;
-          if (score < bs) { bs = score; best = [d[0], vk]; }
-        }
-      }
-      plan[s] = best; used.add(best[0]);
-    }
-    return { plan, notes };
+  function nutrition(d,v){
+    if(v||d[0].startsWith('c'))return null; // modified recipes have no verified nutrition values
+    return base(d);
   }
-  function dayAcc(plan, slot) { // laufende Tagessummen vor diesem Slot
-    const day = Math.floor(slot / 3), acc = { k:0, p:0, fi:0 };
-    for (let s = day * 3; s < slot; s++) { const e = plan[s]; if (e) { const n = nut(dish(e[0]), e[1]); acc.k += n.k; acc.p += n.p; acc.fi += n.fi; } }
-    return acc;
-  }
-
-  let state = load();
-  const save = () => localStorage.setItem(KEY2, JSON.stringify(state));
-
-  // ---------- Render ----------
-  function render() {
-    save();
-    $('#gPort').value = state.portions; $('#gDiet').value = state.diet; $('#gExcl').value = state.excl.join(', ');
-    $('#gK').value = state.t.k; $('#gP').value = state.t.p; $('#gF').value = state.t.fi;
-    // Banner für Vorschlag
-    const b = $('#banner');
-    if (state.draft) { b.innerHTML = '<div class="banner">✨ Neuer Vorschlag generiert. <button id="accDraft" style="padding:6px 10px;font-size:13px">Übernehmen</button> <button class="ghost" id="rejDraft" style="padding:6px 10px;font-size:13px">Verwerfen</button></div>'; $('#accDraft').onclick = () => { state.plan = state.draft.plan; state.draft = null; render(); }; $('#rejDraft').onclick = () => { state.draft = null; render(); }; }
-    else b.innerHTML = '';
-    // Wochenübersicht
-    const wk = { k:0,p:0,fi:0 };
-    for (let d = 0; d < 7; d++) for (let m = 0; m < 3; m++) { const e = state.plan[d*3+m]; if (e) { const n = nut(dish(e[0]), e[1]); wk.k += n.k; wk.p += n.p; wk.fi += n.fi; } }
-    const avg = { k: wk.k/7, p: wk.p/7, fi: wk.fi/7 };
-    const bar = (l, v, t) => '<div class="sum">' + l + ': ' + Math.round(v) + ' / ' + t + '</div><div class="bar"><i style="width:' + Math.min(100, v/t*100) + '%"></i></div>';
-    $('#weekSum').innerHTML = '<div class="sum" style="color:var(--fg);font-size:14px">Ø pro Tag (pro Person): <b>' + Math.round(avg.k) + ' kcal</b> · P ' + Math.round(avg.p) + 'g · Fi ' + Math.round(avg.fi) + 'g</div>' + bar('kcal', avg.k, state.t.k) + bar('Protein (g)', avg.p, state.t.p) + bar('Ballaststoffe (g)', avg.fi, state.t.fi);
-    // Tage
-    const DAYS = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
-    const box = $('#days'); box.innerHTML = '';
-    for (let d = 0; d < 7; d++) {
-      let h = '<div class="day"><h3>' + DAYS[d] + '<span class="tot">' + dayTot(d) + '</span></h3>';
-      for (let m = 0; m < 3; m++) {
-        const si = d*3+m, e = state.plan[si];
-        if (!e) { h += '<div class="empty">⚠ ' + MEALS[m][1] + ': ' + (state.draftNotes && state.draftNotes[si] || 'nicht befüllt') + ' <button class="mini" data-swap="' + si + '">🔀</button></div>'; continue; }
-        const dd = dish(e[0]); const vs = variants(dd); const n = nut(dd, e[1]);
-        const ingList = ings(dd, e[1]).map(x => (x.qty * state.portions) + ' ' + x.unit + ' ' + ING[x.id]).join(', ');
-        h += '<div class="meal"><div class="top"><span class="emo">' + dd[3] + '</span>' +
-          '<span class="nm">' + MEALS[m][1] + ': ' + esc(dd[1]) + '<small>' + esc(dd[2]) + (e[1] ? ' · ' + { v:'🌱 vegetarisch', f:'🌾 +Ballaststoffe', p:'💪 +Protein' }[e[1]] : '') + '</small></span>' +
-          '<span class="nu">' + n.k + ' kcal · P ' + n.p + 'g</span>' +
-          '<button class="mini' + (state.locked[si] ? ' on' : '') + '" data-lock="' + si + '" title="Slot sperren">🔒</button>' +
-          '<button class="mini" data-swap="' + si + '" title="Gericht tauschen">🔀</button></div>' +
-          '<div class="chips">' + [''].concat(Object.keys(vs)).map(k => '<button class="chip' + (e[1] === k ? ' on' : '') + '" data-si="' + si + '" data-v="' + k + '">' + { '':'Basis', v:'🌱', f:'🌾', p:'💪' }[k] + '</button>').join('') + '</div>' +
-          '<details><summary>Zutaten & Nährwerte</summary><ul><li>Zutaten (' + state.portions + ' Port.): ' + esc(ingList) + '</li><li>Schätzwerte pro Portion: ' + nuStr(n) + '</li></ul></details></div>';
-      }
-      box.innerHTML += h + '</div>';
-    }
-    box.querySelectorAll('.chip').forEach(c => c.onclick = () => { state.plan[+c.dataset.si][1] = c.dataset.v; render(); });
-    box.querySelectorAll('[data-lock]').forEach(b => b.onclick = () => { state.locked[+b.dataset.lock] = !state.locked[+b.dataset.lock]; render(); });
-    box.querySelectorAll('[data-swap]').forEach(b => b.onclick = () => swapSlot(+b.dataset.swap));
-    renderShop(); renderLib();
-  }
-  function dayTot(d) { let k=0,p=0,fi=0; for (let m=0;m<3;m++){ const e=state.plan[d*3+m]; if(e){ const n=nut(dish(e[0]),e[1]); k+=n.k;p+=n.p;fi+=n.fi; } } return k+' kcal · P '+p+'g · Fi '+fi+'g'; }
-  function swapSlot(si) {
-    const all = D.concat(state.custom || []);
-    const cand = all.filter(d => allowed(d, '', si, state.diet, state.excl) && !state.plan.some((e, j) => j !== si && e && e[0] === d[0]));
-    if (!cand.length) return;
-    const d = cand[Math.floor(Math.random() * cand.length)];
-    state.plan[si] = [d[0], '']; render();
-  }
-  function renderShop() {
-    const agg = {};
-    state.plan.forEach(e => { if (!e) return; ings(dish(e[0]), e[1]).forEach(x => { const key = x.id + '|' + x.unit; agg[key] = agg[key] || { id: x.id, unit: x.unit, qty: 0 }; agg[key].qty += x.qty * state.portions; }); });
-    const lines = Object.values(agg).sort((a,b) => ING[a.id].localeCompare(ING[b.id])).map(a => '• ' + a.qty + ' ' + a.unit + ' ' + ING[a.id]);
-    $('#shop').textContent = lines.length ? lines.join('\n') : 'Noch nichts geplant.';
-  }
-  function renderLib() {
-    const q = $('#q').value.trim().toLowerCase(), rq = $('#rq').value;
-    const all = D.concat(state.custom || []);
-    const box = $('#lib'); box.innerHTML = '';
-    all.forEach(d => {
-      if (q && !(d[1] + ' ' + d[2]).toLowerCase().includes(q)) return;
-      if (rq && d[2] !== rq) return;
-      const vs = variants(d);
-      const el = document.createElement('div'); el.className = 'dish';
-      el.innerHTML = '<div class="top"><span class="emo">' + d[3] + '</span><span class="nm">' + esc(d[1]) + '<small>' + esc(d[2]) + ' · ' + d[4].split('').map(m => ({b:'Frühstück',l:'Mittag',d:'Abend'}[m])).join(', ') + '</small></span>' +
-        '<span class="nu" data-nu>' + nuStr(base(d)) + '</span></div>' +
-        '<div class="chips">' + [''].concat(Object.keys(vs)).map(k => '<button class="chip' + (k===''?' on':'') + '" data-v="' + k + '">' + {'':'Basis',v:'🌱 veg',f:'🌾 +Fi',p:'💪 +P'}[k] + '</button>').join('') + '</div>' +
-        '<details><summary>Zutaten & Nährwerte</summary><ul><li>' + esc(ings(d,'').map(x=>x.qty+' '+x.unit+' '+ING[x.id]).join(', ')) + '</li><li>Schätzwerte pro Portion: ' + nuStr(base(d)) + '</li></ul></details>';
-      el.querySelectorAll('.chip').forEach(c => c.onclick = () => {
-        el.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on');
-        el.querySelector('[data-nu]').textContent = nuStr(nut(d, c.dataset.v));
-      });
-      box.appendChild(el);
+  const variantName=v=>({'':'Basis',v:'Tofu-Variante',p:'+ Tofu',f:'+ Ballaststoffe'})[v]||'Basis';
+  function exclusions(list){
+    return list.map(term=>{
+      const q=term.toLocaleLowerCase('de-CH').trim();
+      return {term,ids:new Set([...(Object.hasOwn(ALIASES,q)?ALIASES[q]:[]),...Object.keys(ING).filter(id=>ING[id].toLocaleLowerCase('de-CH').includes(q)||id===q)])};
     });
-    if (!box.children.length) box.innerHTML = '<p class="hint">Keine Gerichte gefunden.</p>';
   }
-
-  $('#gen').onclick = () => {
-    state.t = { k: Math.max(800, +$('#gK').value || 2000), p: Math.max(20, +$('#gP').value || 80), fi: Math.max(10, +$('#gF').value || 30) };
-    state.portions = Math.min(6, Math.max(1, +$('#gPort').value || 1));
-    state.diet = $('#gDiet').value;
-    state.excl = $('#gExcl').value.split(',').map(s => s.trim()).filter(Boolean);
-    const r = autoPlan(state.t, state.diet, state.excl, state.locked, state.plan, state.custom);
-    state.draft = { plan: r.plan }; state.draftNotes = r.notes; render();
+  function valid(d,v,slot,settings){
+    if(!d||d[11].some(x=>String(ING[x[0]]).startsWith('Unbekannte Zutat '))||!d[4].includes(MEALS[slot%3][0])||!variants(d).includes(v))return false;
+    if(settings.diet==='veg'&&!isVeg(d,v))return false;
+    const ex=exclusions(settings.excl);
+    if(ex.some(e=>!e.ids.size))return false;
+    return !ingredients(d,v).some(x=>ex.some(e=>e.ids.has(x.id)));
+  }
+  function load(){
+    let raw=null;
+    for(const key of [KEY,'wochenMenuV2','wochenMenuV1']){
+      try{const value=JSON.parse(localStorage.getItem(key));if(value&&Array.isArray(value.plan)){raw=value;if(key==='wochenMenuV1')raw={...value,plan:value.plan.map(e=>Array.isArray(e)&&D[e[0]]?[D[e[0]][0],e[1]||'']:null)};break;}}catch{}
+    }
+    return normalize(raw);
+  }
+  function normalize(raw){
+    const s=structuredClone(defaults);
+    if(!raw||typeof raw!=='object')return s;
+    s.t={k:Math.max(1500,Math.min(5000,Number(raw.t?.k)||2000)),p:Math.max(20,Math.min(250,Number(raw.t?.p)||80)),fi:Math.max(10,Math.min(80,Number(raw.t?.fi)||30))};
+    s.portions=Math.max(1,Math.min(12,Math.round(Number(raw.portions)||1)));
+    s.diet=raw.diet==='veg'?'veg':'all';
+    s.excl=Array.isArray(raw.excl)?raw.excl.filter(x=>typeof x==='string'&&x.trim()).slice(0,40):[];
+    if(raw.ingredients&&typeof raw.ingredients==='object'){
+      for(const [id,name] of Object.entries(raw.ingredients))if(/^c[a-z0-9-]+$/i.test(id)&&typeof name==='string'&&name.trim()&&name.length<=100){s.ingredients[id]=name;ING[id]=name;}
+    }
+    if(Array.isArray(raw.custom)){
+      for(const d of raw.custom)if(Array.isArray(d?.[11]))for(const item of d[11]){
+        const id=item?.[0];
+        if(typeof id==='string'&&/^c[a-z0-9-]+$/i.test(id)&&!ING[id]){s.ingredients[id]='Unbekannte Zutat '+id;ING[id]=s.ingredients[id];}
+      }
+    }
+    if(Array.isArray(raw.custom))s.custom=raw.custom.filter(d=>Array.isArray(d)&&/^c[a-z0-9-]+$/i.test(d[0])&&typeof d[1]==='string'&&typeof d[4]==='string'&&Array.isArray(d[11])&&d[11].every(v=>Array.isArray(v)&&ING[v[0]]&&Number.isFinite(v[1])&&v[1]>0&&typeof v[2]==='string')).slice(0,300);
+    const lookup=id=>D.find(d=>d[0]===id)||s.custom.find(d=>d[0]===id);
+    s.plan=Array.from({length:21},(_,i)=>{const e=raw.plan?.[i];return Array.isArray(e)&&lookup(e[0])&&variants(lookup(e[0])).includes(e[1]||'')?[e[0],e[1]||'']:null;});
+    s.locked=Array.from({length:21},(_,i)=>Boolean(raw.locked?.[i]&&s.plan[i]));
+    if(raw.meta&&typeof raw.meta==='object')for(const [id,m] of Object.entries(raw.meta))if(lookup(id)&&m&&typeof m==='object')s.meta[id]={time:Math.max(1,Math.min(300,Number(m.time)||30)),cost:Math.max(0,Math.min(200,Number(m.cost)||0)),method:typeof m.method==='string'?m.method.slice(0,5000):'',notes:typeof m.notes==='string'?m.notes.slice(0,5000):''};
+    for(const k of ['name','preferences','pantry'])if(typeof raw.home?.[k]==='string')s.home[k]=raw.home[k].slice(0,10000);
+    s.home.budget=Math.max(0,Math.min(100000,Number(raw.home?.budget)||0));
+    s.home.time=Math.max(5,Math.min(180,Number(raw.home?.time)||40));
+    s.home.days=Array.isArray(raw.home?.days)&&raw.home.days.length===7?raw.home.days.map(v=>Math.max(5,Math.min(180,Number(v)||s.home.time))):[];
+    s.home.leftovers=raw.home?.leftovers===true;
+    s.checked=Array.isArray(raw.checked)?raw.checked.filter(x=>typeof x==='string'): [];
+    return s;
+  }
+  const status=msg=>$('#status').textContent=msg;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{status('Speicher nicht verfügbar. Sichere deine Daten als Datei.');}}
+  const recipes={
+    d101:'Haferflocken mit Joghurt mischen, Apfel raspeln und mit Beeren und Nüssen ergänzen.',
+    d104:'Haferflocken in der Milch unter Rühren weich kochen. Banane schneiden und ergänzen.',
+    d105:'Brot toasten, Avocado zerdrücken und mit Zitrone abschmecken. Ei nach Wunsch zubereiten.',
+    d108:'Banane, Beeren und Joghurt mixen. Haferflocken darüberstreuen.',
+    d05:'Tomaten und Käse schneiden, auf einem Teller anrichten und mit Basilikum abschmecken.',
+    d03:'Zwiebeln und Pilze anbraten, Reis zugeben. Bouillon nach und nach unter Rühren hinzugeben, bis der Reis gar ist.',
+    d89:'Gemüse schneiden, in Olivenöl portionsweise anbraten und mit den Tomaten weich schmoren.',
+    d94:'Gemüse waschen, schneiden, mit Brot, Öl und Essig pürieren und kalt servieren.',
+    d85:'Pasta garen. Milch, Butter und Käse zu einer Sauce verrühren und mit der Pasta vermischen.',
+    d96:'Kartoffeln würfeln und gar rösten. Tomatenmark, Knoblauch und Paprika zur Sauce verarbeiten.',
+    d106:'Eier verquirlen und in Butter stocken lassen. Käse und Kräuter ergänzen.'
   };
-  $('#copyShop').onclick = () => { const t = $('#shop').textContent; if (navigator.clipboard) navigator.clipboard.writeText(t); else { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } };
-  $('#q').oninput = renderLib; $('#rq').onchange = renderLib;
-  $('#addCustom').onclick = () => {
-    const name = prompt('Name des Gerichts:'); if (!name) return;
-    const meals = prompt('Mahlzeiten: b=Frühstück, l=Mittag, d=Abend (z. B. "ld"):', 'ld'); if (!meals) return;
-    const kcal = +prompt('Schätzwert kcal pro Portion:', '400') || 400;
-    const ingTxt = prompt('Zutaten, eine pro Zeile: "Menge Einheit Name" (z. B. "200 g Tomaten"):', ''); if (ingTxt === null) return;
-    const ing = ingTxt.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^([\d.]+)\s*(\S+)\s+(.+)$/); if (!m) return null; const name = m[3].toLowerCase(); const id = Object.keys(ING).find(k => ING[k].toLowerCase() === name) || ('c' + Math.abs([...name].reduce((a,c)=>a+c.charCodeAt(0),0))); ING[id] = ING[id] || m[3]; return [id, +m[1], m[2]]; }).filter(Boolean);
-    state.custom.push(['c' + Date.now(), name, 'Eigen', '🍽️', meals, kcal, 10, 40, 15, 5, 1, ing]);
-    render();
+  function meta(d){
+    const estimate=d[4]==='b'?15:d[4].includes('l')?30:45;
+    const animal=ingredients(d).some(x=>ANIMAL.has(x.id));
+    return state.meta[d[0]]||{time:estimate,cost:animal?7:4,method:recipes[d[0]]||'',notes:''};
+  }
+  const ingredientKey=(id,unit)=>id+'|'+unit;
+  function parseIngredients(text,create=false){
+    const out=[];
+    for(const line of text.split('\n').map(x=>x.trim()).filter(Boolean)){
+      const m=line.match(/^([0-9]+(?:[.,][0-9]+)?)\s+(\S+)\s+(.+)$/);
+      if(!m)throw Error('Ungültige Zeile: '+line);
+      const qty=Number(m[1].replace(',','.'));if(!(qty>0&&qty<=100000))throw Error('Ungültige Menge');
+      const name=m[3].trim();let id=Object.keys(ING).find(k=>ING[k].toLowerCase()===name.toLowerCase());
+      if(!id&&create){id='c'+(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));ING[id]=name;state.ingredients[id]=name;}
+      out.push({id:id||'unknown:'+name.toLowerCase(),qty,unit:m[2]});
+    }
+    return out;
+  }
+  function pantry(){try{return parseIngredients(state.home.pantry).reduce((m,x)=>m.set(ingredientKey(x.id,x.unit),(m.get(ingredientKey(x.id,x.unit))||0)+x.qty),new Map());}catch{return new Map();}}
+  function maxTime(day){return state.home.days[day]||((day>=5)?Math.max(60,state.home.time):state.home.time);}
+  function autoPlan(settings=state){
+    const plan=Array(21).fill(null);
+    const notes=Array(21).fill('');
+    const stock=pantry(),used=new Set(),fav=settings.home.preferences.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+    let spent=0;
+    const take=e=>{
+      const d=dish(e[0]);spent+=meta(d).cost*settings.portions;
+      ingredients(d,e[1]).forEach(x=>{const k=ingredientKey(x.id,x.unit);stock.set(k,Math.max(0,(stock.get(k)||0)-x.qty*settings.portions));});
+      used.add(e[0]);
+    };
+    // Retain locked meals only if still compatible with the selected filters.
+    settings.plan.forEach((e,i)=>{if(!settings.locked[i]||!e)return;if(valid(dish(e[0]),e[1],i,settings)){plan[i]=e.slice();take(plan[i]);}else notes[i]='Sperre aufgehoben: Gericht passt nicht zu den Filtern.';});
+    for(let day=0;day<7;day++){
+      const slots=[day*3,day*3+1,day*3+2];
+      for(const slot of slots){
+        if(plan[slot])continue;
+        const prior=slot%3===1&&day>0?plan[slot-2]:null;
+        let pool=allRecipes().flatMap(d=>variants(d).filter(v=>valid(d,v,slot,settings)).map(v=>[d[0],v]));
+        pool=pool.filter(e=>meta(dish(e[0])).time<=maxTime(day)||(prior&&prior[0]===e[0]&&prior[1]===e[1]&&settings.home.leftovers));
+        if(!pool.length){notes[slot]+=' Kein passendes Gericht für Zeit und Filter.';continue;}
+        let best,bestScore=-Infinity;
+        for(const e of pool){
+          const d=dish(e[0]),m=meta(d),ings=ingredients(d,e[1]);
+          const isLeftover=settings.home.leftovers&&prior&&prior[0]===e[0]&&prior[1]===e[1];
+          const stocked=ings.filter(x=>(stock.get(ingredientKey(x.id,x.unit))||0)>=x.qty*settings.portions).length;
+          const cost=m.cost*settings.portions;
+          const preference=fav.some(f=>(d[1]+' '+d[2]).toLowerCase().includes(f));
+          const budgetTarget=settings.home.budget?Math.max(0,(settings.home.budget-spent)/Math.max(1,21-slot)):0;
+          const score=(used.has(e[0])?-4:3)+(isLeftover?10:0)+stocked*.65+(preference?3:0)+(e[1]?-.7:0)
+            -(settings.home.budget?Math.max(0,cost-budgetTarget)*.3:0)+Math.random()*.8;
+          if(score>bestScore){bestScore=score;best=e;}
+        }
+        plan[slot]=best;take(best);
+      }
+    }
+    return {plan,notes};
+  }
+  state=load();
+  let draft=null,editId=null;
+  function readSettings(){
+    return {...state,t:{k:Math.max(1500,Number($('#gK').value)||2000),p:Math.max(20,Number($('#gP').value)||80),fi:Math.max(10,Number($('#gF').value)||30)},
+      portions:Math.max(1,Math.min(12,Math.round(Number($('#gPort').value)||1))),diet:$('#gDiet').value,excl:$('#gExcl').value.split(',').map(x=>x.trim()).filter(Boolean)};
+  }
+  function showTab(id){for(const b of document.querySelectorAll('#tabs button')){const on=b.dataset.tab===id;b.setAttribute('aria-selected',String(on));$('#'+b.dataset.tab).hidden=!on;}}
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+  function renderSettings(){
+    $('#gPort').value=state.portions;$('#gDiet').value=state.diet;$('#gExcl').value=state.excl.join(', ');
+    for(const [id,key] of [['gK','k'],['gP','p'],['gF','fi']])$('#'+id).value=state.t[key];
+    $('#familyName').value=state.home.name;$('#budget').value=state.home.budget;$('#cookTime').value=state.home.time;
+    $('#dailyTimes').value=state.home.days.join(', ');$('#preferences').value=state.home.preferences;$('#pantry').value=state.home.pantry;$('#leftovers').checked=state.home.leftovers;
+  }
+  function render(){
+    save();
+    const plan=draft?.plan||state.plan, cfg=draft?.settings||state;
+    const banner=$('#banner');
+    banner.innerHTML=draft?'<div class="banner">Vorschlag prüfen <button id="acceptDraft">Übernehmen</button> <button class="ghost" id="rejectDraft">Verwerfen</button></div>':'';
+    if(draft){$('#acceptDraft').onclick=()=>{state={...state,...draft.settings,plan:draft.plan,locked:state.locked.map((locked,i)=>locked&&Boolean(draft.plan[i])&&draft.plan[i][0]===state.plan[i]?.[0]&&draft.plan[i][1]===state.plan[i]?.[1]),checked:[]};draft=null;renderSettings();render();};$('#rejectDraft').onclick=()=>{draft=null;renderSettings();render();};}
+    const cost=plan.reduce((sum,e)=>sum+(e?meta(dish(e[0])).cost*cfg.portions:0),0);
+    $('#weekSum').textContent=plan.filter(Boolean).length+'/21 Mahlzeiten · '+cfg.portions+' Portionen · geschätzte Rezeptkosten CHF '+Math.round(cost)+(cfg.home.budget?' / Budget '+cfg.home.budget:'');
+    if(cfg.home.budget&&cost>cfg.home.budget)$('#weekSum').append(document.createElement('br'),'Die Schätzung liegt über dem Budget.');
+    $('#weekSum').append(document.createElement('br'),'Erfasste Orientierungswerte pro erwachsene Person: '+cfg.t.k+' kcal · '+cfg.t.p+' g Protein · '+cfg.t.fi+' g Ballaststoffe. Unvollständige Tage werden nicht summiert.');
+    const days=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+    $('#days').innerHTML=days.map((day,i)=>'<article class="day"><h3>'+day+'</h3>'+daySummary(plan,cfg,i)+MEALS.map((meal,j)=>{
+      const slot=i*3+j,e=plan[slot],d=e&&dish(e[0]);
+      if(!d)return '<div class="empty">'+meal[1]+': '+esc(draft?.notes[slot]||'Noch offen')+' <button class="mini" data-swap="'+slot+'">Wählen</button></div>';
+      const m=meta(d),n=nutrition(d,e[1]),incompatible=!valid(d,e[1],slot,cfg),prev=slot%3===1&&slot>=4?plan[slot-2]:null;
+      const leftover=cfg.home.leftovers&&prev&&prev[0]===e[0]&&prev[1]===e[1];
+      return '<div class="meal"><div class="top"><span class="emo">'+esc(d[3])+'</span><div class="nm">'+meal[1]+' · '+esc(d[1])+'<small>'+esc(variantName(e[1]))+' · '+(leftover?'Rest vom Vorabend':m.time+' Min · geschätzt')+'</small></div><button class="mini '+(state.locked[slot]?'on':'')+'" data-lock="'+slot+'" aria-label="Sperre umschalten" '+(draft?'disabled':'')+'>'+ (state.locked[slot]?'🔒':'🔓')+'</button><button class="mini" data-swap="'+slot+'" '+(draft||state.locked[slot]?'disabled':'')+'>Tauschen</button></div>'+
+        (incompatible?'<p class="empty">Passt nicht zu den aktuellen Filtern.</p>':'')+
+        '<div class="chips">'+variants(d).map(v=>'<button class="chip '+(v===e[1]?'on':'')+'" data-slot="'+slot+'" data-variant="'+v+'" '+(draft||state.locked[slot]||!valid(d,v,slot,cfg)?'disabled':'')+'>'+esc(variantName(v))+'</button>').join('')+'</div>'+
+        '<details><summary>Zutaten und Rezept</summary><p>'+esc(ingredients(d,e[1]).map(x=>x.qty*cfg.portions+' '+x.unit+' '+ING[x.id]).join(', '))+'</p><p>'+ (n?'Schätzung pro Portion: '+n.k+' kcal · Protein '+n.p+' g':'Nährwerte für dieses Rezept noch nicht geprüft.')+'</p><p>'+esc(e[1]?'Zubereitung der Variante selbst anpassen. '+(m.method||''):m.method||'Zubereitung noch nicht hinterlegt.')+'</p><p>'+esc(m.notes||'')+'</p></details></div>';
+    }).join('')+'</article>').join('');
+    $('#days').querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lock;state.locked[i]=!state.locked[i];render();});
+    $('#days').querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>swap(+b.dataset.swap));
+    $('#days').querySelectorAll('[data-variant]').forEach(b=>b.onclick=()=>{const i=+b.dataset.slot;const d=dish(state.plan[i]?.[0]);if(!state.locked[i]&&valid(d,b.dataset.variant,i,state)){state.plan[i][1]=b.dataset.variant;state.checked=[];render();}});
+    renderShop();renderLib();
+  }
+  function daySummary(plan,cfg,day){
+    const entries=plan.slice(day*3,day*3+3),values=entries.map(e=>e?nutrition(dish(e[0]),e[1]):null);
+    if(values.some(x=>!x))return '<p class="hint">Nährwerte für diesen Tag unvollständig</p>';
+    const totals=values.reduce((a,n)=>({k:a.k+n.k,p:a.p+n.p,fi:a.fi+n.fi}),{k:0,p:0,fi:0});
+    return '<p class="hint">Schätzung pro Person: '+Math.round(totals.k)+' kcal · '+Math.round(totals.p)+' g Protein · '+Math.round(totals.fi)+' g Ballaststoffe</p>';
+  }
+  function swap(i){
+    if(draft||state.locked[i])return;
+    let choices=allRecipes().flatMap(d=>variants(d).filter(v=>valid(d,v,i,state)).map(v=>[d[0],v])).filter(e=>e[0]!==state.plan[i]?.[0]||e[1]!==state.plan[i]?.[1]);
+    choices=choices.filter(e=>meta(dish(e[0])).time<=maxTime(Math.floor(i/3)));
+    if(!choices.length){status('Keine Alternative für diese Filter.');return;}
+    const fresh=choices.filter(e=>!state.plan.some(x=>x&&x[0]===e[0]));
+    if(fresh.length)choices=fresh;
+    state.plan[i]=choices[Math.floor(Math.random()*choices.length)];state.checked=[];render();
+  }
+  function shopping(){
+    const list=new Map(), stock=pantry();
+    for(const e of state.plan){if(!e)continue;for(const x of ingredients(dish(e[0]),e[1])){
+      const key=ingredientKey(x.id,x.unit);const row=list.get(key)||{...x,qty:0,key};row.qty+=x.qty*state.portions;list.set(key,row);
+    }}
+    return [...list.values()].map(x=>({...x,qty:Math.max(0,x.qty-(stock.get(x.key)||0))})).filter(x=>x.qty>0).sort((a,b)=>ING[a.id].localeCompare(ING[b.id],'de-CH'));
+  }
+  function category(id){
+    if(ANIMAL.has(id))return 'Fleisch und Fisch';
+    if(['tofu','egg','ch','yo','mk','bt','cr','paneer'].includes(id))return 'Kühlregal';
+    if(['tom','oni','gar','pep','zuc','aub','spi','bro','cau','car','pot','swp','let','cuc','avo','lem','oni2','mus','app','ban','ber','ora','bas'].includes(id))return 'Obst und Gemüse';
+    return 'Vorrat und Sonstiges';
+  }
+  function renderShop(){
+    const rows=shopping();
+    $('#shop').replaceChildren();
+    if(!rows.length)$('#shop').textContent='Nichts auf der Einkaufsliste.';
+    let previous='';
+    rows.sort((a,b)=>category(a.id).localeCompare(category(b.id),'de-CH'));
+    for(const x of rows){const group=category(x.id);if(group!==previous){const h=document.createElement('h3');h.textContent=group;$('#shop').append(h);previous=group;}const label=document.createElement('label');label.className='shopping-row';label.style.flexDirection='row';const box=document.createElement('input');box.type='checkbox';box.checked=state.checked.includes(x.key);box.onchange=()=>{state.checked=box.checked?[...new Set([...state.checked,x.key])]:state.checked.filter(key=>key!==x.key);save();};const name=document.createElement('span');name.textContent=Number(x.qty.toFixed(2))+' '+x.unit+' '+ING[x.id];label.append(box,name);$('#shop').append(label);}
+  }
+  function renderLib(){
+    const q=$('#q').value.toLowerCase().trim(),k=$('#rq').value;
+    $('#lib').innerHTML=allRecipes().filter(d=>(!q||(d[1]+' '+d[2]).toLowerCase().includes(q))&&(!k||d[2]===k)).map(d=>'<article class="dish"><div class="top"><span class="emo">'+esc(d[3])+'</span><div class="nm">'+esc(d[1])+'<small>'+esc(d[2])+' · '+meta(d).time+' Min (geschätzt)</small></div><button class="mini" data-edit="'+esc(d[0])+'">Bearbeiten</button></div><details><summary>Zutaten und Rezept</summary><p>'+esc(ingredients(d).map(x=>x.qty+' '+x.unit+' '+ING[x.id]).join(', '))+'</p><p>'+esc(meta(d).method||'Zubereitung noch nicht hinterlegt.')+'</p><p>'+esc(meta(d).notes||'')+'</p></details></article>').join('');
+    $('#lib').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openRecipe(b.dataset.edit));
+  }
+  $('#gen').onclick=()=>{
+    const settings=readSettings(), unknown=exclusions(settings.excl).filter(x=>!x.ids.size);
+    if(unknown.length){status('Unbekannte Ausschlüsse: '+unknown.map(x=>x.term).join(', ')+'. Bitte präzisieren.');return;}
+    status('');draft={...autoPlan(settings),settings};render();
   };
-  (() => { const r = [...new Set(D.map(d => d[2]))].sort(); const sel = $('#rq'); r.forEach(x => { const o = document.createElement('option'); o.value = o.textContent = x; sel.appendChild(o); }); })();
-  render();
-  globalThis.__WM = { D, ING, ings, nut, variants, allowed, autoPlan, slotMeal };
+  $('#saveHome').onclick=()=>{
+    try{parseIngredients($('#pantry').value);}catch(e){status(e.message);return;}
+    const days=$('#dailyTimes').value.trim()?$('#dailyTimes').value.split(',').map(Number):[];
+    if(days.length&&(days.length!==7||days.some(x=>!Number.isFinite(x)||x<5||x>180))){status('Bitte sieben gültige Minutenwerte eingeben.');return;}
+    state.home={name:$('#familyName').value.trim(),budget:Math.max(0,Number($('#budget').value)||0),time:Math.max(5,Math.min(180,Number($('#cookTime').value)||40)),days,preferences:$('#preferences').value,pantry:$('#pantry').value,leftovers:$('#leftovers').checked};
+    state.checked=[];draft=null;render();status('Haushalt gespeichert.');
+  };
+  function openRecipe(id=null){
+    editId=id;const d=id&&dish(id),m=d?meta(d):{time:25,cost:5,method:''};
+    $('#recipeTitle').textContent=d?'Rezept bearbeiten':'Eigenes Gericht';
+    $('#rName').value=d?.[1]||'';$('#rName').disabled=Boolean(d&&D.includes(d));
+    $('#rMeals').value=d?.[4]||'ld';if(!$('#rMeals').value)$('#rMeals').value='bld';
+    $('#rMeals').disabled=Boolean(d&&D.includes(d));$('#rTime').value=m.time;$('#rCost').value=m.cost;$('#rMethod').value=m.method||'';
+    $('#rIngredients').value=d?ingredients(d).map(x=>x.qty+' '+x.unit+' '+ING[x.id]).join('\n'):'';
+    $('#rIngredients').disabled=Boolean(d&&D.includes(d));$('#rVeg').checked=d?isVeg(d,''):false;$('#rVeg').disabled=Boolean(d&&D.includes(d));
+    $('#recipeDialog').showModal();
+  }
+  $('#addCustom').onclick=()=>openRecipe();
+  $('#cancelRecipe').onclick=()=>$('#recipeDialog').close();
+  $('#recipeForm').onsubmit=e=>{
+    e.preventDefault();
+    try{
+      const builtIn=editId&&D.find(d=>d[0]===editId);
+      const id=editId||'c'+(crypto.randomUUID?.()||Date.now());
+      if(!builtIn){
+        parseIngredients($('#rIngredients').value,false);
+        const list=parseIngredients($('#rIngredients').value,true);
+        if(!list.length)throw Error('Mindestens eine Zutat erfassen.');
+        const d=[id,$('#rName').value.trim(),'Eigen','🍽️',$('#rMeals').value,0,0,0,0,0,$('#rVeg').checked?1:0,list.map(x=>[x.id,x.qty,x.unit])];
+        const index=state.custom.findIndex(x=>x[0]===id);if(index>=0)state.custom[index]=d;else state.custom.push(d);
+      }
+      state.meta[id]={time:Number($('#rTime').value),cost:Number($('#rCost').value),method:$('#rMethod').value};
+      draft=null;$('#recipeDialog').close();render();
+    }catch(error){status(error.message);}
+  };
+  $('#q').oninput=renderLib;$('#rq').onchange=renderLib;
+  $('#rq').append(...[...new Set(D.map(d=>d[2]).concat('Eigen'))].sort().map(x=>new Option(x,x)));
+  $('#copyShop').onclick=async()=>{const text=shopping().filter(x=>!state.checked.includes(x.key)).map(x=>Number(x.qty.toFixed(2))+' '+x.unit+' '+ING[x.id]).join('\n');try{await navigator.clipboard.writeText(text);status('Einkaufsliste kopiert.');}catch{status('Kopieren nicht verfügbar.');}};
+  $('#export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='wochen-menu.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  $('#import').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2e6)throw Error('Datei zu gross');const data=JSON.parse(await file.text());if(!Array.isArray(data.plan))throw Error('Ungültige Sicherung');if(!confirm('Aktuellen Plan und Haushalt durch die Sicherung ersetzen?'))return;state=normalize(data);draft=null;renderSettings();render();status('Sicherung geladen.');}catch(error){status(error.message);}finally{e.target.value='';}};
+  renderSettings();render();
+  globalThis.__WM={D,ING,ingredients,nutrition,variants,valid,isVeg,autoPlan,normalize,shopping,getState:()=>state};
 })();
 </script>
 </body>

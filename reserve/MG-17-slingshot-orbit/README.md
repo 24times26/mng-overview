@@ -28,3 +28,13 @@
 **Level-Design-Prinzipien:** Wand-Planet blockt die direkte Linie (Kurve nötig), Loch teils auf der Schusslinie (Slingshot-Manöver), bewegende Objekte (Orbit-Mond, lineare Kometen/Aliens), 3–4 Schüsse pro Level, Fortschritt in localStorage.
 
 **Farben:** Hintergrund #070d1f→#0d1530, Akzent Gold #fbbf24, Ziel grün #4ade80, Gefahr rot #f87171, Loch violett #c084fc.
+
+## V3 – Kampagne und Editor
+
+- 30 Varianten in fünf Sonnensystemen, grössere Ziele im Trainingsorbit, Sternwertung nach Versuchen und lokale Bestwerte.
+- Gemeinsamer fester Physik-Zeitschritt für Flug und Vorschau (60 Hz, vier Substeps), vollständige Flugbahn, eingefrorene Welt beim Zielen, abgebrochene Pointer-Geste verwirft den Schuss.
+- Übersicht über die ganze Welt als Standard; alternative Folgeansicht. Wischen auf dem Spielfeld zielt relativ zur Startposition des Fingers. Flug endet spätestens nach zwölf Sekunden.
+- Tagesmission aus der Kampagne mit UTC-Datums-Seed und separatem Tagesrekord. Editor für Ziel, zwei Planeten, Gravitation und Versuche; eigene Level lassen sich testen und via URL teilen.
+- Altes Freischaltlevel wird auf das entsprechende Sonnensystem migriert.
+
+**Test**: `node test.mjs` prüft alle 30 Missionen mit einer Winkel-/Kraftraster-Suche und vergleicht die gefundene Lösung mit der festen Schrittfolge. Die Missionen sind lösbare Varianten, keine 30 unabhängig von Hand entworfenen Level. Die tatsächliche Schwierigkeit und neue Mechaniken wie Wurmlöcher bleiben ein weiterer Spieltest bzw. Ausbau.
