@@ -38,3 +38,12 @@
 - Altes Freischaltlevel wird auf das entsprechende Sonnensystem migriert.
 
 **Test**: `node test.mjs` prüft alle 30 Missionen mit einer Winkel-/Kraftraster-Suche und vergleicht die gefundene Lösung mit der festen Schrittfolge. Die Missionen sind lösbare Varianten, keine 30 unabhängig von Hand entworfenen Level. Die tatsächliche Schwierigkeit und neue Mechaniken wie Wurmlöcher bleiben ein weiterer Spieltest bzw. Ausbau.
+
+## V4 – Anspruchsvollere Missionen
+
+- Grössere Planeten, kleinere Trefferzonen, vier bzw. drei Versuche und langsameres Andocken.
+- Flugvorschau nur für die ersten 0,65 Sekunden, ohne Treffer-Prognose; letzter Versuch als gestrichelte Flugspur mit Winkel und Kraft zum Nachjustieren.
+- Sechs Umlaufbahn-Missionen: Sonde muss eine volle kontinuierliche Umrundung im markierten Ring schaffen. Beim Verlassen des Rings verfällt der Fortschritt. Eigene feinere Kraftskala für genaue Touch-Eingabe.
+- Bestehende URL-Level, Fortschritts- und Bestwertspeicher bleiben kompatibel.
+
+Test: `node test.mjs` prüft alle 30 Level und den vollständigen Orbit mit derselben Physik wie im Spiel. Chromium-Mobiltest prüft Start, Schuss, Ergebnis und letzten Versuch. Die Herausforderung im realen Spiel bleibt subjektiv und muss auf echten Touch-Geräten geprüft werden.

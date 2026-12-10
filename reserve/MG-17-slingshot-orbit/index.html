@@ -53,6 +53,7 @@
   <span class="pill" id="shots">🛰️ 3</span>
   <span class="pill" id="speed">0 km/s</span>
   <span class="pill" id="power">Kraft 0 %</span>
+  <span class="pill" id="objective"></span><span class="pill" id="lastShotInfo" hidden></span>
   <button id="overviewBtn">Übersicht</button>
   <button id="retryBtn">↺ Level</button>
   <button id="menuBtn">☰ Level</button>
@@ -62,7 +63,7 @@
 <div id="overlay">
   <div class="logo">🛰️</div>
   <h1 id="ovTitle">Slingshot Orbit</h1>
-  <p id="ovText">Ziehe die Sonde zurück (0.5–2 cm) und lass los — Richtung und Kraft werden als Pfeil und Prozent angezeigt, die punktierte Linie zeigt die Parabel. Triff das Ziel: Zone, Planet (weich einpädeln!) oder den Schlitten. Schwarze Löcher, Kometen und Aliens sind tödlich.</p>
+  <p id="ovText">Ziehe die Sonde zurück (0.5–2 cm) und lass los — Richtung und Kraft werden als Pfeil und Prozent angezeigt, die punktierte Linie zeigt nur den Start der Flugbahn. Triff das Ziel: Zone, Planet (weich einpädeln!) oder den Schlitten. Schwarze Löcher, Kometen und Aliens sind tödlich.</p>
   <div class="score" id="ovScore"></div>
   <div id="ovBtns" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"></div>
 </div>
@@ -92,9 +93,11 @@
   /* PHYSICS-START */
   const WORLD_W = 1400, WORLD_H = 1000;
   const G = 220000;                 // Gravitation — kräftig
-  const DOCK_MAX = 320;             // max. Landegeschwindigkeit fürs Einpädeln
+  const DOCK_MAX = 250;             // max. Landegeschwindigkeit fürs Einpädeln
   const MAX_PULL_PX = 100;
-  const STEP = 1 / 60;           // ≈ 2 cm (96 dpi)
+  const STEP = 1 / 60;
+  const PREVIEW_SECONDS = .65;
+  const MAX_FLIGHT = 12;           // ≈ 2 cm (96 dpi)
   const ORIGINAL_LEVELS = [
     { name: '1 · Erster Orbit', sling: [160, 880],
       planets: [{ x: 700, y: 545, m: 2.4, r: 36, hue: 210 }],   // Wand-Planet blockt die direkte Linie
@@ -147,20 +150,33 @@
         o.a0 += index * .17;
       } else reflect(p);
       p.hue=(p.hue+index*38)%360;
+      p.r = Math.round(p.r * 1.65);
       p.m *= 1 + (index - 2) * .045;
-      if (p.target) p.r += 9;
     }
     for (const b of level.holes || []) reflect(b);
     for (const h of level.hazards || []) {
       reflect(h); if (flip) h.vx=-h.vx; if (vertical) h.vy=-h.vy;
       h.vx *= 1 + index*.04;
     }
-    if (level.target) { reflect(level.target); level.target.r += world===0 ? 44-index*3 : 15; }
-    level.shots=world===0 ? 6 : 5;
+    if (level.target) { reflect(level.target); level.target.r = Math.max(24,Math.round(level.target.r * (world===0 ? .92-index*.035 : .78-index*.025))); }
+    level.shots=world===0 ? 4 : 3;
     level.name=SYSTEMS[world]+' · '+(index+1);
     return level;
   }
-  const LEVELS = SYSTEMS.flatMap((_,world) => Array.from({length:6},(_,i)=>variant(ORIGINAL_LEVELS[world],i,world)));
+  function launchSpeed(level,power){return 110+power*(level.target?.type==='orbit'?160:500);}
+  function orbitMission(index) {
+    const x=700,y=500,radius=145+index*7, angle=Math.PI*(.18+index*.29);
+    const distance=radius+3+index;
+    const mass=(170+index*5)**2*radius/G;
+    const planet={x,y,r:72+index*5,m:mass,hue:190+index*19};
+    const planets=[planet];
+    // Distant perturbing planet; its gravity is part of the same simulation.
+    if(index>=2)planets.push({x:index%2?220:1180,y:index%3?180:820,r:60+index*3,m:2.8,hue:36+index*24});
+    return {name:'Umlaufbahn · '+(index+1),sling:[x+Math.cos(angle)*distance,y+Math.sin(angle)*distance],
+      planets,target:{type:'orbit',planet:0,radius,tolerance:Math.max(18,36-index*3),turns:1},
+      shots:index<2?4:3};
+  }
+  const LEVELS = SYSTEMS.flatMap((_,world) => Array.from({length:6},(_,i)=>world===4?orbitMission(i):variant(ORIGINAL_LEVELS[world],i,world)));
   function planetPos(p, t) {
     return p.orbit
       ? { x: p.orbit.cx + Math.cos(p.orbit.a0 + p.orbit.w * t) * p.orbit.r, y: p.orbit.cy + Math.sin(p.orbit.a0 + p.orbit.w * t) * p.orbit.r }
@@ -191,6 +207,7 @@
       const pp = planetPos(p, t);
       const d = Math.hypot(pp.x - st.x, pp.y - st.y);
       if (d < p.r + 7) {
+        if(level.target?.type==='orbit'&&p===level.planets[level.target.planet])return 'dead';
         const sp = Math.hypot(st.vx, st.vy);
         if (p.target && sp < DOCK_MAX) return 'win';
         if (p.target) { st.slowFail = true; }
@@ -206,12 +223,28 @@
       if (Math.hypot(hp.x - st.x, hp.y - st.y) < hz.r + 11) return 'dead';
     }
     const tg = level.target;
-    if (tg && Math.hypot(tg.x - st.x, tg.y - st.y) < tg.r) return 'win';
+    if (tg?.type==='orbit') {
+      const center=planetPos(level.planets[tg.planet],t+dt);
+      const dx=st.x-center.x,dy=st.y-center.y,dist=Math.hypot(dx,dy);
+      const angle=Math.atan2(dy,dx);
+      // A full continuous revolution inside the annulus is required.
+      // Reset on leaving it; reverse motion subtracts progress.
+      if(Math.abs(dist-tg.radius)>tg.tolerance){
+        st.orbitAngle=null;st.orbitTravel=0;
+      }else{
+        if(Number.isFinite(st.orbitAngle)){
+          const delta=Math.atan2(Math.sin(angle-st.orbitAngle),Math.cos(angle-st.orbitAngle));
+          st.orbitTravel=(st.orbitTravel||0)+delta;
+        }
+        st.orbitAngle=angle;
+        if(Math.abs(st.orbitTravel||0)>=tg.turns*2*Math.PI)return 'win';
+      }
+    }else if (tg && Math.hypot(tg.x - st.x, tg.y - st.y) < tg.r) return 'win';
     if (st.x < -250 || st.x > WORLD_W + 250 || st.y < -250 || st.y > WORLD_H + 250) return 'lost';
     return null;
   }
-  // komplette Simulation (für Vorschau & Tests)
-  function simulate(level, t0, x, y, vx, vy, maxT = 12) {
+  // komplette Simulation (für Lösbarkeitstests)
+  function simulate(level, t0, x, y, vx, vy, maxT = MAX_FLIGHT) {
     const st = { x, y, vx, vy };
     const pts = [[x, y]];
     for (let i = 0; i < Math.ceil(maxT / STEP); i++) {
@@ -221,6 +254,15 @@
       if (result) return { result, points: pts, tEnd: t + STEP };
     }
     return { result: 'lost', points: pts, tEnd: t0 + maxT };
+  }
+  function shortGuide(level,t0,x,y,vx,vy){
+    const st={x,y,vx,vy},points=[[x,y]];
+    for(let i=0;i<Math.ceil(PREVIEW_SECONDS/STEP);i++){
+      const result=stepProbe(level,t0+i*STEP,st,STEP);
+      if(result)break;
+      if(i%3===0)points.push([st.x,st.y]);
+    }
+    return points;
   }
   /* PHYSICS-END */
 
@@ -242,7 +284,8 @@
     return daily;
   }
   let lvlIdx = 0, level = LEVELS[0];
-  let tLevel = 0, probe = null, shots = 3, flying = false, trail = [];
+  let tLevel = 0, probe = null, shots = 3, flying = false, trail = [], lastTrail = [], shotInfo = null, lastShot = null;
+  const objective=document.getElementById('objective'), lastInfo=document.getElementById('lastShotInfo');
   let cam = { x: 0, y: 0 };
   let aiming = false, aimId = null, pull = { x: 0, y: 0 };
   let stars = [];
@@ -262,7 +305,9 @@
   }
 
   function loadLevel(i) {
-    lvlIdx = i; level = special || LEVELS[i];
+    const next=special||LEVELS[i];
+    if(next!==level){lastTrail=[];lastShot=null;}else if(flying&&trail.length)rememberShot();
+    lvlIdx=i;level=next;
     overview=true; preview=null; flightTime=0; accumulator=0;
     cancelAim();
     tLevel = 0; shots = level.shots; flying = false; trail = []; aiming = false;
@@ -274,6 +319,7 @@
     shotsEl.textContent = '🛰️ ' + shots;
     speedEl.textContent = '0 km/s';
     powerEl.textContent = 'Kraft 0 %';
+    updateObjective();updateLastShot();
     overlay.classList.add('hidden');
     draw();
   }
@@ -287,9 +333,10 @@
     overlay.classList.remove('hidden');
   }
   function showMenu() {
+    if(flying&&trail.length)rememberShot();
     cancelAim(); flying=false;
     ovTitle.textContent = 'Slingshot Orbit';
-    ovText.textContent = '30 Missionen · Ziehe irgendwo auf dem Spielfeld entgegen der Flugrichtung. Grün zeigt eine erfolgreiche Vorschau. Im Flug kannst du jederzeit neu starten.';
+    ovText.textContent = '30 Missionen · Ziehe irgendwo auf dem Spielfeld entgegen der Flugrichtung. Die Punkte zeigen nur den Flugbeginn. Nutze den gestrichelten letzten Versuch. In den letzten sechs Missionen zählt eine vollständige Umlaufbahn.';
     ovScore.textContent = Object.values(records).filter(x=>x>=1).length + ' Rekorde';
     ovBtns.replaceChildren();
     function button(label,fn,disabled=false) {
@@ -329,10 +376,12 @@
     const len=Math.hypot(pull.x,pull.y), direction={...pull};
     cancelAim();
     if(len<8||!probe) return;
-    const speed=110+Math.min(1,len/MAX_PULL_PX)*500;
+    const power=Math.min(1,len/MAX_PULL_PX);
+    const speed=launchSpeed(level,power);
+    shotInfo={power:Math.round(power*100),angle:Math.round((Math.atan2(direction.y,direction.x)*180/Math.PI+360)%360)};
     probe.vx=direction.x/len*speed;probe.vy=direction.y/len*speed;
     probe.x=sling().x;probe.y=sling().y;
-    flying=true; flightTime=0;accumulator=0;trail=[];shots--;
+    flying=true; flightTime=0;accumulator=0;trail=[[probe.x,probe.y]];shots--;
     shotsEl.textContent='🛰️ '+shots;
   }
   cv.addEventListener('pointerup',endAim);
@@ -348,8 +397,9 @@
         accumulator-=STEP;
         const result=stepProbe(level,tLevel,probe,STEP);
         tLevel+=STEP;flightTime+=STEP;
-        trail.push([probe.x,probe.y]);if(trail.length>500)trail.shift();
-        if(result||flightTime>=12)handleResult(result||'lost');
+        trail.push([probe.x,probe.y]);
+        updateObjective();
+        if(result||flightTime>=MAX_FLIGHT)handleResult(result||'lost');
       }
       speedEl.textContent=Math.round(Math.hypot(probe.vx,probe.vy)/10)+' km/s';
     }
@@ -362,10 +412,26 @@
   }
   function restartShot(){
     tLevel=0;flightTime=0;accumulator=0;probe={...sling(),vx:0,vy:0};trail=[];
-    cancelAim();overlay.classList.add('hidden');overview=true;
+    cancelAim();overlay.classList.add('hidden');overview=true;updateObjective();updateLastShot();
+  }
+  function updateObjective(){
+    if(level.target?.type==='orbit'){
+      const degrees=Math.min(360,Math.floor(Math.abs(probe?.orbitTravel||0)*180/Math.PI));
+      objective.textContent='🪐 Orbit '+degrees+'° / 360°';
+    }else objective.textContent=level.planets.some(p=>p.target)?'Ziel: andocken':'Ziel: treffen';
+  }
+  function rememberShot(){
+    if(trail.length<2||!shotInfo)return;
+    lastTrail=trail.slice();lastShot={...shotInfo};
+    updateLastShot();
+  }
+  function updateLastShot(){
+    lastInfo.hidden=!lastShot;
+    lastInfo.textContent=lastShot?'Letzter: '+lastShot.power+' % · '+lastShot.angle+'°':'';
   }
   function handleResult(result) {
     flying=false;
+    rememberShot();
     if(result==='win'){
       const key=special?specialKey:String(lvlIdx);
       const stars=shots>=level.shots-1?3:shots>=level.shots-2?2:1;
@@ -400,10 +466,13 @@
     if(!probe)return;
     ctx.fillStyle='#070d1f';ctx.fillRect(0,0,W,H);
     scale=overview?Math.min(W/WORLD_W,(H-110)/WORLD_H):1;
+    const ring=overview&&level.target?.type==='orbit'?level.target:null;
+    if(ring)scale=Math.min(W,(H-150))/(2*(ring.radius+ring.tolerance)+80);
     scale=Math.max(.1,scale);
     if(overview){cam.x=0;cam.y=0;}
     viewX=overview?(W-WORLD_W*scale)/2:0;
     viewY=overview?90+(H-110-WORLD_H*scale)/2:0;
+    if(ring){const center=planetPos(level.planets[ring.planet],tLevel);viewX=W/2-center.x*scale;viewY=(H+90)/2-center.y*scale;}
     // Welt
     ctx.save();
     ctx.translate(viewX,viewY);ctx.scale(scale,scale);ctx.translate(-cam.x, -cam.y);
@@ -423,7 +492,8 @@
     ctx.beginPath(); ctx.ellipse(1100, 700, 300, 160, -0.3, 0, 6.29); ctx.fill();
     // Ziel-Zone / Santa
     const dock=level.planets.find(p=>p.target);
-    const tg=level.target||(dock?{...planetPos(dock,tLevel),r:dock.r,type:'dock'}:null);
+    const orbitGoal=level.target?.type==='orbit'?level.target:null;
+    const tg=orbitGoal?{...planetPos(level.planets[orbitGoal.planet],tLevel),r:orbitGoal.radius,type:'orbit'}:level.target||(dock?{...planetPos(dock,tLevel),r:dock.r,type:'dock'}:null);
     if (tg) {
       if (tg.type === 'zone') {
         ctx.setLineDash([8, 8]); ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3;
@@ -436,6 +506,15 @@
         ctx.fillStyle = 'rgba(248,113,113,.12)'; ctx.beginPath(); ctx.arc(tg.x, tg.y, tg.r, 0, 6.29); ctx.fill();
         ctx.font = '44px serif'; ctx.textAlign = 'center'; ctx.fillText('🎅🛷', tg.x, tg.y + 16);
       }
+    }
+    if(level.target?.type==='orbit'){
+      const goal=level.target,center=planetPos(level.planets[goal.planet],tLevel);
+      ctx.strokeStyle='rgba(88,223,184,.24)';ctx.lineWidth=goal.tolerance*2;
+      ctx.beginPath();ctx.arc(center.x,center.y,goal.radius,0,Math.PI*2);ctx.stroke();
+      ctx.strokeStyle='#81e9c8';ctx.lineWidth=3;ctx.setLineDash([9,7]);
+      ctx.beginPath();ctx.arc(center.x,center.y,goal.radius,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='#a8f5dd';ctx.textAlign='center';ctx.font=Math.max(18,10/scale)+'px system-ui';
+      ctx.fillText('360° im Ring',center.x,center.y-goal.radius-goal.tolerance-13);
     }
     // Planeten (bewegende Weltkörper)
     for (const p of level.planets) drawPlanet(p, tLevel);
@@ -468,10 +547,10 @@
       // Schussrichtung + Stärke als Pfeil
       const len = Math.hypot(pull.x, pull.y), dir = { x: pull.x / len, y: pull.y / len };
       const alen = 40 + Math.min(1, len / MAX_PULL_PX) * 110;
-      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 5;
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 5;
       ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + dir.x * alen, s.y + dir.y * alen); ctx.stroke();
       const a = Math.atan2(dir.y, dir.x);
-      ctx.fillStyle = '#4ade80';
+      ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
       ctx.moveTo(s.x + dir.x * alen, s.y + dir.y * alen);
       ctx.lineTo(s.x + dir.x * alen - 14 * Math.cos(a - 0.45), s.y + dir.y * alen - 14 * Math.sin(a - 0.45));
@@ -479,11 +558,17 @@
       ctx.closePath(); ctx.fill();
       // Parabel-Vorschau
       const power = Math.min(1, len / MAX_PULL_PX);
-      const sp = 110 + power * 500;
-      const sim = preview ??= simulate(level,tLevel,s.x,s.y,dir.x*sp,dir.y*sp,12);
-      ctx.fillStyle = sim.result === 'win' ? 'rgba(74,222,128,.9)' : 'rgba(251,191,36,.75)';
-      for (const p of sim.points) { ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(2.6,1.4/scale), 0, 6.29); ctx.fill(); }
-      if (sim.result === 'win') { ctx.font = '20px serif'; ctx.fillText('🎯', sim.points[sim.points.length - 1][0], sim.points[sim.points.length - 1][1] - 12); }
+      const sp = launchSpeed(level,power);
+      const guide=preview??=shortGuide(level,tLevel,s.x,s.y,dir.x*sp,dir.y*sp);
+      ctx.fillStyle='rgba(251,191,36,.85)';
+      for(const p of guide){ctx.beginPath();ctx.arc(p[0],p[1],Math.max(2.6,1.4/scale),0,6.29);ctx.fill();}
+    }
+    // Last attempt, shown while aiming and during the next flight.
+    if(lastTrail.length>1 && (flying||!trail.length)){
+      ctx.strokeStyle='#91a8c4';ctx.lineWidth=Math.max(2,1.5/scale);ctx.setLineDash([11,9]);
+      ctx.beginPath();lastTrail.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();ctx.setLineDash([]);
+      const [x,y]=lastTrail[lastTrail.length-1],size=8/scale;
+      ctx.beginPath();ctx.moveTo(x-size,y-size);ctx.lineTo(x+size,y+size);ctx.moveTo(x-size,y+size);ctx.lineTo(x+size,y-size);ctx.stroke();
     }
     // Trail
     ctx.strokeStyle = 'rgba(251,191,36,.55)'; ctx.lineWidth = 2.5;
@@ -555,7 +640,7 @@
   function customLevel(){
     const read=(id,min,max,def)=>{const value=Number(document.getElementById(id).value);return Number.isFinite(value)?Math.max(min,Math.min(max,value)):def;};
     return {name:'Eigenes Level',sling:[160,880],shots:Math.round(read('attempts',1,10,5)),
-      planets:[{x:read('planetX',80,1320,700),y:read('planetY',80,920,545),m:read('mass',.5,4,2.4),r:35,hue:210},{x:read('planet2X',80,1320,990),y:read('planet2Y',80,920,760),m:1.5,r:30,hue:32}],
+      planets:[{x:read('planetX',80,1320,700),y:read('planetY',80,920,545),m:read('mass',.5,4,2.4),r:57,hue:210},{x:read('planet2X',80,1320,990),y:read('planet2Y',80,920,760),m:1.5,r:49,hue:32}],
       target:{type:'zone',x:read('targetX',80,1320,1210),y:read('targetY',80,920,230),r:65}};
   }
   function showCustom(){special=customLevel();specialKey='custom';editor.hidden=true;loadLevel(0);}

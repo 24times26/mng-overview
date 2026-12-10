@@ -1,29 +1,18 @@
-# 💡 Gedanken-Netz (Reserve AR-53)
-
-**Prototyp** aus der Ersatzliste ([KALENDER.md](../KALENDER.md)) · Kategorie: Art
-
-> Ideen schweben als Netz; eine Lampe wirft ihre Schatten.
+# MadMind – Gedanken-Pinnwand (Reserve AR-53)
 
 Erreichbar unter: https://24times26.github.io/mng-overview/reserve/AR-53-gedanken-netz/
 
-## MVP / PoC
+Eine visuelle Denkwerkstatt mit Korkwand, Post-its, Stecknadeln und roten Fäden. Weiterentwicklung des früheren Gedanken-Netzes.
 
-- [ ] Ideen eintippen → Knoten (d3-force)
-- [ ] Verbindungen ziehen
-- [ ] Lampe per Finger wirft Schatten
-- [ ] Lokal speichern
+## Erste Version
 
-**Fertig, wenn** Zehn Ideen bilden ein bewegtes Netz.
+- [x] Mehrere Pinnwände, Gedanken, Fragen, Aufgaben und Erkenntnisse
+- [x] Post-its verschieben, färben, gruppieren und bearbeiten
+- [x] Rote Fäden verbinden und Beziehungen benennen
+- [x] Fokus, Suche, Pan/Zoom, Pinch und Rückgängig/Wiederherstellen
+- [x] Professoren-Labor: zwei Gedanken kombinieren, Kreativitätsstufe wählen, Frage als vernetztes Post-it übernehmen
+- [x] Lokale Speicherung, JSON-Import/-Export und Markdown-Export
 
-## Optionale Ziel-Funktionen
+Das Labor erzeugt Fragen mit lokalen Vorlagen, nicht mit einem Sprachmodell. Keine Anmeldung, kein Server und keine externen Bibliotheken. Die bestehende URL bleibt erhalten; alte lokal gespeicherte Gedanken können migriert werden.
 
-- [ ] Export
-- [ ] Farben und Kategorien
-- [ ] Präsentations-Modus
-
-## Rahmen
-
-- Eine einzelne `index.html`, kein Build-Schritt, läuft im Handy-Browser
-- Daten nur lokal (localStorage oder URL), kein Login, kein eigener Server
-- UI auf Deutsch (Schweizer Schreibweise), mobile-first
-- Prototyp von Vibe Code (mistral-large-4-0) auf Basis der Spezifikation in `sim/app_specs.py`
+Chromium-Test: Pinnwand erstellen, Post-its bearbeiten/verschieben, Fäden, Undo/Redo, Labor, Reload und JSON-Export. Physische Touch-/Pinch-Abnahme steht aus.
