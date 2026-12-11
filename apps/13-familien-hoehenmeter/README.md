@@ -1,6 +1,6 @@
 # 🏔️ Familien-Höhenmeter
 
-**Tür 13** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Sonntag, 13. Dezember 2026 · Lifehelp
+**Tür 19** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Samstag, 19. Dezember 2026 · Lifehelp
 
 > Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel.
 

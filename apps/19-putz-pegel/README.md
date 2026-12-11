@@ -1,6 +1,6 @@
 # 🧹 Putz-Pegel
 
-**Tür 19** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Samstag, 19. Dezember 2026 · Lifehelp
+**Tür 13** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Sonntag, 13. Dezember 2026 · Lifehelp
 
 > Schmutz-Pegel pro Raum zeigt, was als Nächstes geputzt werden muss.
 

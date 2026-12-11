@@ -18,13 +18,13 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Tür 10, Do 10.12.: ⛲ [Brunnen-Finder](#tür-10) (LH-46)
 - Tür 11, Fr 11.12.: 🦙 [Alpaka-Treck](#tür-11) (MG-45)
 - Tür 12, Sa 12.12.: 🕰️ [Odd Clocks](#tür-12) (AR-13)
-- Tür 13, So 13.12.: 🏔️ [Familien-Höhenmeter](#tür-13) (LH-35)
+- Tür 13, So 13.12.: 🧹 [Putz-Pegel](#tür-13) (LH-22)
 - Tür 14, Mo 14.12.: ⚔️ [Geschwister-Duell](#tür-14) (MG-53)
 - Tür 15, Di 15.12.: ❄️ [Frost-Worte](#tür-15) (AR-54)
 - Tür 16, Mi 16.12.: 🦙️ [Lama-Bettzeit](#tür-16) (LH-28)
 - Tür 17, Do 17.12.: 🛷 [Sleigh Run](#tür-17) (MG-02)
 - Tür 18, Fr 18.12.: 🔥 [Ninan](#tür-18) (AR-24)
-- Tür 19, Sa 19.12.: 🧹 [Putz-Pegel](#tür-19) (LH-22)
+- Tür 19, Sa 19.12.: 🏔️ [Familien-Höhenmeter](#tür-19) (LH-35)
 - Tür 20, So 20.12.: 🎨 [Fake Artist](#tür-20) (MG-28)
 - Tür 21, Mo 21.12.: 🎆 [Fireworks Composer](#tür-21) (AR-16)
 - Tür 22, Di 22.12.: 🎵 [Aufräum-Song](#tür-22) (LH-52)
@@ -417,29 +417,30 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Einzelne Uhr als Link teilen
 
 <a id="tür-13"></a>
-### Tür 13 · So 13.12. · 🏔️ Familien-Höhenmeter (LH-35)
+### Tür 13 · So 13.12. · 🧹 Putz-Pegel (LH-22)
 
-> Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel.
+> Schmutz-Pegel pro Raum zeigt, was als Nächstes geputzt werden muss.
 
-**Kategorie** 🧭 Lifehelp · **Aufwand** 1h · **Tech** web · **Ähnlich** 30% Strava-Challenges · **Risiko** Kein Sync: ein Gerät für alle
+**Kategorie** 🧭 Lifehelp · **Aufwand** 1.5h · **Tech** api · **Ähnlich** 80% Tody
 
-**Warum dieser Tag** Sonntag: Familienspaziergang
+**Warum dieser Tag** Sonntag: Weihnachtsputz; 1.5h; Tausch mit Familien-Höhenmeter (Tür 19)
 
 **MVP / PoC (muss)**
 
-- Familienmitglieder anlegen
-- Eintrag: Stockwerke (× 3 m) oder Spaziergang mit Höhenmetern
-- Gemeinsame Summe als Bergbild (Eiger 3967 m) mit Figur
-- Rangliste in der Familie, lokal gespeichert
+- Räume mit Intervall in Tagen
+- Pegel = Tage seit Putzen / Intervall, als Fluss-Visual
+- Tippen = geputzt
+- Eingang verschmutzt an Regentagen schneller (Open-Meteo)
+- Liste nach Dringlichkeit
 
-**Fertig, wenn** Die Familie sieht ihren gemeinsamen Fortschritt am Berg.
+**Fertig, wenn** Ich sehe sofort, welcher Raum dran ist.
 
 **Optionale Ziel-Funktionen (nach dem MVP)**
 
-- Weitere Gipfel (Säntis, Matterhorn)
-- Wochenziel
-- Stand per Code zwischen Handys übertragen
-- GPS-Höhe beim Spaziergang
+- Aufgaben pro Raum
+- Familienmitglieder zuordnen
+- Weihnachtsputz-Modus: alles bis 24.12.
+- Statistik
 
 <a id="tür-14"></a>
 ### Tür 14 · Mo 14.12. · ⚔️ Geschwister-Duell (MG-53)
@@ -590,30 +591,29 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Regen-Geräusch dazu
 
 <a id="tür-19"></a>
-### Tür 19 · Sa 19.12. · 🧹 Putz-Pegel (LH-22)
+### Tür 19 · Sa 19.12. · 🏔️ Familien-Höhenmeter (LH-35)
 
-> Schmutz-Pegel pro Raum zeigt, was als Nächstes geputzt werden muss.
+> Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel.
 
-**Kategorie** 🧭 Lifehelp · **Aufwand** 1.5h · **Tech** api · **Ähnlich** 80% Tody
+**Kategorie** 🧭 Lifehelp · **Aufwand** 1h · **Tech** web · **Ähnlich** 30% Strava-Challenges · **Risiko** Kein Sync: ein Gerät für alle
 
-**Warum dieser Tag** Samstag: Weihnachtsputz; 1.5h
+**Warum dieser Tag** Samstag: Familienspaziergang; Tausch mit Putz-Pegel (Tür 13)
 
 **MVP / PoC (muss)**
 
-- Räume mit Intervall in Tagen
-- Pegel = Tage seit Putzen / Intervall, als Fluss-Visual
-- Tippen = geputzt
-- Eingang verschmutzt an Regentagen schneller (Open-Meteo)
-- Liste nach Dringlichkeit
+- Familienmitglieder anlegen
+- Eintrag: Stockwerke (× 3 m) oder Spaziergang mit Höhenmetern
+- Gemeinsame Summe als Bergbild (Eiger 3967 m) mit Figur
+- Rangliste in der Familie, lokal gespeichert
 
-**Fertig, wenn** Ich sehe sofort, welcher Raum dran ist.
+**Fertig, wenn** Die Familie sieht ihren gemeinsamen Fortschritt am Berg.
 
 **Optionale Ziel-Funktionen (nach dem MVP)**
 
-- Aufgaben pro Raum
-- Familienmitglieder zuordnen
-- Weihnachtsputz-Modus: alles bis 24.12.
-- Statistik
+- Weitere Gipfel (Säntis, Matterhorn)
+- Wochenziel
+- Stand per Code zwischen Handys übertragen
+- GPS-Höhe beim Spaziergang
 
 <a id="tür-20"></a>### Tür 20 · So 20.12. · 🎨 Fake Artist (MG-28)
 

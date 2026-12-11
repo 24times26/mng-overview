@@ -110,11 +110,11 @@
   {
     "door": 13,
     "category": "Lifehelp",
-    "title": "Familien-Höhenmeter",
-    "description": "Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel.",
-    "logo": "🏔️",
-    "link": "https://24times26.github.io/13-familien-hoehenmeter/",
-    "repo": "13-familien-hoehenmeter"
+    "title": "Putz-Pegel",
+    "description": "Schmutz-Pegel pro Raum: zeigt, was als Nächstes geputzt werden muss.",
+    "logo": "🧹",
+    "link": "https://24times26.github.io/19-putz-pegel/",
+    "repo": "19-putz-pegel"
   },
   {
     "door": 14,
@@ -164,11 +164,11 @@
   {
     "door": 19,
     "category": "Lifehelp",
-    "title": "Putz-Pegel",
-    "description": "Schmutz-Pegel pro Raum: zeigt, was als Nächstes geputzt werden muss.",
-    "logo": "🧹",
-    "link": "https://24times26.github.io/19-putz-pegel/",
-    "repo": "19-putz-pegel"
+    "title": "Familien-Höhenmeter",
+    "description": "Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel.",
+    "logo": "🏔️",
+    "link": "https://24times26.github.io/13-familien-hoehenmeter/",
+    "repo": "13-familien-hoehenmeter"
   },
   {
     "door": 20,
