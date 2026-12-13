@@ -1,6 +1,6 @@
 # ⚔️ Geschwister-Duell
 
-**Tür 14** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Montag, 14. Dezember 2026 · Minigame
+**Tür 17** im App-Adventskalender [24times26](https://github.com/24times26/mng-overview) · Donnerstag, 17. Dezember 2026 · Minigame
 
 > Zwei Spieler, ein Handy: fünf blitzschnelle Mini-Duelle.
 

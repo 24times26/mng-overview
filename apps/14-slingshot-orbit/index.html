@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Slingshot Orbit · Reserve MG-17 · 24times26</title>
+<title>Slingshot Orbit · Tür 14 · 24times26</title>
 <style>
   :root { --bg:#050914; --fg:#e2e8f0; --acc:#fbbf24; --mut:#94a3b8; --ink:#0b1020; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -42,6 +42,21 @@
   #editor .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:34rem; }
   #editor button { min-height:44px; margin-top:10px; }
   #editor p { color:#c8d4e6; }
+  #overlay.sheet { top:auto; justify-content:flex-end; background:linear-gradient(transparent, rgba(5,9,20,.94) 30%); padding:44px 16px max(18px,env(safe-area-inset-bottom)); gap:8px; }
+  #overlay.sheet .logo, #overlay.sheet p:empty { display:none; }
+  #overlay.sheet h1 { font-size:22px; }
+  #hud { flex-wrap:nowrap; }
+  #lvlName { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  #shots, #hud button { white-space:nowrap; }
+  #hud .gap { flex:1; }
+  #objective { position:fixed; top:calc(max(8px,env(safe-area-inset-top)) + 52px); left:50%; transform:translateX(-50%); z-index:5; white-space:nowrap; pointer-events:none; }
+  .grid { display:grid; grid-template-columns:auto repeat(6,44px); gap:6px; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--mut); }
+  .grid span { text-align:right; max-width:86px; line-height:1.15; }
+  .grid button { font:inherit; height:46px; border-radius:12px; border:2px solid rgba(148,163,184,.4); background:#101a33; color:var(--fg); font-size:15px; line-height:1.1; padding:0; cursor:pointer; }
+  .grid button small { display:block; font-size:9px; color:var(--acc); }
+  .grid button.next { border-color:var(--acc); background:#3a2f0c; }
+  .grid button:disabled { opacity:.3; }
+  @media (max-width:420px) { .grid { grid-template-columns:repeat(6,44px); } .grid span { grid-column:1/-1; text-align:left; max-width:none; margin-top:4px; } }
   button:focus-visible { outline:3px solid #fff; outline-offset:2px; }
   #mmBtns { top:auto; bottom:max(18px,env(safe-area-inset-bottom)); }
   </style>
@@ -51,19 +66,17 @@
 <div id="hud">
   <span class="pill" id="lvlName">–</span>
   <span class="pill" id="shots">🛰️ 3</span>
-  <span class="pill" id="speed">0 km/s</span>
-  <span class="pill" id="power">Kraft 0 %</span>
-  <span class="pill" id="objective"></span><span class="pill" id="lastShotInfo" hidden></span>
-  <button id="overviewBtn">Übersicht</button>
-  <button id="retryBtn">↺ Level</button>
+  <span class="gap"></span>
+  <button id="soundBtn" aria-label="Ton an oder aus">🔊</button>
+  <button id="retryBtn" aria-label="Level neu starten">↺</button>
   <button id="menuBtn">☰ Level</button>
 </div>
+<span class="pill" id="objective"></span>
 <div id="aimInfo"></div>
-<div id="mmBtns"><button id="mmPlus" title="Minimap zoomen">🔍+</button><button id="mmMinus" title="Minimap rauszoomen">🔍−</button></div>
 <div id="overlay">
   <div class="logo">🛰️</div>
   <h1 id="ovTitle">Slingshot Orbit</h1>
-  <p id="ovText">Ziehe die Sonde zurück (0.5–2 cm) und lass los — Richtung und Kraft werden als Pfeil und Prozent angezeigt, die punktierte Linie zeigt nur den Start der Flugbahn. Triff das Ziel: Zone, Planet (weich einpädeln!) oder den Schlitten. Schwarze Löcher, Kometen und Aliens sind tödlich.</p>
+  <p id="ovText"></p>
   <div class="score" id="ovScore"></div>
   <div id="ovBtns" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"></div>
 </div>
@@ -86,14 +99,14 @@
 (() => {
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
   const overlay = document.getElementById('overlay'), ovTitle = document.getElementById('ovTitle'), ovText = document.getElementById('ovText'), ovScore = document.getElementById('ovScore'), ovBtns = document.getElementById('ovBtns');
-  const lvlName = document.getElementById('lvlName'), shotsEl = document.getElementById('shots'), speedEl = document.getElementById('speed'), powerEl = document.getElementById('power');
+  const lvlName = document.getElementById('lvlName'), shotsEl = document.getElementById('shots');
   const aimInfo = document.getElementById('aimInfo');
   let W = 0, H = 0, dpr = 1;
 
   /* PHYSICS-START */
   const WORLD_W = 1400, WORLD_H = 1000;
   const G = 220000;                 // Gravitation — kräftig
-  const DOCK_MAX = 250;             // max. Landegeschwindigkeit fürs Einpädeln
+  const DOCK_MAX = 340;             // max. Landegeschwindigkeit fürs Einpädeln
   const MAX_PULL_PX = 100;
   const STEP = 1 / 60;
   const PREVIEW_SECONDS = .65;
@@ -150,15 +163,15 @@
         o.a0 += index * .17;
       } else reflect(p);
       p.hue=(p.hue+index*38)%360;
-      p.r = Math.round(p.r * 1.65);
-      p.m *= 1 + (index - 2) * .045;
+      p.r = Math.round(p.r * (world===0 ? 1.8 : 2.35));
+      p.m *= (world===0 ? 1.6 : world===1 ? 1.5 : 1) * (1 + (index - 2) * .045);
     }
     for (const b of level.holes || []) reflect(b);
     for (const h of level.hazards || []) {
       reflect(h); if (flip) h.vx=-h.vx; if (vertical) h.vy=-h.vy;
       h.vx *= 1 + index*.04;
     }
-    if (level.target) { reflect(level.target); level.target.r = Math.max(24,Math.round(level.target.r * (world===0 ? .92-index*.035 : .78-index*.025))); }
+    if (level.target) { reflect(level.target); level.target.r = Math.max(24,Math.round(level.target.r * (world===0 ? 2.3-index*.22 : .78-index*.025))); }
     level.shots=world===0 ? 4 : 3;
     level.name=SYSTEMS[world]+' · '+(index+1);
     return level;
@@ -168,7 +181,7 @@
     const x=700,y=500,radius=145+index*7, angle=Math.PI*(.18+index*.29);
     const distance=radius+3+index;
     const mass=(170+index*5)**2*radius/G;
-    const planet={x,y,r:72+index*5,m:mass,hue:190+index*19};
+    const planet={x,y,r:92+index*5,m:mass,hue:190+index*19};
     const planets=[planet];
     // Distant perturbing planet; its gravity is part of the same simulation.
     if(index>=2)planets.push({x:index%2?220:1180,y:index%3?180:820,r:60+index*3,m:2.8,hue:36+index*24});
@@ -255,15 +268,6 @@
     }
     return { result: 'lost', points: pts, tEnd: t0 + maxT };
   }
-  function shortGuide(level,t0,x,y,vx,vy){
-    const st={x,y,vx,vy},points=[[x,y]];
-    for(let i=0;i<Math.ceil(PREVIEW_SECONDS/STEP);i++){
-      const result=stepProbe(level,t0+i*STEP,st,STEP);
-      if(result)break;
-      if(i%3===0)points.push([st.x,st.y]);
-    }
-    return points;
-  }
   /* PHYSICS-END */
 
   // ---------- Zustand ----------
@@ -275,7 +279,7 @@
   let unlocked = 1;
   try { const old=Number(localStorage.getItem(KEY)); if(Number.isInteger(old)&&old>0) unlocked=Math.min(LEVELS.length,1+(Math.min(5,old)-1)*6); const v=Number(localStorage.getItem('slingshotOrbitUnlockedV2')); if(Number.isInteger(v)&&v>0) unlocked=Math.min(LEVELS.length,v); } catch {}
   const persist=()=>{try {localStorage.setItem('slingshotOrbitRecordsV2',JSON.stringify(records));localStorage.setItem('slingshotOrbitUnlockedV2',String(unlocked));}catch{}};
-  let special=null, specialKey='', overview=true, scale=1, viewX=0, viewY=0, flightTime=0, accumulator=0, preview=null, aimStart=null;
+  let special=null, specialKey='', scale=1, viewX=0, viewY=0, flightTime=0, accumulator=0, aimStart=null;
   const dateKey=()=>new Date().toISOString().slice(0,10);
   function dailyLevel() {
     const seed=Number(dateKey().replaceAll('-',''));
@@ -285,11 +289,11 @@
   }
   let lvlIdx = 0, level = LEVELS[0];
   let tLevel = 0, probe = null, shots = 3, flying = false, trail = [], lastTrail = [], shotInfo = null, lastShot = null;
-  const objective=document.getElementById('objective'), lastInfo=document.getElementById('lastShotInfo');
+  const objective=document.getElementById('objective');
+  let best = Infinity, parts = [], rot = false, hinted = false;
   let cam = { x: 0, y: 0 };
   let aiming = false, aimId = null, pull = { x: 0, y: 0 };
   let stars = [];
-  let mmZoom = 1; // Minimap-Zoom 1×/2×/4×
   const sling = () => ({ x: level.sling[0], y: level.sling[1] });
 
   function resize() {
@@ -308,24 +312,18 @@
     const next=special||LEVELS[i];
     if(next!==level){lastTrail=[];lastShot=null;}else if(flying&&trail.length)rememberShot();
     lvlIdx=i;level=next;
-    overview=true; preview=null; flightTime=0; accumulator=0;
+    flightTime=0; accumulator=0; parts=[];
     cancelAim();
     tLevel = 0; shots = level.shots; flying = false; trail = []; aiming = false;
     const s = sling();
     probe = { x: s.x, y: s.y, vx: 0, vy: 0 };
-    cam = { x: clampCam(s.x - W / 2), y: clampCamY(s.y - H / 2) };
     makeStars();
     lvlName.textContent = level.name;
     shotsEl.textContent = '🛰️ ' + shots;
-    speedEl.textContent = '0 km/s';
-    powerEl.textContent = 'Kraft 0 %';
-    updateObjective();updateLastShot();
-    overlay.classList.add('hidden');
+    updateObjective();
+    overlay.classList.add('hidden'); overlay.classList.remove('sheet');
     draw();
   }
-  const clampCam = v => Math.max(0, Math.min(WORLD_W - W, v));
-  const clampCamY = v => Math.max(0, Math.min(WORLD_H - H, v));
-
   function showOverlay(title, text, score, btns) {
     ovTitle.textContent = title; ovText.innerHTML = text; ovScore.textContent = score || '';
     ovBtns.innerHTML = '';
@@ -335,24 +333,64 @@
   function showMenu() {
     if(flying&&trail.length)rememberShot();
     cancelAim(); flying=false;
+    overlay.classList.remove('sheet');
     ovTitle.textContent = 'Slingshot Orbit';
-    ovText.textContent = '30 Missionen · Ziehe irgendwo auf dem Spielfeld entgegen der Flugrichtung. Die Punkte zeigen nur den Flugbeginn. Nutze den gestrichelten letzten Versuch. In den letzten sechs Missionen zählt eine vollständige Umlaufbahn.';
-    ovScore.textContent = Object.values(records).filter(x=>x>=1).length + ' Rekorde';
+    ovText.innerHTML = '<b>Zurückziehen, loslassen, treffen.</b><br>Die Planeten ziehen deine Sonde an. Dein letzter Schuss bleibt sichtbar: korrigiere ihn.';
+    const got = Object.values(records).reduce((a,b)=>a+b,0);
+    ovScore.textContent = got ? '★ ' + got : '';
     ovBtns.replaceChildren();
-    function button(label,fn,disabled=false) {
-      const b=document.createElement('button');b.className='lvlBtn';b.textContent=label;b.disabled=disabled;
-      b.onclick=fn;ovBtns.append(b);
+    function make(parent,cls,label,fn,disabled=false) {
+      const b=document.createElement('button');b.className=cls;b.innerHTML=label;b.disabled=disabled;
+      b.onclick=()=>{ sound('tick'); fn(); };parent.append(b);return b;
     }
-    button('Tagesmission',()=>{special=dailyLevel();specialKey='daily-'+dateKey();loadLevel(0);});
-    button('Eigenes Level',()=>{document.getElementById('editor').hidden=false;});
-    LEVELS.forEach((l,i)=>button((records[i]?'★'.repeat(records[i])+' ':i>=unlocked?'🔒 ':'')+(i+1)+' · '+l.name,()=>{special=null;specialKey='';loadLevel(i);},i>=unlocked));
+    const open = i => { special=null; specialKey=''; loadLevel(i); };
+    const next = Math.min(unlocked,LEVELS.length)-1;
+    make(ovBtns,'big','▶ Mission '+(next+1),()=>open(next));
+    make(ovBtns,'lvlBtn','📅 Tagesmission',()=>{special=dailyLevel();specialKey='daily-'+dateKey();loadLevel(0);});
+    make(ovBtns,'lvlBtn','🛠 Eigenes Level',()=>{document.getElementById('editor').hidden=false;});
+    const grid=document.createElement('div');grid.className='grid';ovBtns.append(grid);
+    LEVELS.forEach((l,i)=>{
+      if(i%6===0){const t=document.createElement('span');t.textContent=SYSTEMS[i/6];grid.append(t);}
+      const b=make(grid,i===next?'next':'',(i+1)+'<small>'+('★'.repeat(records[i]||0)||'&nbsp;')+'</small>',()=>open(i),i>=unlocked);
+      b.setAttribute('aria-label',(i+1)+' · '+l.name);
+    });
+    ovBtns.style.flexDirection='';
     overlay.classList.remove('hidden');
+  }
+
+  // ---------- Ton ----------
+  let ac=null, muted=false;
+  try { muted=localStorage.getItem('slingshotMuted')==='1'; } catch {}
+  const soundBtn=document.getElementById('soundBtn');
+  soundBtn.textContent=muted?'🔇':'🔊';
+  soundBtn.onclick=()=>{muted=!muted;soundBtn.textContent=muted?'🔇':'🔊';try{localStorage.setItem('slingshotMuted',muted?'1':'0');}catch{}};
+  function tone(f0,f1,dur,type='sine',vol=.12,delay=0){
+    const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();
+    o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur);
+  }
+  function sound(kind){
+    if(muted)return;
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+      if(kind==='tick')tone(520,620,.05,'sine',.05);
+      if(kind==='launch')tone(160,720,.35,'sawtooth',.08);
+      if(kind==='bounce')tone(220,90,.12,'square',.07);
+      if(kind==='crash'){tone(180,40,.5,'sawtooth',.16);tone(90,30,.6,'square',.1);}
+      if(kind==='miss')tone(330,160,.35,'triangle',.1);
+      if(kind==='win')[523,659,784,1047].forEach((f,i)=>tone(f,f,.22,'triangle',.12,i*.09));
+    }catch{}
+  }
+  function burst(x,y,colors,n=40){
+    for(let i=0;i<n;i++){const a=Math.random()*6.283,v=60+Math.random()*260;
+      parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.5+Math.random()*.7,c:colors[i%colors.length],s:4+Math.random()*8});}
   }
 
   // ---------- Eingabe: Zurückziehen (0.5–2 cm) ----------
   function cancelAim() {
-    aiming=false; aimId=null; aimStart=null; preview=null; pull={x:0,y:0};
-    aimInfo.style.display='none'; powerEl.textContent='Kraft 0 %';
+    aiming=false; aimId=null; aimStart=null; pull={x:0,y:0};
+    aimInfo.style.display='none';
   }
   cv.addEventListener('pointerdown',e=>{
     if (!overlay.classList.contains('hidden')||flying||aiming||!probe) return;
@@ -363,13 +401,13 @@
   cv.addEventListener('pointermove',e=>{
     if(!aiming||e.pointerId!==aimId) return;
     let dx=aimStart.x-e.clientX,dy=aimStart.y-e.clientY;
+    if(rot)[dx,dy]=[-dy,dx];   // Bildschirm- in Weltrichtung (Welt steht hochkant)
     const len=Math.hypot(dx,dy), power=Math.min(1,len/MAX_PULL_PX);
     if(len>MAX_PULL_PX){dx*=MAX_PULL_PX/len;dy*=MAX_PULL_PX/len;}
-    pull={x:dx,y:dy}; preview=null;
-    powerEl.textContent='Kraft '+Math.round(power*100)+' %';
+    pull={x:dx,y:dy}; hinted=true;
     aimInfo.style.display='block';
-    aimInfo.style.left=Math.min(W-100,e.clientX+14)+'px';aimInfo.style.top=Math.max(70,e.clientY-30)+'px';
-    aimInfo.textContent=Math.round(power*100)+' %';
+    aimInfo.style.left=Math.min(W-170,e.clientX+14)+'px';aimInfo.style.top=Math.max(70,e.clientY-30)+'px';
+    aimInfo.textContent=Math.round(power*100)+' %'+(lastShot?' · vorher '+lastShot.power+' %':'');
   });
   function endAim(e) {
     if(e.pointerId!==aimId) return;
@@ -381,7 +419,7 @@
     shotInfo={power:Math.round(power*100),angle:Math.round((Math.atan2(direction.y,direction.x)*180/Math.PI+360)%360)};
     probe.vx=direction.x/len*speed;probe.vy=direction.y/len*speed;
     probe.x=sling().x;probe.y=sling().y;
-    flying=true; flightTime=0;accumulator=0;trail=[[probe.x,probe.y]];shots--;
+    flying=true; flightTime=0;accumulator=0;trail=[[probe.x,probe.y]];shots--;best=Infinity;sound('launch');
     shotsEl.textContent='🛰️ '+shots;
   }
   cv.addEventListener('pointerup',endAim);
@@ -389,258 +427,242 @@
 
   // ---------- Loop ----------
   let last = 0, raf = 0;
+  function goalPoint(){
+    if(level.target?.type==='orbit')return null;
+    if(level.target)return level.target;
+    const d=level.planets.find(p=>p.target);
+    return d?{...planetPos(d,tLevel),r:d.r}:null;
+  }
   function loop(now) {
     const dt=Math.min(.05,(now-last)/1000||.016);last=now;
     if(flying && overlay.classList.contains('hidden')){
       accumulator+=dt;
       while(flying && accumulator>=STEP){
         accumulator-=STEP;
+        const before=Math.hypot(probe.vx,probe.vy);
         const result=stepProbe(level,tLevel,probe,STEP);
         tLevel+=STEP;flightTime+=STEP;
         trail.push([probe.x,probe.y]);
+        if(!result&&before-Math.hypot(probe.vx,probe.vy)>before*.3)sound('bounce');
+        const g=goalPoint();
+        if(g)best=Math.min(best,Math.max(0,Math.hypot(g.x-probe.x,g.y-probe.y)-g.r));
         updateObjective();
         if(result||flightTime>=MAX_FLIGHT)handleResult(result||'lost');
       }
-      speedEl.textContent=Math.round(Math.hypot(probe.vx,probe.vy)/10)+' km/s';
     }
-    if(probe&&!overview){
-      cam.x+=(clampCam(probe.x-W/2)-cam.x)*.12;
-      cam.y+=(clampCamY(probe.y-H/2)-cam.y)*.12;
-    }
+    for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt;p.vx*=.97;p.vy*=.97;}
+    parts=parts.filter(p=>p.t>0);
     draw(now);
     raf=requestAnimationFrame(loop);
   }
   function restartShot(){
-    tLevel=0;flightTime=0;accumulator=0;probe={...sling(),vx:0,vy:0};trail=[];
-    cancelAim();overlay.classList.add('hidden');overview=true;updateObjective();updateLastShot();
+    tLevel=0;flightTime=0;accumulator=0;probe={...sling(),vx:0,vy:0};trail=[];parts=[];
+    cancelAim();overlay.classList.add('hidden');overlay.classList.remove('sheet');updateObjective();
   }
   function updateObjective(){
     if(level.target?.type==='orbit'){
       const degrees=Math.min(360,Math.floor(Math.abs(probe?.orbitTravel||0)*180/Math.PI));
-      objective.textContent='🪐 Orbit '+degrees+'° / 360°';
-    }else objective.textContent=level.planets.some(p=>p.target)?'Ziel: andocken':'Ziel: treffen';
+      objective.textContent='Umkreise den Planeten im Ring: '+degrees+'°';
+    }else objective.textContent=level.planets.some(p=>p.target)?'Lande sanft auf dem Planeten 🎯':level.target?.type==='santa'?'Triff den Schlitten 🛷':'Triff die grüne Zone 🚩';
   }
   function rememberShot(){
     if(trail.length<2||!shotInfo)return;
     lastTrail=trail.slice();lastShot={...shotInfo};
-    updateLastShot();
-  }
-  function updateLastShot(){
-    lastInfo.hidden=!lastShot;
-    lastInfo.textContent=lastShot?'Letzter: '+lastShot.power+' % · '+lastShot.angle+'°':'';
   }
   function handleResult(result) {
     flying=false;
     rememberShot();
+    const sheet=()=>{overlay.classList.add('sheet');};
     if(result==='win'){
       const key=special?specialKey:String(lvlIdx);
       const stars=shots>=level.shots-1?3:shots>=level.shots-2?2:1;
       if(specialKey!=='custom')records[key]=Math.max(records[key]||0,stars);
       if(!special)unlocked=Math.min(LEVELS.length,Math.max(unlocked,lvlIdx+2));
-      persist();
-      const buttons=[{label:'Level wiederholen',fn:()=>loadLevel(lvlIdx)},{label:'Menü',fn:showMenu}];
-      if(!special&&lvlIdx+1<LEVELS.length)buttons.unshift({label:'Weiter',fn:()=>loadLevel(lvlIdx+1)});
-      showOverlay('Mission geschafft!',level.name,'★'.repeat(stars)+' · '+shots+' Versuche übrig',buttons);
-    } else if(shots>0){
-      showOverlay('Knapp daneben',result==='dead'?'Die Sonde ist mit einer Gefahr kollidiert.':'Das Ziel wurde verfehlt.','Noch '+shots+' Versuche',[{label:'Erneut versuchen',fn:restartShot},{label:'Menü',fn:showMenu}]);
-    } else showOverlay('Mission wiederholen','Versuche eine andere Richtung oder Kraft.','',[{label:'Neustart',fn:()=>loadLevel(lvlIdx)},{label:'Menü',fn:showMenu}]);
+      persist();sound('win');burst(probe.x,probe.y,['#fde047','#4ade80','#fff','#f472b6'],80);
+      const buttons=[{label:'Nochmal',fn:()=>loadLevel(lvlIdx)},{label:'Menü',fn:showMenu}];
+      if(!special&&lvlIdx+1<LEVELS.length)buttons.unshift({label:'Weiter ▶',fn:()=>loadLevel(lvlIdx+1)});
+      showOverlay('Mission geschafft!','','★'.repeat(stars)+'☆'.repeat(3-stars),buttons);sheet();
+      return;
+    }
+    if(result==='dead'){sound('crash');burst(probe.x,probe.y,['#f87171','#fbbf24','#fff']);}else sound('miss');
+    const near=Number.isFinite(best)?(best<60?'Ganz knapp! ':'')+'Verfehlt um '+Math.max(1,Math.round(best/10))+' m':'';
+    const title=result==='dead'?'Crash!':best<60?'Ganz knapp!':'Daneben';
+    const text=near.replace('Ganz knapp! ','')+(near?' · ':'')+'Schuss: '+shotInfo.power+' %';
+    if(shots>0){
+      showOverlay(title,text,'Noch '+shots+(shots===1?' Versuch':' Versuche'),[{label:'Nachjustieren',fn:restartShot},{label:'Menü',fn:showMenu}]);
+    } else showOverlay('Keine Sonden mehr',text,'',[{label:'Neustart',fn:()=>loadLevel(lvlIdx)},{label:'Menü',fn:showMenu}]);
+    sheet();
+    shotsEl.textContent='🛰️ '+shots;
   }
 
   // ---------- Zeichnen ----------
-  function drawPlanet(p, t) {
-    const pp = planetPos(p, t);
-    const g = ctx.createRadialGradient(pp.x - p.r / 3, pp.y - p.r / 3, 4, pp.x, pp.y, p.r);
-    g.addColorStop(0, 'hsl(' + p.hue + ',70%,70%)');
-    g.addColorStop(1, 'hsl(' + p.hue + ',60%,30%)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(pp.x, pp.y, p.r, 0, 6.29); ctx.fill();
-    ctx.strokeStyle = 'rgba(226,232,240,.7)'; ctx.lineWidth = 2.5; ctx.stroke();
-    if (p.target) {
-      ctx.setLineDash([6, 6]); ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(pp.x, pp.y, p.r + 10, 0, 6.29); ctx.stroke(); ctx.setLineDash([]);
-      ctx.font = '22px serif'; ctx.textAlign = 'center'; ctx.fillText('🎯', pp.x, pp.y - p.r - 12);
+  function seeded(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const sprites=new Map();
+  // Jeder Planet wird einmal gezeichnet: Gasriese, Kraterwelt, Erdähnlich oder Eiswelt.
+  function planetSprite(p){
+    const key=p.r+'|'+Math.round(p.hue);
+    if(sprites.has(key))return sprites.get(key);
+    const r=p.r, hue=p.hue, rnd=seeded(Math.round(hue)*97+r), kind=Math.floor(rnd()*4), k=1.5;
+    const size=r*4.4, c=document.createElement('canvas');c.width=c.height=Math.ceil(size*k);
+    const g=c.getContext('2d');g.scale(k,k);g.translate(size/2,size/2);
+    const col=(h,sat,l,a=1)=>'hsla('+h+','+sat+'%,'+l+'%,'+a+')';
+    const halo=g.createRadialGradient(0,0,r*.9,0,0,r*1.45);
+    halo.addColorStop(0,col(hue,90,70,.45));halo.addColorStop(1,col(hue,90,60,0));
+    g.fillStyle=halo;g.beginPath();g.arc(0,0,r*1.45,0,7);g.fill();
+    const ringed=kind===0;
+    const ringHalf=(from,to)=>{g.save();g.rotate(-.42);
+      [[1.55,.16,.75],[1.8,.09,.5],[1.98,.05,.4]].forEach(([m,w,a])=>{g.strokeStyle=col(hue+35,70,78,a);g.lineWidth=r*w;g.beginPath();g.ellipse(0,0,r*m,r*m*.32,0,from,to);g.stroke();});
+      g.restore();};
+    if(ringed)ringHalf(Math.PI,Math.PI*2);
+    g.save();g.beginPath();g.arc(0,0,r,0,7);g.clip();
+    g.fillStyle=col(hue,kind===3?45:62,kind===3?72:46);g.fillRect(-r,-r,2*r,2*r);
+    const blob=(x,y,rad,fill)=>{g.fillStyle=fill;g.beginPath();
+      for(let i=0;i<=12;i++){const a=i/12*6.283,d=rad*(.65+rnd()*.7);i?g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d*.8):g.moveTo(x+Math.cos(a)*d,y+Math.sin(a)*d*.8);}
+      g.fill();};
+    if(kind===0){
+      g.save();g.rotate(-.42);
+      for(let y=-r;y<r;){const h=r*(.06+rnd()*.18);g.fillStyle=col(hue+rnd()*50-25,60,30+rnd()*45);
+        g.beginPath();g.moveTo(-r*1.2,y);g.bezierCurveTo(-r*.3,y+r*.08,r*.3,y-r*.08,r*1.2,y);g.lineTo(r*1.2,y+h);g.bezierCurveTo(r*.3,y+h-r*.08,-r*.3,y+h+r*.08,-r*1.2,y+h);g.fill();y+=h;}
+      g.fillStyle=col(hue-30,75,62);g.beginPath();g.ellipse(r*.3,r*.28,r*.24,r*.13,0,0,7);g.fill();
+      g.restore();
+    }else if(kind===1){
+      for(let i=0;i<9;i++)blob(rnd()*2*r-r,rnd()*2*r-r,r*(.15+rnd()*.3),col(hue+rnd()*30-15,45,30+rnd()*25,.55));
+      for(let i=0;i<14;i++){const x=rnd()*1.7*r-.85*r,y=rnd()*1.7*r-.85*r,cr=r*(.04+rnd()*rnd()*.2);
+        g.fillStyle=col(hue,40,24,.75);g.beginPath();g.arc(x,y,cr,0,7);g.fill();
+        g.strokeStyle=col(hue,55,76,.8);g.lineWidth=cr*.25;g.beginPath();g.arc(x,y,cr,.2,2.4);g.stroke();}
+    }else if(kind===2){
+      for(let i=0;i<7;i++){const x=rnd()*1.6*r-.8*r,y=rnd()*1.6*r-.8*r,rad=r*(.18+rnd()*.3);
+        blob(x,y,rad,col(hue+120,45,42));blob(x,y,rad*.55,col(hue+90,40,55));}
+      for(let i=0;i<9;i++){g.fillStyle='rgba(255,255,255,.34)';g.beginPath();g.ellipse(rnd()*2*r-r,rnd()*2*r-r,r*(.2+rnd()*.35),r*(.04+rnd()*.07),-.2,0,7);g.fill();}
+    }else{
+      for(let i=0;i<16;i++){g.strokeStyle=col(hue+rnd()*40,70,35+rnd()*25,.6);g.lineWidth=1+rnd()*r*.035;g.beginPath();
+        let x=rnd()*2*r-r,y=rnd()*2*r-r;g.moveTo(x,y);for(let j=0;j<4;j++){x+=rnd()*r*.5-r*.2;y+=rnd()*r*.5-r*.25;g.lineTo(x,y);}g.stroke();}
+      blob(0,-r*.88,r*.55,'rgba(255,255,255,.92)');blob(0,r*.92,r*.4,'rgba(255,255,255,.85)');
     }
-    return pp;
+    const shade=g.createRadialGradient(-r*.45,-r*.45,r*.1,-r*.15,-r*.15,r*1.45);
+    shade.addColorStop(0,'rgba(255,255,255,.38)');shade.addColorStop(.35,'rgba(255,255,255,0)');shade.addColorStop(.65,'rgba(2,6,23,.3)');shade.addColorStop(1,'rgba(2,6,23,.88)');
+    g.fillStyle=shade;g.fillRect(-r,-r,2*r,2*r);
+    g.restore();
+    g.strokeStyle=col(hue,95,80,.7);g.lineWidth=2.5;g.beginPath();g.arc(0,0,r,0,7);g.stroke();
+    if(ringed)ringHalf(0,Math.PI);
+    const sprite={c,size};sprites.set(key,sprite);return sprite;
+  }
+  // Text und Emojis bleiben aufrecht, auch wenn die Welt gedreht ist.
+  function upright(x,y,fn){ctx.save();ctx.translate(x,y);if(rot)ctx.rotate(Math.PI/2);fn();ctx.restore();}
+  function emoji(ch,x,y,size,dy=0){upright(x,y,()=>{ctx.font=size+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText(ch,0,dy);});}
+  function drawPlanet(p, t) {
+    const pp = planetPos(p, t), sp = planetSprite(p);
+    upright(pp.x,pp.y,()=>ctx.drawImage(sp.c,-sp.size/2,-sp.size/2,sp.size,sp.size));
+    if (p.target) {
+      ctx.setLineDash([10, 8]); ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(pp.x, pp.y, p.r + 14, 0, 6.29); ctx.stroke(); ctx.setLineDash([]);
+      emoji('🎯',pp.x,pp.y,34,-p.r-30);
+    }
+  }
+  function path(points){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));}
+  function arrow(x,y,a,len,color){
+    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=color;
+    ctx.beginPath();ctx.moveTo(len,0);ctx.lineTo(-len*.7,-len*.75);ctx.lineTo(-len*.25,0);ctx.lineTo(-len*.7,len*.75);ctx.closePath();ctx.fill();ctx.restore();
   }
   function draw(now=performance.now()) {
     if(!probe)return;
     ctx.fillStyle='#070d1f';ctx.fillRect(0,0,W,H);
-    scale=overview?Math.min(W/WORLD_W,(H-110)/WORLD_H):1;
-    const ring=overview&&level.target?.type==='orbit'?level.target:null;
-    if(ring)scale=Math.min(W,(H-150))/(2*(ring.radius+ring.tolerance)+80);
+    // Hochformat: Welt um 90° drehen, so wird alles deutlich grösser.
+    rot=H>W;
+    const top=96, bw=rot?WORLD_H:WORLD_W, bh=rot?WORLD_W:WORLD_H;
+    const ring=level.target?.type==='orbit'?level.target:null;
+    scale=ring?Math.min(W,H-150)/(2*(ring.radius+ring.tolerance)+70):Math.min(W/bw,(H-top)/bh);
     scale=Math.max(.1,scale);
-    if(overview){cam.x=0;cam.y=0;}
-    viewX=overview?(W-WORLD_W*scale)/2:0;
-    viewY=overview?90+(H-110-WORLD_H*scale)/2:0;
-    if(ring){const center=planetPos(level.planets[ring.planet],tLevel);viewX=W/2-center.x*scale;viewY=(H+90)/2-center.y*scale;}
-    // Welt
+    viewX=(W-bw*scale)/2; viewY=top+(H-top-bh*scale)/2;
+    if(ring){const c=planetPos(level.planets[ring.planet],tLevel);
+      viewX=W/2-(rot?c.y:c.x)*scale; viewY=(H+top)/2-(rot?WORLD_W-c.x:c.y)*scale;}
+    // Sterne füllen den ganzen Bildschirm
+    ctx.fillStyle='#fff';
+    for(const st of stars){ctx.globalAlpha=.25+.6*Math.abs(Math.sin(now/900+st.tw));ctx.fillRect(st.x/WORLD_W*W,st.y/WORLD_H*H,st.r,st.r);}
+    ctx.globalAlpha=1;
     ctx.save();
-    ctx.translate(viewX,viewY);ctx.scale(scale,scale);ctx.translate(-cam.x, -cam.y);
-    // Hintergrund
-    const bg = ctx.createLinearGradient(0, 0, 0, WORLD_H);
-    bg.addColorStop(0, '#070d1f'); bg.addColorStop(1, '#0d1530');
-    ctx.fillStyle = bg; ctx.fillRect(cam.x,cam.y,W/scale,H/scale);
-    ctx.fillStyle = '#fff';
-    for (const s of stars) {
-      ctx.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(now / 900 + s.tw));
-      ctx.fillRect(s.x, s.y, s.r, s.r);
+    ctx.translate(viewX,viewY);
+    if(rot){ctx.translate(0,WORLD_W*scale);ctx.rotate(-Math.PI/2);}
+    ctx.scale(scale,scale);
+    for(const [x,y,rx,ry,h] of [[400,300,330,190,262],[1100,700,380,210,205]]){
+      ctx.save();ctx.translate(x,y);ctx.scale(1,ry/rx);const n=ctx.createRadialGradient(0,0,0,0,0,rx);
+      n.addColorStop(0,'hsla('+h+',80%,60%,.16)');n.addColorStop(1,'hsla('+h+',80%,60%,0)');
+      ctx.fillStyle=n;ctx.beginPath();ctx.arc(0,0,rx,0,7);ctx.fill();ctx.restore();
     }
-    ctx.globalAlpha = 1;
-    // Nebel
-    ctx.fillStyle = 'rgba(127,110,216,.08)';
-    ctx.beginPath(); ctx.ellipse(400, 300, 260, 140, 0.4, 0, 6.29); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(1100, 700, 300, 160, -0.3, 0, 6.29); ctx.fill();
-    // Ziel-Zone / Santa
-    const dock=level.planets.find(p=>p.target);
-    const orbitGoal=level.target?.type==='orbit'?level.target:null;
-    const tg=orbitGoal?{...planetPos(level.planets[orbitGoal.planet],tLevel),r:orbitGoal.radius,type:'orbit'}:level.target||(dock?{...planetPos(dock,tLevel),r:dock.r,type:'dock'}:null);
-    if (tg) {
-      if (tg.type === 'zone') {
-        ctx.setLineDash([8, 8]); ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(tg.x, tg.y, tg.r, 0, 6.29); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(74,222,128,.12)'; ctx.beginPath(); ctx.arc(tg.x, tg.y, tg.r, 0, 6.29); ctx.fill();
-        ctx.font = '26px serif'; ctx.textAlign = 'center'; ctx.fillText('🚩', tg.x, tg.y - tg.r - 10);
-      } else if (tg.type === 'santa') {
-        ctx.setLineDash([8, 8]); ctx.strokeStyle = '#f87171'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(tg.x, tg.y, tg.r, 0, 6.29); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(248,113,113,.12)'; ctx.beginPath(); ctx.arc(tg.x, tg.y, tg.r, 0, 6.29); ctx.fill();
-        ctx.font = '44px serif'; ctx.textAlign = 'center'; ctx.fillText('🎅🛷', tg.x, tg.y + 16);
-      }
+    const tg=level.target;
+    if(tg&&(tg.type==='zone'||tg.type==='santa')){
+      const color=tg.type==='zone'?'74,222,128':'248,113,113', pulse=(now/1100)%1;
+      ctx.fillStyle='rgba('+color+',.2)';ctx.beginPath();ctx.arc(tg.x,tg.y,tg.r,0,7);ctx.fill();
+      ctx.strokeStyle='rgb('+color+')';ctx.lineWidth=5;ctx.stroke();
+      ctx.strokeStyle='rgba('+color+','+(1-pulse)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(tg.x,tg.y,tg.r*(1+pulse),0,7);ctx.stroke();
+      if(tg.type==='zone')emoji('🚩',tg.x,tg.y,Math.max(34,tg.r),0); else emoji('🎅🛷',tg.x,tg.y,44);
     }
-    if(level.target?.type==='orbit'){
-      const goal=level.target,center=planetPos(level.planets[goal.planet],tLevel);
-      ctx.strokeStyle='rgba(88,223,184,.24)';ctx.lineWidth=goal.tolerance*2;
-      ctx.beginPath();ctx.arc(center.x,center.y,goal.radius,0,Math.PI*2);ctx.stroke();
-      ctx.strokeStyle='#81e9c8';ctx.lineWidth=3;ctx.setLineDash([9,7]);
-      ctx.beginPath();ctx.arc(center.x,center.y,goal.radius,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
-      ctx.fillStyle='#a8f5dd';ctx.textAlign='center';ctx.font=Math.max(18,10/scale)+'px system-ui';
-      ctx.fillText('360° im Ring',center.x,center.y-goal.radius-goal.tolerance-13);
+    if(ring){
+      const c=planetPos(level.planets[ring.planet],tLevel);
+      ctx.strokeStyle='rgba(88,223,184,.24)';ctx.lineWidth=ring.tolerance*2;
+      ctx.beginPath();ctx.arc(c.x,c.y,ring.radius,0,7);ctx.stroke();
+      ctx.strokeStyle='#81e9c8';ctx.lineWidth=3;ctx.setLineDash([9,7]);ctx.stroke();ctx.setLineDash([]);
     }
-    // Planeten (bewegende Weltkörper)
     for (const p of level.planets) drawPlanet(p, tLevel);
-    // Schwarze Löcher
     for (const b of (level.holes || [])) {
-      const rg = ctx.createRadialGradient(b.x, b.y, b.r * 0.3, b.x, b.y, b.r * 2.6);
-      rg.addColorStop(0, '#000'); rg.addColorStop(0.35, '#000'); rg.addColorStop(0.45, '#a855f7'); rg.addColorStop(1, 'rgba(168,85,247,0)');
-      ctx.fillStyle = rg;
-      ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 2.6, 0, 6.29); ctx.fill();
-      ctx.fillStyle = '#000';
-      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.29); ctx.fill();
-      ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.ellipse(b.x, b.y, b.r * 1.5, b.r * 0.5, now / 1500, 0, 6.29); ctx.stroke();
-      ctx.font = '20px serif'; ctx.textAlign = 'center'; ctx.fillText('🕳️', b.x, b.y - b.r - 14);
+      const glow=ctx.createRadialGradient(b.x,b.y,b.r*.6,b.x,b.y,b.r*3.2);
+      glow.addColorStop(0,'rgba(168,85,247,.8)');glow.addColorStop(1,'rgba(168,85,247,0)');
+      ctx.fillStyle=glow;ctx.beginPath();ctx.arc(b.x,b.y,b.r*3.2,0,7);ctx.fill();
+      for(let i=0;i<3;i++){const a=now/(500+i*220)+i*2.1;ctx.strokeStyle=['#f0abfc','#c084fc','#818cf8'][i];ctx.lineWidth=4-i;
+        ctx.beginPath();ctx.arc(b.x,b.y,b.r*(1.35+i*.42),a,a+3.6);ctx.stroke();}
+      ctx.fillStyle='#000';ctx.beginPath();ctx.arc(b.x,b.y,b.r*1.1,0,7);ctx.fill();
     }
-    // Kometen & Aliens (bewegende Gefahren)
     for (const hz of (level.hazards || [])) {
       const hp = hazardPos(hz, tLevel);
-      ctx.font = (hz.r + 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(hz.kind === 'comet' ? '☄️' : '🛸', hp.x, hp.y);
+      if(hz.kind==='comet'){
+        const v=Math.hypot(hz.vx,hz.vy),tx=hp.x-hz.vx/v*90,ty=hp.y-hz.vy/v*90;
+        const tail=ctx.createLinearGradient(hp.x,hp.y,tx,ty);tail.addColorStop(0,'rgba(125,211,252,.85)');tail.addColorStop(1,'rgba(125,211,252,0)');
+        ctx.strokeStyle=tail;ctx.lineWidth=hz.r*1.6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(hp.x,hp.y);ctx.lineTo(tx,ty);ctx.stroke();
+        ctx.fillStyle='#e0f2fe';ctx.beginPath();ctx.arc(hp.x,hp.y,hz.r,0,7);ctx.fill();
+      }else emoji('🛸',hp.x,hp.y,hz.r*2.6);
     }
-    // Schleuder
+    // Letzter Schuss: helle Spur mit Flugrichtung und Endpunkt
+    if(lastTrail.length>1 && !flying){
+      ctx.lineCap='round';ctx.lineJoin='round';
+      path(lastTrail);ctx.strokeStyle='rgba(56,189,248,.25)';ctx.lineWidth=12/scale*.9;ctx.stroke();
+      ctx.strokeStyle='#7dd3fc';ctx.lineWidth=3/scale;ctx.setLineDash([1,9/scale]);ctx.lineDashOffset=-now/40;ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;
+      for(let i=40;i<lastTrail.length-10;i+=60){const [x,y]=lastTrail[i],[nx,ny]=lastTrail[i+1];arrow(x,y,Math.atan2(ny-y,nx-x),6/scale,'#e0f2fe');}
+      const [x,y]=lastTrail[lastTrail.length-1],z=8/scale;
+      ctx.strokeStyle='#f87171';ctx.lineWidth=3.5/scale;ctx.beginPath();ctx.moveTo(x-z,y-z);ctx.lineTo(x+z,y+z);ctx.moveTo(x-z,y+z);ctx.lineTo(x+z,y-z);ctx.stroke();
+    }
+    // Schleuder und Zielpfeil (ohne Flugbahn-Vorschau)
     const s = sling();
-    ctx.strokeStyle = '#92400e'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(s.x - 14, s.y + 22); ctx.lineTo(s.x, s.y); ctx.lineTo(s.x + 14, s.y + 22); ctx.stroke();
-    // Gummiband + Zielpfeil beim Zielen
-    if (aiming && Math.hypot(pull.x, pull.y) > 4) {
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(s.x - 14, s.y + 22); ctx.lineTo(s.x - pull.x/Math.max(scale,.4), s.y - pull.y/Math.max(scale,.4)); ctx.lineTo(s.x + 14, s.y + 22); ctx.stroke();
-      // Schussrichtung + Stärke als Pfeil
-      const len = Math.hypot(pull.x, pull.y), dir = { x: pull.x / len, y: pull.y / len };
-      const alen = 40 + Math.min(1, len / MAX_PULL_PX) * 110;
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + dir.x * alen, s.y + dir.y * alen); ctx.stroke();
-      const a = Math.atan2(dir.y, dir.x);
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.moveTo(s.x + dir.x * alen, s.y + dir.y * alen);
-      ctx.lineTo(s.x + dir.x * alen - 14 * Math.cos(a - 0.45), s.y + dir.y * alen - 14 * Math.sin(a - 0.45));
-      ctx.lineTo(s.x + dir.x * alen - 14 * Math.cos(a + 0.45), s.y + dir.y * alen - 14 * Math.sin(a + 0.45));
-      ctx.closePath(); ctx.fill();
-      // Parabel-Vorschau
-      const power = Math.min(1, len / MAX_PULL_PX);
-      const sp = launchSpeed(level,power);
-      const guide=preview??=shortGuide(level,tLevel,s.x,s.y,dir.x*sp,dir.y*sp);
-      ctx.fillStyle='rgba(251,191,36,.85)';
-      for(const p of guide){ctx.beginPath();ctx.arc(p[0],p[1],Math.max(2.6,1.4/scale),0,6.29);ctx.fill();}
+    ctx.strokeStyle='rgba(251,191,36,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(s.x,s.y,26,0,7);ctx.stroke();
+    const len=Math.hypot(pull.x,pull.y);
+    if (aiming && len > 4) {
+      const ux=pull.x/len, uy=pull.y/len, power=Math.min(1,len/MAX_PULL_PX), alen=(30+power*85)/scale;
+      const color='hsl('+(130-power*130)+',90%,60%)';
+      ctx.strokeStyle=color;ctx.lineWidth=6/scale;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x+ux*alen,s.y+uy*alen);ctx.stroke();
+      arrow(s.x+ux*alen,s.y+uy*alen,Math.atan2(uy,ux),11/scale,color);
     }
-    // Last attempt, shown while aiming and during the next flight.
-    if(lastTrail.length>1 && (flying||!trail.length)){
-      ctx.strokeStyle='#91a8c4';ctx.lineWidth=Math.max(2,1.5/scale);ctx.setLineDash([11,9]);
-      ctx.beginPath();lastTrail.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();ctx.setLineDash([]);
-      const [x,y]=lastTrail[lastTrail.length-1],size=8/scale;
-      ctx.beginPath();ctx.moveTo(x-size,y-size);ctx.lineTo(x+size,y+size);ctx.moveTo(x-size,y+size);ctx.lineTo(x+size,y-size);ctx.stroke();
+    // Anleitung beim allerersten Schuss
+    if(!hinted&&!flying&&!lastShot&&overlay.classList.contains('hidden')){
+      const t=(now/1400)%1, a=Math.PI*.75, right=viewX+(rot?s.y:s.x)*scale>W/2;
+      upright(s.x,s.y,()=>{const k=1/scale;ctx.scale(k,k);
+        ctx.font='30px serif';ctx.textAlign='center';ctx.fillText('👆',Math.cos(a)*(20+60*t),Math.sin(a)*(20+60*t)+10);
+        ctx.font='800 14px system-ui';ctx.fillStyle='#fde68a';ctx.textAlign=right?'right':'left';ctx.fillText('Ziehen & loslassen',right?30:-30,-34);});
     }
-    // Trail
-    ctx.strokeStyle = 'rgba(251,191,36,.55)'; ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    trail.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
-    ctx.stroke();
-    // Sonde (Satellit-Emoji)
-    ctx.save();
-    ctx.translate(probe.x, probe.y);
-    ctx.rotate(Math.atan2(probe.vy, probe.vx) + Math.PI / 2);
-    ctx.font = Math.max(30,20/scale)+'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('🛰️', 0, 0);
+    if(flying){
+      const tail=trail.slice(-45);
+      tail.forEach((p,i)=>{ctx.fillStyle='rgba(251,191,36,'+i/tail.length*.8+')';ctx.beginPath();ctx.arc(p[0],p[1],2+i/tail.length*6,0,7);ctx.fill();});
+    }
+    for(const p of parts){ctx.globalAlpha=Math.min(1,p.t*1.6);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,7);ctx.fill();}
+    ctx.globalAlpha=1;
+    upright(probe.x,probe.y,()=>{ctx.font=(30/scale)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText('🛰️',0,0);});
     ctx.restore();
-    ctx.restore();
-
-    document.getElementById("mmBtns").hidden=overview;
-    if(overview)return;
-    // ---------- Minimap (zoombar, mit Kraftanzeige) ----------
-    const mw = 150, mh = 108, mx = W - mw - 12, my = 104;
-    const base = Math.min(mw / WORLD_W, mh / WORLD_H);
-    const sc = base * mmZoom;
-    const vc = mmZoom===1?{x:WORLD_W/2,y:WORLD_H/2}:{x:probe.x,y:probe.y}; // Zoom zentriert auf Sonde
-    ctx.fillStyle = 'rgba(5,9,20,.8)'; ctx.fillRect(mx, my, mw, mh);
-    ctx.strokeStyle = 'rgba(148,163,184,.5)'; ctx.lineWidth = 2; ctx.strokeRect(mx, my, mw, mh);
-    ctx.save(); ctx.beginPath(); ctx.rect(mx, my, mw, mh); ctx.clip();
-    const X = wx => mx + mw / 2 + (wx - vc.x) * sc, Y = wy => my + mh / 2 + (wy - vc.y) * sc;
-    for (const p of level.planets) { const pp = planetPos(p, tLevel); ctx.fillStyle = 'hsl(' + p.hue + ',60%,55%)'; ctx.beginPath(); ctx.arc(X(pp.x), Y(pp.y), 3, 0, 6.29); ctx.fill(); }
-    for (const b of (level.holes || [])) { ctx.fillStyle = '#c084fc'; ctx.beginPath(); ctx.arc(X(b.x), Y(b.y), 3.5, 0, 6.29); ctx.fill(); }
-    if (tg) { ctx.strokeStyle = '#4ade80'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(X(tg.x), Y(tg.y), tg.r * sc, 0, 6.29); ctx.stroke(); ctx.setLineDash([]); }
-    ctx.fillStyle = '#fbbf24'; ctx.fillRect(X(s.x) - 2, Y(s.y) - 2, 4, 4);
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(X(probe.x), Y(probe.y), 3, 0, 6.29); ctx.fill();
-    // Kamera-Ausschnitt
-    ctx.strokeStyle = 'rgba(226,232,240,.6)';
-    ctx.strokeRect(X(cam.x), Y(cam.y), W * sc, H * sc);
-    ctx.restore();
-    // Kraft + Zoom-Level in der Minimap
-    const curPower = aiming ? Math.min(1, Math.hypot(pull.x, pull.y) / MAX_PULL_PX) : 0;
-    ctx.fillStyle = 'rgba(251,191,36,.95)'; ctx.font = '900 12px system-ui'; ctx.textAlign = 'left';
-    ctx.fillText('Kraft ' + Math.round(curPower * 100) + ' %  ·  ×' + mmZoom, mx + 6, my + mh - 7);
-
-    // ---------- Off-Screen-Indikatoren: nächstes Objekt immer sichtbar ----------
-    function edgeArrow(wx, wy, color, label) {
-      let sx = wx - cam.x, sy = wy - cam.y;
-      const m = 34;
-      const outside = sx < -20 || sx > W + 20 || sy < -20 || sy > H + 20;
-      if (!outside) return;
-      sx = Math.max(m, Math.min(W - m, sx)); sy = Math.max(m, Math.min(H - m, sy));
-      const ang = Math.atan2((wy - cam.y) - sy, (wx - cam.x) - sx);
-      ctx.save(); ctx.translate(sx, sy); ctx.rotate(ang);
-      ctx.fillStyle = color;
-      ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-8, -9); ctx.lineTo(-8, 9); ctx.closePath(); ctx.fill();
-      ctx.restore();
-      ctx.font = '900 13px system-ui'; ctx.textAlign = 'center';
-      ctx.fillStyle = color;
-      ctx.fillText(label, sx, sy + (sy < H / 2 ? 24 : -16));
-    }
-    if (tg) edgeArrow(tg.x, tg.y, '#4ade80', 'Ziel ' + Math.round(Math.hypot(tg.x - (probe ? probe.x : 0), tg.y - (probe ? probe.y : 0)) / 10) + ' m');
-    let nh = null, nd = 1e9;
-    for (const hz of (level.hazards || [])) {
-      const hp = hazardPos(hz, tLevel);
-      const d = probe ? Math.hypot(hp.x - probe.x, hp.y - probe.y) : 1e9;
-      if (d < nd) { nd = d; nh = { hp, hz }; }
-    }
-    if (nh) edgeArrow(nh.hp.x, nh.hp.y, '#f87171', (nh.hz.kind === 'comet' ? '☄️ ' : '🛸 ') + Math.round(nd / 10) + ' m');
   }
 
-  document.getElementById('overviewBtn').onclick=()=>{overview=!overview;cancelAim();};
   const editor=document.getElementById('editor');
   function customLevel(){
     const read=(id,min,max,def)=>{const value=Number(document.getElementById(id).value);return Number.isFinite(value)?Math.max(min,Math.min(max,value)):def;};
     return {name:'Eigenes Level',sling:[160,880],shots:Math.round(read('attempts',1,10,5)),
-      planets:[{x:read('planetX',80,1320,700),y:read('planetY',80,920,545),m:read('mass',.5,4,2.4),r:57,hue:210},{x:read('planet2X',80,1320,990),y:read('planet2Y',80,920,760),m:1.5,r:49,hue:32}],
+      planets:[{x:read('planetX',80,1320,700),y:read('planetY',80,920,545),m:read('mass',.5,4,2.4),r:70,hue:210},{x:read('planet2X',80,1320,990),y:read('planet2Y',80,920,760),m:1.5,r:60,hue:32}],
       target:{type:'zone',x:read('targetX',80,1320,1210),y:read('targetY',80,920,230),r:65}};
   }
   function showCustom(){special=customLevel();specialKey='custom';editor.hidden=true;loadLevel(0);}
@@ -655,8 +677,6 @@
   };
   document.getElementById('retryBtn').onclick = () => loadLevel(lvlIdx);
   document.getElementById('menuBtn').onclick = showMenu;
-  document.getElementById('mmPlus').onclick = () => { mmZoom = Math.min(4, mmZoom * 2); draw(); };
-  document.getElementById('mmMinus').onclick = () => { mmZoom = Math.max(1, mmZoom / 2); draw(); };
   loadLevel(0);   // probe initialisieren, sonst crasht der erste Frame
   showMenu();
   if(location.hash.startsWith('#level=')){

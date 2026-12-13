@@ -47,3 +47,9 @@
 - Bestehende URL-Level, Fortschritts- und Bestwertspeicher bleiben kompatibel.
 
 Test: `node test.mjs` prüft alle 30 Level und den vollständigen Orbit mit derselben Physik wie im Spiel. Chromium-Mobiltest prüft Start, Schuss, Ergebnis und letzten Versuch. Die Herausforderung im realen Spiel bleibt subjektiv und muss auf echten Touch-Geräten geprüft werden.
+
+## V5 – Tür 14 (13.12.)
+
+- Grössere, detaillierte Planeten; im Hochformat steht die Welt um 90° gedreht.
+- Keine Flugvorschau mehr, dafür bleibt der letzte Schuss deutlich sichtbar.
+- Trainingsorbit leichter (grössere Zone, stärkere Gravitation), Töne, Effekte, neue Levelauswahl.

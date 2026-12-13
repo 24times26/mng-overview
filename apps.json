@@ -119,11 +119,11 @@
   {
     "door": 14,
     "category": "Minigame",
-    "title": "Geschwister-Duell",
-    "description": "Zwei Spieler, ein Handy: fünf blitzschnelle Mini-Duelle.",
-    "logo": "⚔️",
-    "link": "https://24times26.github.io/14-geschwister-duell/",
-    "repo": "14-geschwister-duell"
+    "title": "Slingshot Orbit",
+    "description": "Schleudere die Sonde an Planeten vorbei ins Ziel.",
+    "logo": "🛰️",
+    "link": "https://24times26.github.io/mng-overview/apps/14-slingshot-orbit/",
+    "repo": "mng-overview#apps/14-slingshot-orbit"
   },
   {
     "door": 15,
@@ -146,11 +146,11 @@
   {
     "door": 17,
     "category": "Minigame",
-    "title": "Sleigh Run",
-    "description": "Ein-Tasten-Schlittenrennen auf einer täglich neuen Strecke.",
-    "logo": "🛷",
-    "link": "https://24times26.github.io/17-sleigh-run/",
-    "repo": "17-sleigh-run"
+    "title": "Geschwister-Duell",
+    "description": "Zwei Kinder, ein Handy: sechs schnelle Duelle, wer zuerst drei Punkte hat, gewinnt.",
+    "logo": "⚔️",
+    "link": "https://24times26.github.io/14-geschwister-duell/",
+    "repo": "14-geschwister-duell"
   },
   {
     "door": 18,

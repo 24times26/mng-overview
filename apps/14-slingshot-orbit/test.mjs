@@ -5,8 +5,8 @@ import vm from 'node:vm';
 const source=readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const block=source.split('/* PHYSICS-START */')[1].split('/* PHYSICS-END */')[0];
 const sandbox=vm.createContext({structuredClone});
-vm.runInContext(block+';globalThis.physics={LEVELS,simulate,shortGuide,stepProbe,launchSpeed,STEP}',sandbox);
-const {LEVELS,simulate,shortGuide,stepProbe,launchSpeed,STEP}=sandbox.physics;
+vm.runInContext(block+';globalThis.physics={LEVELS,simulate,stepProbe,launchSpeed,STEP}',sandbox);
+const {LEVELS,simulate,stepProbe,launchSpeed,STEP}=sandbox.physics;
 assert.equal(LEVELS.length,30);
 
 for(const [index,level] of LEVELS.entries()){
@@ -25,7 +25,8 @@ for(const [index,level] of LEVELS.entries()){
   }
   assert.ok(solution,'Mission '+(index+1)+' is solvable');
   assert.ok(solution.guess.points.length>2,'simulation contains a trajectory');
-  assert.ok(shortGuide(level,0,...level.sling,...solution.velocity).length<=14,'guide limited to first .65s');
+  for(const p of level.planets){const o=p.orbit,x=o?o.cx+Math.cos(o.a0)*o.r:p.x,y=o?o.cy+Math.sin(o.a0)*o.r:p.y;
+    assert.ok(Math.hypot(x-level.sling[0],y-level.sling[1])>p.r+8,'sling outside planet');}
   const state={x:level.sling[0],y:level.sling[1],vx:solution.velocity[0],vy:solution.velocity[1]};
   let result;
   for(let i=0;i<12/STEP&&!result;i++)result=stepProbe(level,i*STEP,state,STEP);

@@ -17,10 +17,10 @@ Vorlagen für die 24 App-Repositories. `scripts/create-repos.sh` legt daraus im 
 | 11 | [`11-fake-artist`](11-fake-artist/) | 🎨 Fake Artist | Minigame | https://24times26.github.io/11-fake-artist/ |
 | 12 | [`12-odd-clocks`](12-odd-clocks/) | 🕰️ Odd Clocks | Art | https://24times26.github.io/12-odd-clocks/ |
 | 13 | [`13-familien-hoehenmeter`](13-familien-hoehenmeter/) | 🏔️ Familien-Höhenmeter | Lifehelp | https://24times26.github.io/13-familien-hoehenmeter/ |
-| 14 | [`14-geschwister-duell`](14-geschwister-duell/) | ⚔️ Geschwister-Duell | Minigame | https://24times26.github.io/14-geschwister-duell/ |
+| 14 | [`14-slingshot-orbit`](14-slingshot-orbit/) | 🛰️ Slingshot Orbit | Minigame | https://24times26.github.io/mng-overview/apps/14-slingshot-orbit/ |
 | 15 | [`15-frost-worte`](15-frost-worte/) | ❄️ Frost-Worte | Art | https://24times26.github.io/15-frost-worte/ |
 | 16 | [`16-brunnen-finder`](16-brunnen-finder/) | ⛲ Brunnen-Finder | Lifehelp | https://24times26.github.io/16-brunnen-finder/ |
-| 17 | [`17-sleigh-run`](17-sleigh-run/) | 🛷 Sleigh Run | Minigame | https://24times26.github.io/17-sleigh-run/ |
+| 17 | [`17-geschwister-duell`](17-geschwister-duell/) | ⚔️ Geschwister-Duell | Minigame | https://24times26.github.io/14-geschwister-duell/ |
 | 18 | [`18-ninan`](18-ninan/) | 🔥 Ninan | Art | https://24times26.github.io/18-ninan/ |
 | 19 | [`19-putz-pegel`](19-putz-pegel/) | 🧹 Putz-Pegel | Lifehelp | https://24times26.github.io/19-putz-pegel/ |
 | 20 | [`20-gluehwein-challenge`](20-gluehwein-challenge/) | 🍷 Glühwein-Challenge | Minigame | https://24times26.github.io/20-gluehwein-challenge/ |
