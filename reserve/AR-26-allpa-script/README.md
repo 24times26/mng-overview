@@ -1,28 +1,16 @@
-# ⛰️ Allpa Script (Reserve AR-26)
+# Allpa Script (Reserve AR-26)
 
-**Prototyp** aus der Ersatzliste ([KALENDER.md](../KALENDER.md)) · Kategorie: Art
+https://24times26.github.io/mng-overview/reserve/AR-26-allpa-script/
 
-> Was du tippst, wird zur Bergkette.
+Wörter werden Berglandschaften. Jeder Buchstabe verändert die Höhe eines Gipfels.
 
-Erreichbar unter: https://24times26.github.io/mng-overview/reserve/AR-26-allpa-script/
+## V2
 
-## MVP / PoC
+- Sichtbares natives Textfeld mit mobiler Tastatur, Eingabemethoden und Einfügen ganzer Texte. Keine globale Tastatur-Abfanglogik mehr.
+- Zeilenumbrüche und responsive Umbrüche werden aus dem Text neu aufgebaut; Backspace, Auswählen und Ersetzen funktionieren wie gewohnt.
+- Layered Panorama mit Schnee, Schatten, Licht und drei Farbwelten; Buchstaben mit Akzenten werden auf ihre Grundbuchstaben abgebildet.
+- Text lokal speichern, Editor ausblenden, PNG ohne Steuerelemente exportieren.
 
-- [ ] Buchstabe → Gipfelhöhe
-- [ ] Warme Palette
-- [ ] Zeilen stapeln sich zum Panorama, PNG-Export
+Eine HTML-Datei, keine externen Dienste. Physische iOS-/Android-Tastaturabnahme noch offen.
 
-**Fertig, wenn** Ein Satz wird als Bergkette sichtbar.
-
-## Optionale Ziel-Funktionen
-
-- [ ] Tageszeit-Licht
-- [ ] Wander-Figur
-- [ ] Teilen per Link
-
-## Rahmen
-
-- Eine einzelne `index.html`, kein Build-Schritt, läuft im Handy-Browser
-- Daten nur lokal (localStorage oder URL), kein Login, kein eigener Server
-- UI auf Deutsch (Schweizer Schreibweise), mobile-first
-- Prototyp von Vibe Code (mistral-large-4-0) auf Basis der Spezifikation in `sim/app_specs.py`
+Chromium-Mobilprofil: Textfeld-Fokus, Umlaute, Zeilenumbrüche, Backspace, Palette, Reload, Editor-Anzeige sowie PNG-Download getestet. Kurze Viewport-Höhe simuliert; echte Bildschirmtastatur noch nicht auf einem physischen iPhone/Android getestet.

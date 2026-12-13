@@ -1,95 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Allpa Script · Reserve AR-26 · 24times26</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#302429">
+<title>Allpa Script · Wörter werden Berge</title>
 <style>
-  :root { --fg:#fff7ed; --mut:rgba(255,247,237,.75); --acc:#fb923c; }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { margin:0; height:100%; overflow:hidden; background:#1c0f0a;
-    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
-  #ui { position:fixed; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; align-items:center; z-index:5; pointer-events:none; }
-  #ui .t { color:var(--fg); font-weight:900; letter-spacing:.1em; text-transform:uppercase; font-size:13px; text-shadow:0 1px 4px rgba(0,0,0,.6); }
-  #ui button { pointer-events:auto; font:inherit; font-weight:800; border:1px solid rgba(255,247,237,.5); background:rgba(0,0,0,.35); color:var(--fg); border-radius:999px; padding:9px 15px; font-size:14px; cursor:pointer; }
-  #hint { position:fixed; bottom:12px; left:0; right:0; text-align:center; color:var(--mut); font-size:13px; font-weight:600; z-index:5; pointer-events:none; text-shadow:0 1px 4px rgba(0,0,0,.7); }
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{font-family:system-ui,-apple-system,sans-serif;color:#fff4e7;background:#302429;color-scheme:dark;--accent:#ebbd8c;--app-height:100dvh}
+body{margin:0}#app{height:var(--app-height);display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:max(9px,env(safe-area-inset-top)) 14px 9px;background:#302429;flex:none}
+.brand small{display:block;font-size:.63rem;letter-spacing:.18em;color:#d7ad83;text-transform:uppercase;font-weight:700}.brand h1{font:400 1.4rem Georgia,serif;margin:2px 0 0}
+button,select,textarea{font:inherit;color:inherit}button,select{min-height:44px;border:1px solid #f3d6bc36;border-radius:10px;padding:8px 12px;background:#49343c;cursor:pointer}button:active{transform:scale(.97)}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #f5c28f;outline-offset:2px}button[aria-pressed=true]{background:#e8bb8b;color:#302324}
+.actions{display:flex;gap:5px}.actions button{font-size:.8rem;padding:8px 10px}
+#art{flex:1;position:relative;min-height:100px;background:#b47a62}canvas{width:100%;height:100%;display:block}#empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:24px;color:#fff7e7;text-shadow:0 2px 14px #392221}
+#empty h2{font:400 1.65rem Georgia,serif;margin:0 0 8px}#empty p{font-size:.86rem;margin:0}
+#editor{flex:none;padding:10px 14px max(12px,env(safe-area-inset-bottom));background:#302429;border-top:1px solid #e5cab32c;display:grid;gap:7px}
+.editorTop{display:flex;align-items:center;justify-content:space-between;gap:8px}.editorTop label{font-size:.81rem;font-weight:650;color:#f6d7b5}.editorTop span{font-size:.72rem;color:#d9c3b1}
+textarea{display:block;width:100%;resize:none;min-height:62px;height:76px;max-height:112px;border:1px solid #cead8b77;border-radius:12px;background:#211a20;padding:10px 12px;font-size:16px;line-height:1.4;color:#fff7e9;caret-color:#f2c18b}
+textarea::placeholder{color:#bdaaa0}.editorBottom{display:flex;align-items:center;justify-content:space-between;gap:7px}.editorBottom p{font-size:.72rem;color:#d0baac;line-height:1.35;margin:0}.editorBottom button{font-size:.78rem;white-space:nowrap}
+#palette{font-size:.8rem;max-width:130px}#status{font-size:.76rem;color:#f5d7b4;margin:0}
+@media(max-height:480px){textarea{height:56px;min-height:48px}.editorTop span,.editorBottom p{display:none}#editor{gap:4px;padding:6px 12px}header{padding:5px 12px}.brand small{display:none}}
 </style>
 </head>
-<body>
-<canvas id="cv"></canvas>
-<div id="ui"><span class="t">Allpa Script</span><button id="shotBtn">📸 PNG-Export</button></div>
-<div id="hint">Tastatur: Jeder Buchstabe wird ein Gipfel – Zeilen mit Enter stapeln sich zum Panorama</div>
+<body><div id="app">
+<header><div class="brand"><small>Wörter werden Landschaft</small><h1>Allpa Script</h1></div><div class="actions"><button id="writeBtn" aria-pressed="true">✎ Text</button><button id="shotBtn">PNG</button></div></header>
+<main id="art" aria-label="Dein Text als Bergpanorama"><canvas id="cv"></canvas><div id="empty" hidden><div><h2>Schreibe eine Landschaft.</h2><p>Jeder Buchstabe formt einen Gipfel.</p></div></div></main>
+<section id="editor" aria-label="Texteditor"><div class="editorTop"><label for="text">Deine Worte</label><span id="count">0 / 700</span></div>
+<textarea id="text" rows="3" maxlength="700" placeholder="Schreib hier … jede Zeile wird eine Bergkette." spellcheck="false" autocapitalize="sentences" enterkeyhint="enter"></textarea>
+<div class="editorBottom"><p>Enter = neue Bergkette<br>Ä, Ö, Ü und andere Akzente werden unterstützt.</p><select id="palette" aria-label="Farbpalette"><option value="andes">Anden · Abend</option><option value="alps">Alpen · Morgen</option><option value="moon">Mondnacht</option></select><button id="doneBtn">Fertig ✓</button></div><p id="status" role="status" hidden></p></section>
+</div>
 <script>
-(() => {
-  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, dpr = 1;
-  let x = 30, rowY = 0; // rowY: Basislinie der aktuellen Zeile
-  const ROW_H = 90;
-
-  function resize() {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paintSky(); redrawPeaks();
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),input=$('text');
+const palettes={
+ andes:{sky:['#352749','#a96a74','#f5b477'],sun:'#ffdda0',far:'#805d78',near:'#473235',snow:'#f4d5ba',shade:'#432a30'},
+ alps:{sky:['#344e69','#9dbbc7','#ffe7c4'],sun:'#fff4d8',far:'#738fa0',near:'#293f48',snow:'#f2f4e9',shade:'#233d4e'},
+ moon:{sky:['#0c132d','#34446d','#8b849c'],sun:'#e0e5f7',far:'#4b597d',near:'#152a42',snow:'#c7d5ea',shade:'#101e37'}
+};
+const clamp=(a,b,c)=>Math.max(b,Math.min(c,a)),mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+let W=0,H=0,dpr=1,palette='andes',queued=0;
+try{const s=JSON.parse(localStorage.getItem('allpaScriptV2'));if(s&&typeof s.text==='string')input.value=s.text.slice(0,700);if(s&&Object.hasOwn(palettes,s.palette))palette=s.palette;}catch{}
+$('palette').value=palette;
+function save(){try{localStorage.setItem('allpaScriptV2',JSON.stringify({text:input.value,palette}));}catch{}}
+function note(s){$('status').textContent=s;$('status').hidden=!s;}
+function normalized(ch){return ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function heightOf(ch){const c=normalized(ch).charCodeAt(0);return c>=97&&c<=122?(c-97)/25:0;}
+function hash(i){const n=Math.sin(i*127.1+311.7)*43758.5453;return n-Math.floor(n);}
+function rows(text,cols){return text.split('\n').flatMap(line=>{const a=Array.from(line);if(!a.length)return [[]];const out=[];for(let i=0;i<a.length;i+=cols)out.push(a.slice(i,i+cols));return out;});}
+function resize(){const r=$('art').getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
+function shape(points,base,color){if(!points.length)return;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(points[0][0],H);ctx.lineTo(points[0][0],base);for(const p of points)ctx.lineTo(...p);ctx.lineTo(points.at(-1)[0],base);ctx.lineTo(points.at(-1)[0],H);ctx.closePath();ctx.fill();}
+function draw(){
+ if(!W||!H)return;const p=palettes[palette],g=ctx.createLinearGradient(0,0,0,H);p.sky.forEach((c,i)=>g.addColorStop(i/2,c));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const sunX=W*.73,sunY=H*.28,r=Math.min(W,H)*.095;const glow=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,r*2.8);glow.addColorStop(0,p.sun+'b0');glow.addColorStop(1,p.sun+'00');ctx.fillStyle=glow;ctx.fillRect(sunX-r*3,sunY-r*3,r*6,r*6);ctx.fillStyle=p.sun;ctx.beginPath();ctx.arc(sunX,sunY,r,0,Math.PI*2);ctx.fill();
+ if(palette==='moon'){ctx.fillStyle='#c7d5ea';for(let n=0;n<70;n++){ctx.globalAlpha=.2+hash(n+100)*.65;ctx.fillRect(hash(n)*W,hash(n+300)*H*.45,1.3,1.3);}ctx.globalAlpha=1;}
+ for(let layer=0;layer<2;layer++){const pts=[];for(let i=0;i<=28;i++){const x=W*i/28,y=H*(.53+layer*.12)-H*(.07+layer*.02)*(Math.sin(i*.63+layer)+hash(i+layer*50)*.9);pts.push([x,y]);}shape(pts,H,mix(p.far,p.sky[1],.42-layer*.18));}
+ const cols=Math.max(7,Math.min(28,Math.floor(W/30))),lines=rows(input.value,cols),n=lines.length;const bottom=.95,top=n===1?.79:.56,range=bottom-top;
+ for(let ri=0;ri<n;ri++){
+  const line=lines[ri];if(!line.length)continue;const progress=n===1?.75:ri/(n-1),base=H*(top+range*(n===1?1:progress)),height=Math.min(H*.56,Math.max(H*.21,H*(.21+progress*.12))),unit=W/Math.max(line.length+1,Math.min(cols,8)),width=unit*1.18;const pts=[[0,base]],mountains=[];
+  let x=(W-unit*line.length)/2+unit*.5;
+  for(let i=0;i<line.length;i++,x+=unit){const ch=line[i],c=normalized(ch);if(!/[a-z0-9]/.test(c)){pts.push([x,base]);continue;}const h=height*(.26+heightOf(ch)*.74);const a=x-width*.52,b=x+width*.52;const peak=[x,base-h];pts.push([a,base-h*.08],[x-width*.27,base-h*.43],[x-width*.13,base-h*.58],peak,[x+width*.14,base-h*.62],[x+width*.29,base-h*.35],[b,base-h*.08]);mountains.push({x,h,a,b});}
+  pts.push([W,base]);const fill=mix(p.far,p.near,progress*.92+.08);shape(pts,base,fill);
+  for(const m of mountains){const {x,h,b}=m;ctx.fillStyle=mix(fill,p.shade,.33);ctx.beginPath();ctx.moveTo(x,base-h);ctx.lineTo(x+width*.14,base-h*.62);ctx.lineTo(x+width*.29,base-h*.35);ctx.lineTo(b,base-h*.08);ctx.lineTo(x+width*.04,base-h*.28);ctx.closePath();ctx.fill();
+   if(h>H*.1){ctx.fillStyle=mix(p.snow,p.far,(1-progress)*.27);ctx.beginPath();ctx.moveTo(x,base-h);ctx.lineTo(x-width*.13,base-h*.58);ctx.lineTo(x-width*.025,base-h*.68);ctx.lineTo(x+width*.05,base-h*.58);ctx.lineTo(x+width*.14,base-h*.62);ctx.closePath();ctx.fill();}
   }
-  window.addEventListener('resize', resize);
-
-  function rowBase(r) { return Math.min(H - 40, H * 0.45 + r * ROW_H); }
-  let peaks = []; // {x, w, h, base, shade}
-  function paintSky() {
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#2b1055'); g.addColorStop(0.5, '#7c2d12'); g.addColorStop(1, '#fbbf24');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // Sonne tief
-    const sg = ctx.createRadialGradient(W * 0.7, H * 0.55, 6, W * 0.7, H * 0.55, 120);
-    sg.addColorStop(0, 'rgba(254,243,199,.95)'); sg.addColorStop(1, 'rgba(251,191,36,0)');
-    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(W * 0.7, H * 0.55, 120, 0, 6.29); ctx.fill();
-  }
-  function redrawPeaks() {
-    paintSky();
-    for (const p of peaks) {
-      const yb = rowBase(p.base);
-      ctx.fillStyle = p.shade;
-      ctx.beginPath();
-      ctx.moveTo(p.x - p.w / 2, yb);
-      ctx.lineTo(p.x, yb - p.h);
-      ctx.lineTo(p.x + p.w / 2, yb);
-      ctx.closePath(); ctx.fill();
-      // Schnee-Kappe
-      ctx.fillStyle = 'rgba(255,255,255,.85)';
-      ctx.beginPath();
-      ctx.moveTo(p.x - p.w * 0.14, yb - p.h * 0.82);
-      ctx.lineTo(p.x, yb - p.h);
-      ctx.lineTo(p.x + p.w * 0.14, yb - p.h * 0.82);
-      ctx.lineTo(p.x, yb - p.h * 0.68);
-      ctx.closePath(); ctx.fill();
-    }
-  }
-  function addChar(ch) {
-    if (ch === 'Enter') { rowY++; x = 30; redrawPeaks(); return; }
-    if (ch === 'Backspace') { peaks.pop(); if (x > 30) x -= 34; redrawPeaks(); return; }
-    const code = ch.toLowerCase().charCodeAt(0);
-    if (code < 97 || code > 122) { if (ch === ' ') x += 34; return; }
-    const h = 30 + ((code - 97) / 25) * (ROW_H - 20); // a=klein … z=hoch
-    const shade = 'hsl(' + (18 + ((code - 97) * 3) % 30) + ',55%,' + (22 + (code - 97)) + '%)';
-    peaks.push({ x, w: 34, h, base: rowY, shade });
-    x += 34;
-    if (x > W - 30) { rowY++; x = 30; }
-    redrawPeaks();
-  }
-  window.addEventListener('keydown', e => {
-    if (e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace') { e.preventDefault(); addChar(e.key === 'Enter' ? 'Enter' : e.key === 'Backspace' ? 'Backspace' : e.key); }
-  });
-  document.getElementById('shotBtn').addEventListener('click', () => {
-    const a = document.createElement('a');
-    a.download = 'allpa-script.png';
-    a.href = cv.toDataURL('image/png');
-    a.click();
-  });
-  resize();
+ }
+ // A low foreground grounds the layered typography; the canvas remains pure artwork.
+ const fg=ctx.createLinearGradient(0,H*.86,0,H);fg.addColorStop(0,p.near+'00');fg.addColorStop(1,p.near+'eb');ctx.fillStyle=fg;ctx.fillRect(0,H*.86,W,H*.14);
+ $('empty').hidden=!!input.value.trim();
+}
+function update(){ $('count').textContent=input.value.length+' / 700';save();if(!queued)queued=requestAnimationFrame(()=>{queued=0;draw();});}
+input.addEventListener('input',update);input.addEventListener('compositionend',update);
+$('palette').onchange=()=>{palette=$('palette').value;update();};
+function showEditor(show){$('editor').hidden=!show;$('writeBtn').setAttribute('aria-pressed',String(show));if(show)input.focus({preventScroll:true});else input.blur();requestAnimationFrame(resize);}
+$('writeBtn').onclick=()=>showEditor(true);$('doneBtn').onclick=()=>showEditor(false);$('art').addEventListener('click',()=>{if($('editor').hidden||!input.value)showEditor(true);});
+$('shotBtn').onclick=()=>{if(!cv.width)return;try{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='allpa-script.png';a.click();}catch{note('PNG konnte nicht erstellt werden.');}};
+function fitViewport(){document.documentElement.style.setProperty('--app-height',(window.visualViewport?.height||window.innerHeight)+'px');}
+window.addEventListener('resize',()=>{fitViewport();resize();});window.visualViewport?.addEventListener('resize',fitViewport);
+if('ResizeObserver'in window)new ResizeObserver(resize).observe($('art'));
+fitViewport();resize();update();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
