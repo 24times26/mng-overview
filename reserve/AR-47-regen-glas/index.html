@@ -27,12 +27,12 @@ button,select,input{font:inherit;color:inherit}button,select{min-height:44px;bor
 </style>
 </head>
 <body><div id="app">
-<canvas id="cv" aria-label="Regentropfen auf einer Fensterscheibe. Streiche über die Scheibe, um den Beschlag wegzuwischen."></canvas>
+<canvas id="cv" aria-label="Regentropfen auf einer Fensterscheibe. Wische den Innenbeschlag weg. Die Regentropfen bleiben auf der Aussenseite."></canvas>
 <header><div class="brand"><small>Ein Fenster zum Entspannen</small><h1>Regen-Glas</h1></div><div class="headActions"><button id="pauseBtn" aria-pressed="false">❚❚ Ruhe</button><button id="quietBtn" aria-expanded="true" aria-label="Bedienung ausblenden">◐</button></div></header>
 <section id="bar" aria-label="Regen einstellen">
-<p id="hint">Streiche über die Scheibe, um sie freizuwischen.</p>
+<p id="hint">Wische innen. Der Regen bleibt aussen.</p>
 <div class="row"><select id="scene" aria-label="Aussicht"><option value="city">Stadt · Abend</option><option value="bus">Busfahrt · Nacht</option><option value="forest">Wald · Nebel</option><option value="alps">Alpen · See</option><option value="photo" hidden>Eigenes Foto</option></select><button id="photoBtn">＋ Foto</button><input type="file" id="photo" accept="image/*" hidden></div>
-<div id="weatherRows"><div class="row"><label for="amount">Regen <input id="amount" type="range" min="0" max="100" value="58"><span id="amountVal">58</span></label><button id="fogBtn" aria-pressed="true">Beschlag</button></div>
+<div id="weatherRows"><div class="row"><label for="amount">Regen <input id="amount" type="range" min="0" max="100" value="58"><span id="amountVal">58</span></label><button id="fogBtn" aria-pressed="true">Innenbeschlag</button></div>
 <div class="row"><button id="soundBtn" aria-pressed="false">♫ Ton</button><button id="stormBtn" aria-pressed="false">Gewitter</button></div></div>
 <section id="racePanel" aria-label="Tropfenrennen" hidden>
 <div class="raceTitle"><strong>Tropfenrennen</strong><button id="weatherBtn" aria-expanded="false">Wetter ▾</button></div>
@@ -134,10 +134,56 @@ function makeBackground(){
 let fogDirty=true;
 let drops=[],trails=[],pointer=null,raf=0,last=0,elapsed=0,spawn=0,fogTick=0,flash=0,nextThunder=12;
 function newDrop(fresh=false){
- const r=rand(.8,5.8)*(Math.random()<.13?1.7:1),mobile=Math.random()<.4;
- return {x:rand(r,W-r),y:fresh?rand(-40,H):rand(-36,-r),r,vy:mobile?rand(11,48):0,phase:rand(0,TAU),pin:rand(.4,5),mobile,trail:0,asym:rand(-.19,.19),trackX:null,trackY:null};
+ const r=.95+Math.pow(Math.random(),1.48)*6.6+(Math.random()<.15?rand(1.5,3.6):0),mobile=r>2.4&&Math.random()<.33;
+ // Rain lands on the entire outside surface. Only some moving drops enter from the upper edge.
+ const y=!fresh&&mobile&&Math.random()<.35?rand(-22,-r):rand(r,H-r);
+ return {x:rand(r,W-r),y,r,visualR:r,vy:mobile?rand(8,34):0,phase:rand(0,TAU),pin:rand(.4,5),mobile,trail:0,asym:rand(-.23,.23),trackX:null,trackY:null,mergeTime:0};
+
 }
-function targetCount(){return Math.round(clamp(W*H/1450,70,360)*amount);}
+function targetCount(){return Math.round(clamp(W*H/1070,85,430)*amount);}
+/* PHYSICS-START */
+// Volumetric fusion on a simplified glass contact model. No random pair sampling.
+function mergeRadius(a,b){return Math.cbrt(a**3+b**3);}
+function verticalRadius(d){return d.r*(.94+Math.min(1.05,Math.max(0,d.vy||0)*.017));}
+function touching(a,b){
+ const rx=a.r+b.r,ry=verticalRadius(a)+verticalRadius(b);
+ const x1=(a.x-b.x)/rx,y1=(a.y-b.y)/ry;
+ const x0=((a.prevX??a.x)-(b.prevX??b.x))/rx,y0=((a.prevY??a.y)-(b.prevY??b.y))/ry;
+ const dx=x1-x0,dy=y1-y0,ds=dx*dx+dy*dy,t=ds?Math.max(0,Math.min(1,-(x0*dx+y0*dy)/ds)):0;
+ return (x0+t*dx)**2+(y0+t*dy)**2<=.91;
+}
+function combine(a,b,keepPosition=false){
+ const va=a.r**3,vb=b.r**3,total=va+vb,oldR=a.r;
+ const x=(a.x*va+b.x*vb)/total,y=(a.y*va+b.y*vb)/total;
+ const incoming={x:b.x,y:b.y,r:b.r},old={x:a.x,y:a.y,r:a.r};
+ a.visualR=Number.isFinite(a.visualR)?a.visualR:oldR;
+ a.r=mergeRadius(a.r,b.r);
+ if(!keepPosition){a.x=x;a.y=y;}
+ // Surface tension pins small stationary beads; a larger combined bead slips.
+ a.mobile=!!(a.mobile||b.mobile||a.r>=3.7);
+ a.vy=a.mobile?Math.min(110,Math.max(a.vy||0,b.vy||0,(a.r-2.4)*2)+Math.max(1,(a.r-oldR)*5)):0;
+ a.mergeTime=.2;a.mergeFrom=incoming;a.mergeOld=old;
+ a.trackX=null;a.trackY=null;
+ return a;
+}
+function coalesce(drops){
+ if(drops.length<2)return drops;
+ const maxR=drops.reduce((m,d)=>Math.max(m,d.r),0),travel=drops.reduce((m,d)=>Math.max(m,Math.hypot(d.x-(d.prevX??d.x),d.y-(d.prevY??d.y))),0);
+ const size=Math.max(16,maxR*4.2+travel*2),grid=new Map(),dead=new Set();
+ const cell=(x,y)=>Math.floor(x/size)+','+Math.floor(y/size);
+ for(const a of drops){
+  if(dead.has(a))continue;
+  // Search every nearby cell; an absorbed drop cannot be absorbed again.
+  const gx=Math.floor(a.x/size),gy=Math.floor(a.y/size);
+  for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+   const bucket=grid.get((gx+dx)+','+(gy+dy));if(!bucket)continue;
+   for(const b of bucket){if(b===a||dead.has(b)||!touching(a,b))continue;combine(a,b);dead.add(b);}
+  }
+  const key=cell(a.x,a.y);if(!grid.has(key))grid.set(key,[]);grid.get(key).push(a);
+ }
+ return drops.filter(d=>!dead.has(d));
+}
+/* PHYSICS-END */
 function makeFogTexture(){
  fogTexture.width=Math.round(W*D);fogTexture.height=Math.round(H*D);const f=fogTexture.getContext('2d');f.setTransform(D,0,0,D,0,0);const random=rng(319);
  // Tiny condensed beads and a soft edge-heavy haze, fixed to the glass.
@@ -150,79 +196,102 @@ function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;cons
  if(drops.length){for(const d of drops){d.x=d.x/oldW*W;d.y=d.y/oldH*H;d.trackX=null;d.trackY=null;}}else drops=Array.from({length:targetCount()},()=>newDrop(true));trails=[];if(race){if(race.running)resetRace('Bildschirm gedreht. Starte erneut.');else resetRace();}render();
 }
 function trail(d,dt){
- if(d.vy<7){d.trackX=d.trackY=null;return;}d.trail+=dt;
+ if(d.vy<5){d.trackX=d.trackY=null;return;}d.trail+=dt;
  if(d.trackY===null){d.trackX=d.x;d.trackY=d.y;return;}
- if(d.trail>.14||d.y-d.trackY>7){d.trail=0;if(trails.length>720)trails.shift();trails.push({x:d.x,y:d.y,px:d.trackX,py:d.trackY,r:d.r*.29,life:5.5});
-  if(fogOn){fc.save();fc.globalCompositeOperation='destination-out';fc.strokeStyle='rgba(0,0,0,.48)';fc.lineWidth=Math.max(.7,d.r*.65);fc.lineCap='round';fc.beginPath();fc.moveTo(d.trackX,d.trackY);fc.lineTo(d.x,d.y);fc.stroke();fc.restore();fogDirty=true;}
-  d.trackX=d.x;d.trackY=d.y;}
+ if(d.trail>.14||d.y-d.trackY>6){d.trail=0;const len=Math.hypot(d.x-d.trackX,d.y-d.trackY);
+  if(len>.3){if(trails.length>920)trails.shift();
+   // Broad exterior wet film, about 75–90% of the drop's diameter. It cannot clear the interior fog.
+   trails.push({x:d.x,y:d.y,px:d.trackX,py:d.trackY,w:d.r*1.62,life:8.5});}
+  d.trackX=d.x;d.trackY=d.y;
+ }
+}
+function updateVisual(d,dt){
+ d.visualR=(d.visualR??d.r)+(d.r-(d.visualR??d.r))*Math.min(1,dt*13);
+ d.mergeTime=Math.max(0,(d.mergeTime||0)-dt);
 }
 function step(dt){
  if(!paused){
  elapsed+=dt;if(scene==='bus'){busSpeed=0.78+Math.sin(elapsed*.13)*.22;busTime+=dt*busSpeed;drawBus();}spawn+=dt*(3+amount*24);
  while(spawn>=1){spawn--;if(drops.length<targetCount())drops.push(newDrop());}
- if(drops.length>targetCount()+12)drops.splice(0,Math.min(2,drops.length-targetCount()));
+ if(drops.length>targetCount())drops.splice(0,Math.min(2,drops.length-targetCount()));
  for(const d of drops){
-  if(!d.mobile&&amount>0){d.pin-=dt*(.35+amount);if(d.pin<=0&&d.r>2.5&&Math.random()<dt*.2){d.mobile=true;d.vy=rand(3,12);}}
-  if(d.mobile){d.vy=clamp(d.vy+(d.r*2.6-d.vy*.42)*dt,3,95);d.y+=d.vy*dt*(.25+amount);d.x+=Math.sin(elapsed*1.1+d.phase)*dt*(scene==='bus'?2.6:1.1);if(d.r<2.2&&Math.random()<dt*.1){d.mobile=false;d.vy=0;d.pin=rand(1,5);}}
-  trail(d,dt);if(d.y-d.r>H+35)Object.assign(d,newDrop());
+  d.prevX=d.x;d.prevY=d.y;
+  if(!d.mobile&&amount>0){d.pin-=dt*(.35+amount);if(d.pin<=0&&d.r>2.6&&(d.r>4.2||Math.random()<dt*.22)){d.mobile=true;d.vy=rand(3,12);}}
+  if(d.mobile){d.vy=clamp(d.vy+(Math.max(1,d.r-1.3)*3.05-d.vy*.39)*dt,2,110);d.y+=d.vy*dt*(.25+amount);d.x+=Math.sin(elapsed*1.1+d.phase)*dt*(scene==='bus'?2.6:1.1);if(d.r<2.2&&Math.random()<dt*.1){d.mobile=false;d.vy=0;d.pin=rand(1,5);}}
+  trail(d,dt);updateVisual(d,dt);
  }
  for(let i=trails.length-1;i>=0;i--){trails[i].life-=dt;if(trails[i].life<=0)trails.splice(i,1);}
- // A few neighbouring droplets join and accelerate down the pane.
- for(let i=0;i<Math.min(8,drops.length);i++){const a=drops[Math.floor(Math.random()*drops.length)],b=drops[Math.floor(Math.random()*drops.length)];if(a!==b&&a&&b&&Math.hypot(a.x-b.x,a.y-b.y)<(a.r+b.r)*.5){a.r=Math.min(10,Math.hypot(a.r,b.r));a.vy=Math.min(85,Math.max(a.vy,b.vy)+8);a.mobile=true;Object.assign(b,newDrop());}}
+ // Drain below the pane and merge all overlapping neighbours through the grid every frame.
+ drops=coalesce(drops.filter(d=>d.y-d.r<=H+35));
  fogTick+=dt;if(fogOn&&fogTick>.4){fogTick=0;fc.fillStyle='rgba(255,255,255,.016)';fc.fillRect(0,0,W,H);fogDirty=true;}
  if(storm&&elapsed>=nextThunder){flash=1;nextThunder=elapsed+rand(15,36);thunderSound();}
- flash=Math.max(0,flash-dt*.95);if(race?.running)stepRace(dt);
+ flash=Math.max(0,flash-dt*.95);if(race?.running)stepRace(dt);else if(race)for(const d of race.runners)updateVisual(d,dt);
  }
  render();
 }
 function render(){
  ctx.drawImage(background,0,0,W,H);
- // A glass-only mask combines a defocused version with condensation. Wiping reveals the sharp background.
+ // Outside: broad, translucent, slowly thinning rivulets and optical water lenses.
+ ctx.lineCap='round';
+ for(const t of trails){
+  const age=t.life/8.5,w=Math.max(.65,t.w*(.49+.51*age));const dx=t.x-t.px,dy=t.y-t.py,len=Math.hypot(dx,dy)||1,nx=-dy/len*w*.35,ny=dx/len*w*.35;
+  ctx.strokeStyle='rgba(9,26,37,'+age*.13+')';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(t.px,t.py);ctx.lineTo(t.x,t.y);ctx.stroke();
+  ctx.strokeStyle='rgba(190,222,235,'+age*.13+')';ctx.lineWidth=w*.65;ctx.beginPath();ctx.moveTo(t.px,t.py);ctx.lineTo(t.x,t.y);ctx.stroke();
+  ctx.strokeStyle='rgba(232,247,248,'+age*.22+')';ctx.lineWidth=Math.max(.55,w*.11);ctx.beginPath();ctx.moveTo(t.px+nx,t.py+ny);ctx.lineTo(t.x+nx,t.y+ny);ctx.stroke();
+ }
+ for(const d of drops)drawDrop(d);
+ if(scene==='bus'&&race)for(const d of race.runners)drawDrop(d);
+ if(flash>0){ctx.fillStyle='rgba(205,223,244,'+flash*.23+')';ctx.fillRect(0,0,W,H);}
+ // Inside: condensation is a different optical plane and partially obscures the exterior.
+ // Wiping it reveals the existing rain; outside water never edits this mask.
  if(fogOn){
   if(fogDirty){fv.setTransform(1,0,0,1,0,0);fv.clearRect(0,0,fogView.width,fogView.height);fv.drawImage(blurred,0,0);fv.fillStyle='rgba(201,218,220,.23)';fv.fillRect(0,0,fogView.width,fogView.height);fv.drawImage(fogTexture,0,0);fv.globalCompositeOperation='destination-in';fv.drawImage(fog,0,0);fv.globalCompositeOperation='source-over';fogDirty=false;}
-  ctx.drawImage(fogView,0,0,W,H);
+  ctx.save();ctx.globalAlpha=.65;ctx.drawImage(fogView,0,0,W,H);ctx.restore();
  }
- ctx.lineCap='round';for(const t of trails){const alpha=t.life/5.5;ctx.strokeStyle='rgba(12,29,38,'+alpha*.19+')';ctx.lineWidth=Math.max(.6,t.r*1.7);ctx.beginPath();ctx.moveTo(t.px,t.py);ctx.lineTo(t.x,t.y);ctx.stroke();ctx.strokeStyle='rgba(215,237,243,'+alpha*.21+')';ctx.lineWidth=Math.max(.45,t.r*.5);ctx.beginPath();ctx.moveTo(t.px-t.r*.3,t.py);ctx.lineTo(t.x-t.r*.3,t.y);ctx.stroke();}
- for(const d of drops)drawDrop(d);
- if(flash>0){ctx.fillStyle='rgba(205,223,244,'+flash*.23+')';ctx.fillRect(0,0,W,H);}
- // Subtle vignette: no overlay controls baked into the artwork.
  const v=ctx.createRadialGradient(W*.5,H*.46,Math.min(W,H)*.15,W*.5,H*.48,Math.max(W,H)*.75);v.addColorStop(0,'#06141c00');v.addColorStop(1,'#06141c80');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
  if(scene==='bus'){
-  // dark rounded rubber seal gives the impression of looking out from inside a bus.
   ctx.strokeStyle='#0b141bcc';ctx.lineWidth=10;ctx.strokeRect(0,0,W,H);
   ctx.fillStyle=gradient(ctx,0,H-25,0,H,[[0,'#27333b00'],[1,'#111a24db']]);ctx.fillRect(0,H-25,W,25);
   drawRace();
  }
 }
-function dropShape(c,d,ry){
- const {x,y,r}=d,k=d.asym||0,stretch=d.vy>12?.34:0;
- c.beginPath();c.moveTo(x+k*r,y-ry);
- c.bezierCurveTo(x-r*.66,y-ry*(.98-stretch),x-r*1.07,y-ry*.36,x-r*.94,y+ry*.22);
- c.bezierCurveTo(x-r*.78,y+ry*.88,x-r*.27,y+ry*1.04,x+r*.15,y+ry);
- c.bezierCurveTo(x+r*.83,y+ry*.86,x+r*1.11,y+ry*.26,x+r*.85,y-ry*.33);
- c.bezierCurveTo(x+r*.52,y-ry*.86,x+k*r,y-ry,x+k*r,y-ry);c.closePath();
+function dropShape(c,x,y,r,ry,velocity,asym){
+ // Low speed: a slightly flattened and irregular sessile bead. Flowing water has
+ // a narrow upstream neck, fuller bottom and a lean in its current direction.
+ const flow=Math.min(1,velocity/45),lean=r*asym,narrow=1-flow*.55;
+ c.beginPath();c.moveTo(x+lean,y-ry);
+ c.bezierCurveTo(x-r*.63*narrow+lean,y-ry*.96,x-r*.99,y-ry*.38,x-r*.96,y+ry*.18);
+ c.bezierCurveTo(x-r*.89,y+ry*.74,x-r*.41,y+ry*1.03,x+r*.07,y+ry);
+ c.bezierCurveTo(x+r*.66,y+ry*.98,x+r*1.06,y+ry*.48,x+r*.91,y-ry*.22);
+ c.bezierCurveTo(x+r*.66*narrow+lean,y-ry*.82,x+r*.18*narrow+lean,y-ry*.96,x+lean,y-ry);c.closePath();
 }
 function drawDrop(d){
- const {x,y,r}=d,ry=r*clamp(1.03+d.vy*.009,1.03,1.9);if(y+ry<0||y-ry>H)return;
- ctx.save();dropShape(ctx,d,ry);ctx.clip();
- // The water lens reverses a small part of the actual scenery; its rim has a different light intensity.
- const sw=Math.min(W,Math.max(6,r*5.7)),sh=Math.min(H,Math.max(6,ry*4.4)),sx=clamp(x-sw/2,0,Math.max(0,W-sw)),sy=clamp(y-sh/2-ry*.55,0,Math.max(0,H-sh));
- ctx.save();ctx.translate(x,y);ctx.scale(-1,-1);ctx.drawImage(background,sx*D,sy*D,sw*D,sh*D,-r*1.12,-ry*1.12,r*2.24,ry*2.24);ctx.restore();
- const shade=ctx.createRadialGradient(x-r*.32,y-ry*.38,r*.06,x+r*.07,y+ry*.12,Math.max(r,ry)*1.1);
- shade.addColorStop(0,'#f7fcff38');shade.addColorStop(.42,'#d8eaf00b');shade.addColorStop(.72,'#162e3820');shade.addColorStop(1,'#0a192caa');ctx.fillStyle=shade;ctx.fillRect(x-r*1.15,y-ry,r*2.3,ry*2.18);ctx.restore();
- ctx.strokeStyle='rgba(11,23,32,.48)';ctx.lineWidth=Math.max(.35,r*.10);dropShape(ctx,d,ry);ctx.stroke();
- ctx.strokeStyle='rgba(222,242,248,.73)';ctx.lineWidth=Math.max(.45,r*.13);ctx.beginPath();ctx.ellipse(x+r*.1,y-ry*.04,r*.72,ry*.76,0,Math.PI*1.06,Math.PI*1.56);ctx.stroke();
- if(r>2.2){ctx.fillStyle='#f5fcffaf';ctx.beginPath();ctx.ellipse(x-r*.31,y-ry*.48,r*.17,r*.09,-.45,0,TAU);ctx.fill();ctx.strokeStyle='#a5c7d15e';ctx.lineWidth=Math.max(.45,r*.08);ctx.beginPath();ctx.ellipse(x,y,r*.73,ry*.79,0,Math.PI*.1,Math.PI*.58);ctx.stroke();}
+ const {x,y}=d,r=d.visualR??d.r,vy=d.vy||0,ry=verticalRadius({r,vy});if(y+ry<0||y-ry>H)return;
+ // Brief liquid bridge makes a collision read as fusion rather than disappearance.
+ if(d.mergeTime>0&&d.mergeFrom){const m=d.mergeFrom,f=d.mergeTime/.2,xx=x+(m.x-x)*f,yy=y+(m.y-y)*f;ctx.strokeStyle='rgba(174,211,224,'+f*.24+')';ctx.lineWidth=Math.max(.5,Math.min(r,m.r)*1.28*f);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(x,y);ctx.stroke();}
+ ctx.save();dropShape(ctx,x,y,r,ry,vy,d.asym||0);ctx.clip();
+ // Inverted scenery in the curved lens, with two compressed edge zones.
+ const sw=Math.min(W,Math.max(4,r*5.6)),sh=Math.min(H,Math.max(4,ry*4.2)),sx=clamp(x-sw/2,0,Math.max(0,W-sw)),sy=clamp(y-sh/2-ry*.4,0,Math.max(0,H-sh));
+ ctx.save();ctx.translate(x,y);ctx.scale(-1,-1);ctx.drawImage(background,sx*D,sy*D,sw*D,sh*D,-r*1.15,-ry*1.15,r*2.3,ry*2.3);ctx.restore();
+ const rim=ctx.createRadialGradient(x-r*.18,y-ry*.17,r*.12,x,y,Math.max(r,ry)*1.03);
+ rim.addColorStop(0,'#f2fbff0c');rim.addColorStop(.48,'#b7dce913');rim.addColorStop(.77,'#112c3a25');rim.addColorStop(1,'#081c306a');ctx.fillStyle=rim;ctx.fillRect(x-r*1.14,y-ry*1.1,r*2.28,ry*2.2);
+ // Caustic along the bottom edge and small specular reflection above it.
+ if(r>2){const caustic=ctx.createRadialGradient(x+r*.13,y+ry*.79,0,x+r*.13,y+ry*.79,r*.87);caustic.addColorStop(0,'#effcff4d');caustic.addColorStop(1,'#effcff00');ctx.fillStyle=caustic;ctx.fillRect(x-r,y-ry,r*2,ry*2);}
+ ctx.restore();
+ ctx.strokeStyle='rgba(10,26,38,.36)';ctx.lineWidth=Math.max(.3,r*.075);dropShape(ctx,x,y,r,ry,vy,d.asym||0);ctx.stroke();
+ if(r>1.5){ctx.strokeStyle='rgba(239,250,252,.73)';ctx.lineWidth=Math.max(.45,r*.12);ctx.beginPath();ctx.moveTo(x-r*.66,y-ry*.22);ctx.quadraticCurveTo(x-r*.55,y-ry*.66,x-r*.22,y-ry*.72);ctx.stroke();
+  ctx.fillStyle='#f6fdffbc';ctx.beginPath();ctx.ellipse(x-r*.31,y-ry*.57,r*.18,r*.10,-.45,0,TAU);ctx.fill();}
+ if(r>2.8){ctx.strokeStyle='rgba(210,239,247,.38)';ctx.lineWidth=Math.max(.32,r*.055);ctx.beginPath();ctx.moveTo(x+r*.62,y+ry*.34);ctx.quadraticCurveTo(x+r*.35,y+ry*.84,x-r*.12,y+ry*.79);ctx.stroke();}
 }
 function wipe(x,y,prev){
+ if(!fogOn)return;
  const radius=clamp(W*.087,22,53),a=prev||{x,y},dx=x-a.x,dy=y-a.y,len=dx*dx+dy*dy;
  fc.save();fc.globalCompositeOperation='destination-out';const n=Math.max(1,Math.ceil(Math.sqrt(len)/(radius*.36)));for(let i=0;i<=n;i++){const xx=a.x+dx*i/n,yy=a.y+dy*i/n,g=fc.createRadialGradient(xx,yy,radius*.48,xx,yy,radius);g.addColorStop(0,'#000000f0');g.addColorStop(.6,'#000000aa');g.addColorStop(1,'#00000000');fc.fillStyle=g;fc.fillRect(xx-radius,yy-radius,radius*2,radius*2);}fc.restore();fogDirty=true;
- drops=drops.filter(d=>{const t=len?clamp(((d.x-a.x)*dx+(d.y-a.y)*dy)/len,0,1):0;return Math.hypot(d.x-a.x-t*dx,d.y-a.y-t*dy)>radius;});
- trails=trails.filter(d=>Math.hypot(d.x-x,d.y-y)>radius);if(paused)render();
+ if(paused)render();
 }
 function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-cv.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;cv.setPointerCapture(e.pointerId);const p=pos(e);pointer={id:e.pointerId,...p};wipe(p.x,p.y);});
-cv.addEventListener('pointermove',e=>{if(!pointer||pointer.id!==e.pointerId)return;const p=pos(e);wipe(p.x,p.y,pointer);pointer={id:e.pointerId,...p};});
+cv.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;cv.setPointerCapture(e.pointerId);const p=pos(e);pointer={id:e.pointerId,...p,moved:false};});
+cv.addEventListener('pointermove',e=>{if(!pointer||pointer.id!==e.pointerId)return;const p=pos(e);if(!pointer.moved&&Math.hypot(p.x-pointer.x,p.y-pointer.y)<4)return;wipe(p.x,p.y,pointer);pointer={id:e.pointerId,...p,moved:true};});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(type,e=>{if(pointer?.id===e.pointerId)pointer=null;});
 // The race is a small optional game; its three named drops are distinct from ambient rain.
 const raceColors=['#f7d285','#a3e2ee','#f0b6c8'];
@@ -235,7 +304,7 @@ function resetRace(message='Drei Tropfen, ein Ziel.'){
  race=null;$('raceStart').textContent='▶ Start';pickBtns.forEach(b=>b.disabled=false);raceStatus(message);
 }
 function sceneControls(){
- const bus=scene==='bus';$('racePanel').hidden=!bus;$('weatherRows').hidden=bus;$('weatherBtn').setAttribute('aria-expanded','false');$('weatherBtn').textContent='Wetter ▾';$('hint').textContent=bus?'Die Stadt zieht vorbei. Wähle deinen Tropfen.':'Streiche über die Scheibe, um sie freizuwischen.';
+ const bus=scene==='bus';$('racePanel').hidden=!bus;$('weatherRows').hidden=bus;$('weatherBtn').setAttribute('aria-expanded','false');$('weatherBtn').textContent='Wetter ▾';$('hint').textContent=bus?'Regen aussen, Beschlag innen. Wähle einen Tropfen.':'Wische innen. Der Regen bleibt aussen.';
  if(!bus)resetRace();
 }
 $('weatherBtn').onclick=()=>{const open=$('weatherRows').hidden;$('weatherRows').hidden=!open;$('weatherBtn').setAttribute('aria-expanded',String(open));$('weatherBtn').textContent=open?'Wetter ▴':'Wetter ▾';if(race?.running||race)resetRace('Wetter geändert. Starte erneut.');render();};
@@ -256,12 +325,12 @@ function stepRace(dt){
   d.hold=Math.max(0,d.hold-dt);d.next-=dt;
   if(d.next<=0){d.next=rand(.8,1.8);if(Math.random()<.35){d.hold=rand(.15,.55);}else{d.base*=rand(.97,1.05);}}
   const goal=d.hold>0?0:d.base*(.9+Math.sin(race.elapsed*2+d.phase)*.13);d.vy+=(goal-d.vy)*Math.min(1,dt*5);
-  const prev=d.y;d.y+=d.vy*dt;d.x+=Math.sin(race.elapsed*3+d.phase)*dt*2;
+  const prev=d.y;d.prevX=d.x;d.prevY=d.y;d.y+=d.vy*dt;d.x+=Math.sin(race.elapsed*3+d.phase)*dt*2;
   // Catch real neighbouring droplets on the same pane. Their combined volume changes the racer.
-  const merge=drops.findIndex(a=>Math.hypot(a.x-d.x,a.y-d.y)<(a.r+d.r)*.65);
-  if(merge>=0){const a=drops[merge];drops.splice(merge,1);const old=d.r;d.r=Math.min(11,Math.cbrt(d.r**3+a.r**3));d.base=Math.min((race.end-race.start)/3.6,d.base*(1+.7*(d.r/old-1)));d.hold=0;}
-  trail(d,dt);
-  if(d.y>=race.end){d.y=race.end;d.time=race.elapsed-dt+(race.end-prev)/Math.max(.001,d.vy);d.rank=-1;}
+  const merge=drops.findIndex(a=>touching(a,d));
+  if(merge>=0){const a=drops[merge];drops.splice(merge,1);const old=d.r;combine(d,a,true);d.base=Math.min((race.end-race.start)/3.6,d.base*(1+.7*(d.r/old-1)));d.hold=0;}
+  updateVisual(d,dt);trail(d,dt);
+  if(d.y>=race.end){const fraction=clamp((race.end-prev)/Math.max(.001,d.y-prev),0,1);d.y=race.end;d.time=race.elapsed-dt+fraction*dt;d.rank=-1;}
  }
  const arrived=race.runners.filter(d=>d.rank===-1).sort((a,b)=>a.time-b.time);
  for(const d of arrived){race.finished.push(d.id);d.rank=race.finished.length;d.vy=0;}
@@ -272,7 +341,7 @@ function drawRace(){
  if(!race)return;ctx.save();
  ctx.strokeStyle='#e8e0d27d';ctx.lineWidth=1;ctx.setLineDash([5,7]);ctx.beginPath();ctx.moveTo(15,race.end);ctx.lineTo(race.width-15,race.end);ctx.stroke();ctx.setLineDash([]);
  ctx.fillStyle='#f4eadbcb';ctx.font='600 10px system-ui';ctx.textAlign='left';ctx.fillText('ZIEL',16,race.end+14);
- for(const d of race.runners){drawDrop(d);ctx.strokeStyle=raceColors[d.id];ctx.lineWidth=d.id===race.selected?1.7:1;ctx.beginPath();ctx.arc(d.x,d.y,Math.max(12,d.r+4),0,TAU);ctx.stroke();ctx.fillStyle=raceColors[d.id];ctx.font='700 12px system-ui';ctx.textAlign='center';ctx.fillText(d.rank>0?'#'+d.rank:String(d.id+1),d.x,d.y-17);}
+ for(const d of race.runners){ctx.strokeStyle=raceColors[d.id];ctx.lineWidth=d.id===race.selected?1.7:1;ctx.beginPath();ctx.arc(d.x,d.y,Math.max(12,d.r+4),0,TAU);ctx.stroke();ctx.fillStyle=raceColors[d.id];ctx.font='700 12px system-ui';ctx.textAlign='center';ctx.fillText(d.rank>0?'#'+d.rank:String(d.id+1),d.x,d.y-17);}
  ctx.restore();
 }
 let audio=null,noise=null,gain=null,sound=false,audioPending=false;

@@ -24,3 +24,12 @@ Chromium-Mobilprofil: Fotoimport, Auswahl der Aussichten, Wischgeste, Pause, Reg
 - Wettersteuerung im Busmodus ausklappbar, Pause jederzeit oben. Ein Wechsel der Ansicht beendet das Rennen.
 
 Chromium-Mobilprofil: Rennen bis zum Zieleinlauf, Platzierung, Pause, Wiederholung, Szenenwechsel, Persistenz, Wischgeste, Querformat, vorhandene Foto-/Soundfunktionen. Physische Touch- und Leistungstests stehen noch aus.
+
+## V3 – Wasserphysik und Innen-/Aussenscheibe
+
+- Alle benachbarten Tropfen werden per räumlichem Raster geprüft; auch schnelle Tropfen werden entlang ihrer Bewegung auf Kontakt geprüft. Fusion erhält das angenäherte Volumen (Radius hoch drei), verändert Haftung und Geschwindigkeit und wird als kurze Flüssigkeitsbrücke animiert.
+- Ruhende Perlen und längliche fliessende Tropfen mit organischer Kontur, Hintergrundbrechung, Glanzlichtern und weichen Kanten. Die äussere Laufspur ist ungefähr 80 % des Tropfendurchmessers breit und läuft langsam aus.
+- Anders als in V2 sind Regen und Beschlag jetzt getrennte optische Ebenen: Tropfen und Laufspuren bleiben aussen. Der Finger wischt ausschliesslich den Innenbeschlag; ein Tap allein löscht nichts. Aussen laufendes Wasser verändert den Innenbeschlag nicht. Der Beschlag läuft mit der Zeit wieder an.
+- Die Rennperlen verwenden dieselbe volumetrische Fusion bei Kontakt mit Umgebungstropfen.
+
+Tests: `node test.mjs` (Volumen, Mehrfachfusion, Kontakt und schnelle Tropfen). Mobiler Chromium-Test: Tap, Wischen, unveränderte Aussentropfen und breitere Laufspuren ohne Änderung des Innenbeschlags, Zieleinlauf und Fotoimport. Reale Handy-Performance und optische Feinabnahme stehen aus.
