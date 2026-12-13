@@ -14,3 +14,13 @@ Eine einzelne index.html, Canvas 2D und WebAudio, keine Bibliotheken, keine exte
 
 ## Tests
 Chromium-Mobilprofil: Fotoimport, Auswahl der Aussichten, Wischgeste, Pause, Regler, Beschlag, Gewitter-Schalter, WebAudio, Persistenz, Bedienung ausblenden; Querformat und reduzierte Bewegung. Reale iPhone-/Android-Audio- und Touch-Abnahme steht aus.
+
+## V2 – Busfahrt und Tropfenrennen
+
+- Organisch geformte Tropfen mit optischer Brechungsnäherung, Lichtreflexionen, Haftung und Beschleunigung. Fallende Tropfen hinterlassen feine Laufspuren und ziehen Kanäle in den Beschlag.
+- Kondensation aus feinen Glasperlen und weich auslaufendem Nebel. Durch Wischen wird der scharfe Hintergrund sichtbar; das Anlaufen kehrt langsam zurück.
+- Busfahrt durch eine prozedurale nächtliche Stadt: zwei unterschiedlich schnelle Ebenen, Schaufenster, Strassenlampen, Autos und nasse Reflexionen. Die Scheibe bleibt ortsfest.
+- Drei Renntropfen: einen auswählen, Start drücken, Zieleinlauf mit Platzierung. Tropfengrösse, Haftpausen und das Aufnehmen echter benachbarter Simulations-Tropfen beeinflussen die Geschwindigkeit. Keine reale Wetter- oder Verkehrsverbindung.
+- Wettersteuerung im Busmodus ausklappbar, Pause jederzeit oben. Ein Wechsel der Ansicht beendet das Rennen.
+
+Chromium-Mobilprofil: Rennen bis zum Zieleinlauf, Platzierung, Pause, Wiederholung, Szenenwechsel, Persistenz, Wischgeste, Querformat, vorhandene Foto-/Soundfunktionen. Physische Touch- und Leistungstests stehen noch aus.
