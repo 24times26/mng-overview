@@ -2,111 +2,234 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Fenster-Katze · Reserve AR-35 · 24times26</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#272924">
+<title>Fenster-Katze · Ein kleines Fenster zum Entspannen</title>
 <style>
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { margin:0; height:100%; overflow:hidden; background:#0f172a;
-    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-  #scene { position:fixed; inset:0; touch-action:none; }
-  #label { position:fixed; top:12px; left:0; right:0; text-align:center; color:rgba(226,232,240,.75); font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; pointer-events:none; z-index:5; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+:root{font-family:system-ui,-apple-system,sans-serif;color:#f5eee1;background:#222822;--accent:#e8b780}
+body{margin:0;min-height:100dvh;overflow:hidden}
+#app{height:100dvh;display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at 50% 45%,#625040,#262823 75%)}
+header{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));z-index:2;flex:none}
+.brand{display:flex;flex-direction:column;gap:2px}.brand small{font-size:.65rem;text-transform:uppercase;letter-spacing:.17em;color:#c6a97e;font-weight:650}.brand h1{font:400 1.4rem Georgia,serif;margin:0;letter-spacing:-.03em}
+button{font:inherit;color:inherit;background:#272922d9;border:1px solid #f4e8d22c;border-radius:12px;min-height:44px;min-width:44px;padding:9px 14px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{background:#eed4ad;color:#3e2a22;border-color:#eed4ad}
+#scene{flex:1;min-height:0;position:relative;touch-action:none;overflow:hidden}
+#svg{display:block;width:100%;height:100%;touch-action:none}
+#laserDot{pointer-events:none}#cat{pointer-events:none}
+footer{flex:none;display:grid;gap:8px;padding:9px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:2;background:#242921e3;border-top:1px solid #ece4d51c}
+#caption{font-size:.8rem;color:#dbd3c1;text-align:center;min-height:1.2em;margin:0;line-height:1.4}
+.controls{display:flex;gap:8px;max-width:560px;width:100%;margin:auto;justify-content:center}.controls button{flex:1;font-size:.86rem;font-weight:600;white-space:nowrap}
+#laserBtn[aria-pressed=true]{background:#f5c6ad;color:#532c27;border-color:#f5c6ad}#laserBtn .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ec5a51;box-shadow:0 0 6px #ff7467;margin-right:6px}
+#quietBtn{font-size:1.1rem;padding:7px 10px}
+.quiet footer,.quiet .brand{display:none}.quiet header{position:absolute;right:0;top:0;opacity:.55}.quiet header:hover,.quiet header:focus-within{opacity:1}.quiet #scene{height:100%}
+@media(max-width:360px){.controls{gap:5px}.controls button{padding:8px;font-size:.76rem}.brand h1{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
 </style>
 </head>
 <body>
-<div id="scene">
-  <svg id="svg" width="100%" height="100%" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop id="skyTop" offset="0%" stop-color="#1e3a5f"/>
-        <stop id="skyBot" offset="100%" stop-color="#7dd3fc"/>
-      </linearGradient>
-      <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#fff7cc"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <!-- Himmel draussen -->
-    <rect id="skyRect" x="0" y="0" width="400" height="600" fill="url(#sky)"/>
-    <g id="stars" fill="#fff"></g>
-    <circle id="sunMoon" cx="320" cy="90" r="46" fill="url(#sunG)"/>
-    <circle id="sunCore" cx="320" cy="90" r="20" fill="#fde68a"/>
-    <!-- Hügel draussen -->
-    <path d="M0,470 Q100,430 200,465 T400,455 V600 H0 Z" fill="#14532d"/>
-    <!-- Fensterrahmen -->
-    <rect x="30" y="40" width="340" height="520" rx="10" fill="none" stroke="#7c4a21" stroke-width="22"/>
-    <line x1="200" y1="40" x2="200" y2="560" stroke="#7c4a21" stroke-width="14"/>
-    <line x1="30" y1="300" x2="370" y2="300" stroke="#7c4a21" stroke-width="14"/>
-    <rect x="18" y="560" width="364" height="26" rx="6" fill="#5b3a1e"/>
-    <!-- Katze -->
-    <g id="cat" transform="translate(200,430)">
-      <ellipse cx="0" cy="40" rx="85" ry="60" fill="#f59e0b"/>
-      <circle cx="0" cy="-30" r="52" fill="#f59e0b"/>
-      <polygon points="-38,-62 -28,-95 -8,-70" fill="#f59e0b"/>
-      <polygon points="38,-62 28,-95 8,-70" fill="#f59e0b"/>
-      <polygon points="-33,-66 -27,-86 -14,-69" fill="#fcd34d"/>
-      <polygon points="33,-66 27,-86 14,-69" fill="#fcd34d"/>
-      <g id="eyeL"><ellipse cx="-20" cy="-38" rx="11" ry="13" fill="#fff"/><circle id="pupL" cx="-20" cy="-38" r="5.5" fill="#111827"/></g>
-      <g id="eyeR"><ellipse cx="20" cy="-38" rx="11" ry="13" fill="#fff"/><circle id="pupR" cx="20" cy="-38" r="5.5" fill="#111827"/></g>
-      <polygon points="-6,-22 6,-22 0,-12" fill="#fb7185"/>
-      <path d="M-10,-8 Q0,-2 10,-8" stroke="#111827" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <g stroke="#111827" stroke-width="2" stroke-linecap="round">
-        <line x1="-45" y1="-25" x2="-75" y2="-30"/><line x1="-45" y1="-18" x2="-76" y2="-16"/>
-        <line x1="45" y1="-25" x2="75" y2="-30"/><line x1="45" y1="-18" x2="76" y2="-16"/>
-      </g>
-      <path d="M-60,30 Q-95,10 -80,-20" stroke="#f59e0b" stroke-width="16" fill="none" stroke-linecap="round"/>
+<div id="app">
+<header><div class="brand"><small>Eine lebendige Illustration</small><h1>Fenster-Katze</h1></div><button id="quietBtn" aria-label="Bedienung ausblenden" aria-expanded="true">◐</button></header>
+<main id="scene" aria-label="Animierte Katze am Fenster. Berühre die Szene, damit sie dir mit dem Blick folgt.">
+<svg id="svg" viewBox="0 0 600 700" role="img" aria-label="Eine getigerte Katze auf einem hölzernen Fenstersims mit Blick ins Tal">
+<defs>
+  <linearGradient id="wall" x2=".2" y2="1"><stop stop-color="#50483d"/><stop offset=".55" stop-color="#3f3a31"/><stop offset="1" stop-color="#242922"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop id="skyTop" stop-color="#395b78"/><stop id="skyBottom" offset="1" stop-color="#eabb91"/></linearGradient>
+  <radialGradient id="sunGlow"><stop stop-color="#fff5c7" stop-opacity=".9"/><stop offset="1" stop-color="#ffc98e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="farHill" x2="0" y2="1"><stop stop-color="#899b9b"/><stop offset="1" stop-color="#395a58"/></linearGradient>
+  <linearGradient id="nearHill" x2="0" y2="1"><stop stop-color="#4d7061"/><stop offset="1" stop-color="#213c34"/></linearGradient>
+  <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ad855c"/><stop offset=".38" stop-color="#79573e"/><stop offset="1" stop-color="#3d2e25"/></linearGradient>
+  <linearGradient id="sill" x2="0" y2="1"><stop stop-color="#b29068"/><stop offset=".55" stop-color="#806247"/><stop offset="1" stop-color="#4d392e"/></linearGradient>
+  <radialGradient id="fur" cx=".63" cy=".25" r=".8"><stop stop-color="#e7bc87"/><stop offset=".32" stop-color="#bd8655"/><stop offset=".7" stop-color="#8b573c"/><stop offset="1" stop-color="#553a31"/></radialGradient>
+  <radialGradient id="faceFur" cx=".52" cy=".28" r=".72"><stop stop-color="#e7bc86"/><stop offset=".5" stop-color="#bd895b"/><stop offset="1" stop-color="#795038"/></radialGradient>
+  <linearGradient id="ruff" x2=".1" y2="1"><stop stop-color="#f5d5ac"/><stop offset=".72" stop-color="#d7ad7f"/><stop offset="1" stop-color="#a77957"/></linearGradient>
+  <linearGradient id="limb" x2="1" y2=".1"><stop stop-color="#6b4735"/><stop offset=".45" stop-color="#b98053"/><stop offset="1" stop-color="#e0b17e"/></linearGradient>
+  <linearGradient id="ear" x2=".3" y2="1"><stop stop-color="#674137"/><stop offset=".5" stop-color="#ce9a79"/><stop offset="1" stop-color="#e1b58e"/></linearGradient>
+  <radialGradient id="iris"><stop stop-color="#f5da86"/><stop offset=".6" stop-color="#aeb565"/><stop offset="1" stop-color="#597547"/></radialGradient>
+  <radialGradient id="laserGlow"><stop stop-color="#ff302c" stop-opacity=".85"/><stop offset=".38" stop-color="#ff3c39" stop-opacity=".35"/><stop offset="1" stop-color="#ff322e" stop-opacity="0"/></radialGradient>
+  <pattern id="grain" patternUnits="userSpaceOnUse" width="78" height="18"><path d="M0 5 Q25 0 78 6 M0 13 Q39 6 78 12" fill="none" stroke="#381e16" stroke-opacity=".2" stroke-width=".9"/></pattern>
+  <clipPath id="pane"><rect x="31" y="34" width="538" height="523" rx="5"/></clipPath>
+  <clipPath id="bodyClip"><path d="M-113 -1 C-127 -43 -99 -73 -53 -76 C-9 -84 42 -70 79 -48 C105 -31 102 13 72 38 C38 64 -45 67 -88 46 Q-115 34 -113 -1Z"/></clipPath>
+  <clipPath id="eyeClipL"><path d="M-43 -11 Q-29 -27 -10 -12 Q-19 7 -34 2 Q-41 -1 -43 -11Z"/></clipPath>
+  <clipPath id="eyeClipR"><path d="M10 -12 Q29 -27 43 -11 Q41 -1 34 2 Q19 7 10 -12Z"/></clipPath>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="shadow"><feGaussianBlur stdDeviation="11"/></filter>
+</defs>
+<!-- Quiet, layered illustration; the window remains visible at any aspect ratio. -->
+<rect x="-1600" y="-1000" width="3800" height="2700" fill="url(#wall)"/>
+<g id="window">
+<rect x="9" y="14" width="582" height="582" rx="12" fill="#161e1a" opacity=".5" filter="url(#shadow)"/>
+<rect x="14" y="14" width="572" height="570" rx="8" fill="url(#wood)"/>
+<g clip-path="url(#pane)">
+  <rect x="30" y="34" width="540" height="526" fill="url(#sky)"/>
+  <g id="stars" fill="#f4ecd6"></g>
+  <circle id="sunHalo" cx="457" cy="129" r="64" fill="url(#sunGlow)"/>
+  <circle id="sunCore" cx="457" cy="129" r="22" fill="#f8deb1"/>
+  <g id="clouds" opacity=".47" fill="#f1d8c4"><path d="M29 186 Q60 161 96 180 Q119 151 151 173 Q184 171 200 187Z"/><path d="M350 220 Q373 201 403 213 Q426 185 455 209 Q484 207 517 220Z"/></g>
+  <path d="M0 385 L92 277 154 341 235 251 314 344 407 278 512 357 600 280 V560H0Z" fill="url(#farHill)"/>
+  <path d="M166 328 L235 251 290 320 248 306 227 318 207 302Z M62 313 L92 277 119 305 93 297Z M366 322 L407 278 449 308 410 301Z" fill="#dbe0d4" opacity=".72"/>
+  <path d="M0 449 Q90 350 211 431 T388 401 Q505 359 600 431 V560H0Z" fill="url(#nearHill)"/>
+  <path d="M0 484 Q117 431 239 482 T445 465 Q528 434 600 467 V560H0Z" fill="#32493a"/>
+  <g id="trees" fill="#253c34"></g>
+  <g id="bird" stroke="#384640" stroke-width="2" stroke-linecap="round" fill="none"><path id="wingL" d="M0 5 Q-11 -9 -21 -4"/><path id="wingR" d="M0 5 Q11 -9 21 -4"/></g>
+  <rect id="nightTint" x="30" y="34" width="540" height="526" fill="#102034" opacity="0"/>
+  <path d="M42 48 L215 48 42 245Z M369 48 H550 L550 140Z" fill="#fff7df" opacity=".035"/>
+</g>
+<rect x="25" y="27" width="550" height="538" rx="4" fill="none" stroke="#382a23" stroke-width="6"/>
+<rect x="16" y="15" width="568" height="565" rx="7" fill="none" stroke="#c5a078" stroke-opacity=".38" stroke-width="2"/>
+<path d="M300 32V560 M31 279H569" stroke="#302720" stroke-width="19"/>
+<path d="M300 32V560 M31 279H569" stroke="url(#wood)" stroke-width="14"/>
+<path d="M294 35V555 M34 273H566" stroke="#d8b18b" opacity=".35" stroke-width="2"/>
+<rect x="283" y="296" width="15" height="47" rx="5" fill="#493b2b"/><rect x="283" y="296" width="12" height="40" rx="5" fill="#c5aa72"/>
+<path d="M5 560 H595 L620 624 H-20Z" fill="url(#sill)"/><path d="M5 560H595L620 624H-20Z" fill="url(#grain)" opacity=".7"/>
+<path d="M-20 624H620V644H-20Z" fill="#3d2f24"/><path d="M-20 624H620" stroke="#d2af7f" stroke-width="2" opacity=".75"/>
+<path d="M10 575 Q250 564 590 576 M-3 600 Q300 588 608 605" stroke="#4b3327" fill="none" opacity=".23"/>
+</g>
+<ellipse id="catShadow" cx="300" cy="616" rx="145" ry="14" fill="#231a15" opacity=".62" filter="url(#soft)"/>
+<g id="cat" transform="translate(300 614)">
+  <g id="tail"><path id="tailOutline" stroke="#684436" fill="none" stroke-width="25" stroke-linecap="round"/><path id="tailFur" stroke="#b47d50" fill="none" stroke-width="19" stroke-linecap="round"/><path id="tailStripes" stroke="#674435" fill="none" stroke-width="19" stroke-dasharray="13 17" stroke-linecap="butt" opacity=".88"/></g>
+  <g id="farLegs" opacity=".82"><path id="farHind" fill="#805637"/><path id="farFront" fill="#805637"/></g>
+  <g id="body"><path d="M-113 -1 C-127 -43 -99 -73 -53 -76 C-9 -84 42 -70 79 -48 C105 -31 102 13 72 38 C38 64 -45 67 -88 46 Q-115 34 -113 -1Z" fill="url(#fur)" stroke="#674631" stroke-width="1.5"/>
+    <g clip-path="url(#bodyClip)" fill="none" stroke-linecap="round">
+      <g stroke="#664331" stroke-width="9" opacity=".82"><path d="M-101 -74 Q-88 -44 -96 -10 Q-100 9 -90 18"/><path d="M-76 -85 Q-62 -47 -68 -18 Q-77 0 -63 19"/><path d="M-44 -87 Q-26 -55 -37 -22 Q-39 -7 -31 7"/><path d="M-9 -87 Q13 -54 0 -23 Q-2 -6 8 6"/><path d="M24 -83 Q48 -57 36 -29 Q30 -16 40 -5"/><path d="M58 -73 Q78 -47 67 -20"/></g>
+      <g stroke="#f5d5a3" stroke-width="1.4" opacity=".39"><path d="M-90 -60 Q-75 -33 -85 0 M-55 -71 Q-40 -41 -49 -12 M-20 -72 Q-7 -41 -15 -12 M15 -68 Q28 -41 18 -16 M46 -60 Q61 -43 54 -24"/><path d="M-107 -25 Q-117 -7 -105 7 M-92 38 Q-69 55 -47 51 M-15 55 Q19 48 44 43"/></g>
+      <path d="M-75 45 Q-14 52 66 22 L95 58H-80Z" fill="#dbad7d" opacity=".4"/>
+      <g id="bodyHair" stroke="#f7d9b7" stroke-width=".65" opacity=".23"></g>
     </g>
-  </svg>
+  </g>
+  <path id="chest" fill="url(#ruff)" stroke="#a47650" stroke-width=".7"/>
+  <g id="nearLegs"><path id="nearHind" fill="url(#limb)" stroke="#754f39" stroke-width=".8"/><path id="nearFront" fill="url(#limb)" stroke="#754f39" stroke-width=".8"/><path id="legStripeH" stroke="#79513c" stroke-width="3.5" fill="none" opacity=".62" stroke-linecap="round"/><path id="legStripeF" stroke="#916042" stroke-width="3" fill="none" opacity=".68" stroke-linecap="round"/><g id="hindPaw"><ellipse rx="25" ry="9" fill="#bd8d60"/><path d="M4 0v4 M11 -1v4" stroke="#76513c" stroke-width="1" opacity=".7"/></g><g id="frontPaw"><ellipse rx="20" ry="8" fill="#dbb387"/><path d="M2 0v4 M9 -1v4" stroke="#8b6045" stroke-width="1"/></g></g>
+  <g id="head">
+    <g id="ears"><path d="M-52 -28 Q-64 -55 -58 -83 Q-54 -90 -47 -84 L-17 -58Z" fill="url(#faceFur)" stroke="#714c38" stroke-width="1.4"/><path d="M52 -28 Q64 -55 58 -83 Q54 -90 47 -84 L17 -58Z" fill="url(#faceFur)" stroke="#714c38" stroke-width="1.4"/><path d="M-50 -45 L-52 -77 Q-41 -71 -26 -55Z M50 -45 L52 -77 Q41 -71 26 -55Z" fill="url(#ear)"/><path d="M-50 -72 L-45 -53 M-43 -69 L-39 -51 M50 -72L45 -53 M43 -69L39 -51" stroke="#f2d2b6" stroke-width="1" opacity=".7"/></g>
+    <path d="M-55 -43 Q-38 -65 -1 -64 Q35 -65 55 -43 Q64 -20 54 6 Q46 24 24 34 Q1 40 -23 34 Q-49 25 -56 6 Q-65 -18 -55 -43Z" fill="url(#faceFur)" stroke="#744b36" stroke-width="1.2"/>
+    <g fill="#76503b" opacity=".83"><path d="M-32 -57 Q-22 -46 -15 -28 L-10 -23 Q-13 -46 -18 -61Z"/><path d="M32 -57 Q22 -46 15 -28 L10 -23 Q13 -46 18 -61Z"/><path d="M-7 -63 L0 -34 7 -63Z"/><path d="M-53 -36 Q-44 -32 -32 -23 Q-48 -24 -57 -27Z M53 -36 Q44 -32 32 -23 Q48 -24 57 -27Z"/><path d="M-58 -5 Q-46 0 -39 8 Q-51 5 -56 3Z M58 -5 Q46 0 39 8 Q51 5 56 3Z"/><path d="M-51 10 Q-41 12 -33 19 L-44 17Z M51 10 Q41 12 33 19 L44 17Z"/></g>
+    <path d="M-10 -40 Q0 -29 10 -40 M-38 -32 Q-28 -38 -18 -31 M38 -32 Q28 -38 18 -31" stroke="#f4d4ad" opacity=".57" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g id="eyes"><g id="eyeL"><path d="M-43 -11 Q-29 -27 -10 -12 Q-19 7 -34 2 Q-41 -1 -43 -11Z" fill="#312b23" stroke="#6a4533" stroke-width="3"/><g clip-path="url(#eyeClipL)"><ellipse cx="-27" cy="-11" rx="14" ry="14" fill="url(#iris)"/><ellipse id="pupilL" cx="-27" cy="-10" rx="3.2" ry="11" fill="#17251e"/><circle id="glintL" cx="-30" cy="-16" r="2.1" fill="#fff8de"/></g></g><g id="eyeR"><path d="M10 -12 Q29 -27 43 -11 Q41 -1 34 2 Q19 7 10 -12Z" fill="#312b23" stroke="#6a4533" stroke-width="3"/><g clip-path="url(#eyeClipR)"><ellipse cx="27" cy="-11" rx="14" ry="14" fill="url(#iris)"/><ellipse id="pupilR" cx="27" cy="-10" rx="3.2" ry="11" fill="#17251e"/><circle id="glintR" cx="24" cy="-16" r="2.1" fill="#fff8de"/></g></g></g>
+    <g id="muzzle"><path d="M-35 8 Q-25 -1 -11 5 Q0 8 11 5 Q25 -1 35 8 Q39 22 21 28 Q0 37 -21 28 Q-39 22 -35 8Z" fill="url(#ruff)"/><ellipse cx="-13" cy="12" rx="18" ry="11" fill="#e7c7a2"/><ellipse cx="13" cy="12" rx="18" ry="11" fill="#e7c7a2"/><path d="M-8 5 Q0 1 8 5 Q7 10 0 14 Q-7 10 -8 5Z" fill="#855a52" stroke="#674339" stroke-width=".7"/><path d="M0 14v5 Q-6 24 -14 19 M0 19 Q6 24 14 19" stroke="#66483b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+      <g fill="#76523c" opacity=".6"><circle cx="-23" cy="11" r="1.3"/><circle cx="-28" cy="15" r="1"/><circle cx="-18" cy="16" r="1"/><circle cx="23" cy="11" r="1.3"/><circle cx="28" cy="15" r="1"/><circle cx="18" cy="16" r="1"/></g>
+      <g stroke="#f7e3c7" stroke-width=".95" opacity=".88" stroke-linecap="round" fill="none"><path d="M-22 12 Q-47 5 -77 7 M-25 15 Q-51 15 -81 26 M-22 19 Q-48 24 -72 37 M22 12 Q47 5 77 7 M25 15 Q51 15 81 26 M22 19 Q48 24 72 37"/></g>
+    </g>
+    <g id="faceHair" stroke="#f9d9ac" stroke-width=".6" opacity=".3"></g>
+  </g>
+</g>
+<g id="laserDot" hidden><circle r="16" fill="url(#laserGlow)"/><circle r="4.1" fill="#ff4039" opacity=".85"/><circle r="1.8" fill="#fff6de"/></g>
+<g id="catchGlow" hidden fill="#ffe6c0" stroke="#f6d698"><circle r="12" fill="none" stroke-width="1.7"/><path d="M0-20V-13 M0 13V20 M-20 0H-13 M13 0H20" stroke-width="1.6" stroke-linecap="round"/></g>
+</svg>
+</main>
+<footer><p id="caption" role="status">Sie beobachtet das Fenster.</p><div class="controls"><button id="laserBtn" aria-pressed="false"><span class="dot"></span>Laserpointer</button><button id="pauseBtn" aria-pressed="false">❚❚ Ruhe</button></div></footer>
 </div>
-<div id="label">Fenster-Katze · ihre Augen folgen dir</div>
 <script>
-(() => {
-  const scene = document.getElementById('scene');
-  const pupL = document.getElementById('pupL'), pupR = document.getElementById('pupR');
-  const skyTop = document.getElementById('skyTop'), skyBot = document.getElementById('skyBot');
-  const stars = document.getElementById('stars'), sunCore = document.getElementById('sunCore'), sunMoon = document.getElementById('sunMoon');
-  let mx = 0.5, my = 0.3;
-
-  scene.addEventListener('pointermove', e => {
-    mx = e.clientX / window.innerWidth; my = e.clientY / window.innerHeight;
-  });
-  scene.addEventListener('pointerdown', e => {
-    mx = e.clientX / window.innerWidth; my = e.clientY / window.innerHeight;
-  });
-
-  // Sterne generieren
-  let starSvg = '';
-  for (let i = 0; i < 40; i++) {
-    starSvg += '<circle cx="' + (Math.random() * 400).toFixed(0) + '" cy="' + (Math.random() * 300).toFixed(0) + '" r="' + (Math.random() * 1.4 + 0.5).toFixed(1) + '" opacity="' + (Math.random() * 0.7 + 0.3).toFixed(2) + '"/>';
-  }
-  stars.innerHTML = starSvg;
-
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function hexLerp(c1, c2, t) {
-    const p = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-    const a = p(c1), b = p(c2);
-    return 'rgb(' + Math.round(lerp(a[0], b[0], t)) + ',' + Math.round(lerp(a[1], b[1], t)) + ',' + Math.round(lerp(a[2], b[2], t)) + ')';
-  }
-  function tick() {
-    // Augen folgen dem Finger (SVG-Koordinaten)
-    const catX = 200, catY = 430 - 38;
-    const sx = mx * 400, sy = my * 600;
-    let dx = sx - catX, dy = sy - (catY);
-    const len = Math.hypot(dx, dy) || 1;
-    const cl = Math.min(4.5, len / 40);
-    dx = dx / len * cl; dy = dy / len * cl;
-    pupL.setAttribute('cx', -20 + dx); pupL.setAttribute('cy', -38 + dy);
-    pupR.setAttribute('cx', 20 + dx); pupR.setAttribute('cy', -38 + dy);
-    // Tag/Nacht nach Uhrzeit
-    const h = new Date().getHours() + new Date().getMinutes() / 60;
-    const day = Math.max(0, Math.min(1, (h - 6.5) / 11)); // 6:30 → 17:30
-    skyTop.setAttribute('stop-color', hexLerp('#050914', '#1e3a5f', day));
-    skyBot.setAttribute('stop-color', hexLerp('#0b1026', '#7dd3fc', day));
-    stars.setAttribute('opacity', String(1 - day));
-    sunCore.setAttribute('fill', day > 0.5 ? '#fde68a' : '#e2e8f0');
-    sunMoon.setAttribute('fill', day > 0.5 ? 'url(#sunG)' : '#94a3b8');
-    sunMoon.setAttribute('opacity', String(0.4 + day * 0.6));
-    requestAnimationFrame(tick);
-  }
-  tick();
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),svg=$('svg'),scene=$('scene'),ns='http://www.w3.org/2000/svg';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,random=(a,b)=>a+Math.random()*(b-a);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const add=(parent,tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n;};
+for(let i=0;i<46;i++)add($('stars'),'circle',{cx:random(35,565),cy:random(40,270),r:random(.55,1.65),opacity:random(.22,.8)});
+for(let i=0;i<34;i++){const x=i*18+random(-7,7),y=random(498,552),h=random(30,106);add($('trees'),'path',{d:`M${x} ${y-h} L${x-h*.22} ${y-h*.42} H${x-h*.13} L${x-h*.32} ${y} H${x+h*.32} L${x+h*.13} ${y-h*.42} H${x+h*.22}Z`,opacity:random(.55,1)});}
+for(let i=0;i<115;i++){const x=random(-115,90),y=random(-69,54);add($('bodyHair'),'path',{d:`M${x.toFixed(1)} ${y.toFixed(1)}q3 2 5 5`});}
+for(let i=0;i<46;i++){const x=random(-49,49),y=random(-57,-26);add($('faceHair'),'path',{d:`M${x.toFixed(1)} ${y.toFixed(1)}l${(x*.04).toFixed(1)} 3`});}
+function resize(){const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return;const ratio=w/h;const width=Math.max(600,700*ratio),height=Math.max(700,600/ratio);svg.setAttribute('viewBox',`${(600-width)/2} ${(700-height)/2} ${width} ${height}`);}
+window.addEventListener('resize',resize);if('ResizeObserver'in window)new ResizeObserver(resize).observe(scene);resize();
+function color(a,b,t){const p=(s,i)=>parseInt(s.slice(i,i+2),16);return 'rgb('+[1,3,5].map(i=>Math.round(lerp(p(a,i),p(b,i),t))).join(',')+')';}
+let lastSky=-1,daylight=0;
+function sky(){const d=new Date(),m=d.getHours()*60+d.getMinutes();if(m===lastSky)return;lastSky=m;const h=m/60;daylight=clamp(Math.min((h-5.5)/2,(20.5-h)/2),0,1);const twilight=clamp(1-Math.abs(h-19)/2,0,1)*daylight;
+$('skyTop').setAttribute('stop-color',color('#0b1a31','#6792b0',daylight));$('skyBottom').setAttribute('stop-color',color('#1c3049',colorHex('#dce0c4','#efae7d',twilight),daylight));$('stars').setAttribute('opacity',1-daylight);$('clouds').setAttribute('opacity',.12+.35*daylight);$('nightTint').setAttribute('opacity',(1-daylight)*.57);$('sunCore').setAttribute('fill',daylight>.15?'#ffe4ab':'#e6e6d1');$('sunHalo').setAttribute('opacity',daylight*.8);const arc=daylight>.15?clamp((h-6)/14,0,1):clamp(((h+6)%24)/12,0,1);const x=85+430*arc,y=202-128*Math.sin(Math.PI*arc);for(const id of ['sunCore','sunHalo']){$(id).setAttribute('cx',x);$(id).setAttribute('cy',y);}}
+function colorHex(a,b,t){const p=(s,i)=>parseInt(s.slice(i,i+2),16);return '#'+[1,3,5].map(i=>Math.round(lerp(p(a,i),p(b,i),t)).toString(16).padStart(2,'0')).join('');}
+const POS={
+ sit:{bodyX:-37,bodyY:-79,sx:.72,sy:1.05,hx:35,hy:-154,front:62,hind:-53,leg:69},
+ stand:{bodyX:-12,bodyY:-102,sx:1,sy:.73,hx:88,hy:-146,front:67,hind:-98,leg:79},
+ lie:{bodyX:-11,bodyY:-43,sx:1,sy:.61,hx:91,hy:-59,front:117,hind:-86,leg:25},
+ stretch:{bodyX:-7,bodyY:-54,sx:1.08,sy:.6,hx:113,hy:-52,front:121,hind:-99,leg:31},
+ groom:{bodyX:-34,bodyY:-78,sx:.76,sy:1.02,hx:47,hy:-133,front:63,hind:-50,leg:62}
+};
+const CAT_SCALE=1.18;
+let pose={...POS.sit},x=300,targetX=300,facing=1,state='sit',stateUntil=0,last=0,elapsed=0,blinkAt=2,blinkStart=-1,look={x:300,y:320},pointerAt=-1e9,laser=false,paused=reduced,activePointer=null,laserX=410,laserY=607,laserTarget=410,laserGoalAt=0,catchUntil=0,chaseSince=0,laserManualUntil=0,step=0,headAngle=0,raf=0,caption='';
+const captionText={sit:'Sie schaut neugierig durchs Fenster.',walk:'Sie spaziert über den Fenstersims.',lie:'Sie macht es sich gemütlich.',sleep:'Sie döst und atmet ganz ruhig.',stretch:'Ein gemütliches Strecken.',groom:'Zeit für die Fellpflege.',chase:'Sie schleicht dem roten Punkt hinterher.',pounce:'Schnapp! Eine kleine Jagdpause.'};
+function say(s){if(caption!==s){caption=s;$('caption').textContent=s;}}
+function setState(next,seconds){state=next;stateUntil=elapsed+seconds;say(captionText[next]);if(next==='walk'){targetX=random(205,395);if(Math.abs(targetX-x)<45)targetX=x<300?390:210;}}
+function choose(){const r=Math.random();if(state==='sleep')setState('stretch',2.4);else if(state==='stretch')setState('sit',random(5,10));else if(r<.24)setState('walk',random(2.5,4.5));else if(r<.43)setState('lie',random(5,11));else if(r<.62)setState('sleep',random(8,18));else if(r<.8)setState('groom',random(3.5,6));else setState('sit',random(5,11));}
+setState('sit',random(4,8));
+function coords(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const matrix=svg.getScreenCTM();return matrix?pt.matrixTransform(matrix.inverse()):{x:300,y:400};}
+function aim(e){const p=coords(e);look={x:p.x,y:p.y};pointerAt=elapsed;if(laser){laserTarget=clamp(p.x,60,540);laserX=laserTarget;laserY=clamp(p.y,570,618);laserManualUntil=elapsed+2.8;}}
+scene.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;activePointer=e.pointerId;scene.setPointerCapture(e.pointerId);aim(e);if(!laser&&!paused&&state==='sleep')setState('sit',5);});
+scene.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId===activePointer)aim(e);});
+function release(e){if(activePointer===e.pointerId)activePointer=null;}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,release);
+function toggleLaser(){
+ laser=!laser;$('laserBtn').setAttribute('aria-pressed',String(laser));$('laserDot').toggleAttribute('hidden',!laser);catchUntil=0;chaseSince=elapsed;laserGoalAt=elapsed;laserManualUntil=0;
+ if(laser){if(paused){paused=false;renderPause();}setState('chase',20);say('Laser an · Führe den Punkt über den Sims oder lass sie selbst jagen.');}
+ else{ $('catchGlow').setAttribute('hidden','');setState('sit',random(4,7));}
+}
+$('laserBtn').onclick=toggleLaser;
+function renderPause(){$('pauseBtn').setAttribute('aria-pressed',String(paused));$('pauseBtn').textContent=paused?'▶ Bewegung':'❚❚ Ruhe';}
+$('pauseBtn').onclick=()=>{if(laser)toggleLaser();paused=!paused;renderPause();if(paused){setState('sit',1e9);say('Ruhemodus · Sie bleibt entspannt sitzen.');}else setState('sit',random(3,6));};renderPause();
+$('quietBtn').onclick=()=>{const quiet=$('app').classList.toggle('quiet');$('quietBtn').setAttribute('aria-expanded',String(!quiet));$('quietBtn').setAttribute('aria-label',quiet?'Bedienung einblenden':'Bedienung ausblenden');};
+function path(id,d){$(id).setAttribute('d',d);}
+function limb(id,topX,topY,footX,footY,width){path(id,`M${topX-width} ${topY} Q${topX-width*1.4} ${(topY+footY)/2} ${footX-width*.64} ${footY-5} Q${footX-width*.8} ${footY+5} ${footX+width*.8} ${footY+5} Q${footX+width*1.25} ${footY+1} ${footX+width*.5} ${footY-6} Q${topX+width*.9} ${(topY+footY)/2} ${topX+width} ${topY}Z`);}
+function draw(dt){
+ sky();elapsed+=dt;let moving=false;
+ if(!paused){
+   if(laser){
+     if(catchUntil>elapsed){setState('pounce',catchUntil-elapsed);}
+     else{
+       if(state==='pounce'){chaseSince=elapsed;laserGoalAt=elapsed;setState('chase',20);}
+       if(elapsed>laserManualUntil&&elapsed>=laserGoalAt&&elapsed-chaseSince<7){laserTarget=random(70,530);laserY=random(583,617);laserGoalAt=elapsed+random(.9,2.6);}
+       if(elapsed>laserManualUntil)laserX=lerp(laserX,laserTarget,Math.min(1,dt*2.8));
+       if(Math.abs(laserX-x)>35)facing=Math.sign(laserX-x);
+       const desired=clamp(laserX-facing*110,205,395),dist=desired-x;
+       if(Math.abs(dist)>12&&Math.sign(dist)===facing){x+=Math.sign(dist)*Math.min(Math.abs(dist),dt*91);step+=dt*11;moving=true;}
+       if(elapsed-chaseSince>1.1&&Math.abs(laserX-(x+facing*110))<42){catchUntil=elapsed+1.05;setState('pounce',1.05);}
+       else if(elapsed-chaseSince>11&&!activePointer&&elapsed>laserManualUntil){chaseSince=elapsed;laserGoalAt=elapsed;}
+     }
+     $('laserDot').toggleAttribute('hidden',catchUntil>elapsed);$('laserDot').setAttribute('transform',`translate(${laserX} ${laserY})`);
+     $('catchGlow').toggleAttribute('hidden',catchUntil<=elapsed);$('catchGlow').setAttribute('transform',`translate(${laserX} ${laserY}) scale(${.65+Math.max(0,catchUntil-elapsed)*.4})`);
+   }else{
+     if(elapsed>=stateUntil)choose();
+     if(state==='walk'){const dist=targetX-x;if(Math.abs(dist)<3)setState('sit',random(4,9));else{facing=Math.sign(dist);x+=Math.sign(dist)*Math.min(Math.abs(dist),dt*49);step+=dt*8;moving=true;}}
+   }
+ }
+ const walking=moving,pouncing=!paused&&state==='pounce';
+ const target=paused?POS.sit:state==='walk'||state==='chase'?POS.stand:state==='sleep'?POS.lie:state==='pounce'?POS.stretch:POS[state]||POS.sit;
+ for(const k of Object.keys(pose))pose[k]=lerp(pose[k],target[k],Math.min(1,dt*(reduced?12:5)));
+ const breathing=paused?0:Math.sin(elapsed*2.2)*1.4, bob=walking?Math.sin(step*2)*2:0;
+ $('cat').setAttribute('transform',`translate(${x} ${614+bob}) scale(${facing*CAT_SCALE} ${CAT_SCALE})`);
+ $('catShadow').setAttribute('cx',x);$('catShadow').setAttribute('rx',state==='sit'?100:128);
+ $('body').setAttribute('transform',`translate(${pose.bodyX} ${pose.bodyY+breathing}) scale(${pose.sx} ${pose.sy})`);
+ const gait=walking?Math.sin(step)*19:0,opposite=walking?Math.sin(step+Math.PI)*19:0;
+ const front=pose.front+gait,hind=pose.hind+opposite;
+ const grooming=state==='groom'&&!paused;
+ const frontY=walking?Math.min(0,Math.sin(step+Math.PI)*10):pouncing?-15:grooming?-62-22*(.5+.5*Math.sin(elapsed*6)):0,hindY=walking?Math.min(0,Math.sin(step)*10):0;
+ limb('farHind',pose.hind+21,-pose.leg,pose.hind-gait+23,walking?Math.min(0,Math.sin(step+Math.PI)*9):-4,13);
+ limb('farFront',pose.front-18,-pose.leg,pose.front-gait-20,walking?Math.min(0,Math.sin(step)*9):-4,10);
+ limb('nearHind',pose.hind+12,-pose.leg,hind,hindY,21);limb('nearFront',pose.front-10,-pose.leg,front,frontY,12);
+ const sy=-pose.leg*.37;path('legStripeH',`M${hind-13} ${sy}q10 3 23 0 M${hind-11} ${sy+8}q10 3 19 0`);path('legStripeF',grooming?'':`M${front-9} ${sy}q7 3 15 0 M${front-8} ${sy+8}q7 3 13 0`);
+ $('frontPaw').setAttribute('transform',`translate(${front} ${frontY})`);$('hindPaw').setAttribute('transform',`translate(${hind} ${hindY})`);
+ path('chest',`M${pose.hx-35} ${pose.hy+23} C${pose.hx+38} ${pose.hy+10} ${pose.front+15} ${-pose.leg-8} ${pose.front+5} ${-pose.leg+10} Q${pose.front-14} ${-pose.leg+27} ${pose.front-36} ${-pose.leg-4} Q${pose.hx-39} ${pose.hy+40} ${pose.hx-35} ${pose.hy+23}Z`);
+ const swing=paused?0:Math.sin(elapsed*(laser?4:1.5))*20,tailY=state==='sleep'||state==='lie'||paused? -21:-62;
+ const tx=pose.bodyX-82*pose.sx,ty=pose.bodyY+12;
+ const rest=state==='sit'||state==='sleep'||state==='lie'||paused;
+ const tail=rest?`M${tx} ${ty} C${tx-28} ${ty+28} ${tx-65} -18 ${tx-43} -5 Q${tx-11} 5 ${tx+25+swing*.15} -9`:`M${tx} ${ty} C${tx-37} ${ty+22} ${tx-54} ${tailY+34} ${tx-49} ${tailY} S${tx-23+swing} ${tailY-53} ${tx-42+swing} ${tailY-71}`;
+ for(const id of ['tailOutline','tailFur','tailStripes'])path(id,tail);
+ const watching=laser?{x:laserX,y:laserY}:elapsed-pointerAt<5?look:{x:300+Math.sin(elapsed*.35)*155,y:240+Math.sin(elapsed*.7)*70};
+ let hx=pose.hx,hy=pose.hy+breathing*.6;if(state==='groom'&&!paused){hy+=Math.sin(elapsed*6)*10+13;hx+=8;}
+ const dx=(watching.x-x)*facing/CAT_SCALE-hx,dy=(watching.y-614)/CAT_SCALE-hy;
+ const desiredAngle=state==='sleep'?-10:state==='groom'?22:clamp(Math.atan2(dy,Math.abs(dx)+90)*180/Math.PI,-14,18);
+ headAngle=lerp(headAngle,desiredAngle,Math.min(1,dt*5));
+ $('head').setAttribute('transform',`translate(${hx} ${hy}) rotate(${headAngle}) scale(.91)`);
+ $('ears').setAttribute('transform',`rotate(${paused?0:Math.sin(elapsed*2.8)*1.6})`);
+ if(elapsed>blinkAt&&!paused){blinkStart=elapsed;blinkAt=elapsed+random(2.2,6.5);}
+ const blink=state==='sleep'&&!paused?.085:blinkStart>=0&&elapsed-blinkStart<.19?Math.max(.08,Math.abs(elapsed-blinkStart-.095)/.095):1;
+ $('eyes').setAttribute('transform',`translate(0 -10) scale(1 ${blink}) translate(0 10)`);
+ const gx=clamp(dx/65,-5.6,5.6),gy=clamp(dy/80,-3.3,3.3);
+ for(const [id,c] of [['L',-27],['R',27]]){const pupil=$('pupil'+id);pupil.setAttribute('cx',c+gx);pupil.setAttribute('cy',-10+gy);pupil.setAttribute('rx',laser?4.6:lerp(5.2,2.7,daylight));$('glint'+id).setAttribute('cx',c+gx-3);$('glint'+id).setAttribute('cy',-15+gy);}
+ const birdX=((elapsed*17+70)%680)-40,birdY=170+Math.sin(elapsed*.8)*16;$('bird').setAttribute('transform',`translate(${birdX} ${birdY}) scale(${.72+.1*Math.sin(elapsed)})`);
+ $('bird').setAttribute('opacity',daylight*(paused?0:1));const wing=Math.sin(elapsed*8)*9;path('wingL',`M0 5 Q-11 ${-8+wing} -21 ${-4+wing}`);path('wingR',`M0 5 Q11 ${-8+wing} 21 ${-4+wing}`);
+}
+function frame(now){const dt=last?Math.min(.05,(now-last)/1000):.016;last=now;draw(dt);raf=requestAnimationFrame(frame);}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;last=0;}else if(!raf)raf=requestAnimationFrame(frame);});
+document.addEventListener('keydown',e=>{if(e.target.matches('button'))return;if(e.key.toLowerCase()==='l')toggleLaser();if(e.key==='Escape'&&laser)toggleLaser();});
+raf=requestAnimationFrame(frame);
 })();
 </script>
 </body>
