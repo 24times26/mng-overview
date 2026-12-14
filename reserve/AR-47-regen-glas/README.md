@@ -33,3 +33,9 @@ Chromium-Mobilprofil: Rennen bis zum Zieleinlauf, Platzierung, Pause, Wiederholu
 - Die Rennperlen verwenden dieselbe volumetrische Fusion bei Kontakt mit Umgebungstropfen.
 
 Tests: `node test.mjs` (Volumen, Mehrfachfusion, Kontakt und schnelle Tropfen). Mobiler Chromium-Test: Tap, Wischen, unveränderte Aussentropfen und breitere Laufspuren ohne Änderung des Innenbeschlags, Zieleinlauf und Fotoimport. Reale Handy-Performance und optische Feinabnahme stehen aus.
+
+## V4 – Tür 15
+
+- Tropfen bleiben immer wieder stehen und gleiten dann weiter.
+- Busfahrt mit Anfahren, Bremsen und Haltestelle: Je schneller, desto waagrechter laufen die Tropfen nach hinten.
+- Schatten und hellere Lichtbrechung an den Tropfen, Lichtkreise in der Busfahrt.

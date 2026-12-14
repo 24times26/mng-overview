@@ -128,11 +128,11 @@
   {
     "door": 15,
     "category": "Art",
-    "title": "Frost-Worte",
-    "description": "Getippte Wörter frieren als Eiskristalle an die Scheibe.",
-    "logo": "❄️",
-    "link": "https://24times26.github.io/15-frost-worte/",
-    "repo": "15-frost-worte"
+    "title": "Regen-Glas",
+    "description": "Regen an der Scheibe: Tropfen beobachten, Beschlag wegwischen, Busfahrt und Tropfenrennen.",
+    "logo": "🌧️",
+    "link": "https://24times26.github.io/mng-overview/reserve/AR-47-regen-glas/",
+    "repo": "mng-overview#reserve/AR-47-regen-glas"
   },
   {
     "door": 16,

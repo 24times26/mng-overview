@@ -18,7 +18,7 @@ Vorlagen für die 24 App-Repositories. `scripts/create-repos.sh` legt daraus im 
 | 12 | [`12-odd-clocks`](12-odd-clocks/) | 🕰️ Odd Clocks | Art | https://24times26.github.io/12-odd-clocks/ |
 | 13 | [`13-familien-hoehenmeter`](13-familien-hoehenmeter/) | 🏔️ Familien-Höhenmeter | Lifehelp | https://24times26.github.io/13-familien-hoehenmeter/ |
 | 14 | [`14-slingshot-orbit`](14-slingshot-orbit/) | 🛰️ Slingshot Orbit | Minigame | https://24times26.github.io/mng-overview/apps/14-slingshot-orbit/ |
-| 15 | [`15-frost-worte`](15-frost-worte/) | ❄️ Frost-Worte | Art | https://24times26.github.io/15-frost-worte/ |
+| 15 | [`AR-47-regen-glas`](../reserve/AR-47-regen-glas/) | 🌧️ Regen-Glas | Art | https://24times26.github.io/mng-overview/reserve/AR-47-regen-glas/ |
 | 16 | [`16-brunnen-finder`](16-brunnen-finder/) | ⛲ Brunnen-Finder | Lifehelp | https://24times26.github.io/16-brunnen-finder/ |
 | 17 | [`17-geschwister-duell`](17-geschwister-duell/) | ⚔️ Geschwister-Duell | Minigame | https://24times26.github.io/14-geschwister-duell/ |
 | 18 | [`18-ninan`](18-ninan/) | 🔥 Ninan | Art | https://24times26.github.io/18-ninan/ |
