@@ -14,6 +14,7 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
 .workout-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}.run{display:grid;gap:17px;text-align:center}.run .caption{color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-weight:800;font-size:.75rem}.ring{--progress:0deg;display:grid;place-items:center;width:min(70vw,265px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--acc) var(--progress),#34463b 0);padding:10px;margin:0 auto}.ring-in{border-radius:50%;background:var(--bg);width:100%;height:100%;display:grid;place-content:center;gap:4px}.timer{font-size:clamp(3rem,12vw,4.8rem);font-weight:800;letter-spacing:-.09em;line-height:1;font-variant-numeric:tabular-nums;color:var(--acc);padding-right:.08em}.phase-emoji{font-size:2.2rem;line-height:1}.run h2{font:700 clamp(1.6rem,7vw,2.4rem)/1.08 Georgia,serif}.instructions{max-width:38ch;margin:auto;color:var(--mut);min-height:2.5em}.run-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.progress-dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.progress-dots span{width:10px;height:10px;border:1px solid var(--line);border-radius:50%}.progress-dots .done{background:var(--acc)}.progress-dots .current{border:2px solid var(--acc)}.next{padding:12px;border-radius:10px;background:var(--panel);font-size:.86rem;color:var(--mut)}.completion{padding:36px 12px;text-align:center;display:grid;gap:15px}.completion strong{font-size:3rem;color:var(--acc)}.rest{--acc:#e3be83;--ink:#392917}.status{font-size:.84rem;color:var(--mut);min-height:1.4em}.footer{margin-top:19px;color:var(--mut);font-size:.73rem}
 @media(max-width:360px){main{padding:16px 10px 30px}.exercise{grid-template-columns:36px minmax(0,1fr) 62px 36px;gap:4px}.exercise .toggle,.exercise .delete{width:36px}.settings{gap:7px}.mode{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.program-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.program-grid .program-field{grid-column:1/-1}.program-info{display:grid;gap:6px;margin:12px 0;font-size:.8rem;color:var(--mut)}.program-info strong{color:var(--fg)}.library-help{font-size:.8rem;margin-top:12px;color:var(--mut)}.library-help summary{cursor:pointer;font-weight:750}.library-help p{margin-top:7px}.library-help a{color:var(--acc)}.exercise .dose{grid-column:2/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;color:var(--mut);font-size:.77rem}.exercise .dose>div{grid-column:1/-1}.exercise .dose input{font-size:14px}.exercise .manual{font-size:.76rem;padding:4px;min-width:0}.runDose{color:var(--acc);font-weight:750;font-size:1rem;line-height:1.35}.timer.manual-time{font-size:clamp(2rem,9vw,3.2rem);letter-spacing:-.04em}.routine-meta{font-size:.79rem;color:var(--mut);margin-top:5px}.routine-meta:empty{display:none}
 </style>
 </head>
 <body>
@@ -33,15 +34,31 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
     <div class="presets" id="presets"></div>
     <p class="preset-name" id="presetName"></p>
   </div>
+  <section class="card" id="library" aria-labelledby="libraryTitle">
+    <h2 id="libraryTitle">Bewegungsprogramme</h2>
+    <p class="hint">Büro &amp; Zuhause · 3 Stufen</p>
+    <div class="program-grid">
+      <label class="field program-field">Programm<select id="program"></select></label>
+      <label class="field">Ort<select id="context"><option>Büro</option><option>Zuhause</option></select></label>
+      <label class="field">Stufe<select id="level"><option value="1">1 · Einstieg</option><option value="2">2 · Aufbau</option><option value="3">3 · Fortgeschritten</option></select></label>
+    </div>
+    <div class="program-info" id="programInfo"></div>
+    <button type="button" class="wide" id="loadProgram">Programm laden</button>
+    <details class="library-help"><summary>Hinweise zu den Stufen und zur Anwendung</summary>
+      <p>Die Vorlagen stammen aus dem bereitgestellten Übungskatalog. Sie sind allgemeine Beispiele. Wähle Stufen nach deiner individuellen Eignung. Ein Stufenwechsel erfolgt manuell. Bei A/B-Tagen kannst du die jeweils passende Übung aktivieren.</p>
+      <p>Bei Beschwerden, nach Operationen oder Verletzungen, während Schwangerschaft oder nach einer Geburt solltest du die passende Übung und Stufe fachlich abklären. Sprünge, instabile Varianten und Sportreturn nur mit entsprechender Freigabe. Bei neuen Schmerzen, Schwindel oder Taubheit aufhören.</p>
+      <p>Bei Wiederholungen, Atemzügen und komplexen Haltezeiten entscheidest du selbst, wann du fertig bist. Die Zeitangaben aus dem Katalog sind Richtwerte. <a href="https://www.newcastle-hospitals.nhs.uk/services/newcastle-occupational-health-service/information-for-staff/physiotherapy/self-help-leaflets/exercise-and-your-health-a-guide-to-getting-started/" target="_blank" rel="noopener">Hinweise zu sicherer Bewegung</a> · <a href="https://www.nhs.uk/tests-and-treatments/having-surgery/recovery/" target="_blank" rel="noopener">Bewegung nach einer OP</a></p>
+    </details>
+  </section>
   <div class="start-bar"><button type="button" class="primary wide" id="startBtn">Routine starten</button></div>
-  <p class="status" id="setupStatus" role="status"></p>
+  <p class="status" id="setupStatus" role="status"></p><p id="routineMeta" class="routine-meta"></p>
   <div class="card settings">
     <label class="field">Pause / Erholung (Sek.)<input id="pauseSec" type="number" min="0" max="180" step="1"></label>
     <label class="field">Durchgänge<input id="rounds" type="number" min="1" max="10" step="1"></label>
     <label class="check"><input id="lastRest" type="checkbox">Letzte Erholung</label>
   </div>
   <div class="between subhead"><h2>Deine Übungen</h2><span class="summary" id="total">0:00</span></div>
-  <p class="hint">Zeit in Sekunden. Häkchen aktiviert die Übung.</p>
+  <p class="hint">Zeit in Sekunden oder manuell. Häkchen aktiviert die Übung.</p>
   <div id="list"></div>
   <button type="button" id="addBtn" class="wide">+ Übung hinzufügen</button>
   <p class="footer">Bewege dich in deinem angenehmen Bereich. Physio-Vorlagen sind allgemeine Mobilisationsübungen. Persönliche Übungen kannst du nach deinem Therapieplan erfassen.</p>
@@ -50,7 +67,7 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
   <div class="workout-head"><span class="caption" id="runMode"></span><button type="button" id="stopBtn">Beenden</button></div>
   <p class="caption" id="runPhase" aria-live="polite"></p>
   <div class="ring" id="ring"><div class="ring-in"><span class="phase-emoji" id="runEmo"></span><div id="runTime" class="timer">0:00</div><span class="small" id="runRemaining"></span></div></div>
-  <h2 id="runName"></h2>
+  <h2 id="runName"></h2><p class="runDose" id="runDose" hidden></p>
   <p class="instructions" id="runNote"></p>
   <div id="dots" class="progress-dots" aria-hidden="true"></div>
   <div class="next" id="next"></div>
@@ -62,6 +79,7 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
   <button type="button" id="repeatBtn" class="primary wide">Noch einmal</button><button type="button" id="backBtn" class="wide">Zur Übersicht</button>
 </section>
 </main>
+<script src="programs.js?v=1"></script>
 <script>
 (() => {
   'use strict';
@@ -131,6 +149,7 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
       ]
     }
   };
+  const programs = typeof WORKBOOK_PROGRAMS === 'undefined' ? [] : WORKBOOK_PROGRAMS;
   const copy = value => JSON.parse(JSON.stringify(value));
   const bound = (value, min, max, fallback) => {
     if (value === '' || value === null || value === undefined) return fallback;
@@ -144,11 +163,19 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
       pause: bound(source.pause,0,180,fallback.pause),
       rounds: bound(source.rounds,1,10,fallback.rounds),
       lastRest: typeof source.lastRest === 'boolean' ? source.lastRest : fallback.lastRest,
+      library: source.library && programs.some(p=>p.id===source.library.id) ? {
+        id:source.library.id, context:source.library.context==='Zuhause'?'Zuhause':'Büro',
+        level:bound(source.library.level,1,3,1)
+      } : null,
       exs: (Array.isArray(source.exs) ? source.exs : fallback.exs).filter(e => e && typeof e === 'object').map(e => ({
         emo: typeof e.emo === 'string' ? e.emo : '🧘',
         name: typeof e.name === 'string' ? e.name : 'Übung',
         sec: bound(e.sec,5,600,30),
         note: typeof e.note === 'string' ? e.note : '',
+        dose: typeof e.dose === 'string' ? e.dose : '',
+        block: typeof e.block === 'string' ? e.block : '',
+        focus: typeof e.focus === 'string' ? e.focus : '',
+        manual: e.manual === true,
         on: e.on !== false
       }))
     };
@@ -195,7 +222,62 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
     }
     return items;
   }
-  const duration = phases => phases.reduce((sum,p)=>sum+p.sec,0);
+  const duration = phases => phases.reduce((sum,p)=>sum+(p.manual?0:p.sec),0);
+  const includesManual = phases => phases.some(p=>p.manual);
+  const displayDuration = phases => includesManual(phases)?'Timer '+fmt(duration(phases))+' + manuell':fmt(duration(phases));
+  function librarySelection() {
+    const program=programs.find(p=>p.id===$('program').value && p.mode===state.mode);
+    return program?{program,context:$('context').value,level:Number($('level').value)}:null;
+  }
+  function updateLibraryPreview() {
+    const selection=librarySelection();
+    if(!selection) return;
+    const {program,context,level}=selection;
+    const template=program.sessions[context];
+    const quick=program.mode==='hiit';
+    $('programInfo').replaceChildren(
+      make('strong',{},template.items.length+' Übungen · '+template.target+' Richtwert'),
+      make('span',{},'Material: '+template.equipment),
+      make('span',{},'Fokus: '+program.focus),
+      make('span',{},quick?'Intervalle: '+[40,45,50][level-1]+' s Bewegung / '+[20,15,10][level-1]+' s Erholung':template.structure)
+    );
+    $('programInfo').append(make('span',{},'Abwechslung: '+template.variation));
+    if (program.mode==='physio') $('programInfo').append(make('span',{},'Bei Reha oder Beschwerden fachlich geeignete Übungen und Stufe wählen.'));
+    if (program.id==='P5') $('programInfo').append(make('strong',{},'Sportreturn: erst nach individueller Freigabe; Sprünge und andere intensive Varianten fachlich abklären.'));
+    if (program.mode==='hiit') $('programInfo').append(make('span',{},'Intensive Varianten nur bei geeigneter Belastbarkeit auswählen.'));
+  }
+  function renderLibrary() {
+    const options=programs.filter(p=>p.mode===state.mode);
+    $('library').hidden=!options.length;
+    if(!options.length) return;
+    const current=routine().library;
+    $('program').replaceChildren(...options.map(p=>make('option',{value:p.id},p.name)));
+    $('program').value=options.some(p=>p.id===current?.id)?current.id:options[0].id;
+    $('context').value=current?.context||'Büro';
+    $('level').value=current?.level||1;
+    updateLibraryPreview();
+  }
+  // Only unambiguous continuous holds are timed. Sets, sides and repetitions stay manual.
+  function simpleHold(dose) {
+    const match=dose.trim().match(/^(\d+)\s*(s|Min)$/i);
+    return match?Number(match[1])*(match[2].toLowerCase()==='min'?60:1):null;
+  }
+  function workbookRoutine(program, context, level) {
+    const template=program.sessions[context];
+    const hiit=program.mode==='hiit';
+    return {
+      name:program.name+' · '+context+' · Stufe '+level,
+      pause:hiit?[20,15,10][level-1]:10, rounds:1, lastRest:hiit,
+      library:{id:program.id,context,level},
+      exs:template.items.map(item=>{
+        const dose=item.levels[level-1];
+        const seconds=hiit?[40,45,50][level-1]:simpleHold(dose);
+        return { ...exercise(hiit?'⚡':program.mode==='stretch'?'🧘':'🤲',item.name,seconds??30,item.hint),
+          manual:seconds===null,dose,block:item.block,focus:item.focus,
+          on:!item.name.includes('(B-Tag)') };
+      })
+    };
+  }
   function make(tag, props = {}, text = '') {
     const node = document.createElement(tag);
     for (const [key,value] of Object.entries(props)) {
@@ -222,11 +304,12 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
   function stopSpeech() { try { window.speechSynthesis?.cancel(); } catch {} }
   function updateTotal() {
     const r = routine(), items = phasesFor(r);
-    const sec = duration(items);
-    $('total').textContent=fmt(sec);
+    $('total').textContent=displayDuration(items);
     $('startBtn').disabled=!items.length;
-    $('startBtn').textContent=items.length ? 'Routine starten · '+fmt(sec) : 'Übungen auswählen';
+    $('startBtn').textContent=items.length ? 'Routine starten · '+displayDuration(items) : 'Übungen auswählen';
     $('presetName').textContent='Aktuell: '+r.name;
+    const source=programs.find(p=>p.id===r.library?.id);
+    $('routineMeta').textContent=source?'Katalog-Richtwert: '+source.sessions[r.library.context].target+(includesManual(items)?' · Übungen mit Wiederholungen nach eigenem Tempo abschliessen.':''):'';
     save();
   }
   function markCustom() {
@@ -254,6 +337,7 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
       return button;
     });
     $('presets').replaceChildren(...templates);
+    renderLibrary();
     $('list').replaceChildren(...r.exs.map((e,i)=>{
       const row=make('div',{className:'exercise'+(e.on?'':' off')});
       const toggle=make('button',{type:'button',className:'toggle','aria-pressed':String(e.on),'aria-label':'Übung '+(i+1)+' aktivieren/deaktivieren'},e.on?'✓':'○');
@@ -261,9 +345,12 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
       const name=make('input',{className:'name',maxlength:'60','aria-label':'Name der Übung '+(i+1)});
       name.value=e.name;
       name.oninput=()=>{e.name=name.value;markCustom();};
-      const sec=make('input',{className:'duration',type:'number',min:'5',max:'600',step:'1','aria-label':'Dauer der Übung '+(i+1)+' in Sekunden'});
-      sec.value=e.sec;
-      sec.onchange=()=>{e.sec=bound(sec.value,5,600,e.sec);sec.value=e.sec;markCustom();};
+      const sec=e.manual?make('span',{className:'manual'},'Manuell'):
+        make('input',{className:'duration',type:'number',min:'5',max:'600',step:'1','aria-label':'Dauer der Übung '+(i+1)+' in Sekunden'});
+      if(!e.manual) {
+        sec.value=e.sec;
+        sec.onchange=()=>{e.sec=bound(sec.value,5,600,e.sec);sec.value=e.sec;markCustom();};
+      }
       const del=make('button',{type:'button',className:'delete','aria-label':'Übung '+(i+1)+' löschen'},'×');
       del.onclick=()=>{r.exs.splice(i,1);markCustom();render();};
       const line=make('div',{className:'emoji'});
@@ -272,6 +359,14 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
       const note=make('input',{className:'small',placeholder:'Anleitung (optional)','aria-label':'Anleitung zur Übung '+(i+1)});
       note.value=e.note; note.oninput=()=>{e.note=note.value;markCustom();};
       line.append(emoji,note);row.append(toggle,name,sec,del,line);
+      const doseLine=make('div',{className:'dose'});
+      const timing=make('button',{type:'button',className:'manual','aria-label':'Zeitmodus der Übung '+(i+1)+' wechseln'},e.manual?'Per Timer':'Manuell');
+      timing.onclick=()=>{e.manual=!e.manual;markCustom();render();};
+      const dose=make('input',{placeholder:'Wiederholungen / Haltezeit (optional)','aria-label':'Dosierung der Übung '+(i+1)});
+      dose.value=e.dose||'';dose.oninput=()=>{e.dose=dose.value;markCustom();};
+      doseLine.append(timing,dose);
+      if(e.block||e.focus) doseLine.append(make('div',{className:'small'},[e.block,e.focus].filter(Boolean).join(' · ')));
+      row.append(doseLine);
       return row;
     }));
     updateTotal();
@@ -297,7 +392,7 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
     if(session) return;
     const steps=phasesFor(routine());
     if(!steps.length) return;
-    session={steps,index:0,deadline:Date.now()+steps[0].sec*1000,paused:false,remaining:0,skipped:false};
+    session={steps,index:0,deadline:steps[0].manual?null:Date.now()+steps[0].sec*1000,paused:false,remaining:0,skipped:false};
     $('runMode').textContent=MODES[state.mode].title+' · '+routine().name.replace(' · angepasst','');
     $('runStatus').textContent='';
     show('run');
@@ -310,37 +405,61 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
     $('run').classList.toggle('rest',current.kind==='rest');
     $('runPhase').textContent=(current.kind==='rest'?'Erholung':'Übung '+current.number)+' · Runde '+current.round+' / '+routine().rounds;
     $('runName').textContent=current.name || 'Übung';
+    $('runDose').hidden=!current.dose;
+    $('runDose').textContent=current.dose||'';
+    if(current.block) $('runPhase').textContent+=' · '+current.block;
     $('runEmo').textContent=current.emo;
-    $('runNote').textContent=current.note;
-    $('next').textContent=next?'Danach: '+(next.name || 'Übung')+' · '+fmt(next.sec):'Letztes Intervall';
+    $('runNote').textContent=[current.note,current.focus?'Fokus: '+current.focus:''].filter(Boolean).join(' · ');
+    $('next').textContent=next?'Danach: '+(next.name || 'Übung')+' · '+(next.manual?'Manuell':fmt(next.sec)):'Letztes Intervall';
     $('dots').replaceChildren(...session.steps.flatMap((p,i)=>p.kind==='work'?[make('span',{className:i<session.index?'done':i===session.index?'current':''})]:[]));
-    if(announce) speak((current.name || 'Übung')+(current.kind==='work' && current.note?'. '+current.note:''));
+    if(announce) speak([current.name||'Übung',current.dose,current.note].filter(Boolean).join('. '));
     renderTime();
   }
   function renderTime() {
     if(!session) return;
     const phase=session.steps[session.index];
+    const future=session.steps.slice(session.index+1);
+    $('runTime').classList.toggle('manual-time',!!phase.manual);
+    $('pauseBtn').disabled=!!phase.manual;
+    $('skipBtn').textContent=phase.manual?'Übung erledigt':'Weiter';
+    if(phase.manual) {
+      $('runTime').textContent='Manuell';
+      $('runRemaining').textContent='In deinem Tempo';
+      $('ring').style.setProperty('--progress','0deg');
+      $('pauseBtn').textContent='Ohne Timer';
+      return;
+    }
     const ms=Math.max(0,session.paused?session.remaining:session.deadline-Date.now());
     const left=Math.ceil(ms/1000);
-    const rest=session.steps.slice(session.index+1).reduce((sum,p)=>sum+p.sec,0);
+    const rest=duration(future);
     $('runTime').textContent=fmt(left);
-    $('runRemaining').textContent='Noch '+fmt(left+rest)+' gesamt';
+    $('runRemaining').textContent='Noch '+fmt(left+rest)+(includesManual(future)?' Timer + manuell':' gesamt');
     $('ring').style.setProperty('--progress',(360*(1-ms/(phase.sec*1000)))+'deg');
     $('pauseBtn').textContent=session.paused?'Fortsetzen':'Pausieren';
+  }
+  function advance(origin) {
+    session.index++;
+    if(session.index>=session.steps.length) {finish();return false;}
+    const next=session.steps[session.index];
+    session.remaining=next.manual?0:next.sec*1000;
+    session.deadline=next.manual?null:origin+session.remaining;
+    if(next.manual && session.paused) {
+      session.paused=false;
+      keepAwake();
+    }
+    return true;
   }
   function tick() {
     if(!session || session.paused) return;
     const now=Date.now();let changed=false;
-    while(session&&now>=session.deadline) {
-      session.index++;
-      if(session.index>=session.steps.length) {finish();return;}
-      session.deadline+=session.steps[session.index].sec*1000;
+    while(session && session.deadline!==null && now>=session.deadline) {
+      if(!advance(session.deadline)) return;
       changed=true;
     }
     if(changed) renderPhase(true); else renderTime();
   }
   function togglePause() {
-    if(!session) return;
+    if(!session || session.deadline===null) return;
     if(session.paused) {
       session.deadline=Date.now()+session.remaining;
       session.paused=false;
@@ -348,7 +467,7 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
       keepAwake();
     } else {
       tick();
-      if(!session) return;
+      if(!session || session.deadline===null) return;
       session.remaining=Math.max(0,session.deadline-Date.now());
       session.paused=true;
       stopSpeech();releaseAwake();
@@ -358,22 +477,29 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
   }
   function skip() {
     if(!session) return;
-    session.skipped=true;session.index++;
-    if(session.index>=session.steps.length) {finish();return;}
-    session.remaining=session.steps[session.index].sec*1000;
-    session.deadline=Date.now()+session.remaining;
-    renderPhase(!session.paused);
+    if(!session.steps[session.index].manual) session.skipped=true;
+    if(advance(Date.now())) renderPhase(!session.paused);
   }
   function cleanup() {
     clearInterval(ticker);ticker=null;
     session=null;stopSpeech();releaseAwake();
   }
   function finish() {
-    const planned=duration(session.steps), skipped=session.skipped;
+    const planned=duration(session.steps), skipped=session.skipped, manual=includesManual(session.steps);
     cleanup();
-    $('doneText').textContent=skipped?'Alle ausgewählten Intervalle bearbeitet.':'Deine '+fmt(planned)+'-Routine ist abgeschlossen.';
+    $('doneText').textContent=skipped||manual?'Alle ausgewählten Intervalle bearbeitet.':'Deine '+fmt(planned)+'-Routine ist abgeschlossen.';
     show('done');speak('Routine fertig. Gut gemacht!');
   }
+  for(const id of ['program','context','level']) $(id).onchange=updateLibraryPreview;
+  $('loadProgram').onclick=()=>{
+    const selection=librarySelection();
+    if(!selection) return;
+    if(routine().name.endsWith(' · angepasst') && !confirm('Deine angepasste Routine durch dieses Programm ersetzen?')) return;
+    const {program,context,level}=selection;
+    state.routines[state.mode]=workbookRoutine(program,context,level);
+    $('setupStatus').textContent='Programm geladen.';
+    render();
+  };
   $('speech').onchange=e=>{state.speech=e.target.checked;if(!state.speech)stopSpeech();save();};
   document.querySelectorAll('[data-mode]').forEach(button=>{
     button.onclick=()=>{state.mode=button.dataset.mode;$('setupStatus').textContent='';render();};
