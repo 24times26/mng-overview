@@ -137,11 +137,11 @@
   {
     "door": 16,
     "category": "Lifehelp",
-    "title": "Lama-Bettzeit",
-    "description": "Bettgeh-Routine mit Bildkarten und Timer; das Lama feiert am Ende.",
-    "logo": "🦙️",
-    "link": "https://24times26.github.io/10-lama-bettzeit/",
-    "repo": "10-lama-bettzeit"
+    "title": "Wochen-Menü",
+    "description": "Automatischer Wochenplan mit 108 Gerichten, Tageszielen und fertiger Einkaufsliste.",
+    "logo": "🍽️",
+    "link": "https://24times26.github.io/mng-overview/reserve/LH-59-wochen-menu/",
+    "repo": "mng-overview#reserve/LH-59-wochen-menu"
   },
   {
     "door": 17,

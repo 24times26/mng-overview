@@ -1,4 +1,4 @@
-# 🍽️ Wochen-Menü (Reserve LH-59)
+# 🍽️ Wochen-Menü (LH-59, Tür 16)
 
 **Prototyp** · Kategorie: Lifehelp
 

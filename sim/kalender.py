@@ -31,7 +31,7 @@ DOORS = {
  13: ("LH-22", "🧹", "Schmutz-Pegel pro Raum: zeigt, was als Nächstes geputzt werden muss.", "Sonntag: Weihnachtsputz; 1.5h; Tausch mit Familien-Höhenmeter (Tür 19)"),
  14: ("MG-17", "🛰️", "Schleudere die Sonde an Planeten vorbei ins Ziel.", "Aus der Reserve; ersetzt Sleigh Run im Kalender"),
  15: ("AR-47", "🌧️", "Regen an der Scheibe: Tropfen beobachten, Beschlag wegwischen, Busfahrt und Tropfenrennen.", "Aus der Reserve; ersetzt Frost-Worte"),
- 16: ("LH-28", "🦙️", "Bettgeh-Routine mit Bildkarten und Timer; das Lama feiert am Ende.", "Tausch mit Brunnen-Finder (Tür 10)"),
+ 16: ("LH-59", "🍽️", "Automatischer Wochenplan mit 108 Gerichten, Tageszielen und fertiger Einkaufsliste.", "Aus der Reserve; ersetzt Lama-Bettzeit"),
  17: ("MG-53", "⚔️", "Zwei Kinder, ein Handy: sechs schnelle Duelle, wer zuerst drei Punkte hat, gewinnt.", "Tausch: rückt von Tür 14 auf Tür 17"),
  18: ("AR-24", "🔥", "Knisterndes Lagerfeuer, das mit dem Einschlaf-Timer erlischt.", "Freitagabend, gemütlich"),
  19: ("LH-35", "🏔️", "Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel.", "Samstag: Familienspaziergang; Tausch mit Putz-Pegel (Tür 13)"),
