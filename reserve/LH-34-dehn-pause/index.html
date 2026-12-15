@@ -1,164 +1,394 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Dehn-Pause · Reserve LH-34 · 24times26</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172921">
+<title>Bewegungs-Pause · Dehn, Physio & HIIT · 24times26</title>
 <style>
-  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#4ade80; }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg);
-    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-  .wrap { max-width:600px; margin:0 auto; padding:16px 14px 40px; }
-  header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-  h1 { font-size:21px; margin:0; }
-  button { font:inherit; font-weight:800; border:0; border-radius:14px; padding:13px 18px; font-size:16px;
-    background:var(--acc); color:#052e16; cursor:pointer; }
-  button:active { transform:scale(.97); }
-  button.ghost { background:rgba(148,163,184,.16); color:var(--fg); border:1px solid rgba(148,163,184,.4); }
-  .ex { display:flex; align-items:center; gap:10px; background:#1e293b; border-radius:14px; padding:10px 12px; margin-bottom:8px; }
-  .ex .ck { width:30px; height:30px; flex:none; border-radius:9px; border:2px solid rgba(148,163,184,.5); background:transparent; font-size:17px; cursor:pointer; }
-  .ex .ck.on { background:var(--acc); border-color:var(--acc); color:#052e16; }
-  .ex .emo { font-size:26px; flex:none; width:34px; text-align:center; cursor:pointer; }
-  .ex input { font:inherit; font-size:15px; padding:7px 9px; border-radius:9px; border:1px solid rgba(148,163,184,.35); background:#0f172a; color:var(--fg); }
-  .ex .nm { flex:1; min-width:70px; font-weight:700; }
-  .ex .dur { width:64px; }
-  .ex .del { color:#f87171; font-weight:900; padding:6px; }
-  label { font-size:13px; color:var(--mut); font-weight:700; display:flex; align-items:center; gap:10px; margin:10px 0; }
-  input[type=number] { font:inherit; font-size:16px; padding:8px 10px; border-radius:9px; border:1px solid rgba(148,163,184,.4); background:#1e293b; color:var(--fg); width:80px; }
-  #run { display:none; text-align:center; padding-top:10px; }
-  #run.on { display:block; }
-  #runEmo { font-size:80px; }
-  #runName { font-size:24px; font-weight:900; margin:8px 0; }
-  #runTime { font-size:52px; font-weight:900; font-variant-numeric:tabular-nums; color:var(--acc); }
-  #runPhase { color:var(--mut); font-weight:700; margin-top:4px; min-height:22px; }
-  #dots { display:flex; gap:6px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
-  #dots span { width:12px; height:12px; border-radius:50%; background:rgba(148,163,184,.3); }
-  #dots span.done { background:var(--acc); }
-  #dots span.now { background:var(--acc); box-shadow:0 0 10px var(--acc); }
-  .hint { color:var(--mut); font-size:13px; line-height:1.5; }
+:root{color-scheme:dark;--bg:#14231d;--panel:#20332b;--fg:#f3efe5;--mut:#b9c8ba;--line:#405448;--acc:#b9e0a1;--ink:#18301f;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:var(--panel);color:var(--fg);font-weight:700;min-height:44px}button:disabled{opacity:.45;cursor:default}.primary{background:var(--acc);color:var(--ink);border-color:transparent}.wide{width:100%}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);font-weight:750}h1,h2,p{margin:0}h1{font:700 clamp(2rem,8vw,3.3rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:5px 0 10px}h2{font-size:1.12rem}p.hint,.hint{font-size:.84rem;color:var(--mut)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0 16px}.mode{padding:10px 4px;text-align:center;display:grid;gap:3px}.mode span{font-size:1.55rem;line-height:1.1}.mode[aria-pressed=true]{background:var(--acc);color:var(--ink);border-color:transparent}.mode small{font-size:.66rem;font-weight:650}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px;margin:12px 0}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:4px;font-size:.79rem;font-weight:700;color:var(--mut)}input,select,textarea{min-width:0;width:100%;color:var(--fg);background:#14231d;border:1px solid var(--line);border-radius:8px;padding:8px 9px;font-size:16px}textarea{resize:vertical}.check{display:flex;gap:8px;align-items:center;font-size:.84rem;color:var(--mut)}.check input{width:18px;height:18px;accent-color:var(--acc)}.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}.subhead{margin:22px 0 8px}.summary{white-space:nowrap;color:var(--acc);font-weight:800;font-variant-numeric:tabular-nums}.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.presets button{font-size:.82rem;padding:8px 11px}.preset-name{display:block;color:var(--mut);font-size:.76rem;margin-top:5px}.exercise{display:grid;grid-template-columns:42px minmax(0,1fr) 70px 42px;align-items:center;gap:7px;padding:9px 7px;margin:6px 0;background:var(--panel);border:1px solid var(--line);border-radius:11px}.exercise.off{opacity:.7}.exercise .toggle,.exercise .delete{padding:0;width:40px;min-height:40px}.exercise .toggle[aria-pressed=true]{background:var(--acc);color:var(--ink)}.exercise .delete{color:#f0b7a5}.exercise .name{font-weight:700}.exercise .duration{text-align:right;padding:8px 4px}.exercise .note{grid-column:2/-1;font-size:.77rem;color:var(--mut)}.exercise .note input{font-size:14px}.exercise .emoji{display:flex;align-items:center;gap:3px;grid-column:2/-1}.exercise .emoji button{font-size:1rem;min-height:32px;padding:3px 8px}.small{font-size:.78rem}.start-bar{margin:18px 0 5px}
+.workout-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}.run{display:grid;gap:17px;text-align:center}.run .caption{color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-weight:800;font-size:.75rem}.ring{--progress:0deg;display:grid;place-items:center;width:min(70vw,265px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--acc) var(--progress),#34463b 0);padding:10px;margin:0 auto}.ring-in{border-radius:50%;background:var(--bg);width:100%;height:100%;display:grid;place-content:center;gap:4px}.timer{font-size:clamp(3rem,12vw,4.8rem);font-weight:800;letter-spacing:-.09em;line-height:1;font-variant-numeric:tabular-nums;color:var(--acc);padding-right:.08em}.phase-emoji{font-size:2.2rem;line-height:1}.run h2{font:700 clamp(1.6rem,7vw,2.4rem)/1.08 Georgia,serif}.instructions{max-width:38ch;margin:auto;color:var(--mut);min-height:2.5em}.run-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.progress-dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.progress-dots span{width:10px;height:10px;border:1px solid var(--line);border-radius:50%}.progress-dots .done{background:var(--acc)}.progress-dots .current{border:2px solid var(--acc)}.next{padding:12px;border-radius:10px;background:var(--panel);font-size:.86rem;color:var(--mut)}.completion{padding:36px 12px;text-align:center;display:grid;gap:15px}.completion strong{font-size:3rem;color:var(--acc)}.rest{--acc:#e3be83;--ink:#392917}.status{font-size:.84rem;color:var(--mut);min-height:1.4em}.footer{margin-top:19px;color:var(--mut);font-size:.73rem}
+@media(max-width:360px){main{padding:16px 10px 30px}.exercise{grid-template-columns:36px minmax(0,1fr) 62px 36px;gap:4px}.exercise .toggle,.exercise .delete{width:36px}.settings{gap:7px}.mode{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>🧘 Dehn-Pause <span style="font-size:12px;color:var(--mut)">Reserve LH-34</span></h1>
-    <button id="startBtn">▶ Routine starten</button>
-  </header>
-  <p class="hint">Eigene kurze Dehn-Routine mit Timer und Sprachansage. Übungen antippen, Dauer anpassen, loslegen. Alles lokal gespeichert.</p>
-  <label>Pause zwischen Übungen (Sekunden) <input type="number" id="pauseSec" min="0" max="60" value="10"></label>
-  <div id="list"></div>
-  <p><button class="ghost" id="addBtn">+ Übung hinzufügen</button></p>
-
-  <div id="run">
-    <div id="runEmo">🧘</div>
-    <div id="runName">–</div>
-    <div id="runTime">0:00</div>
-    <div id="runPhase"></div>
-    <div id="dots"></div>
-    <p style="margin-top:18px;"><button class="ghost" id="stopBtn">Routine stoppen</button></p>
+<main>
+<header><div class="brand">24times26 · Lifehelp</div><label class="check"><input type="checkbox" id="speech" checked>Ansage</label></header>
+<section id="setup">
+  <h1>Bewegungs-Pause</h1>
+  <p class="hint">Deine kurze Auszeit zum Dehnen, Mobilisieren oder Trainieren.</p>
+  <nav class="modes" aria-label="Trainingsart">
+    <button type="button" class="mode" data-mode="stretch"><span>🌿</span>Dehnen<small>Flexibilität</small></button>
+    <button type="button" class="mode" data-mode="physio"><span>🤲</span>Physio<small>Mobilität</small></button>
+    <button type="button" class="mode" data-mode="hiit"><span>⚡</span>HIIT<small>Intervalle</small></button>
+  </nav>
+  <p id="modeHint" class="hint"></p>
+  <div class="card">
+    <h2>Vorlagen</h2>
+    <div class="presets" id="presets"></div>
+    <p class="preset-name" id="presetName"></p>
   </div>
-</div>
+  <div class="start-bar"><button type="button" class="primary wide" id="startBtn">Routine starten</button></div>
+  <p class="status" id="setupStatus" role="status"></p>
+  <div class="card settings">
+    <label class="field">Pause / Erholung (Sek.)<input id="pauseSec" type="number" min="0" max="180" step="1"></label>
+    <label class="field">Durchgänge<input id="rounds" type="number" min="1" max="10" step="1"></label>
+    <label class="check"><input id="lastRest" type="checkbox">Letzte Erholung</label>
+  </div>
+  <div class="between subhead"><h2>Deine Übungen</h2><span class="summary" id="total">0:00</span></div>
+  <p class="hint">Zeit in Sekunden. Häkchen aktiviert die Übung.</p>
+  <div id="list"></div>
+  <button type="button" id="addBtn" class="wide">+ Übung hinzufügen</button>
+  <p class="footer">Bewege dich in deinem angenehmen Bereich. Physio-Vorlagen sind allgemeine Mobilisationsübungen. Persönliche Übungen kannst du nach deinem Therapieplan erfassen.</p>
+</section>
+<section id="run" hidden class="run">
+  <div class="workout-head"><span class="caption" id="runMode"></span><button type="button" id="stopBtn">Beenden</button></div>
+  <p class="caption" id="runPhase" aria-live="polite"></p>
+  <div class="ring" id="ring"><div class="ring-in"><span class="phase-emoji" id="runEmo"></span><div id="runTime" class="timer">0:00</div><span class="small" id="runRemaining"></span></div></div>
+  <h2 id="runName"></h2>
+  <p class="instructions" id="runNote"></p>
+  <div id="dots" class="progress-dots" aria-hidden="true"></div>
+  <div class="next" id="next"></div>
+  <div class="run-buttons"><button type="button" class="primary" id="pauseBtn">Pausieren</button><button type="button" id="skipBtn">Weiter</button></div>
+  <p class="status" id="runStatus" role="status"></p>
+</section>
+<section id="done" class="completion" hidden>
+  <strong>✓</strong><h1>Geschafft!</h1><p id="doneText" class="hint"></p>
+  <button type="button" id="repeatBtn" class="primary wide">Noch einmal</button><button type="button" id="backBtn" class="wide">Zur Übersicht</button>
+</section>
+</main>
 <script>
 (() => {
-  const $ = s => document.querySelector(s);
-  const KEY = 'dehnPauseV1';
-  const EMOS = ['🧘', '🙆', '🤸', '🦒', '🐍', '🧗', '🚶', '💪'];
-  const DEF = [
-    { emo: '🦒', name: 'Nacken dehnen', sec: 30, on: true },
-    { emo: '🙆', name: 'Schultern rollen', sec: 30, on: true },
-    { emo: '🤸', name: 'Rücken strecken', sec: 45, on: true },
-    { emo: '🐍', name: 'Katze-Kuh (Rücken)', sec: 45, on: true },
-    { emo: '🧘', name: 'Tiefer Atem', sec: 60, on: true },
-  ];
-  let exs = load();
-  let running = false, idx = 0, left = 0, phase = 'ex', tickId = 0;
-  function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(d) && d.length) return d; } catch (e) {} return DEF; }
-  function save() { localStorage.setItem(KEY, JSON.stringify(exs)); }
-  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-  function speak(t) {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const KEY = 'dehnPauseV2';
+  const EMOJIS = ['🧘','🙆','🤸','🦒','🐍','🧗','🚶','💪','🦵','🪑','🌿','⚡'];
+  const exercise = (emo, name, sec, note = '') => ({ emo, name, sec, note, on: true });
+  const MODES = {
+    stretch: {
+      title: 'Dehn-Pause', accent: '#b9e0a1', ink: '#18301f',
+      hint: 'Ruhige Dehnungen mit sanftem Zug und entspanntem Atem.',
+      presets: [
+        { name: 'Büro-Pause', pause: 10, rounds: 1, lastRest: false, exs: [
+          exercise('🦒','Nacken dehnen',30,'Kopf sanft zur Seite neigen, nach der Hälfte wechseln.'),
+          exercise('🙆','Schultern rollen',30,'Schultern langsam nach hinten und vorne kreisen.'),
+          exercise('🤸','Rücken strecken',45,'Arme nach oben strecken, ruhig weiteratmen.'),
+          exercise('🐍','Katze-Kuh',45,'Im Vierfüsslerstand Rücken langsam runden und lösen.'),
+          exercise('🧘','Ruhig atmen',60,'Bequem sitzen oder stehen und gleichmässig atmen.')
+        ]},
+        { name: 'Ganzkörper', pause: 10, rounds: 1, lastRest: false, exs: [
+          exercise('🙆','Brust öffnen',40,'Hände hinter dem Rücken locker zusammenführen.'),
+          exercise('🤸','Seitlich strecken',40,'Einen Arm über den Kopf führen, Seiten wechseln.'),
+          exercise('🦵','Waden dehnen',40,'Mit Händen an der Wand ein Bein nach hinten stellen; wechseln.'),
+          exercise('🦵','Oberschenkel dehnen',40,'Im Stand mit Halt einen Fuss Richtung Gesäss führen; wechseln.'),
+          exercise('🧘','Ruhig atmen',40,'In einer bequemen Position ruhig atmen.')
+        ]}
+      ]
+    },
+    physio: {
+      title: 'Physio-Pause', accent: '#a8d8e6', ink: '#17313a',
+      hint: 'Sanfte, kontrollierte Mobilisation. Nutze auch eigene Übungen aus deinem Therapieplan.',
+      presets: [
+        { name: 'Sanfte Mobilität', pause: 10, rounds: 1, lastRest: false, exs: [
+          exercise('🙆','Schulterkreisen',40,'Kleine, langsame Kreise in beide Richtungen.'),
+          exercise('🪑','Becken kippen',40,'Im Sitzen das Becken behutsam vor- und zurückkippen.'),
+          exercise('🦵','Knie strecken',40,'Im Sitzen abwechselnd ein Bein bequem anheben und senken.'),
+          exercise('🦵','Fussgelenke bewegen',40,'Im Sitzen Füsse heben, senken und locker kreisen.'),
+          exercise('🚶','Gewicht verlagern',40,'Mit Halt langsam Gewicht von einem Bein aufs andere verlagern.')
+        ]},
+        { name: 'Rücken & Schulter', pause: 10, rounds: 1, lastRest: false, exs: [
+          exercise('🐍','Katze-Kuh',40,'Rücken langsam runden und lösen; nur im bequemen Bewegungsbereich.'),
+          exercise('🪑','Brustkorb drehen',40,'Im Sitzen Oberkörper sanft zu beiden Seiten drehen.'),
+          exercise('🙆','Schulterblätter bewegen',40,'Schultern locker lassen und Schulterblätter sanft zusammenführen.'),
+          exercise('🙆','Arme heben',40,'Arme langsam im angenehmen Bereich heben und senken.')
+        ]}
+      ]
+    },
+    hiit: {
+      title: 'HIIT-Pause', accent: '#f4bc83', ink: '#382513',
+      hint: 'Kurze Belastung im Wechsel mit Erholung. Wähle dein Tempo selbst und wärme dich vorher auf.',
+      presets: [
+        { name: '7-Minuten-Training', pause: 20, rounds: 1, lastRest: true, exs: [
+          exercise('🚶','Zügig marschieren',40,'Knie und Arme im selbst gewählten Tempo bewegen.'),
+          exercise('🪑','Stuhl-Kniebeugen',40,'Gesäss kontrolliert zum Stuhl führen und wieder aufstehen.'),
+          exercise('💪','Wand-Liegestütze',40,'Hände an die Wand, Oberkörper heranführen und wegdrücken.'),
+          exercise('🤸','Seitwärtsschritte',40,'Seitlich treten und Arme locker mitbewegen.'),
+          exercise('🦵','Knieheben',40,'Knie abwechselnd in bequemer Höhe anheben.'),
+          exercise('🦵','Hüfte nach hinten',40,'Mit leicht gebeugten Knien aus der Hüfte nach vorne neigen und aufrichten.'),
+          exercise('🚶','Schnelle Schritte',40,'Kurze Schritte am Platz; zum Ende das Tempo reduzieren.')
+        ]},
+        { name: 'Kurze Intervallpause', pause: 20, rounds: 1, lastRest: true, exs: [
+          exercise('🚶','Marschieren',30,'Arme und Beine im eigenen Tempo bewegen.'),
+          exercise('🪑','Aufstehen und hinsetzen',30,'Stabilen Stuhl verwenden und kontrolliert bewegen.'),
+          exercise('💪','Wand-Liegestütze',30,'Bewegung gleichmässig ausführen.'),
+          exercise('🤸','Seitwärtsschritte',30,'Seitlich treten und locker mit den Armen arbeiten.')
+        ]}
+      ]
+    }
+  };
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const bound = (value, min, max, fallback) => {
+    if (value === '' || value === null || value === undefined) return fallback;
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.round(Math.max(min, Math.min(max,n))) : fallback;
+  };
+  function normalizeRoutine(value, fallback) {
+    const source = value && typeof value === 'object' ? value : fallback;
+    return {
+      name: typeof source.name === 'string' ? source.name : fallback.name,
+      pause: bound(source.pause,0,180,fallback.pause),
+      rounds: bound(source.rounds,1,10,fallback.rounds),
+      lastRest: typeof source.lastRest === 'boolean' ? source.lastRest : fallback.lastRest,
+      exs: (Array.isArray(source.exs) ? source.exs : fallback.exs).filter(e => e && typeof e === 'object').map(e => ({
+        emo: typeof e.emo === 'string' ? e.emo : '🧘',
+        name: typeof e.name === 'string' ? e.name : 'Übung',
+        sec: bound(e.sec,5,600,30),
+        note: typeof e.note === 'string' ? e.note : '',
+        on: e.on !== false
+      }))
+    };
+  }
+  function read(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function parse(raw) { try { return JSON.parse(raw); } catch { return null; } }
+  function load() {
+    const old = parse(read(KEY));
+    const routines = {};
+    for (const [id, definition] of Object.entries(MODES)) {
+      routines[id] = normalizeRoutine(old?.routines?.[id],definition.presets[0]);
+    }
+    if (!old) {
+      const legacy = parse(read('dehnPauseV1'));
+      if (Array.isArray(legacy)) routines.stretch = normalizeRoutine({
+        ...routines.stretch, name:'Meine bisherige Dehn-Routine · angepasst', exs:legacy,
+        pause:read('dehnPausePause')
+      },routines.stretch);
+    }
+    return {
+      mode: Object.hasOwn(MODES,old?.mode) ? old.mode : 'stretch',
+      speech: old?.speech !== false,
+      routines
+    };
+  }
+  const state = load();
+  let session = null, ticker = null, wakeLock = null;
+  function save() { try { localStorage.setItem(KEY,JSON.stringify(state)); } catch {} }
+  const routine = () => state.routines[state.mode];
+  const fmt = seconds => Math.floor(Math.max(0,seconds)/60) + ':' + String(Math.max(0,seconds)%60).padStart(2,'0');
+  function phasesFor(r) {
+    const active = r.exs.filter(e=>e.on);
+    const items = [];
+    for (let round = 1; round <= r.rounds; round++) {
+      active.forEach((e,i) => {
+        const last = round === r.rounds && i === active.length-1;
+        items.push({...e, kind:'work', round, number:i+1});
+        if (r.pause > 0 && (!last || r.lastRest)) {
+          items.push({kind:'rest',name:'Erholung',emo:'🌬️',sec:r.pause,note:'Atme ruhig und lockere dich.',round,number:i+1});
+        }
+      });
+    }
+    return items;
+  }
+  const duration = phases => phases.reduce((sum,p)=>sum+p.sec,0);
+  function make(tag, props = {}, text = '') {
+    const node = document.createElement(tag);
+    for (const [key,value] of Object.entries(props)) {
+      if (key === 'className') node.className = value;
+      else node.setAttribute(key,value);
+    }
+    node.textContent = text;
+    return node;
+  }
+  function applyTheme() {
+    const mode = MODES[state.mode];
+    document.documentElement.style.setProperty('--acc',mode.accent);
+    document.documentElement.style.setProperty('--ink',mode.ink);
+  }
+  function speak(text) {
+    if (!state.speech || !('speechSynthesis' in window)) return;
     try {
-      if (!('speechSynthesis' in window)) return;
-      const u = new SpeechSynthesisUtterance(t); u.lang = 'de-CH'; u.rate = 1.05;
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
-    } catch (e) {}
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang='de-CH';
+      speechSynthesis.speak(utterance);
+    } catch {}
+  }
+  function stopSpeech() { try { window.speechSynthesis?.cancel(); } catch {} }
+  function updateTotal() {
+    const r = routine(), items = phasesFor(r);
+    const sec = duration(items);
+    $('total').textContent=fmt(sec);
+    $('startBtn').disabled=!items.length;
+    $('startBtn').textContent=items.length ? 'Routine starten · '+fmt(sec) : 'Übungen auswählen';
+    $('presetName').textContent='Aktuell: '+r.name;
+    save();
+  }
+  function markCustom() {
+    const r = routine();
+    if (!r.name.endsWith(' · angepasst')) r.name += ' · angepasst';
+    updateTotal();
   }
   function render() {
-    save();
-    const l = $('#list'); l.innerHTML = '';
-    exs.forEach((e, i) => {
-      const d = document.createElement('div');
-      d.className = 'ex';
-      d.innerHTML = '<button class="ck' + (e.on ? ' on' : '') + '">' + (e.on ? '✓' : '') + '</button>' +
-        '<span class="emo" title="anderes Emoji">' + e.emo + '</span>' +
-        '<input class="nm" maxlength="24" value="' + esc(e.name) + '">' +
-        '<input class="dur" type="number" min="5" max="600" value="' + e.sec + '" title="Sekunden"> s' +
-        '<span class="del">✕</span>';
-      d.querySelector('.ck').onclick = ev => { e.on = !e.on; save(); render(); };
-      d.querySelector('.emo').onclick = () => { e.emo = EMOS[(EMOS.indexOf(e.emo) + 1) % EMOS.length]; save(); render(); };
-      d.querySelector('.nm').oninput = ev => { e.name = ev.target.value; save(); };
-      d.querySelector('.dur').oninput = ev => { e.sec = Math.max(5, Math.min(600, +ev.target.value || 30)); save(); };
-      d.querySelector('.del').onclick = () => { exs.splice(i, 1); save(); render(); };
-      l.appendChild(d);
-    });
-  }
-  $('#addBtn').onclick = () => { exs.push({ emo: '🧘', name: 'Neue Übung', sec: 30, on: true }); save(); render(); };
-  $('#pauseSec').oninput = e => localStorage.setItem('dehnPausePause', e.target.value);
-  $('#pauseSec').value = localStorage.getItem('dehnPausePause') || 10;
-
-  function fmt(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-  function start() {
-    const sel = exs.filter(e => e.on);
-    if (!sel.length) { alert('Bitte mindestens eine Übung auswählen.'); return; }
-    running = true; idx = 0; $('#run').classList.add('on');
-    document.querySelector('header').style.display = 'none';
-    $('#list').style.display = 'none';
-    nextEx();
-  }
-  function nextEx() {
-    const sel = exs.filter(e => e.on);
-    if (idx >= sel.length) return done();
-    phase = 'ex'; left = sel[idx].sec;
-    $('#runEmo').textContent = sel[idx].emo;
-    $('#runName').textContent = sel[idx].name;
-    $('#runPhase').textContent = 'Übung ' + (idx + 1) + ' von ' + sel.length;
-    speak(sel[idx].name);
-    renderDots();
-    clearInterval(tickId); tickId = setInterval(step, 1000); step();
-  }
-  function step() {
-    if (!running) return;
-    left--;
-    $('#runTime').textContent = fmt(left);
-    if (left <= 0) {
-      clearInterval(tickId);
-      const sel = exs.filter(e => e.on);
-      idx++;
-      if (idx >= sel.length) return done();
-      phase = 'pause'; left = Math.max(0, +($('#pauseSec').value || 10));
-      $('#runEmo').textContent = '⏸️';
-      $('#runName').textContent = 'Pause';
-      $('#runPhase').textContent = 'Danach: ' + sel[idx].name;
-      speak('Pause. Danach: ' + sel[idx].name);
-      renderDots();
-      tickId = setInterval(step, 1000);
+    const r = routine();
+    applyTheme();
+    for (const button of document.querySelectorAll('[data-mode]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.mode===state.mode));
     }
+    $('modeHint').textContent=MODES[state.mode].hint;
+    $('speech').checked=state.speech;
+    $('pauseSec').value=r.pause; $('rounds').value=r.rounds; $('lastRest').checked=r.lastRest;
+    const templates = MODES[state.mode].presets.map(p=>{
+      const button=make('button',{type:'button'},p.name+' · '+fmt(duration(phasesFor(p))));
+      button.onclick=()=>{
+        if (r.name.endsWith(' · angepasst') && !confirm('Deine angepasste Routine durch diese Vorlage ersetzen?')) return;
+        state.routines[state.mode]=copy(p);
+        $('setupStatus').textContent='Vorlage geladen.';
+        render();
+      };
+      return button;
+    });
+    $('presets').replaceChildren(...templates);
+    $('list').replaceChildren(...r.exs.map((e,i)=>{
+      const row=make('div',{className:'exercise'+(e.on?'':' off')});
+      const toggle=make('button',{type:'button',className:'toggle','aria-pressed':String(e.on),'aria-label':'Übung '+(i+1)+' aktivieren/deaktivieren'},e.on?'✓':'○');
+      toggle.onclick=()=>{e.on=!e.on;markCustom();render();};
+      const name=make('input',{className:'name',maxlength:'60','aria-label':'Name der Übung '+(i+1)});
+      name.value=e.name;
+      name.oninput=()=>{e.name=name.value;markCustom();};
+      const sec=make('input',{className:'duration',type:'number',min:'5',max:'600',step:'1','aria-label':'Dauer der Übung '+(i+1)+' in Sekunden'});
+      sec.value=e.sec;
+      sec.onchange=()=>{e.sec=bound(sec.value,5,600,e.sec);sec.value=e.sec;markCustom();};
+      const del=make('button',{type:'button',className:'delete','aria-label':'Übung '+(i+1)+' löschen'},'×');
+      del.onclick=()=>{r.exs.splice(i,1);markCustom();render();};
+      const line=make('div',{className:'emoji'});
+      const emoji=make('button',{type:'button','aria-label':'Symbol ändern'},e.emo);
+      emoji.onclick=()=>{e.emo=EMOJIS[(EMOJIS.indexOf(e.emo)+1)%EMOJIS.length];emoji.textContent=e.emo;markCustom();};
+      const note=make('input',{className:'small',placeholder:'Anleitung (optional)','aria-label':'Anleitung zur Übung '+(i+1)});
+      note.value=e.note; note.oninput=()=>{e.note=note.value;markCustom();};
+      line.append(emoji,note);row.append(toggle,name,sec,del,line);
+      return row;
+    }));
+    updateTotal();
   }
-  function renderDots() {
-    const sel = exs.filter(e => e.on);
-    $('#dots').innerHTML = sel.map((e, i) => '<span class="' + (i < idx ? 'done' : i === idx ? 'now' : '') + '"></span>').join('');
+  function show(id) {
+    for (const section of ['setup','run','done']) $(section).hidden=section!==id;
   }
-  function done() {
-    running = false; clearInterval(tickId);
-    $('#runEmo').textContent = '🎉';
-    $('#runName').textContent = 'Geschafft!';
-    $('#runTime').textContent = '';
-    $('#runPhase').textContent = 'Routine fertig — gut gemacht.';
-    speak('Routine fertig. Gut gemacht!');
-    $('#dots').innerHTML = '';
+  async function keepAwake() {
+    if (!session || session.paused || wakeLock || !navigator.wakeLock || document.hidden) return;
+    const current=session;
+    try {
+      const lock=await navigator.wakeLock.request('screen');
+      if (session!==current || current.paused || document.hidden || wakeLock) { await lock.release(); return; }
+      wakeLock=lock;
+      lock.addEventListener('release',()=>{if(wakeLock===lock) wakeLock=null;});
+    } catch {}
   }
-  $('#startBtn').onclick = start;
-  $('#stopBtn').onclick = () => location.reload();
+  function releaseAwake() {
+    const lock=wakeLock;wakeLock=null;
+    if(lock) lock.release().catch(()=>{});
+  }
+  function start() {
+    if(session) return;
+    const steps=phasesFor(routine());
+    if(!steps.length) return;
+    session={steps,index:0,deadline:Date.now()+steps[0].sec*1000,paused:false,remaining:0,skipped:false};
+    $('runMode').textContent=MODES[state.mode].title+' · '+routine().name.replace(' · angepasst','');
+    $('runStatus').textContent='';
+    show('run');
+    renderPhase(true);
+    ticker=setInterval(tick,100);
+    keepAwake();
+  }
+  function renderPhase(announce) {
+    const current=session.steps[session.index], next=session.steps[session.index+1];
+    $('run').classList.toggle('rest',current.kind==='rest');
+    $('runPhase').textContent=(current.kind==='rest'?'Erholung':'Übung '+current.number)+' · Runde '+current.round+' / '+routine().rounds;
+    $('runName').textContent=current.name || 'Übung';
+    $('runEmo').textContent=current.emo;
+    $('runNote').textContent=current.note;
+    $('next').textContent=next?'Danach: '+(next.name || 'Übung')+' · '+fmt(next.sec):'Letztes Intervall';
+    $('dots').replaceChildren(...session.steps.flatMap((p,i)=>p.kind==='work'?[make('span',{className:i<session.index?'done':i===session.index?'current':''})]:[]));
+    if(announce) speak((current.name || 'Übung')+(current.kind==='work' && current.note?'. '+current.note:''));
+    renderTime();
+  }
+  function renderTime() {
+    if(!session) return;
+    const phase=session.steps[session.index];
+    const ms=Math.max(0,session.paused?session.remaining:session.deadline-Date.now());
+    const left=Math.ceil(ms/1000);
+    const rest=session.steps.slice(session.index+1).reduce((sum,p)=>sum+p.sec,0);
+    $('runTime').textContent=fmt(left);
+    $('runRemaining').textContent='Noch '+fmt(left+rest)+' gesamt';
+    $('ring').style.setProperty('--progress',(360*(1-ms/(phase.sec*1000)))+'deg');
+    $('pauseBtn').textContent=session.paused?'Fortsetzen':'Pausieren';
+  }
+  function tick() {
+    if(!session || session.paused) return;
+    const now=Date.now();let changed=false;
+    while(session&&now>=session.deadline) {
+      session.index++;
+      if(session.index>=session.steps.length) {finish();return;}
+      session.deadline+=session.steps[session.index].sec*1000;
+      changed=true;
+    }
+    if(changed) renderPhase(true); else renderTime();
+  }
+  function togglePause() {
+    if(!session) return;
+    if(session.paused) {
+      session.deadline=Date.now()+session.remaining;
+      session.paused=false;
+      $('runStatus').textContent='Fortgesetzt.';
+      keepAwake();
+    } else {
+      tick();
+      if(!session) return;
+      session.remaining=Math.max(0,session.deadline-Date.now());
+      session.paused=true;
+      stopSpeech();releaseAwake();
+      $('runStatus').textContent='Pausiert.';
+    }
+    renderTime();
+  }
+  function skip() {
+    if(!session) return;
+    session.skipped=true;session.index++;
+    if(session.index>=session.steps.length) {finish();return;}
+    session.remaining=session.steps[session.index].sec*1000;
+    session.deadline=Date.now()+session.remaining;
+    renderPhase(!session.paused);
+  }
+  function cleanup() {
+    clearInterval(ticker);ticker=null;
+    session=null;stopSpeech();releaseAwake();
+  }
+  function finish() {
+    const planned=duration(session.steps), skipped=session.skipped;
+    cleanup();
+    $('doneText').textContent=skipped?'Alle ausgewählten Intervalle bearbeitet.':'Deine '+fmt(planned)+'-Routine ist abgeschlossen.';
+    show('done');speak('Routine fertig. Gut gemacht!');
+  }
+  $('speech').onchange=e=>{state.speech=e.target.checked;if(!state.speech)stopSpeech();save();};
+  document.querySelectorAll('[data-mode]').forEach(button=>{
+    button.onclick=()=>{state.mode=button.dataset.mode;$('setupStatus').textContent='';render();};
+  });
+  $('pauseSec').onchange=e=>{routine().pause=bound(e.target.value,0,180,routine().pause);e.target.value=routine().pause;markCustom();};
+  $('rounds').onchange=e=>{routine().rounds=bound(e.target.value,1,10,routine().rounds);e.target.value=routine().rounds;markCustom();};
+  $('lastRest').onchange=e=>{routine().lastRest=e.target.checked;markCustom();};
+  $('addBtn').onclick=()=>{routine().exs.push(exercise('🧘','Neue Übung',30));markCustom();render();};
+  $('startBtn').onclick=start;
+  $('stopBtn').onclick=()=>{cleanup();show('setup');render();};
+  $('pauseBtn').onclick=togglePause;
+  $('skipBtn').onclick=skip;
+  $('repeatBtn').onclick=start;
+  $('backBtn').onclick=()=>{stopSpeech();show('setup');render();};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();keepAwake();}});
   render();
 })();
 </script>
