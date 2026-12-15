@@ -81,6 +81,20 @@
   .recipe-editor::backdrop { background:#18282077; }
   #recipeForm { display:grid; gap:8px; }
   #recipeForm .row>* { flex:1; }
+  #gExcl { width:100%; }
+  details.day { margin-top:0; font-size:inherit; color:inherit; }
+  details.day>summary { list-style:none; display:flex; align-items:center; cursor:pointer; }
+  details.day>summary::-webkit-details-marker { display:none; }
+  details.day>summary h3 { margin:0; flex:1; }
+  details.day>summary::after { content:'▾'; color:var(--mut); }
+  details.day[open]>summary::after { content:'▴'; }
+  .wk { width:100%; border-collapse:collapse; table-layout:fixed; }
+  .wk th { font-size:.72rem; font-weight:800; color:var(--mut); padding:4px 2px; text-align:center; }
+  .wk th[scope=row] { width:1.9rem; color:var(--fg); }
+  .wk td { padding:2px; vertical-align:top; }
+  .cell { width:100%; min-height:62px; padding:5px; font-size:.72rem; font-weight:700; line-height:1.2; text-align:left; background:#f0eee4; color:var(--fg); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:block; }
+  .cell .cn { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word; }
+  .cell small { display:block; color:var(--mut); font-weight:600; font-size:.64rem; margin-top:3px; }
   [hidden] { display:none!important; }
   </style>
 </head>
@@ -106,13 +120,16 @@
     <div class="row" style="margin-top:10px">
       <button id="gen">Wochenplan vorschlagen</button>
       <button class="ghost" id="export">Daten sichern</button>
-      <label class="hint">Import<input type="file" id="import" accept="application/json"></label>
+      <button class="ghost" id="importBtn">Import</button><input type="file" id="import" accept="application/json" hidden>
     </div>
   </div>
   <div id="banner"></div>
 
   <h2>Wochenplan</h2>
   <div class="panel" id="weekSum"></div>
+  <div id="weekTable"></div>
+  <p class="hint">✎ = angepasste Variante (Tofu, Ballaststoffe oder vegetarisch). Tippe auf ein Feld für die Details.</p>
+  <h2>Tage im Detail</h2>
   <div id="days"></div>
 
   </section>
@@ -284,7 +301,7 @@
     ['d108','Smoothie-Bowl','USA','🫐','b',260,6,42,6,7,1,[['ban',1,'Stück'],['ber',100,'g'],['yo',100,'g'],['oat',30,'g'],['hon',10,'g']]]
   ];
   // ---------- Recipe catalog and versioned local state ----------
-  Object.assign(ING, {bas:'Basilikum',coco:'Kakao',was:'Wasabi',duck:'Ente',ses:'Sesam',tah:'Tahin',bul:'Bulgur',dough:'Pizzateig',las:'Lasagneblätter',lamb:'Lammfleisch',clams:'Muscheln',vstock:'Gemüsebouillon',mstock:'Fleischbouillon',ricecake:'Reiskuchen',paneer:'Paneer'});
+  Object.assign(ING, {bas:'Basilikum',coco:'Kakao',was:'Wasabi',duck:'Ente',ses:'Sesam',tah:'Tahin',bul:'Bulgur',dough:'Pizzateig',las:'Lasagneblätter',lamb:'Lammfleisch',clams:'Muscheln',vstock:'Gemüsebouillon',mstock:'Fleischbouillon',ricecake:'Reiskuchen',paneer:'Paneer',berb:'Berbere'});
   const corrected = {
     d01:[['pas','dough',200,'g'],['bas','bas',5,'g']],d05:[['bas','bas',5,'g']],
     d06:[['pas','las',80,'g']],d08:[['sal','sal',1,'Prise']],d10:[['yo','yo',100,'g'],['coco','coco',5,'g']],
@@ -293,12 +310,14 @@
     d44:[['nud','nud',80,'g']],d48:[['duck','duck',250,'g'],['pas','tort',2,'Stück']],
     d52:[['ses','ses',5,'g']],d53:[['ses','ses',5,'g']],d55:[['ric','ricecake',180,'g']],
     d59:[['ch','ch',80,'g']],d60:[['ch','ch',100,'g']],d67:[['rb','lamb',200,'g']],d71:[['rb','lamb',250,'g']],
-    d73:[['gar','gar',1,'Zehe']],d74:[['tah','tah',20,'g']],d76:[['bul','bul',80,'g']],d77:[['ber','ber',0,'']],
+    d73:[['gar','gar',1,'Zehe']],d74:[['tah','tah',20,'g']],d76:[['bul','bul',80,'g']],d77:[['ber','berb',2,'TL']],
     d84:[['rb','rb',250,'g']],d87:[['sh','clams',150,'g']]
   };
   D.forEach(d=>{for(const [old,key,qty,unit] of corrected[d[0]]||[]){const i=d[11].findIndex(v=>v[0]===old&&v[1]===0);if(i>=0)d[11][i]=[key,qty,unit];}
     d[11]=d[11].filter(v=>v[1]>0&&ING[v[0]]);
   });
+  const MIN=[35,20,40,90,10,75,40,20,45,40,30,30,20,45,15,40,60,70,50,35,25,15,30,30,25,45,40,35,50,35,60,60,40,45,30,25,30,15,60,35,40,30,30,40,35,30,25,90,60,40,40,35,30,30,25,50,75,35,55,10,80,45,35,50,30,30,90,25,50,80,90,40,30,15,40,60,70,40,35,20,25,40,30,90,25,50,40,70,50,55,50,15,50,15,40,40,15,35,45,30,10,25,25,10,10,10,40,5];
+  const TIMES=Object.fromEntries(D.map((d,i)=>[d[0],MIN[i]]));
   D[0][10]=1; // the corrected Margherita ingredient list contains no meat
   const MEALS=[['b','Frühstück'],['l','Mittagessen'],['d','Abendessen']];
   const ANIMAL=new Set(['hx','sw','rb','la','th','sh','sc','ba','duck','lamb','clams','mstock']);
@@ -311,7 +330,7 @@
   const allRecipes=()=>D.concat(state?.custom||[]);
   const dish=id=>allRecipes().find(d=>d[0]===id);
   function ingredients(d,v=''){
-    let list=d[11].map(x=>({id:x[0],qty:x[1],unit:x[2]}));
+    let list=d[11].map(x=>({id:x[0],qty:x[1],unit:x[2]==='Zehen'?'Zehe':(x[0]==='brd'&&x[2]==='Scheiben')?'Stück':x[2]}));
     if(v==='v'){
       const hadAnimal=list.some(x=>ANIMAL.has(x.id));
       list=list.filter(x=>!ANIMAL.has(x.id)).map(x=>x.id==='brd2'?{...x,id:'vstock'}:x);
@@ -327,7 +346,9 @@
     // Offer explicit recipe modifications only when the ingredients change.
     const out=[''];
     if(canConvert&&!knownVeg&&list.some(x=>ANIMAL.has(x.id)||x.id==='brd2'))out.push('v');
-    out.push('p','f');
+    // Zusätze nur anbieten, wo sie etwas bringen.
+    if(d[6]<22&&!list.some(x=>x.id==='tofu'))out.push('p');
+    if(d[9]<7)out.push('f');
     return out;
   }
   function isVeg(d,v){
@@ -336,9 +357,16 @@
     return !list.some(x=>ANIMAL.has(x.id)||x.id==='brd2');
   }
   function nutrition(d,v){
-    if(v||d[0].startsWith('c'))return null; // modified recipes have no verified nutrition values
-    return base(d);
+    if(d[0].startsWith('c')||v==='v')return null; // Eigene und umgewandelte Rezepte: keine Werte
+    const b=base(d);
+    if(v==='p')return {k:b.k+80,p:b.p+10,c:b.c+2,f:b.f+5,fi:b.fi+1};
+    if(v==='f')return d[4]==='b'?{k:b.k+150,p:b.p+5,c:b.c+27,f:b.f+3,fi:b.fi+4}:{k:b.k+140,p:b.p+10,c:b.c+24,f:b.f+1,fi:b.fi+6};
+    return b;
   }
+  const qtyText=(x,mult=1)=>{const q=Number((x.qty*mult).toFixed(2));
+    if(x.unit==='Stück')return q+'× '+ING[x.id];
+    if(x.unit==='Zehe')return q+(q===1?' Zehe ':' Zehen ')+ING[x.id];
+    return q+' '+(x.unit==='Prise'&&q!==1?'Prisen':x.unit)+' '+ING[x.id];};
   const variantName=v=>({'':'Basis',v:'Tofu-Variante',p:'+ Tofu',f:'+ Ballaststoffe'})[v]||'Basis';
   function exclusions(list){
     return list.map(term=>{
@@ -407,7 +435,7 @@
   function meta(d){
     const estimate=d[4]==='b'?15:d[4].includes('l')?30:45;
     const animal=ingredients(d).some(x=>ANIMAL.has(x.id));
-    return state.meta[d[0]]||{time:estimate,cost:animal?7:4,method:recipes[d[0]]||'',notes:''};
+    return state.meta[d[0]]||{time:TIMES[d[0]]??estimate,cost:animal?7:4,method:recipes[d[0]]||'',notes:''};
   }
   const ingredientKey=(id,unit)=>id+'|'+unit;
   function parseIngredients(text,create=false){
@@ -436,28 +464,45 @@
     };
     // Retain locked meals only if still compatible with the selected filters.
     settings.plan.forEach((e,i)=>{if(!settings.locked[i]||!e)return;if(valid(dish(e[0]),e[1],i,settings)){plan[i]=e.slice();take(plan[i]);}else notes[i]='Sperre aufgehoben: Gericht passt nicht zu den Filtern.';});
+    const T=settings.t,shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+    const nut=e=>nutrition(dish(e[0]),e[1])||nutrition(dish(e[0]),'')||{k:0,p:0,fi:0};
+    const dishScore=(e,prior,spentNow,slot)=>{
+      const d=dish(e[0]),m=meta(d),ings=ingredients(d,e[1]);
+      const isLeftover=settings.home.leftovers&&prior&&prior[0]===e[0]&&prior[1]===e[1];
+      const stocked=ings.filter(x=>(stock.get(ingredientKey(x.id,x.unit))||0)>=x.qty*settings.portions).length;
+      const cost=m.cost*settings.portions;
+      const preference=fav.some(f=>(d[1]+' '+d[2]).toLowerCase().includes(f));
+      const budgetTarget=settings.home.budget?Math.max(0,(settings.home.budget-spentNow)/Math.max(1,21-slot)):0;
+      return (used.has(e[0])?-4:3)+(isLeftover?10:0)+stocked*.65+(preference?3:0)+(e[1]?-1.2:0)
+        -(settings.home.budget?Math.max(0,cost-budgetTarget)*.3:0);
+    };
+    const dayError=(K,P,F)=>Math.abs(K-T.k)/T.k*10+Math.max(0,T.p-P)/T.p*5+Math.max(0,T.fi-F)/T.fi*3+(K>T.k*1.1?(K-T.k*1.1)/T.k*10:0);
     for(let day=0;day<7;day++){
-      const slots=[day*3,day*3+1,day*3+2];
-      for(const slot of slots){
-        if(plan[slot])continue;
+      const free=[day*3,day*3+1,day*3+2].filter(s=>!plan[s]);
+      if(!free.length)continue;
+      const fixed=[day*3,day*3+1,day*3+2].filter(s=>plan[s]).reduce((a,s)=>{const n=nut(plan[s]);return {k:a.k+n.k,p:a.p+n.p,fi:a.fi+n.fi};},{k:0,p:0,fi:0});
+      const pools=[];let empty=false;
+      for(const slot of free){
         const prior=slot%3===1&&day>0?plan[slot-2]:null;
         let pool=allRecipes().flatMap(d=>variants(d).filter(v=>valid(d,v,slot,settings)).map(v=>[d[0],v]));
         pool=pool.filter(e=>meta(dish(e[0])).time<=maxTime(day)||(prior&&prior[0]===e[0]&&prior[1]===e[1]&&settings.home.leftovers));
-        if(!pool.length){notes[slot]+=' Kein passendes Gericht für Zeit und Filter.';continue;}
-        let best,bestScore=-Infinity;
-        for(const e of pool){
-          const d=dish(e[0]),m=meta(d),ings=ingredients(d,e[1]);
-          const isLeftover=settings.home.leftovers&&prior&&prior[0]===e[0]&&prior[1]===e[1];
-          const stocked=ings.filter(x=>(stock.get(ingredientKey(x.id,x.unit))||0)>=x.qty*settings.portions).length;
-          const cost=m.cost*settings.portions;
-          const preference=fav.some(f=>(d[1]+' '+d[2]).toLowerCase().includes(f));
-          const budgetTarget=settings.home.budget?Math.max(0,(settings.home.budget-spent)/Math.max(1,21-slot)):0;
-          const score=(used.has(e[0])?-4:3)+(isLeftover?10:0)+stocked*.65+(preference?3:0)+(e[1]?-.7:0)
-            -(settings.home.budget?Math.max(0,cost-budgetTarget)*.3:0)+Math.random()*.8;
-          if(score>bestScore){bestScore=score;best=e;}
-        }
-        plan[slot]=best;take(best);
+        if(!pool.length){notes[slot]+=' Kein passendes Gericht für Zeit und Filter.';empty=true;pools.push([]);continue;}
+        const scored=pool.map(e=>({e,sc:dishScore(e,prior,spent,slot)+Math.random()*.8}));
+        // Beste 18 nach Wertung plus 22 zufällige Gerichte, damit auch Ziel-Kombinationen vorkommen.
+        scored.sort((a,b)=>b.sc-a.sc);
+        pools.push([...scored.slice(0,18),...shuffle(scored.slice(18)).slice(0,22)]);
       }
+      const open=free.filter((s,k)=>pools[k].length);
+      if(!open.length)continue;
+      let best=null,bestScore=-Infinity;
+      for(let it=0;it<500;it++){
+        const pick=free.map((s,k)=>pools[k].length?pools[k][Math.floor(Math.random()*pools[k].length)]:null);
+        let K=fixed.k,P=fixed.p,F=fixed.fi,sc=0;const ids=new Set();
+        for(const c of pick){if(!c)continue;const n=nut(c.e);K+=n.k;P+=n.p;F+=n.fi;sc+=c.sc;if(ids.has(c.e[0]))sc-=6;ids.add(c.e[0]);}
+        sc-=dayError(K,P,F)+Math.random()*.4;
+        if(sc>bestScore){bestScore=sc;best=pick;}
+      }
+      free.forEach((slot,k)=>{if(best[k]){plan[slot]=best[k].e;take(plan[slot]);}});
     }
     return {plan,notes};
   }
@@ -484,9 +529,13 @@
     const cost=plan.reduce((sum,e)=>sum+(e?meta(dish(e[0])).cost*cfg.portions:0),0);
     $('#weekSum').textContent=plan.filter(Boolean).length+'/21 Mahlzeiten · '+cfg.portions+' Portionen · geschätzte Rezeptkosten CHF '+Math.round(cost)+(cfg.home.budget?' / Budget '+cfg.home.budget:'');
     if(cfg.home.budget&&cost>cfg.home.budget)$('#weekSum').append(document.createElement('br'),'Die Schätzung liegt über dem Budget.');
-    $('#weekSum').append(document.createElement('br'),'Erfasste Orientierungswerte pro erwachsene Person: '+cfg.t.k+' kcal · '+cfg.t.p+' g Protein · '+cfg.t.fi+' g Ballaststoffe. Unvollständige Tage werden nicht summiert.');
+    const full=[0,1,2,3,4,5,6].map(i=>plan.slice(i*3,i*3+3).map(e=>e?nutrition(dish(e[0]),e[1]):null)).filter(v=>v.every(Boolean)).map(v=>v.reduce((a,n)=>({k:a.k+n.k,p:a.p+n.p,fi:a.fi+n.fi}),{k:0,p:0,fi:0}));
+    $('#weekSum').append(document.createElement('br'),'Ziel pro Person und Tag: '+cfg.t.k+' kcal · '+cfg.t.p+' g Protein · '+cfg.t.fi+' g Ballaststoffe.'+(full.length?' Ø im Plan: '+Math.round(full.reduce((a,n)=>a+n.k,0)/full.length)+' kcal · '+Math.round(full.reduce((a,n)=>a+n.p,0)/full.length)+' g Protein · '+Math.round(full.reduce((a,n)=>a+n.fi,0)/full.length)+' g Ballaststoffe ('+full.length+' Tage). Snacks und Getränke sind nicht erfasst.':''));
     const days=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
-    $('#days').innerHTML=days.map((day,i)=>'<article class="day"><h3>'+day+'</h3>'+daySummary(plan,cfg,i)+MEALS.map((meal,j)=>{
+    $('#weekTable').innerHTML='<table class="wk"><thead><tr><th></th><th>Frühstück</th><th>Mittag</th><th>Abend</th></tr></thead><tbody>'+days.map((day,i)=>'<tr><th scope="row">'+day.slice(0,2)+'</th>'+MEALS.map((m,j)=>{const e=plan[i*3+j],d=e&&dish(e[0]),n=d&&nutrition(d,e[1]);
+      return '<td><button class="cell" data-goto="'+i+'" aria-label="'+day+' '+m[1]+(d?': '+esc(d[1]):': offen')+'">'+(d?'<span class="cn">'+esc(d[3])+' '+esc(d[1])+(e[1]?' ✎':'')+'</span><small>'+(n?n.k+' kcal':'–')+' · '+meta(d).time+' Min</small>':'–')+'</button></td>';}).join('')+'</tr>').join('')+'</tbody></table>';
+    $('#weekTable').querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{const i=+b.dataset.goto,el=$('#day-'+i);openDays.add(i);el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});});
+    $('#days').innerHTML=days.map((day,i)=>'<details class="day" id="day-'+i+'"'+(openDays.has(i)?' open':'')+'><summary><h3>'+day+'</h3></summary>'+daySummary(plan,cfg,i)+MEALS.map((meal,j)=>{
       const slot=i*3+j,e=plan[slot],d=e&&dish(e[0]);
       if(!d)return '<div class="empty">'+meal[1]+': '+esc(draft?.notes[slot]||'Noch offen')+' <button class="mini" data-swap="'+slot+'">Wählen</button></div>';
       const m=meta(d),n=nutrition(d,e[1]),incompatible=!valid(d,e[1],slot,cfg),prev=slot%3===1&&slot>=4?plan[slot-2]:null;
@@ -494,18 +543,21 @@
       return '<div class="meal"><div class="top"><span class="emo">'+esc(d[3])+'</span><div class="nm">'+meal[1]+' · '+esc(d[1])+'<small>'+esc(variantName(e[1]))+' · '+(leftover?'Rest vom Vorabend':m.time+' Min · geschätzt')+'</small></div><button class="mini '+(state.locked[slot]?'on':'')+'" data-lock="'+slot+'" aria-label="Sperre umschalten" '+(draft?'disabled':'')+'>'+ (state.locked[slot]?'🔒':'🔓')+'</button><button class="mini" data-swap="'+slot+'" '+(draft||state.locked[slot]?'disabled':'')+'>Tauschen</button></div>'+
         (incompatible?'<p class="empty">Passt nicht zu den aktuellen Filtern.</p>':'')+
         '<div class="chips">'+variants(d).map(v=>'<button class="chip '+(v===e[1]?'on':'')+'" data-slot="'+slot+'" data-variant="'+v+'" '+(draft||state.locked[slot]||!valid(d,v,slot,cfg)?'disabled':'')+'>'+esc(variantName(v))+'</button>').join('')+'</div>'+
-        '<details><summary>Zutaten und Rezept</summary><p>'+esc(ingredients(d,e[1]).map(x=>x.qty*cfg.portions+' '+x.unit+' '+ING[x.id]).join(', '))+'</p><p>'+ (n?'Schätzung pro Portion: '+n.k+' kcal · Protein '+n.p+' g':'Nährwerte für dieses Rezept noch nicht geprüft.')+'</p><p>'+esc(e[1]?'Zubereitung der Variante selbst anpassen. '+(m.method||''):m.method||'Zubereitung noch nicht hinterlegt.')+'</p><p>'+esc(m.notes||'')+'</p></details></div>';
-    }).join('')+'</article>').join('');
+        '<details><summary>Zutaten und Rezept</summary><p>'+esc(ingredients(d,e[1]).map(x=>qtyText(x,cfg.portions)).join(', '))+'</p><p>'+ (n?'Schätzung pro Portion: '+n.k+' kcal · Protein '+n.p+' g':'Nährwerte für dieses Rezept noch nicht geprüft.')+'</p><p>'+esc(e[1]?'Zubereitung der Variante selbst anpassen. '+(m.method||''):m.method||'Zubereitung noch nicht hinterlegt.')+'</p><p>'+esc(m.notes||'')+'</p></details></div>';
+    }).join('')+'</details>').join('');
+    $('#days').querySelectorAll('details.day').forEach((el,i)=>el.addEventListener('toggle',()=>{el.open?openDays.add(i):openDays.delete(i);}));
     $('#days').querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lock;state.locked[i]=!state.locked[i];render();});
     $('#days').querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>swap(+b.dataset.swap));
     $('#days').querySelectorAll('[data-variant]').forEach(b=>b.onclick=()=>{const i=+b.dataset.slot;const d=dish(state.plan[i]?.[0]);if(!state.locked[i]&&valid(d,b.dataset.variant,i,state)){state.plan[i][1]=b.dataset.variant;state.checked=[];render();}});
     renderShop();renderLib();
   }
+  let openDays=new Set([(new Date().getDay()+6)%7]);
   function daySummary(plan,cfg,day){
     const entries=plan.slice(day*3,day*3+3),values=entries.map(e=>e?nutrition(dish(e[0]),e[1]):null);
     if(values.some(x=>!x))return '<p class="hint">Nährwerte für diesen Tag unvollständig</p>';
     const totals=values.reduce((a,n)=>({k:a.k+n.k,p:a.p+n.p,fi:a.fi+n.fi}),{k:0,p:0,fi:0});
-    return '<p class="hint">Schätzung pro Person: '+Math.round(totals.k)+' kcal · '+Math.round(totals.p)+' g Protein · '+Math.round(totals.fi)+' g Ballaststoffe</p>';
+    const pct=Math.round(totals.k/cfg.t.k*100);
+    return '<p class="hint">Schätzung pro Person: '+Math.round(totals.k)+' kcal ('+pct+' % vom Ziel) · '+Math.round(totals.p)+' g Protein · '+Math.round(totals.fi)+' g Ballaststoffe</p><div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,pct)+'%"></i></div>';
   }
   function swap(i){
     if(draft||state.locked[i])return;
@@ -521,6 +573,8 @@
     for(const e of state.plan){if(!e)continue;for(const x of ingredients(dish(e[0]),e[1])){
       const key=ingredientKey(x.id,x.unit);const row=list.get(key)||{...x,qty:0,key};row.qty+=x.qty*state.portions;list.set(key,row);
     }}
+    // Prisen zählen als ¼ TL, wenn dieselbe Zutat auch in TL vorkommt.
+    for(const [k,row] of [...list]){if(row.unit!=='Prise')continue;const t=list.get(ingredientKey(row.id,'TL'));if(t){t.qty+=row.qty*.25;list.delete(k);}}
     return [...list.values()].map(x=>({...x,qty:Math.max(0,x.qty-(stock.get(x.key)||0))})).filter(x=>x.qty>0).sort((a,b)=>ING[a.id].localeCompare(ING[b.id],'de-CH'));
   }
   function category(id){
@@ -535,7 +589,7 @@
     if(!rows.length)$('#shop').textContent='Nichts auf der Einkaufsliste.';
     let previous='';
     rows.sort((a,b)=>category(a.id).localeCompare(category(b.id),'de-CH'));
-    for(const x of rows){const group=category(x.id);if(group!==previous){const h=document.createElement('h3');h.textContent=group;$('#shop').append(h);previous=group;}const label=document.createElement('label');label.className='shopping-row';label.style.flexDirection='row';const box=document.createElement('input');box.type='checkbox';box.checked=state.checked.includes(x.key);box.onchange=()=>{state.checked=box.checked?[...new Set([...state.checked,x.key])]:state.checked.filter(key=>key!==x.key);save();};const name=document.createElement('span');name.textContent=Number(x.qty.toFixed(2))+' '+x.unit+' '+ING[x.id];label.append(box,name);$('#shop').append(label);}
+    for(const x of rows){const group=category(x.id);if(group!==previous){const h=document.createElement('h3');h.textContent=group;$('#shop').append(h);previous=group;}const label=document.createElement('label');label.className='shopping-row';label.style.flexDirection='row';const box=document.createElement('input');box.type='checkbox';box.checked=state.checked.includes(x.key);box.onchange=()=>{state.checked=box.checked?[...new Set([...state.checked,x.key])]:state.checked.filter(key=>key!==x.key);save();};const name=document.createElement('span');name.textContent=qtyText(x);label.append(box,name);$('#shop').append(label);}
   }
   function renderLib(){
     const q=$('#q').value.toLowerCase().trim(),k=$('#rq').value;
@@ -584,8 +638,9 @@
   };
   $('#q').oninput=renderLib;$('#rq').onchange=renderLib;
   $('#rq').append(...[...new Set(D.map(d=>d[2]).concat('Eigen'))].sort().map(x=>new Option(x,x)));
-  $('#copyShop').onclick=async()=>{const text=shopping().filter(x=>!state.checked.includes(x.key)).map(x=>Number(x.qty.toFixed(2))+' '+x.unit+' '+ING[x.id]).join('\n');try{await navigator.clipboard.writeText(text);status('Einkaufsliste kopiert.');}catch{status('Kopieren nicht verfügbar.');}};
+  $('#copyShop').onclick=async()=>{const text=shopping().filter(x=>!state.checked.includes(x.key)).map(x=>qtyText(x)).join('\n');try{await navigator.clipboard.writeText(text);status('Einkaufsliste kopiert.');}catch{status('Kopieren nicht verfügbar.');}};
   $('#export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='wochen-menu.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  $('#importBtn').onclick=()=>$('#import').click();
   $('#import').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2e6)throw Error('Datei zu gross');const data=JSON.parse(await file.text());if(!Array.isArray(data.plan))throw Error('Ungültige Sicherung');if(!confirm('Aktuellen Plan und Haushalt durch die Sicherung ersetzen?'))return;state=normalize(data);draft=null;renderSettings();render();status('Sicherung geladen.');}catch(error){status(error.message);}finally{e.target.value='';}};
   renderSettings();render();
   globalThis.__WM={D,ING,ingredients,nutrition,variants,valid,isVeg,autoPlan,normalize,shopping,getState:()=>state};

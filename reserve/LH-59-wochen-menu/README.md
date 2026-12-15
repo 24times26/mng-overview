@@ -41,3 +41,12 @@ Erreichbar unter: https://24times26.github.io/mng-overview/reserve/LH-59-wochen-
 - 108 bestehende Gerichte; fehlende offensichtliche Zutatenmengen wurden ergänzt. Der vorhandene Katalog und die Nährwerte sind weiterhin Schätzungen, die Zubereitungen sind nur für ausgewählte Gerichte hinterlegt und erweiterbar.
 
 **Test**: `node test.mjs` prüft Katalog, vegetarische Varianten, Filter, Sperren, Vorschlag und eigene Rezepte. Browser-Smoke-Checks für Generierung, Speicherung und Einkaufsliste durchgeführt.
+
+## V4 – Review-Überarbeitung (15.12.)
+
+- **Generator mit Tageszielen:** Pro Tag werden Kombinationen aus Frühstück, Mittag und Abend gesucht, die möglichst nah an kcal, Protein und Ballaststoffen liegen. Im Test Ø ca. 1450 kcal und 76 g Protein pro Tag. Die 2000 kcal erreichen die Gerichte allein nicht, Snacks und Getränke sind nicht erfasst.
+- **Varianten mit Werten:** «+ Tofu» und «+ Ballaststoffe» haben geschätzte Nährwerte und werden nur angeboten, wo sie etwas bringen (Protein unter 22 g bzw. Ballaststoffe unter 7 g). Die vegetarische Umwandlung hat weiterhin keine Werte.
+- **Kochzeiten je Gericht** statt Pauschale nach Mahlzeit; Berbere im Doro Wat ergänzt.
+- **Einkaufsliste:** Prisen zählen als ¼ TL, Zehen und Brotscheiben sind vereinheitlicht, Stückzahlen stehen als «3× Ei(er)».
+- **Bedienung:** Wochentabelle (Tippen öffnet den Tag), Tage zum Aufklappen mit Fortschrittsbalken, breiteres Ausschluss-Feld, deutscher Import-Knopf.
+- Tests: Tagesziel, verschiedene Kochzeiten und Zusätze nur wo sinnvoll.
