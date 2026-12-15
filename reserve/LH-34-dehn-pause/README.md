@@ -11,4 +11,15 @@ Erweiterung der Dehn-Pause mit drei Modi: **Dehnen, Physio und HIIT**.
 
 [Bewegungs-Pause öffnen](https://24times26.github.io/mng-overview/reserve/LH-34-dehn-pause/)
 
-Eine einzelne HTML-Datei, responsive, kein Build-Schritt. Sprachansage und Wake Lock hängen vom Browser ab.
+Responsive, kein Build-Schritt. Sprachansage und Wake Lock hängen vom Browser ab.
+
+## Bewegungsprogramme aus der Excel-Vorlage
+
+Der Katalog `programs.js` enthält alle 84 Übungen des bereitgestellten Workbooks, aufgeteilt in sieben Programme und jeweils Büro/Zuhause. Stufen 1–3 sind pro Übung mit ihrer ursprünglichen Dosierung auswählbar (42 Programmvarianten). Yoga & Dehnen erscheint unter Dehnen, HIIT 7-Min unter HIIT, die übrigen fünf Programme unter Physio. Die Vorlagen bleiben editierbar.
+
+- Übungsblöcke, Zielstrukturen, Dosierungen, Hinweise, Material, Session-Richtwerte und Abwechslung werden angezeigt.
+- Wiederholungen, Atemzüge, mehrere Sätze oder Seiten werden manuell beendet; eindeutig einzelne Haltezeiten laufen per Timer. Die 10–15-Minuten-Angaben aus der Vorlage sind Richtwerte, keine erzwungene Trainingszeit. Bei HIIT sind alle drei Stufen exakt sieben Minuten inklusive Erholung (40/20, 45/15, 50/10).
+- Die beschriftete Bird-Dog-/Dead-Bug-Alternative startet als A-Tag; beide Einträge sind im Editor verfügbar. Weitere individuelle Abwechslung erfolgt durch Aktivieren/Deaktivieren.
+- Allgemeine Vorlagen, keine individuelle Reha-Verordnung. Stufen werden manuell gewählt. Zwei Hinweise zur unsicheren Unterlage bzw. Fussfixierung wurden sicherer formuliert; eine pauschale Wirkungsbehauptung zur Knieübung wurde durch einen Ausführungshinweis ersetzt.
+
+Statische App aus `index.html` und dem Übungskatalog `programs.js`, weiterhin ohne Build-Schritt oder Backend.
