@@ -137,7 +137,7 @@ function makeBackground(){
  blur.setTransform(1,0,0,1,0,0);blur.clearRect(0,0,blurred.width,blurred.height);blur.filter='blur('+Math.max(3,D*5.5)+'px)';blur.drawImage(background,-4*D,-4*D,background.width+8*D,background.height+8*D);blur.filter='none';fogDirty=true;
 }
 let fogDirty=true;
-let drops=[],trails=[],pointer=null,raf=0,last=0,elapsed=0,spawn=0,fogTick=0,flash=0,nextThunder=12;
+let bolt=null,drops=[],trails=[],pointer=null,raf=0,last=0,elapsed=0,spawn=0,fogTick=0,flash=0,nextThunder=12;
 function newDrop(fresh=false){
  const r=.95+Math.pow(Math.random(),1.48)*6.6+(Math.random()<.15?rand(1.5,3.6):0),mobile=r>2.4&&Math.random()<.33;
  // Rain lands on the entire outside surface. Only some moving drops enter from the upper edge.
@@ -245,10 +245,21 @@ function step(dt){
  // Drain below the pane and merge all overlapping neighbours through the grid every frame.
  drops=coalesce(drops.filter(d=>d.y-d.r<=H+35));
  fogTick+=dt;if(fogOn&&fogTick>.4){fogTick=0;fc.fillStyle='rgba(255,255,255,.016)';fc.fillRect(0,0,W,H);fogDirty=true;}
- if(storm&&elapsed>=nextThunder){flash=1;nextThunder=elapsed+rand(15,36);thunderSound();}
- flash=Math.max(0,flash-dt*.95);if(race?.running)stepRace(dt);else if(race)for(const d of race.runners)updateVisual(d,dt);
+ if(storm&&elapsed>=nextThunder){makeBolt();flash=1;nextThunder=elapsed+rand(9,24);setTimeout(thunderSound,rand(500,1800));}
+ flash=Math.max(0,flash-dt*(bolt?1.6:.95));if(flash<=0)bolt=null;if(bolt&&flash>.3&&flash<.55&&!bolt.again){bolt.again=1;flash=.95;}if(race?.running)stepRace(dt);else if(race)for(const d of race.runners)updateVisual(d,dt);
  }
  render();
+}
+function makeBolt(){
+ const pts=[],x0=rand(W*.15,W*.85);let x=x0,y=-5;const branches=[];
+ while(y<H*rand(.5,.72)){pts.push([x,y]);y+=rand(14,34);x+=rand(-26,26);if(Math.random()<.16){const b=[[x,y]];let bx=x,by=y;for(let i=0;i<5;i++){by+=rand(10,22);bx+=rand(8,24)*(Math.random()<.5?-1:1);b.push([bx,by]);}branches.push(b);}}
+ bolt={pts,branches,again:0};
+}
+function strokePts(a){ctx.beginPath();a.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();}
+function drawBolt(){
+ if(!bolt)return;const k=Math.min(1,flash*1.5);ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+ for(const [w,c,a] of [[16,'160,190,255',.16],[7,'200,220,255',.35],[2.6,'255,255,255',.95]]){ctx.strokeStyle='rgba('+c+','+a*k+')';ctx.lineWidth=w;strokePts(bolt.pts);ctx.lineWidth=w*.45;for(const b of bolt.branches)strokePts(b);}
+ ctx.restore();
 }
 function render(){
  ctx.drawImage(background,0,0,W,H);
@@ -262,7 +273,7 @@ function render(){
  }
  for(const d of drops)drawDrop(d);
  if(scene==='bus'&&race)for(const d of race.runners)drawDrop(d);
- if(flash>0){ctx.fillStyle='rgba(205,223,244,'+flash*.23+')';ctx.fillRect(0,0,W,H);}
+ if(flash>0){drawBolt();ctx.fillStyle='rgba(205,223,244,'+flash*.38+')';ctx.fillRect(0,0,W,H);const g=ctx.createLinearGradient(0,0,0,H*.6);g.addColorStop(0,'rgba(235,242,255,'+flash*.35+')');g.addColorStop(1,'rgba(235,242,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
  // Inside: condensation is a different optical plane and partially obscures the exterior.
  // Wiping it reveals the existing rain; outside water never edits this mask.
  if(fogOn){

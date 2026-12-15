@@ -39,3 +39,5 @@ Tests: `node test.mjs` (Volumen, Mehrfachfusion, Kontakt und schnelle Tropfen). 
 - Tropfen bleiben immer wieder stehen und gleiten dann weiter.
 - Busfahrt mit Anfahren, Bremsen und Haltestelle: Je schneller, desto waagrechter laufen die Tropfen nach hinten.
 - Schatten und hellere Lichtbrechung an den Tropfen, Lichtkreise in der Busfahrt.
+
+- Gewitter: sichtbarer, verzweigter Blitz mit Nachflackern, hellerer Himmel, Donner folgt zeitversetzt.
