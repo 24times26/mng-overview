@@ -2,7 +2,7 @@
 
 **Prototyp** · Kategorie: Lifehelp
 
-> Automatischer Wochenplaner mit echten Zutaten: **108 Gerichte** (100 bisherige + 8 Frühstücks-Ergänzungen), stabile IDs, Mahlzeit-Typen, Zutaten mit Menge/Einheit pro Gericht, Varianten (🌱 vegetarisch / 🌾 +Ballaststoffe / 💪 +Protein) mit eigenen Nährwerten und Zutaten-Änderungen. Generiert Mo–So × (Frühstück/Mittag/Abendessen) mit Filtern (Essstil, ausgeschlossene Zutaten, gesperrte Slots) und erstellt die **Einkaufsliste**. Nährwerte sind ausdrücklich **Schätzwerte pro Portion**.
+> Automatischer Wochenplaner mit echten Zutaten: **126 Gerichte** (100 bisherige + 8 Frühstücks-Ergänzungen + 12 aus Taiwan + 6 aus Japan), stabile IDs, Mahlzeit-Typen, Zutaten mit Menge/Einheit pro Gericht, Varianten (🌱 vegetarisch / 🌾 +Ballaststoffe / 💪 +Protein) mit eigenen Nährwerten und Zutaten-Änderungen. Generiert Mo–So × (Frühstück/Mittag/Abendessen) mit Filtern (Essstil, ausgeschlossene Zutaten, gesperrte Slots) und erstellt die **Einkaufsliste**. Nährwerte sind ausdrücklich **Schätzwerte pro Portion**.
 
 Erreichbar unter: https://24times26.github.io/mng-overview/reserve/LH-59-wochen-menu/
 
@@ -50,3 +50,11 @@ Erreichbar unter: https://24times26.github.io/mng-overview/reserve/LH-59-wochen-
 - **Einkaufsliste:** Prisen zählen als ¼ TL, Zehen und Brotscheiben sind vereinheitlicht, Stückzahlen stehen als «3× Ei(er)».
 - **Bedienung:** Wochentabelle (Tippen öffnet den Tag), Tage zum Aufklappen mit Fortschrittsbalken, breiteres Ausschluss-Feld, deutscher Import-Knopf.
 - Tests: Tagesziel, verschiedene Kochzeiten und Zusätze nur wo sinnvoll.
+
+## V5 – Neues Design mit Länder-Themes (16.12.)
+
+- **Material-Look:** Hero-Kopf, runde Karten mit Schatten, Pill-Buttons, Filter-Chips mit Häkchen, untere Navigation, Hell, Dunkel oder automatisch (🌓-Knopf oben rechts).
+- **Sieben Themes** mit eigener Farbe, Hintergrundmuster und Maskottchen: Standard, 🇹🇼 Taiwan (Laternen), 🇯🇵 Japan (Wellenmuster, Sakura), 🇮🇹 Italien (Tischtuch), 🇲🇽 Mexiko (Papel picado), 🇮🇳 Indien, 🇨🇭 Schweiz. Die Wahl wird lokal gespeichert.
+- **Länder-Woche:** Bei jedem Land-Theme schlägt ein Knopf einen Plan vor, der diese Küche bevorzugt (Taiwan und Japan mischen sich gegenseitig, Italien und Co. füllen mit anderen Küchen auf). Die Küchen stehen danach unter «Haushalt → Vorlieben».
+- **Taiwan und Japan:** 12 taiwanische und 6 weitere japanische Gerichte (Lu Rou Fan, Gua Bao, Dan Bing, Xian Dou Jiang, Katsu-Curry, Onigiri, Oyakodon, Gyoza …), Wochentage und Mahlzeiten in der Tabelle mit Kanji (月火水木金土日, 朝昼夜; im Taiwan-Theme 早餐, 午餐, 晚餐), 食-Stempel am Wochenplan.
+- Gerichte mit Wiederholung werden stärker gemieden; Vorlieben haben eine Rangfolge (erste Küche zählt mehr).

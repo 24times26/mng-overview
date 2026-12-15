@@ -7,8 +7,8 @@ const block=source.split('  const ING =')[1].split('  state=load();')[0];
 const sandbox=vm.createContext({structuredClone,crypto:globalThis.crypto,localStorage:{getItem:()=>null}});
 vm.runInContext('const ING ='+block+';state=load();globalThis.test={D,ING,nutrition,meta,ingredients,variants,valid,isVeg,autoPlan,normalize,getState:()=>state,setState:s=>{state=s}};',sandbox);
 const w=sandbox.test;
-assert.equal(w.D.length,108);
-assert.equal(new Set(w.D.map(d=>d[0])).size,108);
+assert.equal(w.D.length,126);
+assert.equal(new Set(w.D.map(d=>d[0])).size,126);
 const animal=['hx','sw','rb','la','th','sh','sc','ba','duck','lamb','clams','mstock','brd2'];
 for(const dish of w.D)for(const variant of w.variants(dish)){
   for(let slot=0;slot<3;slot++)if(w.valid(dish,variant,slot,{diet:'veg',excl:[]})){

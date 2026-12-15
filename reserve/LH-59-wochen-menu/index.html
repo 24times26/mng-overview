@@ -3,106 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wochen-Menü · Reserve LH-59 · 24times26</title>
+<title>Wochen-Menü · 24times26</title>
+<meta name="theme-color" content="#1a73e8">
 <style>
-  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#f59e0b; --card:#1e293b; --line:rgba(148,163,184,.25); }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg);
-    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-  .wrap { max-width:680px; margin:0 auto; padding:14px 12px 60px; }
-  h1 { font-size:20px; margin:0 0 4px; }
-  h2 { font-size:15px; margin:18px 0 8px; color:var(--acc); }
-  button { font:inherit; font-weight:800; border:0; border-radius:12px; padding:11px 16px; font-size:15px; background:var(--acc); color:#1f2937; cursor:pointer; }
-  button:active { transform:scale(.96); }
-  button.ghost { background:rgba(148,163,184,.16); color:var(--fg); border:1px solid var(--line); }
-  .hint { color:var(--mut); font-size:13px; line-height:1.55; }
-  .panel { background:var(--card); border-radius:16px; padding:12px; margin-bottom:12px; }
-  input,select { font:inherit; font-size:15px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:#0f172a; color:var(--fg); }
-  label { font-size:12px; color:var(--mut); font-weight:700; display:flex; flex-direction:column; gap:3px; }
-  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; }
-  .goals input { width:80px; }
-  .bar { height:9px; border-radius:99px; background:rgba(148,163,184,.2); margin:4px 0 8px; overflow:hidden; }
-  .bar i { display:block; height:100%; background:var(--acc); }
-  .sum { font-size:13px; color:var(--mut); font-weight:700; }
-  .day { background:var(--card); border-radius:16px; padding:10px 12px; margin-bottom:10px; }
-  .day h3 { margin:0 0 6px; font-size:15px; display:flex; justify-content:space-between; }
-  .day h3 .tot { font-size:12px; color:var(--mut); font-weight:700; }
-  .meal { padding:7px 0; border-top:1px solid var(--line); }
-  .meal .top { display:flex; align-items:center; gap:7px; }
-  .meal .emo { font-size:22px; flex:none; }
-  .meal .nm { flex:1; font-weight:800; font-size:14px; min-width:0; }
-  .meal .nm small { display:block; color:var(--mut); font-weight:600; font-size:11px; }
-  .meal .nu { font-size:11px; color:var(--mut); font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
-  .mini { font-size:13px; padding:4px 8px; border-radius:9px; border:1px solid var(--line); background:transparent; color:var(--fg); cursor:pointer; }
-  .mini.on { background:var(--acc); color:#1f2937; border-color:var(--acc); }
-  .chips { display:flex; gap:5px; flex-wrap:wrap; margin-top:5px; }
-  .chip { font:inherit; font-size:11px; font-weight:800; padding:4px 9px; border-radius:99px; border:1px solid var(--line); background:transparent; color:var(--mut); cursor:pointer; }
-  .chip.on { background:var(--acc); color:#1f2937; border-color:var(--acc); }
-  details { margin-top:5px; font-size:12px; color:var(--mut); }
-  details summary { cursor:pointer; font-weight:700; color:var(--fg); }
-  details ul { margin:6px 0 0; padding-left:16px; line-height:1.5; }
-  .empty { color:#f87171; font-weight:700; font-size:13px; padding:7px 0; border-top:1px solid var(--line); }
-  .dish { background:rgba(15,23,42,.6); border-radius:12px; padding:9px 11px; margin-bottom:8px; }
-  .dish .top { display:flex; align-items:center; gap:8px; }
-  .dish .emo { font-size:20px; }
-  .dish .nm { flex:1; font-weight:800; font-size:14px; }
-  .dish .nm small { display:block; color:var(--mut); font-weight:600; font-size:11px; }
-  .dish .nu { font-size:11px; color:var(--mut); font-weight:700; font-variant-numeric:tabular-nums; }
-  .libbar { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
-  .libbar input { flex:1; min-width:130px; }
-  #shop { font-size:13px; line-height:1.6; white-space:pre-wrap; word-break:break-word; }
-  .banner { border:1px solid var(--acc); background:rgba(245,158,11,.12); border-radius:14px; padding:10px 12px; margin-bottom:10px; font-size:13px; font-weight:700; }
+  /* ===== Wochen-Menü · Material-Look mit Länder-Themes ===== */
+  :root {
+    --h:217; --h2:45;
+    --font:"Google Sans","Product Sans",Roboto,"Segoe UI",system-ui,-apple-system,"Noto Sans JP","Noto Sans TC",sans-serif;
+    --r:22px; color-scheme:light;
+    --p:hsl(var(--h) 62% 42%); --on-p:#fff;
+    --pc:hsl(var(--h) 85% 92%); --on-pc:hsl(var(--h) 60% 16%);
+    --acc2:hsl(var(--h2) 90% 52%);
+    --bg:hsl(var(--h) 45% 97%); --surf:#fff; --surf2:hsl(var(--h) 35% 94%);
+    --fg:hsl(var(--h) 18% 12%); --mut:hsl(var(--h) 9% 38%); --line:hsl(var(--h) 22% 87%);
+    --err:#b3261e; --shadow:0 1px 2px rgba(20,30,50,.10),0 3px 12px rgba(20,30,50,.07);
+    --hero:linear-gradient(135deg,hsl(var(--h) 68% 44%),hsl(calc(var(--h) + 36) 70% 52%));
+    --pat:none; --patop:.5;
+    --acc:var(--p); --card:var(--surf);
+  }
+  html[data-mode=dark] {
+    color-scheme:dark;
+    --p:hsl(var(--h) 90% 76%); --on-p:hsl(var(--h) 60% 12%);
+    --pc:hsl(var(--h) 38% 24%); --on-pc:hsl(var(--h) 80% 91%);
+    --bg:hsl(var(--h) 26% 8%); --surf:hsl(var(--h) 18% 13%); --surf2:hsl(var(--h) 16% 19%);
+    --fg:hsl(var(--h) 15% 93%); --mut:hsl(var(--h) 8% 70%); --line:hsl(var(--h) 12% 26%);
+    --err:#f2b8b5; --shadow:0 1px 2px rgba(0,0,0,.5),0 4px 16px rgba(0,0,0,.35);
+    --hero:linear-gradient(135deg,hsl(var(--h) 55% 24%),hsl(calc(var(--h) + 36) 55% 30%));
+    --patop:.7;
+  }
+  @media (prefers-color-scheme:dark) {
+    html:not([data-mode=light]):not([data-mode=dark]) {
+      color-scheme:dark;
+      --p:hsl(var(--h) 90% 76%); --on-p:hsl(var(--h) 60% 12%);
+      --pc:hsl(var(--h) 38% 24%); --on-pc:hsl(var(--h) 80% 91%);
+      --bg:hsl(var(--h) 26% 8%); --surf:hsl(var(--h) 18% 13%); --surf2:hsl(var(--h) 16% 19%);
+      --fg:hsl(var(--h) 15% 93%); --mut:hsl(var(--h) 8% 70%); --line:hsl(var(--h) 12% 26%);
+      --err:#f2b8b5; --shadow:0 1px 2px rgba(0,0,0,.5),0 4px 16px rgba(0,0,0,.35);
+      --hero:linear-gradient(135deg,hsl(var(--h) 55% 24%),hsl(calc(var(--h) + 36) 55% 30%));
+      --patop:.7;
+    }
+  }
 
-  :root { --bg:#f5f2e8; --fg:#202c26; --mut:#4e5b51; --acc:#dcab62; --card:#fffdf5; --line:#d9dacf; color-scheme:light; }
-  .wrap { max-width:760px; padding:max(18px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
-  h1 { font-size:clamp(1.7rem,7vw,2.7rem); letter-spacing:-.04em; }
-  h2 { color:var(--fg); font-size:1.2rem; margin:20px 0 10px; }
-  .panel,.day { border:1px solid var(--line); }
-  input,select,textarea { background:#fff; color:var(--fg); border:1px solid var(--line); border-radius:10px; min-height:44px; padding:8px; min-width:0; font:inherit; max-width:100%; }
-  button,.mini,.chip,summary { min-height:44px; }
-  button:disabled { opacity:.45; cursor:default; }
-  button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #315b47; outline-offset:2px; }
-  button.ghost,.mini,.chip { background:#f0eee4; color:var(--fg); }
-  .mini.on,.chip.on { background:#315b47; color:white; }
-  .dish { background:#f5f2e8; }
-  .meal .top { flex-wrap:wrap; }
-  .meal .nm { min-width:110px; font-size:1rem; }
-  .meal .nu { font-size:.75rem; }
-  .empty { color:#a13b27; }
-  #tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin:16px 0; }
-  #tabs button { padding:8px 3px; font-size:.85rem; }
-  #tabs button[aria-selected="true"] { background:#315b47; color:white; }
-  #status { color:#713422; }
-  .shopping-row { display:flex; align-items:center; gap:8px; min-height:44px; border-bottom:1px solid var(--line); }
-  .shopping-row input { min-width:24px; min-height:24px; }
-  .shopping-row span { flex:1; }
-  .shopping-row:has(input:checked) span { text-decoration:line-through; opacity:.65; }
-  .recipe-editor { max-width:34rem; width:calc(100% - 20px); border:1px solid var(--line); border-radius:18px; padding:16px; max-height:90dvh; color:var(--fg); background:var(--card); }
-  .recipe-editor::backdrop { background:#18282077; }
-  #recipeForm { display:grid; gap:8px; }
-  #recipeForm .row>* { flex:1; }
+  /* ----- Themes (Farbton, Zweitfarbe, Muster) ----- */
+  [data-theme=taiwan] { --h:4; --h2:44; --hero:linear-gradient(135deg,#c62828 0%,#e8452f 55%,#f2a33a 100%);
+    --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='130' viewBox='0 0 120 130'%3E%3Cg%3E%3Crect x='24' y='14' width='16' height='5' rx='2' fill='%23f4b400'/%3E%3Cellipse cx='32' cy='36' rx='15' ry='17' fill='%23d32f2f'/%3E%3Crect x='24' y='51' width='16' height='5' rx='2' fill='%23f4b400'/%3E%3Cpath d='M28 56v14M32 56v18M36 56v14' stroke='%23f4b400' stroke-width='1.6'/%3E%3C/g%3E%3Cg transform='translate(60 58) scale(.7)'%3E%3Crect x='24' y='14' width='16' height='5' rx='2' fill='%23f4b400'/%3E%3Cellipse cx='32' cy='36' rx='15' ry='17' fill='%23e65100'/%3E%3Crect x='24' y='51' width='16' height='5' rx='2' fill='%23f4b400'/%3E%3Cpath d='M28 56v14M32 56v18M36 56v14' stroke='%23f4b400' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
+  [data-theme=japan] { --h:230; --h2:343; --hero:linear-gradient(135deg,#1c2a6b 0%,#3a4fb0 60%,#e58aa3 120%);
+    --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%234060c8' stroke-width='1.3'%3E%3Ccircle cx='28' cy='28' r='24'/%3E%3Ccircle cx='28' cy='28' r='18'/%3E%3Ccircle cx='28' cy='28' r='12'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3Ccircle cx='0' cy='14' r='24'/%3E%3Ccircle cx='0' cy='14' r='18'/%3E%3Ccircle cx='0' cy='14' r='12'/%3E%3Ccircle cx='0' cy='14' r='6'/%3E%3Ccircle cx='56' cy='14' r='24'/%3E%3Ccircle cx='56' cy='14' r='18'/%3E%3Ccircle cx='56' cy='14' r='12'/%3E%3Ccircle cx='56' cy='14' r='6'/%3E%3C/g%3E%3C/svg%3E"); }
+  [data-theme=italien] { --h:142; --h2:2; --hero:linear-gradient(100deg,#1b7f3b 0%,#2e9a4d 38%,#f1f0e8 50%,#e0443e 62%,#c62f2f 100%);
+    --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='22' height='44' fill='%23d63a3a' fill-opacity='.22'/%3E%3Crect width='44' height='22' fill='%23d63a3a' fill-opacity='.22'/%3E%3C/svg%3E"); }
+  [data-theme=mexiko] { --h:336; --h2:170; --hero:linear-gradient(135deg,#d81b60 0%,#f06a2b 55%,#f9b233 100%);
+    --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36' viewBox='0 0 72 36'%3E%3Cpath d='M0 0h18l-9 14z' fill='%23e91e63'/%3E%3Cpath d='M18 0h18l-9 14z' fill='%23ff9800'/%3E%3Cpath d='M36 0h18l-9 14z' fill='%2300a99d'/%3E%3Cpath d='M54 0h18l-9 14z' fill='%23fdd835'/%3E%3Ccircle cx='18' cy='28' r='3' fill='%23e91e63'/%3E%3Ccircle cx='54' cy='28' r='3' fill='%2300a99d'/%3E%3C/svg%3E"); }
+  [data-theme=indien] { --h:30; --h2:322; --hero:linear-gradient(135deg,#e65100 0%,#f9a11b 55%,#c2185b 130%);
+    --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e07b00' stroke-width='1.4'%3E%3Ccircle cx='40' cy='40' r='22'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Cpath d='M40 6v16M40 58v16M6 40h16M58 40h16M16 16l11 11M53 53l11 11M64 16L53 27M27 53L16 64'/%3E%3C/g%3E%3Ccircle cx='40' cy='40' r='3' fill='%23c2185b'/%3E%3C/svg%3E"); }
+  [data-theme=schweiz] { --h:358; --h2:210; --hero:linear-gradient(135deg,#b71c1c 0%,#e53935 70%,#ef7a6e 100%);
+    --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M27 20h10v7h7v10h-7v7H27v-7h-7V27h7z' fill='%23e53935'/%3E%3C/svg%3E"); }
+  [data-theme=google] { --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Ccircle cx='12' cy='14' r='4' fill='%234285f4'/%3E%3Ccircle cx='58' cy='30' r='4' fill='%23ea4335'/%3E%3Ccircle cx='30' cy='66' r='4' fill='%23fbbc04'/%3E%3Ccircle cx='76' cy='76' r='4' fill='%2334a853'/%3E%3C/svg%3E"); --patop:.55; }
+  html[data-theme=taiwan][data-mode=dark] { --hero:linear-gradient(135deg,#5b1414,#8f2a1a 60%,#a4651c); }
+  html[data-theme=japan][data-mode=dark] { --hero:linear-gradient(135deg,#0f1840,#24337a 60%,#7a3a56); }
+  html[data-theme=italien][data-mode=dark] { --hero:linear-gradient(100deg,#0f4a22,#1b6b36 40%,#cfcdc0 50%,#8c2a26 62%,#6e1b1b); }
+  html[data-theme=mexiko][data-mode=dark] { --hero:linear-gradient(135deg,#6e0f35,#8d3a14 60%,#8a6410); }
+  html[data-theme=indien][data-mode=dark] { --hero:linear-gradient(135deg,#6c2a00,#8a5a0c 60%,#6e1038); }
+  html[data-theme=schweiz][data-mode=dark] { --hero:linear-gradient(135deg,#5c1010,#8d2220 70%,#8a3a33); }
+  @media (prefers-color-scheme:dark) {
+    html[data-theme=taiwan]:not([data-mode=light]):not([data-mode=dark]) { --hero:linear-gradient(135deg,#5b1414,#8f2a1a 60%,#a4651c); }
+    html[data-theme=japan]:not([data-mode=light]):not([data-mode=dark]) { --hero:linear-gradient(135deg,#0f1840,#24337a 60%,#7a3a56); }
+    html[data-theme=italien]:not([data-mode=light]):not([data-mode=dark]) { --hero:linear-gradient(100deg,#0f4a22,#1b6b36 40%,#cfcdc0 50%,#8c2a26 62%,#6e1b1b); }
+    html[data-theme=mexiko]:not([data-mode=light]):not([data-mode=dark]) { --hero:linear-gradient(135deg,#6e0f35,#8d3a14 60%,#8a6410); }
+    html[data-theme=indien]:not([data-mode=light]):not([data-mode=dark]) { --hero:linear-gradient(135deg,#6c2a00,#8a5a0c 60%,#6e1038); }
+    html[data-theme=schweiz]:not([data-mode=light]):not([data-mode=dark]) { --hero:linear-gradient(135deg,#5c1010,#8d2220 70%,#8a3a33); }
+  }
+
+  /* ----- Grundlagen ----- */
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--fg); font-family:var(--font); line-height:1.4; }
+  body { position:relative; overflow-x:hidden; }
+  body::before { content:''; position:fixed; inset:0; z-index:-1; background-image:var(--pat); background-repeat:repeat; opacity:calc(var(--patop) * .16);
+    -webkit-mask-image:linear-gradient(#000 0,#000 35%,transparent 100%); mask-image:linear-gradient(#000 0,#000 35%,transparent 100%); }
+  .wrap { max-width:760px; margin:0 auto; padding:0 max(14px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); }
+  h2 { font-size:1.15rem; font-weight:700; margin:24px 4px 10px; display:flex; align-items:center; gap:9px; letter-spacing:-.01em; color:var(--fg); }
+  h2::before { content:''; width:6px; height:1.15em; border-radius:4px; background:linear-gradient(var(--p),var(--acc2)); }
+  .hint { color:var(--mut); font-size:.8rem; line-height:1.55; margin:8px 4px; }
+
+  /* ----- Hero ----- */
+  .hero { position:relative; margin:0 calc(-1 * max(14px,env(safe-area-inset-right))) 0 calc(-1 * max(14px,env(safe-area-inset-left))); padding:calc(18px + env(safe-area-inset-top)) 20px 18px;
+    background:var(--hero); color:#fff; border-radius:0 0 34px 34px; overflow:hidden; box-shadow:0 6px 22px rgba(0,0,0,.18); }
+  .hero::before { content:''; position:absolute; inset:0; background-image:var(--pat); background-repeat:repeat; opacity:.55; mix-blend-mode:soft-light; pointer-events:none; }
+  .hero::after { content:''; position:absolute; right:-60px; top:-70px; width:230px; height:230px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.28),transparent 68%); pointer-events:none; }
+  .hero > * { position:relative; z-index:1; }
+  .hero .topline { display:flex; align-items:center; gap:10px; }
+  .hero .brand { font-size:.74rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; opacity:.85; flex:1; }
+  .hero h1 { margin:6px 0 0; font-size:clamp(2rem,9vw,3rem); line-height:1.02; font-weight:800; letter-spacing:-.035em; text-shadow:0 2px 14px rgba(0,0,0,.25); }
+  .hero .greet { margin:6px 0 0; font-size:1.05rem; font-weight:600; opacity:.95; }
+  .hero .sub { margin:2px 0 0; font-size:.82rem; opacity:.82; }
+  .mascots { display:flex; gap:6px; font-size:1.55rem; filter:drop-shadow(0 3px 6px rgba(0,0,0,.25)); pointer-events:none; }
+  .mascots span { display:inline-block; animation:bob 4.8s ease-in-out infinite; }
+  .mascots span:nth-child(2) { animation-delay:-1.6s; }
+  .mascots span:nth-child(3) { animation-delay:-3.2s; }
+  @keyframes bob { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-7px) rotate(4deg); } }
+  @media (prefers-reduced-motion:reduce) { .mascots span { animation:none; } * { scroll-behavior:auto!important; transition:none!important; } }
+  .iconbtn { min-height:40px!important; width:40px; padding:0!important; border-radius:50%!important; background:rgba(255,255,255,.2)!important; color:#fff!important; font-size:1.1rem; backdrop-filter:blur(6px); box-shadow:none!important; }
+  #themes { display:flex; gap:8px; overflow-x:auto; margin:16px -20px 0; padding:2px 20px 4px; scrollbar-width:none; }
+  #themes::-webkit-scrollbar { display:none; }
+  #themes button { flex:none; min-height:38px; padding:0 14px 0 10px; border-radius:99px; font-size:.84rem; font-weight:600; background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.28); display:flex; align-items:center; gap:6px; backdrop-filter:blur(6px); box-shadow:none; }
+  #themes button[aria-pressed=true] { background:#fff; color:#222; border-color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.2); }
+  #themes .fl { font-size:1.1rem; }
+
+  /* ----- Karten, Felder, Buttons ----- */
+  .panel,.day { background:var(--surf); border-radius:var(--r); padding:16px; margin-bottom:14px; box-shadow:var(--shadow); border:1px solid transparent; }
+  .panel.tonal { background:var(--pc); color:var(--on-pc); box-shadow:none; }
+  button { font:inherit; font-weight:600; font-size:.95rem; border:0; border-radius:99px; padding:0 22px; min-height:48px; background:var(--p); color:var(--on-p); cursor:pointer; transition:transform .12s,box-shadow .2s,filter .2s; box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  button:hover { filter:brightness(1.06); }
+  button:active { transform:scale(.97); }
+  button.ghost { background:var(--pc); color:var(--on-pc); box-shadow:none; border:0; }
+  button:disabled { opacity:.42; cursor:default; box-shadow:none; }
+  button.big { width:100%; min-height:54px; font-size:1.02rem; background:linear-gradient(120deg,var(--p),hsl(calc(var(--h) + 38) 70% 48%)); color:#fff; box-shadow:0 6px 18px rgba(0,0,0,.2); }
+  button.big.alt { background:var(--surf2); color:var(--fg); box-shadow:none; border:1px dashed var(--p); }
+  input,select,textarea { font:inherit; font-size:.95rem; background:var(--surf2); color:var(--fg); border:1.5px solid transparent; border-radius:14px; min-height:48px; padding:10px 12px; min-width:0; max-width:100%; transition:border-color .15s,background .15s; }
+  input[type=checkbox] { min-height:20px; width:20px; accent-color:var(--p); vertical-align:middle; }
+  input:focus,select:focus,textarea:focus { outline:none; border-color:var(--p); background:var(--surf); }
+  button:focus-visible,summary:focus-visible,.cell:focus-visible { outline:3px solid var(--p); outline-offset:2px; }
+  label { font-size:.74rem; color:var(--mut); font-weight:600; display:flex; flex-direction:column; gap:5px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+  .goals input,.goals select { width:100%; }
+  .goals label { flex:1; min-width:96px; }
   #gExcl { width:100%; }
-  details.day { margin-top:0; font-size:inherit; color:inherit; }
-  details.day>summary { list-style:none; display:flex; align-items:center; cursor:pointer; }
-  details.day>summary::-webkit-details-marker { display:none; }
-  details.day>summary h3 { margin:0; flex:1; }
-  details.day>summary::after { content:'▾'; color:var(--mut); }
-  details.day[open]>summary::after { content:'▴'; }
-  .wk { width:100%; border-collapse:collapse; table-layout:fixed; }
-  .wk th { font-size:.72rem; font-weight:800; color:var(--mut); padding:4px 2px; text-align:center; }
-  .wk th[scope=row] { width:1.9rem; color:var(--fg); }
-  .wk td { padding:2px; vertical-align:top; }
-  .cell { width:100%; min-height:62px; padding:5px; font-size:.72rem; font-weight:700; line-height:1.2; text-align:left; background:#f0eee4; color:var(--fg); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:block; }
-  .cell .cn { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word; }
-  .cell small { display:block; color:var(--mut); font-weight:600; font-size:.64rem; margin-top:3px; }
+  .bar { height:10px; border-radius:99px; background:var(--surf2); margin:8px 0 4px; overflow:hidden; }
+  .bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--p),var(--acc2)); }
+  .sum { font-size:.8rem; color:var(--mut); font-weight:600; }
+  #status { margin:12px 0 0; padding:11px 16px; border-radius:16px; background:var(--pc); color:var(--on-pc); font-size:.88rem; font-weight:600; }
+  #status:empty { display:none; }
+  .banner { display:flex; flex-wrap:wrap; align-items:center; gap:10px; border-radius:var(--r); padding:14px 16px; margin-bottom:14px; font-size:.9rem; font-weight:700; background:linear-gradient(120deg,var(--pc),var(--surf)); color:var(--on-pc); border:1.5px solid var(--p); box-shadow:var(--shadow); }
+  .banner button { min-height:40px; padding:0 16px; }
+  .stamp { display:inline-grid; place-items:center; width:1.55em; height:1.55em; border-radius:6px; background:#d32f2f; color:#fff; font-size:.85rem; font-weight:800; transform:rotate(-7deg); box-shadow:0 2px 6px rgba(211,47,47,.4); }
+
+  /* ----- Wochentabelle ----- */
+  #weekSum { background:linear-gradient(135deg,var(--pc),var(--surf)); color:var(--on-pc); font-size:.84rem; line-height:1.6; font-weight:500; }
+  .wk { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; }
+  .wk thead th:first-child { width:2.3rem; }
+  .cell { hyphens:auto; -webkit-hyphens:auto; }
+  .wk th { font-size:.7rem; font-weight:700; color:var(--mut); padding:4px 2px 7px; text-align:center; }
+  .wk th small { display:block; font-weight:600; font-size:.95em; color:var(--p); letter-spacing:.04em; }
+  .wk th[scope=row] { width:2.3rem; color:var(--fg); font-size:.78rem; padding:2px; vertical-align:middle; }
+  .wk td { padding:3px; vertical-align:top; }
+  .wk .tw { display:none; }
+  html[data-theme=taiwan] .wk .tw { display:block; }
+  html[data-theme=taiwan] .wk .jp { display:none; }
+  .cell { --mc:var(--p); width:100%; min-height:72px; padding:8px 7px 6px 9px; font:inherit; font-size:.72rem; font-weight:600; line-height:1.22; text-align:left; background:var(--surf); color:var(--fg); border:0; border-left:4px solid var(--mc); border-radius:14px; overflow:hidden; display:block; box-shadow:var(--shadow); }
+  .wk td:nth-child(2) .cell { --mc:#f4a000; }
+  .wk td:nth-child(3) .cell { --mc:var(--p); }
+  .wk td:nth-child(4) .cell { --mc:var(--acc2); }
+  .cell:active { transform:scale(.96); }
+  .cell .cn { hyphens:auto; -webkit-hyphens:auto; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word; }
+  .cell small { display:block; color:var(--mut); font-weight:500; font-size:.64rem; margin-top:4px; }
+
+  /* ----- Tage ----- */
+  .day { padding:6px 16px 10px; }
+  details.day { font-size:inherit; color:inherit; margin-top:0; }
+  details.day > summary { list-style:none; display:flex; align-items:center; cursor:pointer; min-height:50px; }
+  details.day > summary::-webkit-details-marker { display:none; }
+  details.day > summary h3 { margin:0; flex:1; font-size:1.02rem; font-weight:700; }
+  details.day > summary::after { content:''; width:11px; height:11px; border-right:2.5px solid var(--mut); border-bottom:2.5px solid var(--mut); transform:rotate(45deg); transition:transform .2s; margin:-4px 4px 0 0; }
+  details.day[open] > summary::after { transform:rotate(-135deg); margin-top:4px; }
+  .meal { padding:11px 0; border-top:1px solid var(--line); }
+  .meal .top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .meal .emo { font-size:1.7rem; flex:none; width:46px; height:46px; display:grid; place-items:center; border-radius:16px; background:var(--pc); }
+  .meal .nm { flex:1; font-weight:700; font-size:.95rem; min-width:120px; }
+  .meal .nm small { display:block; color:var(--mut); font-weight:500; font-size:.74rem; margin-top:1px; }
+  .meal .nu { font-size:.72rem; color:var(--mut); font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+  .mini { font:inherit; font-size:.85rem; font-weight:600; min-height:40px; padding:0 14px; border-radius:99px; border:1px solid var(--line); background:transparent; color:var(--fg); cursor:pointer; box-shadow:none; }
+  .mini.on { background:var(--pc); color:var(--on-pc); border-color:transparent; }
+  .chips { display:flex; gap:7px; flex-wrap:wrap; margin-top:8px; }
+  .chip { font:inherit; font-size:.78rem; font-weight:600; min-height:34px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--fg); cursor:pointer; box-shadow:none; }
+  .chip.on { background:var(--pc); color:var(--on-pc); border-color:transparent; }
+  .chip.on::before { content:'✓ '; }
+  .meal details,.dish details { margin-top:8px; font-size:.82rem; color:var(--mut); }
+  details summary { cursor:pointer; font-weight:600; color:var(--p); min-height:36px; display:flex; align-items:center; }
+  details ul { margin:4px 0 0; padding-left:18px; line-height:1.6; color:var(--fg); }
+  details p { color:var(--fg); line-height:1.55; }
+  .empty { color:var(--err); font-weight:600; font-size:.85rem; padding:10px 0; border-top:1px solid var(--line); }
+
+  /* ----- Bibliothek, Einkauf ----- */
+  .dish { background:var(--surf); border-radius:20px; padding:12px 14px; margin-bottom:10px; box-shadow:var(--shadow); }
+  .dish .top { display:flex; align-items:center; gap:12px; }
+  .dish .emo { font-size:1.55rem; width:46px; height:46px; display:grid; place-items:center; border-radius:16px; background:var(--pc); flex:none; }
+  .dish .nm { flex:1; font-weight:700; font-size:.95rem; }
+  .dish .nm small { display:block; color:var(--mut); font-weight:500; font-size:.76rem; }
+  .dish .nu { font-size:.72rem; color:var(--mut); font-weight:600; }
+  .libbar { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+  .libbar input { flex:1; min-width:140px; }
+  #shop { font-size:.9rem; line-height:1.6; word-break:break-word; }
+  .shopping-row { display:flex; align-items:center; gap:12px; min-height:48px; border-bottom:1px solid var(--line); }
+  .shopping-row input { min-width:22px; min-height:22px; width:22px; accent-color:var(--p); }
+  .shopping-row span { flex:1; }
+  .shopping-row:has(input:checked) span { text-decoration:line-through; opacity:.55; }
+  .recipe-editor { max-width:34rem; width:calc(100% - 20px); border:0; border-radius:28px; padding:20px; max-height:90dvh; color:var(--fg); background:var(--surf); box-shadow:0 18px 60px rgba(0,0,0,.4); }
+  .recipe-editor::backdrop { background:rgba(10,14,20,.55); backdrop-filter:blur(3px); }
+  #recipeForm { display:grid; gap:10px; }
+  #recipeForm .row > * { flex:1; }
+  #recipeForm h2 { margin:0 0 4px; }
+
+  /* ----- Untere Navigation (Material 3) ----- */
+  #tabs { position:fixed; left:0; right:0; bottom:0; z-index:20; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin:0; padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--surf) 88%,transparent); backdrop-filter:blur(16px) saturate(1.4); -webkit-backdrop-filter:blur(16px) saturate(1.4); border-top:1px solid var(--line); max-width:760px; margin-inline:auto; border-radius:26px 26px 0 0; box-shadow:0 -4px 20px rgba(0,0,0,.1); }
+  #tabs button { min-height:58px; padding:4px 2px; background:transparent; color:var(--mut); box-shadow:none; border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:.72rem; font-weight:600; }
+  #tabs .ic { display:grid; place-items:center; width:58px; height:30px; border-radius:99px; font-size:1.2rem; transition:background .2s; }
+  #tabs button[aria-selected="true"] { color:var(--fg); background:transparent; }
+  #tabs button[aria-selected="true"] .ic { background:var(--pc); }
   [hidden] { display:none!important; }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Wochen-Menü</h1>
+  <header class="hero">
+    <div class="topline"><span class="brand">24times26 · Tür 16</span><div class="mascots" id="mascots" aria-hidden="true"></div><button class="iconbtn" id="modeBtn" aria-label="Hell, dunkel oder automatisch" title="Darstellung">🌓</button></div>
+    <h1>Wochen-Menü</h1>
+    <p class="greet" id="greet"></p>
+    <p class="sub" id="tsub"></p>
+    <div id="themes" role="group" aria-label="Länder-Thema"></div>
+  </header>
   <p class="hint">Plane deine Mahlzeiten, verwende Vorräte und erstelle die Einkaufsliste. Angaben zu Preisen, Kochzeit und Nährwerten sind Schätzwerte. Zutatenlisten können unvollständig sein. Bei Allergien Zutaten und Produktetiketten selbst prüfen.</p>
-  <nav id="tabs" aria-label="Bereiche"><button data-tab="plan" aria-selected="true">Plan</button><button data-tab="shopView">Einkauf</button><button data-tab="library">Rezepte</button><button data-tab="home">Haushalt</button></nav>
+  <nav id="tabs" aria-label="Bereiche"><button data-tab="plan" aria-selected="true"><span class="ic">📅</span>Plan</button><button data-tab="shopView"><span class="ic">🛒</span>Einkauf</button><button data-tab="library"><span class="ic">📖</span>Rezepte</button><button data-tab="home"><span class="ic">🏠</span>Haushalt</button></nav>
   <p id="status" role="status"></p>
   <section id="plan">
 
@@ -117,15 +237,18 @@
       <label>Protein g/Tag<input id="gP" type="number" min="20" step="5" value="80"></label>
       <label>Ballaststoffe g/Tag<input id="gF" type="number" min="10" step="5" value="30"></label>
     </div>
-    <div class="row" style="margin-top:10px">
-      <button id="gen">Wochenplan vorschlagen</button>
+    <div class="row" style="margin-top:14px;flex-direction:column;align-items:stretch">
+      <button class="big" id="gen">✨ Wochenplan vorschlagen</button>
+      <button class="big alt" id="themeWeek" hidden></button>
+    </div>
+    <div class="row" style="margin-top:12px">
       <button class="ghost" id="export">Daten sichern</button>
       <button class="ghost" id="importBtn">Import</button><input type="file" id="import" accept="application/json" hidden>
     </div>
   </div>
   <div id="banner"></div>
 
-  <h2>Wochenplan</h2>
+  <h2>Wochenplan <span class="stamp" aria-hidden="true">食</span></h2>
   <div class="panel" id="weekSum"></div>
   <div id="weekTable"></div>
   <p class="hint">✎ = angepasste Variante (Tofu, Ballaststoffe oder vegetarisch). Tippe auf ein Feld für die Details.</p>
@@ -298,10 +421,28 @@
     ['d105','Avocado-Toast','USA','🥑','bl',340,8,32,18,8,1,[['brd',2,'Scheiben'],['avo',1,'Stück'],['egg',1,'Stück'],['chili',1,'Prise'],['lem',1,'Stück']]],
     ['d106','Omelett mit Kräutern','Frankreich','🍳','bl',280,18,4,20,2,1,[['egg',3,'Stück'],['bt',10,'g'],['ch',30,'g'],['let',30,'g']]],
     ['d107','Congee','China','🍚','bl',220,8,38,4,5,1,[['ric',80,'g'],['brd2',400,'ml'],['hx',80,'g'],['oni2',1,'Stück'],['soy',5,'ml']]],
-    ['d108','Smoothie-Bowl','USA','🫐','b',260,6,42,6,7,1,[['ban',1,'Stück'],['ber',100,'g'],['yo',100,'g'],['oat',30,'g'],['hon',10,'g']]]
+    ['d108','Smoothie-Bowl','USA','🫐','b',260,6,42,6,7,1,[['ban',1,'Stück'],['ber',100,'g'],['yo',100,'g'],['oat',30,'g'],['hon',10,'g']]],
+    ['d109','Lu Rou Fan (Schmorfleisch-Reis)','Taiwan','🍚','ld',620,26,78,20,3,0,[['sw',150,'g'],['ric',90,'g'],['oni2',1,'Stück'],['soy',20,'ml'],['gin',10,'g'],['egg',1,'Stück'],['pak',100,'g']]],
+    ['d110','Rindfleisch-Nudelsuppe (Niu Rou Mian)','Taiwan','🍜','ld',590,34,68,18,4,0,[['rb',150,'g'],['nud',100,'g'],['pak',100,'g'],['tom',100,'g'],['gin',10,'g'],['gar',1,'Zehe'],['soy',20,'ml'],['brd2',400,'ml']]],
+    ['d111','Gua Bao (gedämpfte Brötchen)','Taiwan','🥟','ld',480,22,52,18,3,0,[['dough',100,'g'],['sw',120,'g'],['soy',15,'ml'],['car',50,'g'],['su',5,'g'],['pea',10,'g']]],
+    ['d112','Dan Bing (Eier-Crêpe)','Taiwan','🥞','bl',330,14,34,14,2,1,[['flour',60,'g'],['egg',2,'Stück'],['spr',1,'Stück'],['soy',5,'ml'],['oil',10,'ml']]],
+    ['d113','Tomaten-Rührei mit Reis','Taiwan','🍅','bld',420,18,48,16,3,1,[['egg',3,'Stück'],['tom',250,'g'],['su',5,'g'],['oil',10,'ml'],['spr',1,'Stück'],['ric',60,'g']]],
+    ['d114','Drei-Becher-Hähnchen (San Bei Ji)','Taiwan','🍗','ld',600,40,60,20,3,0,[['hx',180,'g'],['gin',15,'g'],['gar',3,'Zehe'],['soy',30,'ml'],['ses',5,'g'],['bas',10,'g'],['ric',80,'g']]],
+    ['d115','Pak Choi mit Tofu und Reis','Taiwan','🥬','ld',380,20,30,18,6,1,[['tofu',150,'g'],['pak',200,'g'],['gar',2,'Zehe'],['soy',15,'ml'],['ric',60,'g'],['ses',5,'g']]],
+    ['d116','Salzige Sojamilch (Xian Dou Jiang)','Taiwan','🥛','b',220,12,18,10,3,1,[['soym',250,'ml'],['vin',10,'ml'],['spr',1,'Stück'],['soy',5,'ml'],['brd',1,'Stück']]],
+    ['d117','Reisrolle (Fan Tuan)','Taiwan','🍙','bl',410,14,60,12,3,1,[['ric',100,'g'],['egg',1,'Stück'],['car',50,'g'],['ses',5,'g'],['soy',5,'ml'],['cuc',50,'g']]],
+    ['d118','Taiwanisches Popcorn-Hähnchen','Taiwan','🍗','ld',520,34,32,28,2,0,[['hx',180,'g'],['flour',40,'g'],['egg',1,'Stück'],['bas',10,'g'],['pfe',1,'Prise'],['oil',30,'ml'],['let',50,'g']]],
+    ['d119','Kalte Sesamnudeln (Liang Mian)','Taiwan','🍜','ld',480,15,66,18,4,1,[['nud',100,'g'],['ses',10,'g'],['soy',20,'ml'],['vin',10,'ml'],['cuc',80,'g'],['car',50,'g'],['chili',1,'Prise'],['pea',10,'g']]],
+    ['d120','Frühlingszwiebel-Pfannkuchen (Cong Zhua Bing)','Taiwan','🥞','bl',360,8,50,14,2,1,[['flour',90,'g'],['spr',2,'Stück'],['oil',15,'ml'],['sal',1,'Prise'],['ses',5,'g']]],
+    ['d121','Onigiri mit Lachs','Japan','🍙','bl',380,17,58,8,2,0,[['ric',100,'g'],['la',60,'g'],['nori',1,'Stück'],['sal',1,'Prise']]],
+    ['d122','Tamagoyaki mit Reis','Japan','🍳','bl',420,18,54,14,2,1,[['egg',3,'Stück'],['ric',90,'g'],['soy',5,'ml'],['su',5,'g'],['oil',5,'ml']]],
+    ['d123','Katsu-Curry','Japan','🍛','ld',720,32,85,26,5,0,[['sw',150,'g'],['flour',20,'g'],['egg',1,'Stück'],['brd',1,'Stück'],['ric',100,'g'],['curry',20,'g'],['car',80,'g'],['pot',100,'g'],['oil',30,'ml']]],
+    ['d124','Udon-Suppe mit Tofu','Japan','🍜','ld',450,18,70,8,3,1,[['nud',110,'g'],['brd2',400,'ml'],['spr',1,'Stück'],['tofu',60,'g'],['soy',15,'ml'],['spi',50,'g']]],
+    ['d125','Oyakodon (Hähnchen-Ei-Reisschale)','Japan','🥢','ld',600,36,74,16,2,0,[['hx',120,'g'],['egg',2,'Stück'],['ric',100,'g'],['oni',1,'Stück'],['soy',20,'ml'],['su',5,'g']]],
+    ['d126','Gyoza (Teigtaschen)','Japan','🥟','ld',470,20,52,18,4,0,[['dough',100,'g'],['sw',100,'g'],['cab',100,'g'],['gar',1,'Zehe'],['soy',10,'ml'],['gin',5,'g'],['oil',10,'ml']]]
   ];
   // ---------- Recipe catalog and versioned local state ----------
-  Object.assign(ING, {bas:'Basilikum',coco:'Kakao',was:'Wasabi',duck:'Ente',ses:'Sesam',tah:'Tahin',bul:'Bulgur',dough:'Pizzateig',las:'Lasagneblätter',lamb:'Lammfleisch',clams:'Muscheln',vstock:'Gemüsebouillon',mstock:'Fleischbouillon',ricecake:'Reiskuchen',paneer:'Paneer',berb:'Berbere'});
+  Object.assign(ING, {bas:'Basilikum',coco:'Kakao',was:'Wasabi',duck:'Ente',ses:'Sesam',tah:'Tahin',bul:'Bulgur',dough:'Pizzateig',las:'Lasagneblätter',lamb:'Lammfleisch',clams:'Muscheln',vstock:'Gemüsebouillon',mstock:'Fleischbouillon',ricecake:'Reiskuchen',paneer:'Paneer',berb:'Berbere',gin:'Ingwer',pak:'Pak Choi',cab:'Chinakohl',spr:'Frühlingszwiebeln',soym:'Sojadrink',nori:'Nori'});
   const corrected = {
     d01:[['pas','dough',200,'g'],['bas','bas',5,'g']],d05:[['bas','bas',5,'g']],
     d06:[['pas','las',80,'g']],d08:[['sal','sal',1,'Prise']],d10:[['yo','yo',100,'g'],['coco','coco',5,'g']],
@@ -316,12 +457,12 @@
   D.forEach(d=>{for(const [old,key,qty,unit] of corrected[d[0]]||[]){const i=d[11].findIndex(v=>v[0]===old&&v[1]===0);if(i>=0)d[11][i]=[key,qty,unit];}
     d[11]=d[11].filter(v=>v[1]>0&&ING[v[0]]);
   });
-  const MIN=[35,20,40,90,10,75,40,20,45,40,30,30,20,45,15,40,60,70,50,35,25,15,30,30,25,45,40,35,50,35,60,60,40,45,30,25,30,15,60,35,40,30,30,40,35,30,25,90,60,40,40,35,30,30,25,50,75,35,55,10,80,45,35,50,30,30,90,25,50,80,90,40,30,15,40,60,70,40,35,20,25,40,30,90,25,50,40,70,50,55,50,15,50,15,40,40,15,35,45,30,10,25,25,10,10,10,40,5];
+  const MIN=[35,20,40,90,10,75,40,20,45,40,30,30,20,45,15,40,60,70,50,35,25,15,30,30,25,45,40,35,50,35,60,60,40,45,30,25,30,15,60,35,40,30,30,40,35,30,25,90,60,40,40,35,30,30,25,50,75,35,55,10,80,45,35,50,30,30,90,25,50,80,90,40,30,15,40,60,70,40,35,20,25,40,30,90,25,50,40,70,50,55,50,15,50,15,40,40,15,35,45,30,10,25,25,10,10,10,40,5,45,50,40,15,20,35,25,10,20,30,20,20,20,15,45,20,25,40];
   const TIMES=Object.fromEntries(D.map((d,i)=>[d[0],MIN[i]]));
   D[0][10]=1; // the corrected Margherita ingredient list contains no meat
   const MEALS=[['b','Frühstück'],['l','Mittagessen'],['d','Abendessen']];
   const ANIMAL=new Set(['hx','sw','rb','la','th','sh','sc','ba','duck','lamb','clams','mstock']);
-  const ALIASES={nüsse:['alm','wal','pea'],nuss:['alm','wal','pea'],laktose:['mk','bt','cr','yo','ch','paneer'],milch:['mk','bt','cr','yo','ch','paneer'],milchprodukte:['mk','bt','cr','yo','ch','paneer'],gluten:['pas','spa','brd','flour','cous','nud','tort','dough','las','bul','soy'],fisch:['la','th'],meeresfrüchte:['sh','clams'],fleisch:[...ANIMAL],soja:['tofu','soy'],sesam:['ses','tah'],eier:['egg'],poulet:['hx']};
+  const ALIASES={nüsse:['alm','wal','pea'],nuss:['alm','wal','pea'],laktose:['mk','bt','cr','yo','ch','paneer'],milch:['mk','bt','cr','yo','ch','paneer'],milchprodukte:['mk','bt','cr','yo','ch','paneer'],gluten:['pas','spa','brd','flour','cous','nud','tort','dough','las','bul','soy'],fisch:['la','th'],meeresfrüchte:['sh','clams'],fleisch:[...ANIMAL],soja:['tofu','soy','soym'],sesam:['ses','tah'],eier:['egg'],poulet:['hx']};
   const base=d=>({k:d[5],p:d[6],c:d[7],f:d[8],fi:d[9]});
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const KEY='wochenMenuV3';
@@ -430,7 +571,25 @@
     d94:'Gemüse waschen, schneiden, mit Brot, Öl und Essig pürieren und kalt servieren.',
     d85:'Pasta garen. Milch, Butter und Käse zu einer Sauce verrühren und mit der Pasta vermischen.',
     d96:'Kartoffeln würfeln und gar rösten. Tomatenmark, Knoblauch und Paprika zur Sauce verarbeiten.',
-    d106:'Eier verquirlen und in Butter stocken lassen. Käse und Kräuter ergänzen.'
+    d106:'Eier verquirlen und in Butter stocken lassen. Käse und Kräuter ergänzen.',
+    d109:'Fleisch würfeln, anbraten und mit Sojasauce, Ingwer und Zwiebeln 30 Minuten schmoren. Mit Reis, Ei und Pak Choi servieren.',
+    d110:'Rindfleisch anbraten, mit Ingwer, Knoblauch, Tomaten und Brühe 40 Minuten köcheln. Nudeln und Pak Choi zugeben.',
+    d111:'Teig ausrollen, falten und dämpfen. Geschmortes Fleisch mit Rüebli und Erdnuss einfüllen.',
+    d112:'Mehl, Eier und Wasser zum dünnen Teig verrühren, als Crêpe backen und mit Frühlingszwiebel würzen.',
+    d113:'Eier locker rühren, Tomaten mit Zucker einkochen, zusammen kurz schwenken und auf Reis servieren.',
+    d114:'Hähnchen mit Ingwer, Knoblauch, Sojasauce und Sesamöl schmoren, am Ende Basilikum unterheben.',
+    d115:'Tofu goldbraun braten, Pak Choi mit Knoblauch und Sojasauce schwenken, mit Reis servieren.',
+    d116:'Sojadrink erwärmen, Essig einrühren, bis er stockt. Mit Frühlingszwiebel und Sojasauce würzen, Brot dazu.',
+    d117:'Reis, Ei, Rüebli und Gurke in ein Tuch rollen und fest andrücken, in Sesam wenden.',
+    d118:'Hähnchenwürfel in Ei und Mehl wenden, knusprig frittieren und mit Basilikum und Pfeffer würzen.',
+    d119:'Nudeln kochen und kalt abspülen. Sauce aus Sesam, Erdnuss, Sojasauce und Essig mit Gemüse mischen.',
+    d120:'Mehlteig mit Frühlingszwiebeln dünn auswallen, in Öl beidseitig goldbraun braten.',
+    d121:'Gekochten Reis mit gegartem Lachs zu Dreiecken formen und mit Nori umwickeln.',
+    d122:'Eier mit Sojasauce und Zucker in Schichten zur Rolle braten, mit Reis servieren.',
+    d123:'Schnitzel panieren und knusprig braten. Gemüse in Currysauce weich kochen, mit Reis servieren.',
+    d124:'Brühe mit Sojasauce erhitzen, Udon, Tofu und Spinat darin gar ziehen lassen.',
+    d125:'Hähnchen und Zwiebeln in Sojasauce köcheln, Ei darüber stocken lassen, auf Reis anrichten.',
+    d126:'Fleisch, Kohl und Ingwer zur Füllung mischen, in Teig einschlagen, braten und kurz dämpfen.'
   };
   function meta(d){
     const estimate=d[4]==='b'?15:d[4].includes('l')?30:45;
@@ -471,9 +630,9 @@
       const isLeftover=settings.home.leftovers&&prior&&prior[0]===e[0]&&prior[1]===e[1];
       const stocked=ings.filter(x=>(stock.get(ingredientKey(x.id,x.unit))||0)>=x.qty*settings.portions).length;
       const cost=m.cost*settings.portions;
-      const preference=fav.some(f=>(d[1]+' '+d[2]).toLowerCase().includes(f));
+      const pi=fav.findIndex(f=>(d[1]+' '+d[2]).toLowerCase().includes(f));
       const budgetTarget=settings.home.budget?Math.max(0,(settings.home.budget-spentNow)/Math.max(1,21-slot)):0;
-      return (used.has(e[0])?-4:3)+(isLeftover?10:0)+stocked*.65+(preference?3:0)+(e[1]?-1.2:0)
+      return (used.has(e[0])?-7:3)+(isLeftover?10:0)+stocked*.65+(pi<0?0:Math.max(4,9-pi*4))+(e[1]?-1.2:0)
         -(settings.home.budget?Math.max(0,cost-budgetTarget)*.3:0);
     };
     const dayError=(K,P,F)=>Math.abs(K-T.k)/T.k*10+Math.max(0,T.p-P)/T.p*5+Math.max(0,T.fi-F)/T.fi*3+(K>T.k*1.1?(K-T.k*1.1)/T.k*10:0);
@@ -532,7 +691,7 @@
     const full=[0,1,2,3,4,5,6].map(i=>plan.slice(i*3,i*3+3).map(e=>e?nutrition(dish(e[0]),e[1]):null)).filter(v=>v.every(Boolean)).map(v=>v.reduce((a,n)=>({k:a.k+n.k,p:a.p+n.p,fi:a.fi+n.fi}),{k:0,p:0,fi:0}));
     $('#weekSum').append(document.createElement('br'),'Ziel pro Person und Tag: '+cfg.t.k+' kcal · '+cfg.t.p+' g Protein · '+cfg.t.fi+' g Ballaststoffe.'+(full.length?' Ø im Plan: '+Math.round(full.reduce((a,n)=>a+n.k,0)/full.length)+' kcal · '+Math.round(full.reduce((a,n)=>a+n.p,0)/full.length)+' g Protein · '+Math.round(full.reduce((a,n)=>a+n.fi,0)/full.length)+' g Ballaststoffe ('+full.length+' Tage). Snacks und Getränke sind nicht erfasst.':''));
     const days=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
-    $('#weekTable').innerHTML='<table class="wk"><thead><tr><th></th><th>Frühstück</th><th>Mittag</th><th>Abend</th></tr></thead><tbody>'+days.map((day,i)=>'<tr><th scope="row">'+day.slice(0,2)+'</th>'+MEALS.map((m,j)=>{const e=plan[i*3+j],d=e&&dish(e[0]),n=d&&nutrition(d,e[1]);
+    $('#weekTable').innerHTML='<table class="wk"><thead><tr><th></th><th>Frühstück<small class="jp">朝</small><small class="tw">早餐</small></th><th>Mittag<small class="jp">昼</small><small class="tw">午餐</small></th><th>Abend<small class="jp">夜</small><small class="tw">晚餐</small></th></tr></thead><tbody>'+days.map((day,i)=>'<tr><th scope="row">'+day.slice(0,2)+'<small>'+'月火水木金土日'[i]+'</small></th>'+MEALS.map((m,j)=>{const e=plan[i*3+j],d=e&&dish(e[0]),n=d&&nutrition(d,e[1]);
       return '<td><button class="cell" data-goto="'+i+'" aria-label="'+day+' '+m[1]+(d?': '+esc(d[1]):': offen')+'">'+(d?'<span class="cn">'+esc(d[3])+' '+esc(d[1])+(e[1]?' ✎':'')+'</span><small>'+(n?n.k+' kcal':'–')+' · '+meta(d).time+' Min</small>':'–')+'</button></td>';}).join('')+'</tr>').join('')+'</tbody></table>';
     $('#weekTable').querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{const i=+b.dataset.goto,el=$('#day-'+i);openDays.add(i);el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});});
     $('#days').innerHTML=days.map((day,i)=>'<details class="day" id="day-'+i+'"'+(openDays.has(i)?' open':'')+'><summary><h3>'+day+'</h3></summary>'+daySummary(plan,cfg,i)+MEALS.map((meal,j)=>{
@@ -643,6 +802,41 @@
   $('#importBtn').onclick=()=>$('#import').click();
   $('#import').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2e6)throw Error('Datei zu gross');const data=JSON.parse(await file.text());if(!Array.isArray(data.plan))throw Error('Ungültige Sicherung');if(!confirm('Aktuellen Plan und Haushalt durch die Sicherung ersetzen?'))return;state=normalize(data);draft=null;renderSettings();render();status('Sicherung geladen.');}catch(error){status(error.message);}finally{e.target.value='';}};
   renderSettings();render();
+
+  // ---------- Länder-Themes ----------
+  const THEMES={
+    google:{n:'Standard',f:'🍽️',m:['🥗','🍳','🍽️'],greet:'Guten Appetit',sub:'Planen · Kochen · Einkaufen',cuis:[],tc:'#1a73e8'},
+    taiwan:{n:'Taiwan',f:'🇹🇼',m:['🏮','🧋','🥟'],greet:'吃飽沒？ Hast du schon gegessen?',sub:'每週菜單 · Nachtmarkt-Küche von Gua Bao bis Lu Rou Fan',cuis:['Taiwan','Japan'],tc:'#c62828'},
+    japan:{n:'Japan',f:'🇯🇵',m:['🌸','🍙','🍵'],greet:'いただきます！',sub:'週間献立 · Reis, Miso und Umami durch die Woche',cuis:['Japan','Taiwan'],tc:'#2b3b8f'},
+    italien:{n:'Italien',f:'🇮🇹',m:['🍕','🍝','🌿'],greet:'Buon appetito!',sub:'Pasta, Pizza und Olivenöl',cuis:['Italien'],tc:'#2e9a4d'},
+    mexiko:{n:'Mexiko',f:'🇲🇽',m:['🌮','🌶️','🥑'],greet:'¡Buen provecho!',sub:'Tacos, Bohnen und Salsa',cuis:['Mexiko'],tc:'#d81b60'},
+    indien:{n:'Indien',f:'🇮🇳',m:['🍛','🪔','🫓'],greet:'Namaste 🙏 Guten Appetit',sub:'Dal, Curry und Gewürze',cuis:['Indien'],tc:'#e65100'},
+    schweiz:{n:'Schweiz',f:'🇨🇭',m:['🧀','🏔️','🥔'],greet:'En Guete!',sub:'Rösti, Käse und Birchermüesli',cuis:['Schweiz'],tc:'#b71c1c'}
+  };
+  const lsGet=k=>{try{return localStorage.getItem(k);}catch{return null;}};
+  const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};
+  let themeId=THEMES[lsGet('wochenMenuTheme')]?lsGet('wochenMenuTheme'):'google';
+  function applyTheme(id){
+    themeId=id;const t=THEMES[id];lsSet('wochenMenuTheme',id);
+    document.documentElement.dataset.theme=id;
+    $('#greet').textContent=t.greet;$('#tsub').textContent=t.sub;
+    $('#mascots').innerHTML=t.m.map(x=>'<span>'+x+'</span>').join('');
+    document.querySelectorAll('#themes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===id)));
+    const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=t.tc;
+    const tw=$('#themeWeek');tw.hidden=!t.cuis.length;
+    if(t.cuis.length)tw.textContent=t.f+' '+t.n+'-Woche vorschlagen';
+  }
+  $('#themes').innerHTML=Object.entries(THEMES).map(([id,t])=>'<button type="button" data-theme="'+id+'" aria-pressed="false"><span class="fl">'+t.f+'</span>'+t.n+'</button>').join('');
+  $('#themes').onclick=e=>{const b=e.target.closest('button[data-theme]');if(b)applyTheme(b.dataset.theme);};
+  $('#themeWeek').onclick=()=>{
+    const t=THEMES[themeId];state.home.preferences=t.cuis.join(', ');$('#preferences').value=state.home.preferences;
+    $('#gen').click();status(t.n+'-Woche vorgeschlagen: übernehmen oder verwerfen. Tauschen geht pro Mahlzeit.');
+  };
+  const MODES=['auto','light','dark'];let mode=MODES.includes(lsGet('wochenMenuMode'))?lsGet('wochenMenuMode'):'auto';
+  function applyMode(){if(mode==='auto')delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode=mode;
+    $('#modeBtn').textContent=mode==='auto'?'🌓':mode==='light'?'☀️':'🌙';$('#modeBtn').title='Darstellung: '+({auto:'automatisch',light:'hell',dark:'dunkel'})[mode];lsSet('wochenMenuMode',mode);}
+  $('#modeBtn').onclick=()=>{mode=MODES[(MODES.indexOf(mode)+1)%3];applyMode();};
+  applyMode();applyTheme(themeId);
   globalThis.__WM={D,ING,ingredients,nutrition,variants,valid,isVeg,autoPlan,normalize,shopping,getState:()=>state};
 })();
 </script>
