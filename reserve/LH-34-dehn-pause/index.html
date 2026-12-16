@@ -3,26 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172921">
-<title>Bewegungs-Pause · Dehn, Physio & HIIT · 24times26</title>
-<style>
-:root{color-scheme:dark;--bg:#14231d;--panel:#20332b;--fg:#f3efe5;--mut:#b9c8ba;--line:#405448;--acc:#b9e0a1;--ink:#18301f;font:16px/1.5 system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:var(--panel);color:var(--fg);font-weight:700;min-height:44px}button:disabled{opacity:.45;cursor:default}.primary{background:var(--acc);color:var(--ink);border-color:transparent}.wide{width:100%}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);font-weight:750}h1,h2,p{margin:0}h1{font:700 clamp(2rem,8vw,3.3rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:5px 0 10px}h2{font-size:1.12rem}p.hint,.hint{font-size:.84rem;color:var(--mut)}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0 16px}.mode{padding:10px 4px;text-align:center;display:grid;gap:3px}.mode span{font-size:1.55rem;line-height:1.1}.mode[aria-pressed=true]{background:var(--acc);color:var(--ink);border-color:transparent}.mode small{font-size:.66rem;font-weight:650}
-.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px;margin:12px 0}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:4px;font-size:.79rem;font-weight:700;color:var(--mut)}input,select,textarea{min-width:0;width:100%;color:var(--fg);background:#14231d;border:1px solid var(--line);border-radius:8px;padding:8px 9px;font-size:16px}textarea{resize:vertical}.check{display:flex;gap:8px;align-items:center;font-size:.84rem;color:var(--mut)}.check input{width:18px;height:18px;accent-color:var(--acc)}.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}.subhead{margin:22px 0 8px}.summary{white-space:nowrap;color:var(--acc);font-weight:800;font-variant-numeric:tabular-nums}.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.presets button{font-size:.82rem;padding:8px 11px}.preset-name{display:block;color:var(--mut);font-size:.76rem;margin-top:5px}.exercise{display:grid;grid-template-columns:42px minmax(0,1fr) 70px 42px;align-items:center;gap:7px;padding:9px 7px;margin:6px 0;background:var(--panel);border:1px solid var(--line);border-radius:11px}.exercise.off{opacity:.7}.exercise .toggle,.exercise .delete{padding:0;width:40px;min-height:40px}.exercise .toggle[aria-pressed=true]{background:var(--acc);color:var(--ink)}.exercise .delete{color:#f0b7a5}.exercise .name{font-weight:700}.exercise .duration{text-align:right;padding:8px 4px}.exercise .note{grid-column:2/-1;font-size:.77rem;color:var(--mut)}.exercise .note input{font-size:14px}.exercise .emoji{display:flex;align-items:center;gap:3px;grid-column:2/-1}.exercise .emoji button{font-size:1rem;min-height:32px;padding:3px 8px}.small{font-size:.78rem}.start-bar{margin:18px 0 5px}
-.workout-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}.run{display:grid;gap:17px;text-align:center}.run .caption{color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-weight:800;font-size:.75rem}.ring{--progress:0deg;display:grid;place-items:center;width:min(70vw,265px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--acc) var(--progress),#34463b 0);padding:10px;margin:0 auto}.ring-in{border-radius:50%;background:var(--bg);width:100%;height:100%;display:grid;place-content:center;gap:4px}.timer{font-size:clamp(3rem,12vw,4.8rem);font-weight:800;letter-spacing:-.09em;line-height:1;font-variant-numeric:tabular-nums;color:var(--acc);padding-right:.08em}.phase-emoji{font-size:2.2rem;line-height:1}.run h2{font:700 clamp(1.6rem,7vw,2.4rem)/1.08 Georgia,serif}.instructions{max-width:38ch;margin:auto;color:var(--mut);min-height:2.5em}.run-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.progress-dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.progress-dots span{width:10px;height:10px;border:1px solid var(--line);border-radius:50%}.progress-dots .done{background:var(--acc)}.progress-dots .current{border:2px solid var(--acc)}.next{padding:12px;border-radius:10px;background:var(--panel);font-size:.86rem;color:var(--mut)}.completion{padding:36px 12px;text-align:center;display:grid;gap:15px}.completion strong{font-size:3rem;color:var(--acc)}.rest{--acc:#e3be83;--ink:#392917}.status{font-size:.84rem;color:var(--mut);min-height:1.4em}.footer{margin-top:19px;color:var(--mut);font-size:.73rem}
-@media(max-width:360px){main{padding:16px 10px 30px}.exercise{grid-template-columns:36px minmax(0,1fr) 62px 36px;gap:4px}.exercise .toggle,.exercise .delete{width:36px}.settings{gap:7px}.mode{font-size:.85rem}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-.program-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.program-grid .program-field{grid-column:1/-1}.program-info{display:grid;gap:6px;margin:12px 0;font-size:.8rem;color:var(--mut)}.program-info strong{color:var(--fg)}.library-help{font-size:.8rem;margin-top:12px;color:var(--mut)}.library-help summary{cursor:pointer;font-weight:750}.library-help p{margin-top:7px}.library-help a{color:var(--acc)}.exercise .dose{grid-column:2/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;color:var(--mut);font-size:.77rem}.exercise .dose>div{grid-column:1/-1}.exercise .dose input{font-size:14px}.exercise .manual{font-size:.76rem;padding:4px;min-width:0}.runDose{color:var(--acc);font-weight:750;font-size:1rem;line-height:1.35}.timer.manual-time{font-size:clamp(2rem,9vw,3.2rem);letter-spacing:-.04em}.routine-meta{font-size:.79rem;color:var(--mut);margin-top:5px}.routine-meta:empty{display:none}
-</style>
+<meta name="theme-color" content="#f8f7ff">
+<title>Bewegungs-Pause · Happy Move · 24times26</title>
+<link rel="stylesheet" href="move.css?v=3">
 </head>
 <body>
+<header>
+  <button class="logo" id="home" aria-label="Happy Move – Startseite">
+    <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M24 9C30-7 51 10 38 21C55 28 38 49 26 38C16 56-4 35 9 25C-7 14 11-4 24 9" fill="#7349f4"/><circle cx="18" cy="19" r="2" fill="white"/><circle cx="29" cy="19" r="2" fill="white"/><path d="M16 26Q23 37 32 25" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <span>happy<b>move</b></span>
+  </button>
+  <nav id="tabs" aria-label="Bereiche"><button data-page="dashboard">Training</button><button data-page="setup">Bibliothek</button><button data-page="stats">Erfolge</button></nav>
+  <div class="tools"><button id="streak" aria-label="Streak und Erfolge"><svg viewBox="0 0 24 24" width="20" fill="#ff7250" aria-hidden="true"><path d="M12 23C3 23 0 12 7 6Q6 10 10 10Q14 6 11 1Q19 4 18 11L21 8Q25 23 12 23"/><path fill="#ffd469" d="M12 22Q5 21 13 13Q20 22 12 22"/></svg><span id="streakValue"></span></button>
+    <label class="sound"><input id="speech" type="checkbox" aria-label="Sprachansage"><svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="soundOn" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="soundOff" d="M16 9L22 15M16 15L22 9"/></svg></label>
+  </div>
+</header>
 <main>
-<header><div class="brand">24times26 · Lifehelp</div><label class="check"><input type="checkbox" id="speech" checked>Ansage</label></header>
-<section id="setup">
-  <h1>Bewegungs-Pause</h1>
-  <p class="hint">Deine kurze Auszeit zum Dehnen, Mobilisieren oder Trainieren.</p>
+<section id="dashboard">
+  <div class="intro"><div><p class="eyebrow">24TIMES26 &nbsp; / &nbsp; BEWEGUNGS-PAUSE</p>
+    <h1>Zeit für <em>dich.</em><svg viewBox="0 0 42 40" width="36" aria-hidden="true"><path fill="#ff9c37" d="M21 1Q22 16 36 18Q22 20 21 36Q18 20 5 18Q19 16 21 1M36 24Q36 30 42 31Q36 32 36 39Q35 32 30 31Q35 30 36 24"/></svg></h1></div>
+    <button id="summary"><span id="levelBadge"></span><span id="points"></span><span aria-hidden="true">›</span></button>
+  </div>
+  <div class="dashboard">
+    <section class="panel wheelPanel"><h2>Dein Mix</h2>
+      <div id="dial"><div class="orbit"></div><div class="orbitTicks"></div>
+        <div class="center"><div id="avatar"></div><b id="picked"></b><span id="mix"></span></div>
+        <div id="cursor"></div>
+        <div id="track" role="slider" tabindex="0" aria-label="Trainingsmix" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
+        <div id="modes"></div>
+      </div>
+      <p class="hint">Zieh den Punkt oder tippe auf eine Trainingsart.</p>
+    </section>
+    <section class="panel bodyPanel">
+      <div class="between"><h2>Fokus</h2><button id="flip" title="Ansicht wechseln">↻ Hinten</button></div>
+      <div id="bodyMap" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="264" aria-valuenow="0" aria-label="Körperbereich, mit Pfeiltasten verschieben"></div>
+      <b id="focusLabel">Ganzkörper</b>
+      <button id="resetFocus">Ganzkörper</button>
+      <p class="hint">Tippe oder ziehe am Körper.</p>
+    </section>
+    <section class="panel config">
+      <div class="between"><h2>Intensität</h2><output id="percent" for="power"></output></div>
+      <input type="range" min="0" max="100" id="power" aria-label="Intensität">
+      <div class="between hint"><span>Sanft</span><span>Sportlich</span></div>
+      <div class="between auto"><label class="check"><input type="checkbox" id="auto">Auto-Level</label><span id="ratio"></span></div>
+      <h2>Dauer</h2>
+      <div class="lengths">
+        <button data-time="3"><b>3</b> min<span>Office</span></button>
+        <button data-time="7"><b>7</b> min<span>Intensiv</span></button>
+        <button data-time="12"><b>12</b> min<span>Power</span></button>
+      </div>
+      <details id="plan"><summary id="planTitle"></summary><ol id="preview"></ol></details>
+      <div class="cta"><button class="primary wide" id="go"></button></div>
+    </section>
+  </div>
+  <div class="footnote"><span id="safety"></span> <button id="more">Übungskatalog & eigene Routinen →</button></div>
+</section>
+<section id="stats" hidden>
+  <p class="eyebrow">DEINE ERFOLGE</p><h1>Dranbleiben <em>lohnt sich.</em></h1>
+  <article class="panel"><div id="numbers"></div><div id="week"></div>
+  <h2 id="rank"></h2><progress id="growth" max="100"></progress><p id="progressText"></p></article>
+  <article class="panel"><h2>Deine Abzeichen</h2><div id="medals"></div></article>
+  <article class="panel rules"><h2>So zählt dein Training</h2>
+    <p>Jede abgeschlossene Übung gibt 10 XP, auch bei einer kürzeren Runde. Übersprungene Übungen zählen nicht. Eine vollständig beendete Runde ohne ausgelassene Übungen zählt für deinen Streak und dein Level.</p>
+    <p>Pro Trainingstag steigst du einmal auf, bis Level 10. Je 7 Tage seit dem letzten Training sinkt dein Level um eins, mindestens auf 1. XP und Abzeichen bleiben erhalten. Der Streak zählt aufeinanderfolgende Kalendertage.</p>
+    <p>Auto-Level stellt die Intensität im Schnellstart von 30 % bis 75 % ein. Du kannst sie jederzeit selbst anpassen. Die Stufen im Übungskatalog wählst du immer selbst.</p>
+    <p>Dein Verlauf bleibt in diesem Browser. <button id="resetStats">Verlauf löschen</button></p>
+  </article>
+  <button class="primary wide" id="again">Training wählen</button>
+</section>
+<p id="storage" role="status"></p>
+<section id="setup" hidden>
+  <h1>Deine <em>Bibliothek.</em></h1>
+  <p class="hint">84 Übungen, 7 Programme und deine eigenen Routinen. Yoga findest du unter Dehnen.</p>
   <nav class="modes" aria-label="Trainingsart">
     <button type="button" class="mode" data-mode="stretch"><span>🌿</span>Dehnen<small>Flexibilität</small></button>
     <button type="button" class="mode" data-mode="physio"><span>🤲</span>Physio<small>Mobilität</small></button>
@@ -45,7 +97,7 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
     <div class="program-info" id="programInfo"></div>
     <button type="button" class="wide" id="loadProgram">Programm laden</button>
     <details class="library-help"><summary>Hinweise zu den Stufen und zur Anwendung</summary>
-      <p>Die Vorlagen stammen aus dem bereitgestellten Übungskatalog. Sie sind allgemeine Beispiele. Wähle Stufen nach deiner individuellen Eignung. Ein Stufenwechsel erfolgt manuell. Bei A/B-Tagen kannst du die jeweils passende Übung aktivieren.</p>
+      <p>Die Vorlagen stammen aus dem bereitgestellten Übungskatalog. Sie sind allgemeine Beispiele. Wähle Stufen nach deiner individuellen Eignung. Hier wechselst du die Stufe manuell. Bei A/B-Tagen kannst du die jeweils passende Übung aktivieren.</p>
       <p>Bei Beschwerden, nach Operationen oder Verletzungen, während Schwangerschaft oder nach einer Geburt solltest du die passende Übung und Stufe fachlich abklären. Sprünge, instabile Varianten und Sportreturn nur mit entsprechender Freigabe. Bei neuen Schmerzen, Schwindel oder Taubheit aufhören.</p>
       <p>Bei Wiederholungen, Atemzügen und komplexen Haltezeiten entscheidest du selbst, wann du fertig bist. Die Zeitangaben aus dem Katalog sind Richtwerte. <a href="https://www.newcastle-hospitals.nhs.uk/services/newcastle-occupational-health-service/information-for-staff/physiotherapy/self-help-leaflets/exercise-and-your-health-a-guide-to-getting-started/" target="_blank" rel="noopener">Hinweise zu sicherer Bewegung</a> · <a href="https://www.nhs.uk/tests-and-treatments/having-surgery/recovery/" target="_blank" rel="noopener">Bewegung nach einer OP</a></p>
     </details>
@@ -66,7 +118,7 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
 <section id="run" hidden class="run">
   <div class="workout-head"><span class="caption" id="runMode"></span><button type="button" id="stopBtn">Beenden</button></div>
   <p class="caption" id="runPhase" aria-live="polite"></p>
-  <div class="ring" id="ring"><div class="ring-in"><span class="phase-emoji" id="runEmo"></span><div id="runTime" class="timer">0:00</div><span class="small" id="runRemaining"></span></div></div>
+  <div id="demo"></div><small id="demoHint"></small><div class="ring" id="ring"><div class="ring-in"><div id="runTime" class="timer">0:00</div><span class="small" id="runRemaining"></span></div></div>
   <h2 id="runName"></h2><p class="runDose" id="runDose" hidden></p>
   <p class="instructions" id="runNote"></p>
   <div id="dots" class="progress-dots" aria-hidden="true"></div>
@@ -75,448 +127,14 @@ main{max-width:650px;padding:25px 16px 40px;margin:auto}header{display:flex;alig
   <p class="status" id="runStatus" role="status"></p>
 </section>
 <section id="done" class="completion" hidden>
-  <strong>✓</strong><h1>Geschafft!</h1><p id="doneText" class="hint"></p>
+  <div class="success">✓</div><h1 id="finishTitle">Geschafft!</h1><h2 id="reward"></h2><p id="newLevel"></p><p id="doneText" class="hint"></p>
   <button type="button" id="repeatBtn" class="primary wide">Noch einmal</button><button type="button" id="backBtn" class="wide">Zur Übersicht</button>
 </section>
 </main>
 <script src="programs.js?v=1"></script>
-<script>
-(() => {
-  'use strict';
-  const $ = id => document.getElementById(id);
-  const KEY = 'dehnPauseV2';
-  const EMOJIS = ['🧘','🙆','🤸','🦒','🐍','🧗','🚶','💪','🦵','🪑','🌿','⚡'];
-  const exercise = (emo, name, sec, note = '') => ({ emo, name, sec, note, on: true });
-  const MODES = {
-    stretch: {
-      title: 'Dehn-Pause', accent: '#b9e0a1', ink: '#18301f',
-      hint: 'Ruhige Dehnungen mit sanftem Zug und entspanntem Atem.',
-      presets: [
-        { name: 'Büro-Pause', pause: 10, rounds: 1, lastRest: false, exs: [
-          exercise('🦒','Nacken dehnen',30,'Kopf sanft zur Seite neigen, nach der Hälfte wechseln.'),
-          exercise('🙆','Schultern rollen',30,'Schultern langsam nach hinten und vorne kreisen.'),
-          exercise('🤸','Rücken strecken',45,'Arme nach oben strecken, ruhig weiteratmen.'),
-          exercise('🐍','Katze-Kuh',45,'Im Vierfüsslerstand Rücken langsam runden und lösen.'),
-          exercise('🧘','Ruhig atmen',60,'Bequem sitzen oder stehen und gleichmässig atmen.')
-        ]},
-        { name: 'Ganzkörper', pause: 10, rounds: 1, lastRest: false, exs: [
-          exercise('🙆','Brust öffnen',40,'Hände hinter dem Rücken locker zusammenführen.'),
-          exercise('🤸','Seitlich strecken',40,'Einen Arm über den Kopf führen, Seiten wechseln.'),
-          exercise('🦵','Waden dehnen',40,'Mit Händen an der Wand ein Bein nach hinten stellen; wechseln.'),
-          exercise('🦵','Oberschenkel dehnen',40,'Im Stand mit Halt einen Fuss Richtung Gesäss führen; wechseln.'),
-          exercise('🧘','Ruhig atmen',40,'In einer bequemen Position ruhig atmen.')
-        ]}
-      ]
-    },
-    physio: {
-      title: 'Physio-Pause', accent: '#a8d8e6', ink: '#17313a',
-      hint: 'Sanfte, kontrollierte Mobilisation. Nutze auch eigene Übungen aus deinem Therapieplan.',
-      presets: [
-        { name: 'Sanfte Mobilität', pause: 10, rounds: 1, lastRest: false, exs: [
-          exercise('🙆','Schulterkreisen',40,'Kleine, langsame Kreise in beide Richtungen.'),
-          exercise('🪑','Becken kippen',40,'Im Sitzen das Becken behutsam vor- und zurückkippen.'),
-          exercise('🦵','Knie strecken',40,'Im Sitzen abwechselnd ein Bein bequem anheben und senken.'),
-          exercise('🦵','Fussgelenke bewegen',40,'Im Sitzen Füsse heben, senken und locker kreisen.'),
-          exercise('🚶','Gewicht verlagern',40,'Mit Halt langsam Gewicht von einem Bein aufs andere verlagern.')
-        ]},
-        { name: 'Rücken & Schulter', pause: 10, rounds: 1, lastRest: false, exs: [
-          exercise('🐍','Katze-Kuh',40,'Rücken langsam runden und lösen; nur im bequemen Bewegungsbereich.'),
-          exercise('🪑','Brustkorb drehen',40,'Im Sitzen Oberkörper sanft zu beiden Seiten drehen.'),
-          exercise('🙆','Schulterblätter bewegen',40,'Schultern locker lassen und Schulterblätter sanft zusammenführen.'),
-          exercise('🙆','Arme heben',40,'Arme langsam im angenehmen Bereich heben und senken.')
-        ]}
-      ]
-    },
-    hiit: {
-      title: 'HIIT-Pause', accent: '#f4bc83', ink: '#382513',
-      hint: 'Kurze Belastung im Wechsel mit Erholung. Wähle dein Tempo selbst und wärme dich vorher auf.',
-      presets: [
-        { name: '7-Minuten-Training', pause: 20, rounds: 1, lastRest: true, exs: [
-          exercise('🚶','Zügig marschieren',40,'Knie und Arme im selbst gewählten Tempo bewegen.'),
-          exercise('🪑','Stuhl-Kniebeugen',40,'Gesäss kontrolliert zum Stuhl führen und wieder aufstehen.'),
-          exercise('💪','Wand-Liegestütze',40,'Hände an die Wand, Oberkörper heranführen und wegdrücken.'),
-          exercise('🤸','Seitwärtsschritte',40,'Seitlich treten und Arme locker mitbewegen.'),
-          exercise('🦵','Knieheben',40,'Knie abwechselnd in bequemer Höhe anheben.'),
-          exercise('🦵','Hüfte nach hinten',40,'Mit leicht gebeugten Knien aus der Hüfte nach vorne neigen und aufrichten.'),
-          exercise('🚶','Schnelle Schritte',40,'Kurze Schritte am Platz; zum Ende das Tempo reduzieren.')
-        ]},
-        { name: 'Kurze Intervallpause', pause: 20, rounds: 1, lastRest: true, exs: [
-          exercise('🚶','Marschieren',30,'Arme und Beine im eigenen Tempo bewegen.'),
-          exercise('🪑','Aufstehen und hinsetzen',30,'Stabilen Stuhl verwenden und kontrolliert bewegen.'),
-          exercise('💪','Wand-Liegestütze',30,'Bewegung gleichmässig ausführen.'),
-          exercise('🤸','Seitwärtsschritte',30,'Seitlich treten und locker mit den Armen arbeiten.')
-        ]}
-      ]
-    }
-  };
-  const programs = typeof WORKBOOK_PROGRAMS === 'undefined' ? [] : WORKBOOK_PROGRAMS;
-  const copy = value => JSON.parse(JSON.stringify(value));
-  const bound = (value, min, max, fallback) => {
-    if (value === '' || value === null || value === undefined) return fallback;
-    const n = Number(value);
-    return Number.isFinite(n) ? Math.round(Math.max(min, Math.min(max,n))) : fallback;
-  };
-  function normalizeRoutine(value, fallback) {
-    const source = value && typeof value === 'object' ? value : fallback;
-    return {
-      name: typeof source.name === 'string' ? source.name : fallback.name,
-      pause: bound(source.pause,0,180,fallback.pause),
-      rounds: bound(source.rounds,1,10,fallback.rounds),
-      lastRest: typeof source.lastRest === 'boolean' ? source.lastRest : fallback.lastRest,
-      library: source.library && programs.some(p=>p.id===source.library.id) ? {
-        id:source.library.id, context:source.library.context==='Zuhause'?'Zuhause':'Büro',
-        level:bound(source.library.level,1,3,1)
-      } : null,
-      exs: (Array.isArray(source.exs) ? source.exs : fallback.exs).filter(e => e && typeof e === 'object').map(e => ({
-        emo: typeof e.emo === 'string' ? e.emo : '🧘',
-        name: typeof e.name === 'string' ? e.name : 'Übung',
-        sec: bound(e.sec,5,600,30),
-        note: typeof e.note === 'string' ? e.note : '',
-        dose: typeof e.dose === 'string' ? e.dose : '',
-        block: typeof e.block === 'string' ? e.block : '',
-        focus: typeof e.focus === 'string' ? e.focus : '',
-        manual: e.manual === true,
-        on: e.on !== false
-      }))
-    };
-  }
-  function read(key) {
-    try { return localStorage.getItem(key); } catch { return null; }
-  }
-  function parse(raw) { try { return JSON.parse(raw); } catch { return null; } }
-  function load() {
-    const old = parse(read(KEY));
-    const routines = {};
-    for (const [id, definition] of Object.entries(MODES)) {
-      routines[id] = normalizeRoutine(old?.routines?.[id],definition.presets[0]);
-    }
-    if (!old) {
-      const legacy = parse(read('dehnPauseV1'));
-      if (Array.isArray(legacy)) routines.stretch = normalizeRoutine({
-        ...routines.stretch, name:'Meine bisherige Dehn-Routine · angepasst', exs:legacy,
-        pause:read('dehnPausePause')
-      },routines.stretch);
-    }
-    return {
-      mode: Object.hasOwn(MODES,old?.mode) ? old.mode : 'stretch',
-      speech: old?.speech !== false,
-      routines
-    };
-  }
-  const state = load();
-  let session = null, ticker = null, wakeLock = null;
-  function save() { try { localStorage.setItem(KEY,JSON.stringify(state)); } catch {} }
-  const routine = () => state.routines[state.mode];
-  const fmt = seconds => Math.floor(Math.max(0,seconds)/60) + ':' + String(Math.max(0,seconds)%60).padStart(2,'0');
-  function phasesFor(r) {
-    const active = r.exs.filter(e=>e.on);
-    const items = [];
-    for (let round = 1; round <= r.rounds; round++) {
-      active.forEach((e,i) => {
-        const last = round === r.rounds && i === active.length-1;
-        items.push({...e, kind:'work', round, number:i+1});
-        if (r.pause > 0 && (!last || r.lastRest)) {
-          items.push({kind:'rest',name:'Erholung',emo:'🌬️',sec:r.pause,note:'Atme ruhig und lockere dich.',round,number:i+1});
-        }
-      });
-    }
-    return items;
-  }
-  const duration = phases => phases.reduce((sum,p)=>sum+(p.manual?0:p.sec),0);
-  const includesManual = phases => phases.some(p=>p.manual);
-  const displayDuration = phases => includesManual(phases)?'Timer '+fmt(duration(phases))+' + manuell':fmt(duration(phases));
-  function librarySelection() {
-    const program=programs.find(p=>p.id===$('program').value && p.mode===state.mode);
-    return program?{program,context:$('context').value,level:Number($('level').value)}:null;
-  }
-  function updateLibraryPreview() {
-    const selection=librarySelection();
-    if(!selection) return;
-    const {program,context,level}=selection;
-    const template=program.sessions[context];
-    const quick=program.mode==='hiit';
-    $('programInfo').replaceChildren(
-      make('strong',{},template.items.length+' Übungen · '+template.target+' Richtwert'),
-      make('span',{},'Material: '+template.equipment),
-      make('span',{},'Fokus: '+program.focus),
-      make('span',{},quick?'Intervalle: '+[40,45,50][level-1]+' s Bewegung / '+[20,15,10][level-1]+' s Erholung':template.structure)
-    );
-    $('programInfo').append(make('span',{},'Abwechslung: '+template.variation));
-    if (program.mode==='physio') $('programInfo').append(make('span',{},'Bei Reha oder Beschwerden fachlich geeignete Übungen und Stufe wählen.'));
-    if (program.id==='P5') $('programInfo').append(make('strong',{},'Sportreturn: erst nach individueller Freigabe; Sprünge und andere intensive Varianten fachlich abklären.'));
-    if (program.mode==='hiit') $('programInfo').append(make('span',{},'Intensive Varianten nur bei geeigneter Belastbarkeit auswählen.'));
-  }
-  function renderLibrary() {
-    const options=programs.filter(p=>p.mode===state.mode);
-    $('library').hidden=!options.length;
-    if(!options.length) return;
-    const current=routine().library;
-    $('program').replaceChildren(...options.map(p=>make('option',{value:p.id},p.name)));
-    $('program').value=options.some(p=>p.id===current?.id)?current.id:options[0].id;
-    $('context').value=current?.context||'Büro';
-    $('level').value=current?.level||1;
-    updateLibraryPreview();
-  }
-  // Only unambiguous continuous holds are timed. Sets, sides and repetitions stay manual.
-  function simpleHold(dose) {
-    const match=dose.trim().match(/^(\d+)\s*(s|Min)$/i);
-    return match?Number(match[1])*(match[2].toLowerCase()==='min'?60:1):null;
-  }
-  function workbookRoutine(program, context, level) {
-    const template=program.sessions[context];
-    const hiit=program.mode==='hiit';
-    return {
-      name:program.name+' · '+context+' · Stufe '+level,
-      pause:hiit?[20,15,10][level-1]:10, rounds:1, lastRest:hiit,
-      library:{id:program.id,context,level},
-      exs:template.items.map(item=>{
-        const dose=item.levels[level-1];
-        const seconds=hiit?[40,45,50][level-1]:simpleHold(dose);
-        return { ...exercise(hiit?'⚡':program.mode==='stretch'?'🧘':'🤲',item.name,seconds??30,item.hint),
-          manual:seconds===null,dose,block:item.block,focus:item.focus,
-          on:!item.name.includes('(B-Tag)') };
-      })
-    };
-  }
-  function make(tag, props = {}, text = '') {
-    const node = document.createElement(tag);
-    for (const [key,value] of Object.entries(props)) {
-      if (key === 'className') node.className = value;
-      else node.setAttribute(key,value);
-    }
-    node.textContent = text;
-    return node;
-  }
-  function applyTheme() {
-    const mode = MODES[state.mode];
-    document.documentElement.style.setProperty('--acc',mode.accent);
-    document.documentElement.style.setProperty('--ink',mode.ink);
-  }
-  function speak(text) {
-    if (!state.speech || !('speechSynthesis' in window)) return;
-    try {
-      speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang='de-CH';
-      speechSynthesis.speak(utterance);
-    } catch {}
-  }
-  function stopSpeech() { try { window.speechSynthesis?.cancel(); } catch {} }
-  function updateTotal() {
-    const r = routine(), items = phasesFor(r);
-    $('total').textContent=displayDuration(items);
-    $('startBtn').disabled=!items.length;
-    $('startBtn').textContent=items.length ? 'Routine starten · '+displayDuration(items) : 'Übungen auswählen';
-    $('presetName').textContent='Aktuell: '+r.name;
-    const source=programs.find(p=>p.id===r.library?.id);
-    $('routineMeta').textContent=source?'Katalog-Richtwert: '+source.sessions[r.library.context].target+(includesManual(items)?' · Übungen mit Wiederholungen nach eigenem Tempo abschliessen.':''):'';
-    save();
-  }
-  function markCustom() {
-    const r = routine();
-    if (!r.name.endsWith(' · angepasst')) r.name += ' · angepasst';
-    updateTotal();
-  }
-  function render() {
-    const r = routine();
-    applyTheme();
-    for (const button of document.querySelectorAll('[data-mode]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.mode===state.mode));
-    }
-    $('modeHint').textContent=MODES[state.mode].hint;
-    $('speech').checked=state.speech;
-    $('pauseSec').value=r.pause; $('rounds').value=r.rounds; $('lastRest').checked=r.lastRest;
-    const templates = MODES[state.mode].presets.map(p=>{
-      const button=make('button',{type:'button'},p.name+' · '+fmt(duration(phasesFor(p))));
-      button.onclick=()=>{
-        if (r.name.endsWith(' · angepasst') && !confirm('Deine angepasste Routine durch diese Vorlage ersetzen?')) return;
-        state.routines[state.mode]=copy(p);
-        $('setupStatus').textContent='Vorlage geladen.';
-        render();
-      };
-      return button;
-    });
-    $('presets').replaceChildren(...templates);
-    renderLibrary();
-    $('list').replaceChildren(...r.exs.map((e,i)=>{
-      const row=make('div',{className:'exercise'+(e.on?'':' off')});
-      const toggle=make('button',{type:'button',className:'toggle','aria-pressed':String(e.on),'aria-label':'Übung '+(i+1)+' aktivieren/deaktivieren'},e.on?'✓':'○');
-      toggle.onclick=()=>{e.on=!e.on;markCustom();render();};
-      const name=make('input',{className:'name',maxlength:'60','aria-label':'Name der Übung '+(i+1)});
-      name.value=e.name;
-      name.oninput=()=>{e.name=name.value;markCustom();};
-      const sec=e.manual?make('span',{className:'manual'},'Manuell'):
-        make('input',{className:'duration',type:'number',min:'5',max:'600',step:'1','aria-label':'Dauer der Übung '+(i+1)+' in Sekunden'});
-      if(!e.manual) {
-        sec.value=e.sec;
-        sec.onchange=()=>{e.sec=bound(sec.value,5,600,e.sec);sec.value=e.sec;markCustom();};
-      }
-      const del=make('button',{type:'button',className:'delete','aria-label':'Übung '+(i+1)+' löschen'},'×');
-      del.onclick=()=>{r.exs.splice(i,1);markCustom();render();};
-      const line=make('div',{className:'emoji'});
-      const emoji=make('button',{type:'button','aria-label':'Symbol ändern'},e.emo);
-      emoji.onclick=()=>{e.emo=EMOJIS[(EMOJIS.indexOf(e.emo)+1)%EMOJIS.length];emoji.textContent=e.emo;markCustom();};
-      const note=make('input',{className:'small',placeholder:'Anleitung (optional)','aria-label':'Anleitung zur Übung '+(i+1)});
-      note.value=e.note; note.oninput=()=>{e.note=note.value;markCustom();};
-      line.append(emoji,note);row.append(toggle,name,sec,del,line);
-      const doseLine=make('div',{className:'dose'});
-      const timing=make('button',{type:'button',className:'manual','aria-label':'Zeitmodus der Übung '+(i+1)+' wechseln'},e.manual?'Per Timer':'Manuell');
-      timing.onclick=()=>{e.manual=!e.manual;markCustom();render();};
-      const dose=make('input',{placeholder:'Wiederholungen / Haltezeit (optional)','aria-label':'Dosierung der Übung '+(i+1)});
-      dose.value=e.dose||'';dose.oninput=()=>{e.dose=dose.value;markCustom();};
-      doseLine.append(timing,dose);
-      if(e.block||e.focus) doseLine.append(make('div',{className:'small'},[e.block,e.focus].filter(Boolean).join(' · ')));
-      row.append(doseLine);
-      return row;
-    }));
-    updateTotal();
-  }
-  function show(id) {
-    for (const section of ['setup','run','done']) $(section).hidden=section!==id;
-  }
-  async function keepAwake() {
-    if (!session || session.paused || wakeLock || !navigator.wakeLock || document.hidden) return;
-    const current=session;
-    try {
-      const lock=await navigator.wakeLock.request('screen');
-      if (session!==current || current.paused || document.hidden || wakeLock) { await lock.release(); return; }
-      wakeLock=lock;
-      lock.addEventListener('release',()=>{if(wakeLock===lock) wakeLock=null;});
-    } catch {}
-  }
-  function releaseAwake() {
-    const lock=wakeLock;wakeLock=null;
-    if(lock) lock.release().catch(()=>{});
-  }
-  function start() {
-    if(session) return;
-    const steps=phasesFor(routine());
-    if(!steps.length) return;
-    session={steps,index:0,deadline:steps[0].manual?null:Date.now()+steps[0].sec*1000,paused:false,remaining:0,skipped:false};
-    $('runMode').textContent=MODES[state.mode].title+' · '+routine().name.replace(' · angepasst','');
-    $('runStatus').textContent='';
-    show('run');
-    renderPhase(true);
-    ticker=setInterval(tick,100);
-    keepAwake();
-  }
-  function renderPhase(announce) {
-    const current=session.steps[session.index], next=session.steps[session.index+1];
-    $('run').classList.toggle('rest',current.kind==='rest');
-    $('runPhase').textContent=(current.kind==='rest'?'Erholung':'Übung '+current.number)+' · Runde '+current.round+' / '+routine().rounds;
-    $('runName').textContent=current.name || 'Übung';
-    $('runDose').hidden=!current.dose;
-    $('runDose').textContent=current.dose||'';
-    if(current.block) $('runPhase').textContent+=' · '+current.block;
-    $('runEmo').textContent=current.emo;
-    $('runNote').textContent=[current.note,current.focus?'Fokus: '+current.focus:''].filter(Boolean).join(' · ');
-    $('next').textContent=next?'Danach: '+(next.name || 'Übung')+' · '+(next.manual?'Manuell':fmt(next.sec)):'Letztes Intervall';
-    $('dots').replaceChildren(...session.steps.flatMap((p,i)=>p.kind==='work'?[make('span',{className:i<session.index?'done':i===session.index?'current':''})]:[]));
-    if(announce) speak([current.name||'Übung',current.dose,current.note].filter(Boolean).join('. '));
-    renderTime();
-  }
-  function renderTime() {
-    if(!session) return;
-    const phase=session.steps[session.index];
-    const future=session.steps.slice(session.index+1);
-    $('runTime').classList.toggle('manual-time',!!phase.manual);
-    $('pauseBtn').disabled=!!phase.manual;
-    $('skipBtn').textContent=phase.manual?'Übung erledigt':'Weiter';
-    if(phase.manual) {
-      $('runTime').textContent='Manuell';
-      $('runRemaining').textContent='In deinem Tempo';
-      $('ring').style.setProperty('--progress','0deg');
-      $('pauseBtn').textContent='Ohne Timer';
-      return;
-    }
-    const ms=Math.max(0,session.paused?session.remaining:session.deadline-Date.now());
-    const left=Math.ceil(ms/1000);
-    const rest=duration(future);
-    $('runTime').textContent=fmt(left);
-    $('runRemaining').textContent='Noch '+fmt(left+rest)+(includesManual(future)?' Timer + manuell':' gesamt');
-    $('ring').style.setProperty('--progress',(360*(1-ms/(phase.sec*1000)))+'deg');
-    $('pauseBtn').textContent=session.paused?'Fortsetzen':'Pausieren';
-  }
-  function advance(origin) {
-    session.index++;
-    if(session.index>=session.steps.length) {finish();return false;}
-    const next=session.steps[session.index];
-    session.remaining=next.manual?0:next.sec*1000;
-    session.deadline=next.manual?null:origin+session.remaining;
-    if(next.manual && session.paused) {
-      session.paused=false;
-      keepAwake();
-    }
-    return true;
-  }
-  function tick() {
-    if(!session || session.paused) return;
-    const now=Date.now();let changed=false;
-    while(session && session.deadline!==null && now>=session.deadline) {
-      if(!advance(session.deadline)) return;
-      changed=true;
-    }
-    if(changed) renderPhase(true); else renderTime();
-  }
-  function togglePause() {
-    if(!session || session.deadline===null) return;
-    if(session.paused) {
-      session.deadline=Date.now()+session.remaining;
-      session.paused=false;
-      $('runStatus').textContent='Fortgesetzt.';
-      keepAwake();
-    } else {
-      tick();
-      if(!session || session.deadline===null) return;
-      session.remaining=Math.max(0,session.deadline-Date.now());
-      session.paused=true;
-      stopSpeech();releaseAwake();
-      $('runStatus').textContent='Pausiert.';
-    }
-    renderTime();
-  }
-  function skip() {
-    if(!session) return;
-    if(!session.steps[session.index].manual) session.skipped=true;
-    if(advance(Date.now())) renderPhase(!session.paused);
-  }
-  function cleanup() {
-    clearInterval(ticker);ticker=null;
-    session=null;stopSpeech();releaseAwake();
-  }
-  function finish() {
-    const planned=duration(session.steps), skipped=session.skipped, manual=includesManual(session.steps);
-    cleanup();
-    $('doneText').textContent=skipped||manual?'Alle ausgewählten Intervalle bearbeitet.':'Deine '+fmt(planned)+'-Routine ist abgeschlossen.';
-    show('done');speak('Routine fertig. Gut gemacht!');
-  }
-  for(const id of ['program','context','level']) $(id).onchange=updateLibraryPreview;
-  $('loadProgram').onclick=()=>{
-    const selection=librarySelection();
-    if(!selection) return;
-    if(routine().name.endsWith(' · angepasst') && !confirm('Deine angepasste Routine durch dieses Programm ersetzen?')) return;
-    const {program,context,level}=selection;
-    state.routines[state.mode]=workbookRoutine(program,context,level);
-    $('setupStatus').textContent='Programm geladen.';
-    render();
-  };
-  $('speech').onchange=e=>{state.speech=e.target.checked;if(!state.speech)stopSpeech();save();};
-  document.querySelectorAll('[data-mode]').forEach(button=>{
-    button.onclick=()=>{state.mode=button.dataset.mode;$('setupStatus').textContent='';render();};
-  });
-  $('pauseSec').onchange=e=>{routine().pause=bound(e.target.value,0,180,routine().pause);e.target.value=routine().pause;markCustom();};
-  $('rounds').onchange=e=>{routine().rounds=bound(e.target.value,1,10,routine().rounds);e.target.value=routine().rounds;markCustom();};
-  $('lastRest').onchange=e=>{routine().lastRest=e.target.checked;markCustom();};
-  $('addBtn').onclick=()=>{routine().exs.push(exercise('🧘','Neue Übung',30));markCustom();render();};
-  $('startBtn').onclick=start;
-  $('stopBtn').onclick=()=>{cleanup();show('setup');render();};
-  $('pauseBtn').onclick=togglePause;
-  $('skipBtn').onclick=skip;
-  $('repeatBtn').onclick=start;
-  $('backBtn').onclick=()=>{stopSpeech();show('setup');render();};
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();keepAwake();}});
-  render();
-})();
-</script>
+<script src="training.js?v=3"></script>
+<script src="coach.js?v=3"></script>
+<script src="map.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
