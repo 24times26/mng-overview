@@ -96,6 +96,41 @@ const Coach = (() => {
  pose('abduct',stand,patch(stand,{18:145,19:150,20:174,21:174}),'',4,true);
  pose('hipback',stand,patch(stand,{0:124,2:117,14:87,16:65,17:180}),'',4,true);
  pose('warrior2',stand,patch(warrior,{6:74,7:96,8:43,9:96,10:158,11:96,12:189,13:96}),'',6,true);
+ // ---- Zusätzliche Posen (V2) ----
+ const hingeLow=[148,160,136,128,98,122,146,150,148,178,148,152,150,180,101,157,96,193,103,157,100,193];
+ pose('fold',stand,hingeLow,'',6);
+ pose('press',arms(84,100,90,78,136,100,130,78),arms(93,57,94,30,127,57,126,30),'',3);
+ pose('armcircle',stand,arms(72,80,41,80,148,80,179,80),'',4);
+ pose('neckcircle',stand,stand,'',6);
+ pose('jaw',stand,stand,'',3);
+ pose('eyes',stand,stand,'',6);
+ pose('sumo',patch(stand,{14:84,15:156,16:72,17:193,18:136,19:156,20:148,21:193,6:90,7:106,8:105,9:93,10:130,11:106,12:115,13:93}),[110,76,110,98,110,141,90,120,106,106,130,120,114,106,76,160,62,193,144,160,158,193],'',5);
+ pose('sidelunge',patch(stand,{14:84,15:156,16:72,17:193,18:136,19:156,20:148,21:193}),[128,76,127,99,131,142,106,112,117,106,150,112,139,106,92,168,60,193,156,162,166,193],'',5,true);
+ pose('jump',stand,patch(stand.map((n,i)=>i%2?n-14:n),{6:84,7:50,8:76,9:26,10:136,11:50,12:144,13:26,15:134,17:160,19:134,21:160}),'',1.6);
+ const prone=[166,182,146,186,100,187,146,190,160,194,146,190,160,194,64,190,26,193,64,190,26,193];
+ pose('cobra',prone,[166,152,148,168,100,186,150,188,160,194,150,188,160,194,64,190,26,193,64,190,26,193],'mat',6);
+ pose('sphinx',prone,[166,162,148,176,100,187,152,190,164,194,152,190,164,194,64,190,26,193,64,190,26,193],'mat',6);
+ pose('happy',patch(floor,{14:96,15:158,16:88,17:136,18:104,19:158,20:112,21:136}),patch(floor,{6:130,7:138,8:100,9:132,10:140,11:138,12:112,13:132,14:112,15:150,16:96,17:126,18:124,19:150,20:112,21:126}),'mat',5);
+ pose('legsup',floor,patch(floor,{14:103,15:148,16:104,17:112,18:107,19:148,20:108,21:112}),'mat',6);
+ pose('bear',[160,116,138,129,86,129,139,162,139,193,144,162,144,193,84,185,44,192,92,185,53,192],[160,112,138,124,90,118,139,160,139,193,144,160,144,193,88,166,60,192,94,166,66,192],'mat',2,true);
+ pose('inch',hingeLow,plank,'mat',5);
+ pose('exrot',arms(98,104,116,104,122,104,104,104),arms(98,104,72,102,122,104,148,102),'',3);
+ pose('palming',arms(90,100,104,86,130,100,116,86),arms(90,84,103,58,130,84,117,58),'',6);
+ pose('shake',stand,stand,'',1);
+ pose('sprint',arms(86,103,104,86,134,101,122,118),arms(86,101,98,118,134,103,116,86),'',.7);
+ pose('hiplift',floor,patch(floor,{3:171,5:172,14:84,15:130,16:55,17:187,18:88,19:130,20:59,21:187}),'mat',4);
+ pose('reachback',seat,patch(seat,{0:96,2:94,6:58,7:92,8:34,9:70,10:68,11:92}),'seat',5,true);
+ pose('wallangel',lean,patch(lean,{1:50,3:72,6:166,7:60,8:171,9:36,10:170,11:70,12:176,13:48}),'wall',4);
+ const ZONE_OF={neck:0,chin:0,nod:0,turn:0,forehead:0,temple:0,cheek:0,neckcircle:0,jaw:0,eyes:0,palming:0,
+  roll:1,shrug:1,scapula:1,angel:1,wallangel:1,hug:1,eagle:1,press:1,band:1,row:1,armcircle:1,exrot:1,reachback:1,
+  chest:2,open:2,raise:2,wall:2,wallhold:2,reach:2,sitbreath:2,breath:2,
+  triceps:3,prayer:3,curl:3,wrist:3,fingers:3,shake:3,boxing:3,
+  cat:4,twist:4,side:4,seatside:4,sitextend:4,tilt:4,sitcat:4,table:4,bird:4,bug:4,plank:4,sideplank:4,dog:4,child:4,cobra:4,sphinx:4,twistlie:4,lie:4,fold:4,
+  lunge:5,hinge:5,warrior:5,warrior2:5,pigeon:5,clam:5,abduct:5,lateral:5,hipback:5,sidelunge:5,sumo:5,hiplift:5,happy:5,bridge:5,sit:5,fourseat:5,
+  knee:6,quad:6,wallsit:6,squat:6,chair:6,step:6,ham:6,legsup:6,leg:6,seatedmarch:6,march:6,heelpull:6,
+  ankle:7,calf:7,heel:7,single:7,balance:7,walk:7};
+ const defaultZone=id=>ZONE_OF[id]??-1;
+
  const catalogue = [
    'tilt sitcat sit lunge sway reach cat bridge bird bug leg child',
    'roll chin scapula angel chest neck roll row row band band lie',
@@ -115,17 +150,27 @@ const Coach = (() => {
    Object.values(modes).flatMap(m=>m.presets.flatMap(p=>p.exs)).forEach((e,i)=>names.set(e.name,legacy[i]));
  }
  const getPose=e=>e.pose||names.get(e.name);
- const ink='#292041',skin='#b85f46', light='#ed936b',pants='#44309d',top='#f55071';
- const path=(d,fill,stroke='none',w=0)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
- const line=(p,q,c,w)=>path('M'+p+'L'+q,'none',c,w);
- const oval=(p,x,y,c)=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${x}" ry="${y}" fill="${c}"/>`;
- const group=(x,y,angle,inner)=>`<g transform="translate(${x} ${y}) rotate(${angle})">${inner}</g>`;
- function draw(id,t){
-   const rig=poses[id]||poses.breath;
-   const {start,end,prop,seconds,alternate}=rig;
-   const cycle=t/seconds, f=(1-Math.cos(2*Math.PI*cycle))*.5;
-   const v=start.map((n,i)=>n+(end[i]-n)*f);
-   // Sweep through an arc instead of shortening limbs mid-raise.
+ // ---------- Darstellung (V2): natürlichere Figur, Kamera-Zoom, Hervorhebung ----------
+ const C={ink:'#2e2440',skin:'#f1b996',skin2:'#d9a07e',shade:'#c98866',hair:'#3a2640',top:'#f2556f',top2:'#d6405b',pants:'#41419e',pants2:'#2f2f82',shoe:'#fff',lace:'#7c6cf0'};
+ const SIDE=new Set(['hinge','sit','squat','chair','fold','cobra','sphinx','happy','legsup','bear','inch','reachback']);
+ const FACEUP=new Set(['lie','leg','bridge','twistlie','clam','bug','happy','legsup','hiplift']);
+ const r1=n=>Math.round(n*10)/10;
+ const P=p=>r1(p[0])+' '+r1(p[1]);
+ const mixp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+ const group=(x,y,angle,inner)=>`<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(angle)})">${inner}</g>`;
+ const path=(d,fill,stroke='none',w=0,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
+ const oval=(x,y,rx,ry,c,extra='')=>`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${rx}" ry="${ry}" fill="${c}"${extra}/>`;
+ // Verjüngte Gliedmasse mit runden Enden
+ function cap(p,q,a,b,fill){
+   const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+   const A=[p[0]+nx*a,p[1]+ny*a],B=[q[0]+nx*b,q[1]+ny*b],Cc=[q[0]-nx*b,q[1]-ny*b],D=[p[0]-nx*a,p[1]-ny*a];
+   return `<path d="M${P(A)}L${P(B)}A${b} ${b} 0 0 0 ${P(Cc)}L${P(D)}A${a} ${a} 0 0 0 ${P(A)}Z" fill="${fill}"/>`;
+ }
+ const shine=(p,q,a,b)=>{
+   const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+   return `<path d="M${P([p[0]-nx*a*.35,p[1]-ny*a*.35])}L${P([q[0]-nx*b*.35,q[1]-ny*b*.35])}" stroke="#fff" stroke-opacity=".22" stroke-width="${r1((a+b)*.35)}" stroke-linecap="round" fill="none"/>`;
+ };
+ function applySpecial(id,v,f,cycle,prop){
    if(['reach','raise','steps','jacks'].includes(id)){
      const a=.26+f*(id==='reach'?2.6:id==='raise'?1.28:1.82);
      for(const sign of [-1,1]){
@@ -134,13 +179,8 @@ const Coach = (() => {
        v[i+2]=v[i]+sign*27*Math.sin(a+.18*f);v[i+3]=v[i+1]+27*Math.cos(a+.18*f);
      }
    }
-   if(id==='side'){
-     v[6]-=30*Math.sin(f*Math.PI);v[8]-=52*Math.sin(f*Math.PI);
-   }
-   if(id==='knee'){
-     const a=f*1.47;
-     v[20]=148+62*Math.sin(a);v[21]=131+62*Math.cos(a);
-   }
+   if(id==='side'){v[6]-=30*Math.sin(f*Math.PI);v[8]-=52*Math.sin(f*Math.PI)}
+   if(id==='knee'){const a=f*1.47;v[20]=148+62*Math.sin(a);v[21]=131+62*Math.cos(a)}
    if(id==='step'){
      const lift=Math.max(0,(f-.5)*2);
      for(let i=0;i<18;i+=2){v[i]+=34*lift;v[i+1]-=18*lift}
@@ -149,46 +189,158 @@ const Coach = (() => {
    }
    if(id==='walk'){v[16]-=15*f;v[20]-=10*f}
    if(id==='single'){v[18]=143;v[19]=151;v[20]=136;v[21]=173}
-   if(prop==='heel') for(let i=1;i<v.length;i+=2)v[i]-=8*f;
+   if(prop==='heel')for(let i=1;i<v.length;i+=2)v[i]-=8*f;
    if(id==='roll'){v[6]+=5*Math.sin(Math.PI*cycle*2);v[10]-=5*Math.sin(Math.PI*cycle*2)}
    if(id==='ankle'){v[21]-=4*f}
-   const [head,chest,hip,el,hl,er,hr,kl,fl,kr,fr]=Array.from({length:11},(_,i)=>v.slice(2*i,2*i+2));
-   const angle=Math.atan2(chest[0]-hip[0],hip[1]-chest[1])*180/Math.PI;
-   const face=Math.atan2(head[0]-chest[0],chest[1]-head[1])*180/Math.PI;
-   const side=['seat','wall','mat','table','backwall'].includes(prop)||['hinge','sit','squat','chair'].includes(id);
-   const shoulder=(sign)=>[chest[0]+(side?3:14)*Math.cos(angle*Math.PI/180)*sign,chest[1]+(side?3:14)*Math.sin(angle*Math.PI/180)*sign];
-   const leg=(k,foot,sign,c)=>{
-     const p=[hip[0]+(side?2:6)*sign,hip[1]];
-     const rot=prop==='mat'?(foot[0]>k[0]?0:64):prop==='heel'?30*f:id==='ankle'&&sign===1?-45*f:id==='knee'&&sign===1?-62*f:0;
-     return line(p,k,c,16)+line(k,foot,c,11)+line(k,[k[0]*.55+foot[0]*.45,k[1]*.55+foot[1]*.45],c,13)+group(...foot,rot,`<g transform="scale(${side?1:sign} 1)">`+path('M-5 -5 L5 -5 Q6 0 13 1 Q17 3 15 6 H-5Z','#fff',ink,1.3)+line([-4,5],[14,5],ink,2)+'</g>');
-   };
-   const arm=(e,h,s,c)=>line(shoulder(s),e,c,10)+line(e,h,c,8)+oval(h,4.8,5,c);
-   let art=oval([110,199],82,6,'#52359b1a');
-   if(prop==='seat')art+=path('M64 87 V139 H126 M72 140 L69 194 M119 140 L123 194','none','#6097bc',7);
-   if(prop==='step')art+=path('M138 184H181V199H138Z','#639fc3');
-   if(prop==='table')art+=path('M170 130H215 M178 130V196','none','#5b90b3',7);
-   if(prop==='wall'||prop==='backwall')art+=line([prop==='wall'?187:68,32],[prop==='wall'?187:68,196],'#87b2d9',7);
-   if(prop==='mat')art+=line([13,198],[207,198],'#8f78ef',6);
-   const length=Math.hypot(hip[0]-chest[0],hip[1]-chest[1])/44;
-   const body=group(...chest,angle,'<g transform="scale(1 '+length+')">'+path('M-13 -5 Q0 -10 13 -5 Q20 -3 16 11 L11 33 H-11 L-16 11Q-20 -3 -13 -5',light)+path('M-15 -4 L-7 -7 Q0 6 7 -7 L15 -4 Q13 6 17 9 L14 23 Q0 27 -14 23 L-17 9 Q-13 6 -15 -4',top)+path('M-13 29 Q0 32 13 29 L15 44 Q0 58 -15 44Z',pants)+'</g>');
-   const hair=group(...head,face,oval([-10,-12],8,8,ink)+oval([0,-2],15,16,ink)+oval([1,0],12,14,light)+path('M-13 5 Q-20 -14 0 -17 Q14 -16 14 -5 Q2 -4 -4 -10 Q-6 -3 -13 5',ink)+oval([-4,0],1.15,1.6,ink)+oval([7,0],1.15,1.6,ink)+path('M-1 6 Q2 9 5 5','none',ink,1.4)+oval([-8,4],2,1.4,'#e36a59'));
-   art+=leg(kl,fl,-1,'#302568')+arm(el,hl,-1,skin)+leg(kr,fr,1,pants)+line(chest,head,skin,11)+body+hair+arm(er,hr,1,light);
-   if(id==='cat')art+=path('M86 119 Q111 '+(121-f*32)+' 138 117 L137 130 L86 130Z',top);
-   if(prop==='band')art+=line(hl,hr,'#16a69e',3);
-   return alternate&&Math.floor(cycle)%2?`<g transform="translate(220 0) scale(-1 1)">${art}</g>`:art;
+   if(id==='neckcircle'){const a=cycle*2*Math.PI;v[0]+=8*Math.sin(a);v[1]+=3.5*(1-Math.cos(a))}
+   if(id==='armcircle'){const a=cycle*4*Math.PI;for(const k of [8,12]){v[k]+=5*Math.cos(a);v[k+1]+=5*Math.sin(a)}}
+   if(id==='shake'){const j=Math.sin(cycle*40*Math.PI);for(const k of [6,8,10,12])v[k]+=(k<9?1:-1)*3*j;v[9]+=2*j;v[13]-=2*j}
+   if(id==='sprint'){}
  }
- let frame, paused=false;
- function play(el,id){
+ const GLOW=(zone,v)=>{
+   const pt=i=>[v[2*i],v[2*i+1]];
+   const head=pt(0),chest=pt(1),hip=pt(2),el=pt(3),hl=pt(4),er=pt(5),hr=pt(6),kl=pt(7),fl=pt(8),kr=pt(9),fr=pt(10);
+   switch(zone){
+     case 0:return [[...mixp(chest,head,.55),15]];
+     case 1:return [[chest[0]-14,chest[1]+2,13],[chest[0]+14,chest[1]+2,13]];
+     case 2:return [[chest[0],chest[1]+9,17]];
+     case 3:return [[...mixp(el,hl,.5),11],[...mixp(er,hr,.5),11]];
+     case 4:return [[...mixp(chest,hip,.5),18]];
+     case 5:return [[hip[0],hip[1]+2,16],[...mixp(hip,kl,.25),9],[...mixp(hip,kr,.25),9]];
+     case 6:return [[kl[0],kl[1],11],[kr[0],kr[1],11]];
+     case 7:return [[fl[0],fl[1]-3,10],[fr[0],fr[1]-3,10]];
+     default:return [];
+   }
+ };
+ // Kamera: Ausschnitt um die betroffene Region, nie näher als 3,1-fach
+ function target(zone,v){
+   const pt=i=>[v[2*i],v[2*i+1]];
+   const head=pt(0),chest=pt(1),hip=pt(2),el=pt(3),hl=pt(4),er=pt(5),hr=pt(6),kl=pt(7),fl=pt(8),kr=pt(9),fr=pt(10);
+   const sets={0:[[head,chest],62,2.5],1:[[head,chest,el,er],56,2.1],2:[[head,chest,el,er,mixp(chest,hip,.5)],54,2.0],3:[[head,chest,el,hl,er,hr],40,2.0],
+     4:[[head,chest,hip],56,1.8],5:[[head,chest,hip,kl,kr],46,1.9],6:[[hip,kl,fl,kr,fr],48,1.9],7:[[hip,kl,fl,kr,fr],34,2.2]};
+   const set=sets[zone];
+   if(!set)return {s:1,cx:110,cy:106};
+   const xs=set[0].map(p=>p[0]),ys=set[0].map(p=>p[1]);
+   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+   const s=Math.max(1,Math.min(set[2],220/(x1-x0+set[1]*1.3),212/(y1-y0+set[1])));
+   return {s,cx:(x0+x1)/2,cy:(y0+y1)/2};
+ }
+ function props(prop){
+   let a='';
+   if(prop==='seat')a+=path('M62 88Q62 84 66 84H68Q71 84 71 88V139H126Q131 139 131 143Q131 147 126 147H62Z','#7aa6cf')+path('M72 147L68 195M121 147L125 195','none','#5b86b0',6)+path('M64 90V137','none','#fff',1.6,' opacity=".35"');
+   if(prop==='step')a+=path('M138 184H181V199H138Z','#639fc3')+path('M138 184H181','none','#9bc8e4',2);
+   if(prop==='table')a+=path('M168 130H216Q218 130 218 132V136H168Z','#8bb4d6')+path('M178 136V196M208 136V196','none','#5b90b3',6);
+   if(prop==='wall'||prop==='backwall'){const x=prop==='wall'?189:66;a+=path(`M${x-3} 20H${x+3}V198H${x-3}Z`,'#a9c8e8')+path(`M${x} 24V196`,'none','#fff',1.4,' opacity=".5"');}
+   if(prop==='mat')a+=`<rect x="10" y="195" width="200" height="7" rx="3.5" fill="#8f78ef"/><rect x="10" y="195" width="200" height="2.6" rx="1.3" fill="#fff" opacity=".28"/>`;
+   return a;
+ }
+ // Gesicht (frontal oder Profil)
+ function face(profile,flip,look,mouth){
+   if(profile){
+     return `<g transform="scale(${flip} 1)">`+oval(0,-1,10.6,12.6,C.skin)+oval(-3.6,1.2,2.2,3,C.skin2)+path('M10 -3Q15.5 2.5 10.6 5','none',C.skin2,1.4)+
+       oval(5.6+look,-1.6,1.15,1.7,C.ink)+path('M3 -5.2Q6 -6.6 8.8 -5','none',C.ink,1.1)+path('M5 8.2Q7.4 '+(9.6+mouth)+' 9 8','none','#b5524a',1.4)+oval(4.4,4.2,2.2,1.4,'#f08a7a',' opacity=".45"')+
+       path('M10 -7Q9 -17 -2 -17.5Q-14 -16.5 -13.2 -3Q-12.6 7 -8.6 11Q-9.2 2.5 -4.6 -2.4Q4 -5 10 -7Z',C.hair)+oval(-11,-13.5,5.4,5.4,C.hair)+`</g>`;
+   }
+   return oval(0,-1,11,13,C.skin)+oval(-11,1,2,3,C.skin2)+oval(11,1,2,3,C.skin2)+
+     oval(-4.4+look,-1,1.3,1.8,C.ink)+oval(4.4+look,-1,1.3,1.8,C.ink)+path('M-7.4 -4.6Q-4.6 -6.2 -2 -4.8M2 -4.8Q4.6 -6.2 7.4 -4.6','none',C.ink,1.1)+
+     path('M0 1.2Q1.7 4.2 0 4.8','none',C.skin2,1.3)+(mouth>.8?oval(0,8.4,2.3,mouth*.5,'#8a2d3b'):path('M-3.2 7.6Q0 9.8 3.2 7.6','none','#b5524a',1.4))+oval(-6.8,4.2,2.2,1.4,'#f08a7a',' opacity=".45"')+oval(6.8,4.2,2.2,1.4,'#f08a7a',' opacity=".45"')+
+     path('M-12.4 -2Q-14.6 -16.5 0 -17.4Q14.6 -16.5 12.4 -2Q9.4 -9.6 2 -11.2Q-6.6 -10 -12.4 -2Z',C.hair)+oval(-8,-17.6,5.2,5.2,C.hair);
+ }
+ function figure(id,v,prop,f,cycle,opts){
+   const pt=i=>[v[2*i],v[2*i+1]];
+   const head=pt(0),chest=pt(1),hip=pt(2),el=pt(3),hl=pt(4),er=pt(5),hr=pt(6),kl=pt(7),fl=pt(8),kr=pt(9),fr=pt(10);
+   const ang=Math.atan2(chest[0]-hip[0],hip[1]-chest[1]);
+   const angle=ang*180/Math.PI;
+   const faceAngle=Math.atan2(head[0]-chest[0],chest[1]-head[1])*180/Math.PI;
+   const side=['seat','wall','mat','table','backwall'].includes(prop)||SIDE.has(id);
+   const shoulder=sign=>[chest[0]+(side?3:14)*Math.cos(ang)*sign,chest[1]+(side?3:14)*Math.sin(ang)*sign];
+   const hipJ=sign=>[hip[0]+(side?2:6)*sign,hip[1]];
+   const leg=(k,foot,sign,main)=>{
+     const p=hipJ(sign),c1=main?C.pants:C.pants2;
+     const rot=prop==='mat'?(foot[0]>k[0]?0:64):prop==='heel'?30*f:id==='ankle'&&sign===1?-45*f:id==='knee'&&sign===1?-62*f:0;
+     const flip=side?1:sign;
+     return cap(p,k,8.4,6.4,c1)+cap(k,foot,6.2,4.2,c1)+(main?shine(p,k,8.4,6.4)+shine(k,foot,6.2,4.2):'')+
+       group(foot[0],foot[1],rot,`<g transform="scale(${flip} 1)">`+path('M-6.5 -5.5L5 -5.5Q6.6 0 13.5 1.4Q18.5 3.6 16.4 7.4H-6.5Z',C.shoe,'#4a3f78',1.1)+path('M-6.5 4.4H16.6V7.6H-6.5Z','#d9d4f3')+path('M-2 -2.6Q3 -1 8 1.2','none',C.lace,1.8)+'</g>');
+   };
+   const arm=(e,h,sign,main)=>{
+     const s=shoulder(sign),skin=main?C.skin:C.skin2,sl=main?C.top:C.top2,m=mixp(s,e,.5);
+     const fa=Math.atan2(h[1]-e[1],h[0]-e[0])*180/Math.PI-90;
+     return cap(s,e,5.6,4.5,skin)+cap(e,h,4.4,3.3,skin)+cap(s,m,6.2,5.5,sl)+(main?shine(e,h,4.4,3.3):'')+
+       group(h[0],h[1],fa,oval(0,3.4,3.5,4.9,skin)+oval(-3.1,1.4,1.5,2.9,skin,' transform="rotate(-18 -3.1 1.4)"'));
+   };
+   let art='';
+   // Schatten
+   art+=oval(110,200,78,5,'#52359b',' opacity=".13"');
+   art+=props(prop);
+   const length=Math.hypot(hip[0]-chest[0],hip[1]-chest[1])/44;
+   const sx=side?.66:1;
+   const torso=group(chest[0],chest[1],angle,`<g transform="scale(${sx} ${r1(length)})">`+
+     path('M-6.5 -8Q0 -4 6.5 -8L8 2H-8Z',C.skin)+
+     path('M-15 -3Q-9 -8.4 0 -7.6Q9 -8.4 15 -3Q19.4 4 16.4 14L12.6 31Q0 34.4 -12.6 31L-16.4 14Q-19.4 4 -15 -3Z',C.top)+
+     path('M-6.4 -7.4Q0 3.6 6.4 -7.4Q0 -4.6 -6.4 -7.4Z',C.skin)+path('M-15 -3Q-19.4 4 -16.4 14L-12.6 31L-8 31Q-12 14 -9 -4Z',C.top2,'none',0,' opacity=".55"')+
+     path('M-12.4 29Q0 33 12.4 29L14.4 40Q8 51 0 46Q-8 51 -14.4 40Z',C.pants)+path('M-12.4 29Q0 33 12.4 29','none','#2a2a70',1.4)+`</g>`);
+   const profile=side;
+   const flip=FACEUP.has(id)?-1:1;
+   const headG=group(head[0],head[1]-1,Math.max(-48,Math.min(110,faceAngle*(FACEUP.has(id)?1:.8))),face(profile,flip,opts.look||0,opts.mouth||0));
+   art+=leg(kl,fl,-1,false)+arm(el,hl,-1,false)+leg(kr,fr,1,true)+cap(chest,mixp(chest,head,.8),4.6,4.4,C.skin2)+torso+headG+arm(er,hr,1,true);
+   if(id==='cat')art+=path('M86 119 Q111 '+(121-f*32)+' 138 117 L137 130 L86 130Z',C.top,'none',0,' opacity=".9"');
+   if(prop==='band')art+=path('M'+P(hl)+'L'+P(hr),'none','#16a69e',3);
+   return art;
+ }
+ const DEFS='<defs><radialGradient id="cg"><stop offset="0" stop-color="#ff2d6f" stop-opacity=".62"/><stop offset=".55" stop-color="#ff6a4d" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a4d" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="bgw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf9ff"/><stop offset="1" stop-color="#e9e2ff"/></linearGradient>'+
+   '<linearGradient id="bgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd3fb"/><stop offset="1" stop-color="#cbbff3"/></linearGradient>'+
+   '<clipPath id="inclip"><rect width="68" height="66" rx="9"/></clipPath></defs>';
+ const BG='<rect width="220" height="212" fill="url(#bgw)"/><rect x="18" y="26" width="46" height="58" rx="5" fill="#fff" opacity=".55"/><path d="M41 26V84M18 55H64" stroke="#e1d9fa" stroke-width="2"/><rect y="196" width="220" height="16" fill="url(#bgf)"/><path d="M0 196H220" stroke="#b9acee" stroke-width="1.2"/>';
+ function scene(id,t,zone){
+   const rig=poses[id]||poses.breath;
+   const {start,end,prop,seconds,alternate}=rig;
+   const cycle=t/seconds,f=(1-Math.cos(2*Math.PI*cycle))*.5;
+   const v=start.map((n,i)=>n+(end[i]-n)*f);
+   applySpecial(id,v,f,cycle,prop);
+   const opts={};
+   if(id==='jaw')opts.mouth=3.4*f;
+   if(id==='eyes')opts.look=2.2*Math.sin(cycle*2*Math.PI);
+   const mirror=alternate&&Math.floor(cycle)%2===1;
+   const z=zone==null||zone<0?defaultZone(id):zone;
+   const tg=target(z,v);
+   const glow=GLOW(z,v).map(([x,y,r])=>`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r*(1.3+.4*f))}" fill="url(#cg)" opacity="${r1(.8+.2*f)}"/>`).join('');
+   return {art:figure(id,v,prop,f,cycle,opts),glow,mirror,tg,hasZone:z>=0&&tg.s>1.05};
+ }
+ const flipG=(m,inner)=>m?`<g transform="translate(220 0) scale(-1 1)">${inner}</g>`:inner;
+ function assemble(sc,cam){
+   const cx=sc.mirror?220-cam.cx:cam.cx,s=cam.s;
+   const ccx=Math.min(220-110/s,Math.max(110/s,cx)),ccy=Math.min(212-106/s,Math.max(106/s,cam.cy));
+   let out=BG+`<g transform="translate(${r1(110-s*ccx)} ${r1(106-s*ccy)}) scale(${r1(s*100)/100})">`+flipG(sc.mirror,sc.art+sc.glow)+'</g>';
+   if(s>1.3){
+     const wx=(ccx-110/s)*.3,wy=(ccy-106/s)*.3,ww=220/s*.3,wh=212/s*.3;
+     out+=`<g transform="translate(7 7)"><g clip-path="url(#inclip)"><rect width="68" height="66" fill="#fff" opacity=".92"/><g transform="scale(.3)">${BG}${flipG(sc.mirror,sc.art)}</g></g>`+
+       `<rect x="${r1(wx)}" y="${r1(wy)}" width="${r1(ww)}" height="${r1(wh)}" rx="2" fill="none" stroke="#ff2d6f" stroke-width="1.4"/><rect width="68" height="66" rx="9" fill="none" stroke="#9a8ce0" stroke-width="1.2"/></g>`;
+   }
+   return out;
+ }
+ const wrap=inner=>`<svg viewBox="0 0 220 212" width="100%" height="100%" aria-hidden="true">${DEFS}${inner}</svg>`;
+ let frame,paused=false;
+ function play(el,id,opts={}){
    cancelAnimationFrame(frame);
-   let prev=0,t=1;
+   let prev=0,t=1,cam=null,lastMirror=null;
    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-   el.innerHTML='<svg viewBox="0 0 220 212" width="100%" height="100%" aria-hidden="true"></svg>';
-   const svg=el.firstChild;
+   el.innerHTML=wrap('<g id="cv"></g>');
+   const cv=el.querySelector('#cv');
    function update(now){
-     if(!prev||now-prev>46){
-       if(!paused || !prev){
+     if(!prev||now-prev>40){
+       if(!paused||!prev){
          if(prev)t+=Math.min(100,now-prev)/1000;
-         svg.innerHTML=draw(id,t);
+         const sc=scene(id,t,opts.zone);
+         if(!cam||reduced)cam={...sc.tg};
+         else{
+           const k=.1;
+           cam.s+=(sc.tg.s-cam.s)*k;
+           if(lastMirror!==null&&lastMirror!==sc.mirror)cam.cx=sc.tg.cx;else cam.cx+=(sc.tg.cx-cam.cx)*k;
+           cam.cy+=(sc.tg.cy-cam.cy)*k;
+         }
+         lastMirror=sc.mirror;
+         cv.innerHTML=assemble(sc,cam);
        }
        prev=now;
      }
@@ -196,5 +348,7 @@ const Coach = (() => {
    }
    update(performance.now());
  }
- return {hasPose:id=>Object.hasOwn(poses,id),bindPresets,getPose,play,stop(){cancelAnimationFrame(frame)},pause(v){paused=v}};
+ // Einzelbild für Tests und Vorschau
+ const still=(id,t=1,zone)=>{const sc=scene(id,t,zone);return wrap(assemble(sc,sc.tg))};
+ return {hasPose:id=>Object.hasOwn(poses,id),poseIds:()=>Object.keys(poses),bindPresets,getPose,defaultZone,still,play,stop(){cancelAnimationFrame(frame)},pause(v){paused=v}};
 })();

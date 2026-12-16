@@ -213,3 +213,6 @@ progress{width:100%;accent-color:var(--acc)}
  #mix{font-size:11px}
 }
 
+
+.libdemo{height:210px;margin-top:10px;border-radius:20px;overflow:hidden;background:#f3eeff;border:1px solid #e1d9fa}
+#demo{overflow:hidden}

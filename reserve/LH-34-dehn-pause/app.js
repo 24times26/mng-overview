@@ -284,9 +284,17 @@
     for(const btn of $('matrix').querySelectorAll('button'))btn.setAttribute('aria-pressed',btn.dataset.cell===m+'-'+z);
     $('selection').textContent=Training.modes[m]+' · '+Training.zones[z];
     $('matrixNote').textContent=m===4&&z===0?'Intervalle mit ruhiger Kopfhaltung. Keine schnellen Nackenbewegungen.':z===5?'Das spezielle Beckenbodenprogramm findest du weiter unten unter Physio.':'Die Anleitung öffnet sich beim Antippen.';
+    Coach.stop();
     $('matches').replaceChildren(...items.map(e=>{
-      const el=make('details');
-      el.append(make('summary',{},e.name),make('p',{},e.note));return el;
+      const el=make('details'),demo=make('div',{className:'libdemo'});
+      el.append(make('summary',{},e.name),make('p',{},e.note),demo);
+      el.addEventListener('toggle',()=>{
+        if(el.open){
+          for(const o of $('matches').querySelectorAll('details[open]'))if(o!==el)o.open=false;
+          Coach.play(demo,e.pose,{zone:z});
+        }else if(!$('matches').querySelector('details[open]'))Coach.stop();
+      });
+      return el;
     }));
     $('useCell').onclick=()=>{
       config.angle=m*72;config.radius=1;
@@ -523,8 +531,9 @@
     if(current.block) $('runPhase').textContent+=' · '+current.block;
     const pose=current.kind==='rest'?'breath':Coach.getPose(current);
     $('demo').hidden=!pose;
-    $('demoHint').textContent=!pose?'Eigene Übung · ohne Demo':current.kind==='rest'?'Durchatmen':'Grundbewegung · schematisch';
-    if(pose) Coach.play($('demo'),pose); else Coach.stop();
+    const zone=current.kind==='rest'?-1:(Number.isInteger(current.zone)?current.zone:Coach.defaultZone(pose));
+    $('demoHint').textContent=!pose?'Eigene Übung · ohne Demo':current.kind==='rest'?'Durchatmen':'Schematisch'+(zone>=0?' · Fokus: '+Training.zones[zone]:' · Ganzkörper');
+    if(pose) Coach.play($('demo'),pose,{zone}); else Coach.stop();
     Coach.pause(session.paused);
     $('runNote').textContent=[current.note,current.focus?'Fokus: '+current.focus:''].filter(Boolean).join(' · ');
     $('next').textContent=next?'Danach: '+(next.name || 'Übung')+' · '+(next.manual?'Manuell':fmt(next.sec)):'Letztes Intervall';

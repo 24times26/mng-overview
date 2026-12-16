@@ -26,7 +26,7 @@ const Training = (() => {
       const choices=varied.length?varied:eligible;
       const e=choices[Math.floor(random()*choices.length)];
       used.add(e.id);
-      exs.push({...e,block:modes[m],on:true,sec:work});
+      exs.push({...e,zone:zone>=0?zone:e.zone,block:modes[m],on:true,sec:work});
     }
     const title=counts.filter(Boolean).length>2?'Mix':modes.filter((_,m)=>counts[m]).join(' + ');
     return {exs,pause:60-work,rounds:1,lastRest:true,name:title+' · '+minutes+' Min'};

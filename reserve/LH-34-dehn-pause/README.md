@@ -4,7 +4,7 @@
 
 ## Übungsmatrix
 
-148 Bewegungen im Schnellstart, mit 487 Zuordnungen zu fünf Trainingsarten und acht Regionen. Jede Zelle enthält 12–15 Übungen. Beispielsweise sind bei Physio für das Knie 15 Übungen verfügbar. Die Zuordnungen sind redaktionell, auch unterstützende Muskelgruppen und Ganzkörperintervalle sind enthalten. Bei HIIT und Nacken bleibt der Kopf ruhig. Quellen und Hinweise unter der Matrix.
+336 Bewegungen im Schnellstart (vorher 148), mit 973 Zuordnungen zu fünf Trainingsarten und acht Regionen. Jede Zelle enthält 24–30 Übungen. Beispielsweise sind bei Physio für das Knie 27 Übungen verfügbar. Die Zuordnungen sind redaktionell, auch unterstützende Muskelgruppen und Ganzkörperintervalle sind enthalten. Bei HIIT und Nacken bleibt der Kopf ruhig. Quellen und Hinweise unter der Matrix.
 
 In der Bibliothek auf eine Zahl tippen, Anleitungen aufklappen und über „Für Training übernehmen“ beide Filter setzen. „Neu mischen“ erzeugt eine neue Auswahl. Die Vorschau und das folgende Training verwenden denselben Zufallsstartwert. Jede Bewegung hat eine gemeinsame ID für alle Felder. Die Sperre für benutzte IDs gilt für die gesamte generierte Einheit. Eigene Durchgänge und manuelle Wiederholungen in den separaten sieben Programmen bleiben erhalten.
 
@@ -14,7 +14,8 @@ In der Bibliothek auf eine Zahl tippen, Anleitungen aufklappen und über „Für
 - Der Punkt auf der Vorder- oder Rückansicht wählt die nächstgelegene Körperregion. Beide Seiten sind gleichwertig. „Ganzkörper“ entfernt den Fokus. Die Auswahl ist keine Diagnose oder Behandlung.
 - Office (3), Intensiv (7) und Power (12) dauern jeweils genau so viele Minuten. Jede Minute enthält 30–50 Sekunden Bewegung und die restliche Zeit Erholung. Eine Vorschau zeigt alle Übungen.
 - 10 XP je vollständig getakteter oder manuell bestätigter Übung. Der Streak zählt lokale Kalendertage mit mindestens einer vollständigen Einheit. Ein Level pro aktivem Tag bis 10, minus ein Level je 7 Tage seit der letzten vollständigen Einheit bis zum Minimum 1. XP und Abzeichen bleiben erhalten. Auto-Level setzt die Intensität auf 30–75 %, manuelles Einstellen schaltet es aus. Alle Daten bleiben lokal.
-- Die animierte SVG-Figur zeigt vereinfachte Grundbewegungen. Varianten, Seitenwechsel und innere Muskelaktivität sind teilweise nur im Text angegeben. Eigene Übungen ohne bekannte Zuordnung erscheinen ohne Demo. Bei reduzierter Bewegung im Betriebssystem wird ein Standbild gezeigt.
+- Die animierte SVG-Figur (V2) ist natürlicher gezeichnet: verjüngte Arme und Beine, Gesicht im Profil oder von vorn, Haare, Schuhe und Kleidung mit Schattierung. Die Kamera zoomt auf die Region der Übung (Nacken, Schultern, Brustkorb, Arme & Hände, Rücken, Hüfte, Knie, Füsse) und folgt der Bewegung. Eine rote Hervorhebung zeigt die beanspruchte Stelle und pulsiert mit der Bewegung. Eine kleine Gesamtansicht oben links zeigt, wo der Ausschnitt am Körper liegt. In der Bibliothek spielt die Demo beim Aufklappen einer Übung, im Training richtet sie sich nach der gewählten Region. Neue Bewegungen: Nackenkreise, Kopf und Augen, Armkreise, Schulterdrücken, Sumo und Kosakenstretch, Kobra, Sphinx, Glückliches Baby, Beine an der Wand, Bärengang, Inchworm, Strecksprung und mehr.
+- Die Figur zeigt vereinfachte Grundbewegungen. Varianten, Seitenwechsel und innere Muskelaktivität sind teilweise nur im Text angegeben. Eigene Übungen ohne bekannte Zuordnung erscheinen ohne Demo. Bei reduzierter Bewegung im Betriebssystem wird ein Standbild gezeigt.
 
 ## Bibliothek
 
