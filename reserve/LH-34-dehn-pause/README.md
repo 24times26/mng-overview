@@ -2,10 +2,16 @@
 
 [Happy Move öffnen](https://24times26.github.io/mng-overview/reserve/LH-34-dehn-pause/)
 
+## Übungsmatrix
+
+148 Bewegungen im Schnellstart, mit 487 Zuordnungen zu fünf Trainingsarten und acht Regionen. Jede Zelle enthält 12–15 Übungen. Beispielsweise sind bei Physio für das Knie 15 Übungen verfügbar. Die Zuordnungen sind redaktionell, auch unterstützende Muskelgruppen und Ganzkörperintervalle sind enthalten. Bei HIIT und Nacken bleibt der Kopf ruhig. Quellen und Hinweise unter der Matrix.
+
+In der Bibliothek auf eine Zahl tippen, Anleitungen aufklappen und über „Für Training übernehmen“ beide Filter setzen. „Neu mischen“ erzeugt eine neue Auswahl. Die Vorschau und das folgende Training verwenden denselben Zufallsstartwert. Jede Bewegung hat eine gemeinsame ID für alle Felder. Die Sperre für benutzte IDs gilt für die gesamte generierte Einheit. Eigene Durchgänge und manuelle Wiederholungen in den separaten sieben Programmen bleiben erhalten.
+
 ## Schnellstart
 
-- Auf dem Farbrad Dehnen, Yoga, Entspannung, Physio und HIIT antippen oder durch Ziehen mischen. Die Gewichte werden auf ganze Übungsplätze gerundet. Per Pfeiltaste um 6°, mit Umschalt um 1° verstellen.
-- Der Punkt auf der Vorder- oder Rückansicht gewichtet die Auswahl nach Nähe zur Körperregion. Beide Seiten sind gleichwertig. „Ganzkörper“ entfernt den Fokus. Die Auswahl ist keine Diagnose oder Behandlung.
+- Auf dem Farbrad Dehnen, Yoga, Entspannung, Physio und HIIT antippen oder durch Ziehen mischen. Die Gewichte werden auf ganze Übungsplätze gerundet. Die Mitte gewichtet alle fünf Arten gleich. Auf der gesamten Fläche mit Pfeiltasten verschieben, mit Umschalt feiner steuern und mit Home zentrieren.
+- Der Punkt auf der Vorder- oder Rückansicht wählt die nächstgelegene Körperregion. Beide Seiten sind gleichwertig. „Ganzkörper“ entfernt den Fokus. Die Auswahl ist keine Diagnose oder Behandlung.
 - Office (3), Intensiv (7) und Power (12) dauern jeweils genau so viele Minuten. Jede Minute enthält 30–50 Sekunden Bewegung und die restliche Zeit Erholung. Eine Vorschau zeigt alle Übungen.
 - 10 XP je vollständig getakteter oder manuell bestätigter Übung. Der Streak zählt lokale Kalendertage mit mindestens einer vollständigen Einheit. Ein Level pro aktivem Tag bis 10, minus ein Level je 7 Tage seit der letzten vollständigen Einheit bis zum Minimum 1. XP und Abzeichen bleiben erhalten. Auto-Level setzt die Intensität auf 30–75 %, manuelles Einstellen schaltet es aus. Alle Daten bleiben lokal.
 - Die animierte SVG-Figur zeigt vereinfachte Grundbewegungen. Varianten, Seitenwechsel und innere Muskelaktivität sind teilweise nur im Text angegeben. Eigene Übungen ohne bekannte Zuordnung erscheinen ohne Demo. Bei reduzierter Bewegung im Betriebssystem wird ein Standbild gezeigt.

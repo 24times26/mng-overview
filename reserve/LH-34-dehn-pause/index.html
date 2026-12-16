@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f7ff">
 <title>Bewegungs-Pause · Happy Move · 24times26</title>
-<link rel="stylesheet" href="move.css?v=3">
+<link rel="stylesheet" href="move.css?v=4">
 </head>
 <body>
 <header>
@@ -27,12 +27,12 @@
   <div class="dashboard">
     <section class="panel wheelPanel"><h2>Dein Mix</h2>
       <div id="dial"><div class="orbit"></div><div class="orbitTicks"></div>
-        <div class="center"><div id="avatar"></div><b id="picked"></b><span id="mix"></span></div>
+        <div class="center"><div id="avatar"></div></div>
         <div id="cursor"></div>
-        <div id="track" role="slider" tabindex="0" aria-label="Trainingsmix" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
+        <div id="track" role="slider" tabindex="0" aria-label="Trainingsmix, mit Pfeiltasten bewegen, Home für die Mitte" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
         <div id="modes"></div>
       </div>
-      <p class="hint">Zieh den Punkt oder tippe auf eine Trainingsart.</p>
+      <b id="picked"></b><span id="mix"></span><p class="hint">Mitte = alle fünf · Rand = gezielter Mix</p>
     </section>
     <section class="panel bodyPanel">
       <div class="between"><h2>Fokus</h2><button id="flip" title="Ansicht wechseln">↻ Hinten</button></div>
@@ -52,7 +52,7 @@
         <button data-time="7"><b>7</b> min<span>Intensiv</span></button>
         <button data-time="12"><b>12</b> min<span>Power</span></button>
       </div>
-      <details id="plan"><summary id="planTitle"></summary><ol id="preview"></ol></details>
+      <button id="explore">Übungsmatrix öffnen</button><details id="plan"><summary id="planTitle"></summary><ol id="preview"></ol><button id="shuffle">Neu mischen</button></details>
       <div class="cta"><button class="primary wide" id="go"></button></div>
     </section>
   </div>
@@ -74,6 +74,21 @@
 <p id="storage" role="status"></p>
 <section id="setup" hidden>
   <h1>Deine <em>Bibliothek.</em></h1>
+  <section class="card" id="catalogPanel">
+    <div class="between"><h2>Übungsmatrix</h2><span id="unique"></span></div>
+    <p class="hint">Tippe auf eine Zahl, um die Übungen zu sehen. Mehrfach zugeordnete Übungen kommen pro Schnellstart nur einmal vor.</p>
+    <div id="matrix"></div>
+    <h2 id="selection"></h2><p class="hint" id="matrixNote"></p>
+    <button id="useCell" class="primary wide">Für Training übernehmen</button>
+    <div id="matches"></div>
+    <details class="library-help"><summary>Grundlagen &amp; Hinweise</summary>
+    <p>Allgemeine Bewegungsbeispiele, für die App angepasst. Die Kombinationen und Zeitintervalle sind eigene Vorschläge. Bei Beschwerden oder nach einer OP die Auswahl mit der behandelnden Fachperson abstimmen. Bei Schmerzen abbrechen. Seiten nach halber Zeit wechseln und Pausen nach Bedarf machen.</p>
+    <p>AAOS · <a href="https://orthoinfo.aaos.org/en/recovery/knee-conditioning-program/">Knie</a> · <a href="https://orthoinfo.aaos.org/en/recovery/hip-conditioning-program/">Hüfte</a> · <a href="https://orthoinfo.aaos.org/en/recovery/foot-and-ankle-conditioning-program/">Fuss</a> · <a href="https://orthoinfo.aaos.org/en/recovery/rotator-cuff-and-shoulder-conditioning-program/">Schulter</a></p>
+    <p>Cambridge University Hospitals · <a href="https://www.cuh.nhs.uk/patient-information/neck-exercises-and-advice/">Nacken</a> · <a href="https://www.cuh.nhs.uk/patient-information/thoracic-spine-exercises/">Rücken</a> · <a href="https://www.cuh.nhs.uk/patient-information/hand-therapy-active-wrist-exercises/">Hand</a> · <a href="https://www.cuh.nhs.uk/patient-information/knee-exercises/">Knie</a></p>
+    <p><a href="https://www.hopkinsmedicine.org/-/media/office-of-well-being/chair_yoga_2019.pdf">Johns Hopkins · Stuhlyoga</a> · <a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/">NHS · Atmung</a> · <a href="https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/aerobic-exercises">BHF · Ausdauer</a></p>
+    </details>
+  </section>
+  <h2>Programme & eigene Routinen</h2>
   <p class="hint">84 Übungen, 7 Programme und deine eigenen Routinen. Yoga findest du unter Dehnen.</p>
   <nav class="modes" aria-label="Trainingsart">
     <button type="button" class="mode" data-mode="stretch"><span>🌿</span>Dehnen<small>Flexibilität</small></button>
@@ -132,9 +147,10 @@
 </section>
 </main>
 <script src="programs.js?v=1"></script>
-<script src="training.js?v=3"></script>
-<script src="coach.js?v=3"></script>
-<script src="map.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="catalogue.js?v=4"></script>
+<script src="training.js?v=4"></script>
+<script src="coach.js?v=4"></script>
+<script src="map.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

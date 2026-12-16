@@ -75,6 +75,27 @@ const Coach = (() => {
  pose('skate',stand,patch(squat,{14:90,16:51,17:179,18:140,20:133}),'',2,true);
  pose('sun',arms(85,52,97,24,135,52,123,24),poses.table.end,'',6);
  pose('burpee',squat,plank,'mat',5);
+ pose('forehead',arms(84,104,79,127,143,70,117,49),arms(84,104,79,127,142,68,117,49));
+ pose('temple',arms(84,104,79,127,146,75,124,57),arms(84,104,79,127,146,73,124,57),'',5,true);
+ pose('cheek',arms(84,104,79,127,142,85,121,63),arms(84,104,79,127,143,85,121,63),'',5,true);
+ pose('turn',stand,patch(stand,{0:102,1:57}),'',4,true);
+ pose('nod',stand,patch(stand,{1:62}),'',4);
+ pose('shrug',stand,patch(stand,{3:72,7:96,9:120,11:96,13:120}));
+ pose('hug',arms(72,84,45,86,148,84,175,86),arms(101,106,126,83,119,103,94,81));
+ pose('triceps',stand,arms(89,49,104,74,143,82,155,87),'',5,true);
+ pose('prayer',stand,arms(83,107,109,88,137,107,111,88));
+ pose('wrist fingers',arms(82,102,68,87,138,102,152,87),arms(82,102,63,93,138,102,157,93));
+ pose('curl',stand,arms(86,106,92,80,134,106,128,80));
+ pose('sitextend',seat,patch(seat,{0:86,2:92}),'seat');
+ pose('seatside',seat,patch(seat,{0:115,2:110,6:78,7:69,8:95,9:41}),'seat');
+ pose('ham',patch(seat,{20:187,21:191}),patch(seat,{0:131,1:71,2:118,3:90,20:187,21:191}),'seat');
+ pose('fourseat',seat,patch(seat,{18:167,19:140,20:132,21:124}),'seat');
+ pose('seatedmarch',seat,patch(seat,{18:142,19:109,20:143,21:169}),'seat');
+ pose('heelpull',patch(seat,{20:178}),patch(seat,{20:126}),'seat');
+ pose('lateral',patch(stand,{16:55,20:165,14:79,18:141}),[137,67,137,90,137,133,112,113,121,138,162,113,153,138,96,163,55,193,157,155,165,193],'',4,true);
+ pose('abduct',stand,patch(stand,{18:145,19:150,20:174,21:174}),'',4,true);
+ pose('hipback',stand,patch(stand,{0:124,2:117,14:87,16:65,17:180}),'',4,true);
+ pose('warrior2',stand,patch(warrior,{6:74,7:96,8:43,9:96,10:158,11:96,12:189,13:96}),'',6,true);
  const catalogue = [
    'tilt sitcat sit lunge sway reach cat bridge bird bug leg child',
    'roll chin scapula angel chest neck roll row row band band lie',
@@ -175,5 +196,5 @@ const Coach = (() => {
    }
    update(performance.now());
  }
- return {bindPresets,getPose,play,stop(){cancelAnimationFrame(frame)},pause(v){paused=v}};
+ return {hasPose:id=>Object.hasOwn(poses,id),bindPresets,getPose,play,stop(){cancelAnimationFrame(frame)},pause(v){paused=v}};
 })();
