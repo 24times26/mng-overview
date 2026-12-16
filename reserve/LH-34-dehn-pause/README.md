@@ -1,6 +1,18 @@
-# Bewegungs-Pause · LH-34
+# Happy Move · Bewegungs-Pause · LH-34
 
-Erweiterung der Dehn-Pause mit drei Modi: **Dehnen, Physio und HIIT**.
+[Happy Move öffnen](https://24times26.github.io/mng-overview/reserve/LH-34-dehn-pause/)
+
+## Schnellstart
+
+- Auf dem Farbrad Dehnen, Yoga, Entspannung, Physio und HIIT antippen oder durch Ziehen mischen. Die Gewichte werden auf ganze Übungsplätze gerundet. Per Pfeiltaste um 6°, mit Umschalt um 1° verstellen.
+- Der Punkt auf der Vorder- oder Rückansicht gewichtet die Auswahl nach Nähe zur Körperregion. Beide Seiten sind gleichwertig. „Ganzkörper“ entfernt den Fokus. Die Auswahl ist keine Diagnose oder Behandlung.
+- Office (3), Intensiv (7) und Power (12) dauern jeweils genau so viele Minuten. Jede Minute enthält 30–50 Sekunden Bewegung und die restliche Zeit Erholung. Eine Vorschau zeigt alle Übungen.
+- 10 XP je vollständig getakteter oder manuell bestätigter Übung. Der Streak zählt lokale Kalendertage mit mindestens einer vollständigen Einheit. Ein Level pro aktivem Tag bis 10, minus ein Level je 7 Tage seit der letzten vollständigen Einheit bis zum Minimum 1. XP und Abzeichen bleiben erhalten. Auto-Level setzt die Intensität auf 30–75 %, manuelles Einstellen schaltet es aus. Alle Daten bleiben lokal.
+- Die animierte SVG-Figur zeigt vereinfachte Grundbewegungen. Varianten, Seitenwechsel und innere Muskelaktivität sind teilweise nur im Text angegeben. Eigene Übungen ohne bekannte Zuordnung erscheinen ohne Demo. Bei reduzierter Bewegung im Betriebssystem wird ein Standbild gezeigt.
+
+## Bibliothek
+
+Drei bisherige Editoren mit unabhängigen Routinen
 
 - Dehnen: Büro-Pause und Ganzkörper-Routine.
 - Physio: Sanfte Mobilität sowie Rücken & Schulter. Allgemeine Übungen mit kurzen Anleitungen. Individuelle Therapieübungen lassen sich selbst erfassen.
@@ -9,7 +21,6 @@ Erweiterung der Dehn-Pause mit drei Modi: **Dehnen, Physio und HIIT**.
 - Timer mit Sprachansage (abschaltbar), Pause/Fortsetzen, Überspringen, Beenden und Wiederholen. Die Restzeit basiert auf der Uhrzeit, damit ein gedrosselter Hintergrund-Tab den Ablauf nicht verlängert.
 - Lokaler Speicher für alle drei Routinen, Migration bisheriger Dehn-Pause-Daten (V1). Kein Konto oder Backend.
 
-[Bewegungs-Pause öffnen](https://24times26.github.io/mng-overview/reserve/LH-34-dehn-pause/)
 
 Responsive, kein Build-Schritt. Sprachansage und Wake Lock hängen vom Browser ab.
 
@@ -22,4 +33,4 @@ Der Katalog `programs.js` enthält alle 84 Übungen des bereitgestellten Workboo
 - Die beschriftete Bird-Dog-/Dead-Bug-Alternative startet als A-Tag; beide Einträge sind im Editor verfügbar. Weitere individuelle Abwechslung erfolgt durch Aktivieren/Deaktivieren.
 - Allgemeine Vorlagen, keine individuelle Reha-Verordnung. Stufen werden manuell gewählt. Zwei Hinweise zur unsicheren Unterlage bzw. Fussfixierung wurden sicherer formuliert; eine pauschale Wirkungsbehauptung zur Knieübung wurde durch einen Ausführungshinweis ersetzt.
 
-Statische App aus `index.html` und dem Übungskatalog `programs.js`, weiterhin ohne Build-Schritt oder Backend.
+Statische App ohne Build-Schritt. `app.js` steuert UI und Timer, `training.js` die Auswahl und den Fortschritt, `map.js` das Körpermodell und `coach.js` die Figuren. Der Katalog in `programs.js` bleibt unverändert. Tests mit `node training.test.cjs` aus diesem Ordner ausführen.
