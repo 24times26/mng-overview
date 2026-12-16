@@ -125,7 +125,8 @@
   Coach.bindPresets(MODES);
   const recordKey='happyMoveProgress1', setupKey='happyMovePlan1';
   const pref=parse(read(setupKey))||{};
-  const config={angle:bound(pref.angle,0,359,0),minutes:[3,7,12].includes(pref.minutes)?pref.minutes:7,
+  const config={radius:typeof pref.radius==='number'?Math.max(0,Math.min(1,pref.radius)):1,
+    seed:Math.floor(Math.random()*4294967296),angle:bound(pref.angle,0,359,0),minutes:[3,7,12].includes(pref.minutes)?pref.minutes:7,
     power:bound(pref.power,0,100,30),auto:pref.auto!==false,rear:!!pref.rear,
     point:pref.point&&Number.isFinite(pref.point.x)&&Number.isFinite(pref.point.y)?pref.point:null};
   const historyData=()=>{const h=parse(read(recordKey)); return h?.log && typeof h.log==='object'?h:{log:{},extra:0}};
@@ -189,21 +190,22 @@
         turn((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
       }
     };
-    b.onclick=e=>{if(!dragged||!e.detail){config.angle=i*72;refresh()}dragged=false};
+    b.onclick=e=>{if(!dragged||!e.detail){config.angle=i*72;config.radius=1;refresh()}dragged=false};
     $('modes').append(b);return b;
   });
   let plan,avatarPose;
   function refresh(){
     const {power}=updateScore();
     if(config.auto)config.power=power;
-    const [a,b,f]=Training.mix(config.angle),names=Training.modes;
-    const percent=Math.round(f*100);
-    $('picked').textContent=names[a];
-    $('mix').textContent=percent?(100-percent)+' % + '+percent+' % '+names[b]:'100 % '+names[a];
-    $('track').setAttribute('aria-valuenow',config.angle);
-    $('track').setAttribute('aria-valuetext',names[a]+' '+$('mix').textContent);
-    modeButtons.forEach((button,i)=>button.setAttribute('aria-pressed',a===i));
-    position($('cursor'),config.angle,31);
+    const weights=Training.mix(config.angle,config.radius),names=Training.modes;
+    const a=weights.indexOf(Math.max(...weights));
+    const shares=weights.map((w,i)=>({w,i})).sort((l,r)=>r.w-l.w);
+    $('picked').textContent=config.radius<.01?'Alle fünf':names[a];
+    $('mix').textContent=shares.filter(({w})=>w>=.005).map(({w,i})=>names[i]+' '+Math.round(w*100)+' %').join(' + ');
+    $('track').setAttribute('aria-valuenow',Math.round(config.angle)%360);
+    $('track').setAttribute('aria-valuetext',$('mix').textContent);
+    modeButtons.forEach((button,i)=>button.setAttribute('aria-pressed',config.radius>.01&&a===i));
+    position($('cursor'),config.angle,33*config.radius);
     const pose=['side','tree','breath','raise','march'][a];
     if(avatarPose!==pose){Coach.play($('avatar'),pose);avatarPose=pose}
     const pt=config.point,region=pt?BodyMap.measure(pt.x,pt.y,config.rear):null;
@@ -223,11 +225,11 @@
     $('planTitle').textContent=plan.exs.length+' Übungen ansehen';
     $('preview').replaceChildren(...plan.exs.map(e=>make('li',{},e.name+' · '+e.block)));
     $('go').textContent='Training starten  ·  '+config.minutes+':00  →';
-    const hints=['Im angenehmen Bereich bewegen.'];
+    const hints=['Stabilen Stuhl und freie Wand bereithalten. Bei Schmerzen stoppen.'];
     if(plan.exs.some(e=>e.block==='HIIT'))hints.push('Vor HIIT aufwärmen.');
     if(plan.exs.some(e=>e.block==='Physio'))hints.push('Allgemeine Mobilität. Bei Beschwerden fachlich abklären.');
-    if(plan.exs.some(e=>['tilt','knee','ankle'].includes(e.pose)))hints.push('Stabilen Stuhl bereitstellen.');
-    if(plan.exs.some(e=>['wall','calf'].includes(e.pose)))hints.push('Freie Wand nötig.');
+
+
     $('safety').textContent=hints.join(' ');
     persist(setupKey,config);
   }
@@ -240,15 +242,15 @@
     el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))move(e)};
   }
   function turn(x,y){
-    if(Math.hypot(x-.5,y-.5)<.12)return;
-    config.angle=(Math.round(Math.atan2(x-.5,.5-y)*180/Math.PI)+360)%360;refresh();
+    config.radius=Math.min(1,Math.hypot(x-.5,y-.5)/.33);if(config.radius<.012)config.radius=0;
+    config.angle=(Math.atan2(x-.5,.5-y)*180/Math.PI+360)%360;refresh();
   }
   drag($('track'),turn);
   $('track').onkeydown=e=>{
-    const step=e.shiftKey?1:6;
-    const delta={ArrowRight:step,ArrowUp:step,ArrowLeft:-step,ArrowDown:-step,Home:-config.angle,End:359-config.angle}[e.key];
-    if(delta===undefined)return;
-    e.preventDefault();config.angle=(config.angle+delta+360)%360;refresh();
+    const a=config.angle*Math.PI/180,r=config.radius*.33,d=e.shiftKey?.005:.025;
+    const delta={ArrowUp:[0,-d],ArrowDown:[0,d],ArrowRight:[d,0],ArrowLeft:[-d,0]}[e.key];
+    if(e.key==='Home'){e.preventDefault();turn(.5,.5)}
+    if(delta){e.preventDefault();turn(.5+r*Math.sin(a)+delta[0],.5-r*Math.cos(a)+delta[1])}
   };
   const body=$('bodyMap');
   BodyMap.init(body,config.rear);
@@ -273,6 +275,42 @@
       persist(recordKey,{log:{},extra:0});renderStats();
     }
   };
+  const anchors=[[60,31],[33,53],[60,63],[23,92],[60,95],[49,126],[47,187],[49,247]];
+  const short=['Dehn','Yoga','Ruhe','Physio','HIIT'];
+  $('unique').textContent=Training.movements.size+' Übungen';
+  $('matrix').append(make('span',{},'Region'),...short.map((s,i)=>make('span',{title:Training.modes[i]},s)));
+  function selectCell(m,z){
+    const items=Training.cells[m][z];
+    for(const btn of $('matrix').querySelectorAll('button'))btn.setAttribute('aria-pressed',btn.dataset.cell===m+'-'+z);
+    $('selection').textContent=Training.modes[m]+' · '+Training.zones[z];
+    $('matrixNote').textContent=m===4&&z===0?'Intervalle mit ruhiger Kopfhaltung. Keine schnellen Nackenbewegungen.':z===5?'Das spezielle Beckenbodenprogramm findest du weiter unten unter Physio.':'Die Anleitung öffnet sich beim Antippen.';
+    $('matches').replaceChildren(...items.map(e=>{
+      const el=make('details');
+      el.append(make('summary',{},e.name),make('p',{},e.note));return el;
+    }));
+    $('useCell').onclick=()=>{
+      config.angle=m*72;config.radius=1;
+      const [x,y]=anchors[z];config.point={x,y};
+      config.rear=z===4;BodyMap.init(body,config.rear);
+      show('dashboard');$('plan').open=true;$('plan').scrollIntoView({block:'center'});
+    };
+  }
+  Training.zones.forEach((zone,z)=>{
+    $('matrix').append(make('span',{},zone));
+    Training.modes.forEach((mode,m)=>{
+      const b=make('button',{'data-cell':m+'-'+z,'aria-label':mode+' · '+zone+' · '+Training.cells[m][z].length+' Übungen'},Training.cells[m][z].length);
+      b.onclick=()=>selectCell(m,z);$('matrix').append(b);
+    });
+  });
+  selectCell(3,6);
+  $('explore').onclick=()=>{
+    const weights=Training.mix(config.angle,config.radius);
+    const dist=config.point&&BodyMap.measure(config.point.x,config.point.y,config.rear).dist;
+    selectCell(weights.indexOf(Math.max(...weights)),dist?dist.indexOf(Math.min(...dist)):0);
+    show('setup');
+  };
+  $('shuffle').onclick=()=>{config.seed=(config.seed+1)>>>0;refresh()};
+
   $('go').onclick=()=>{refresh();start(plan,'dashboard')};
 
   let session = null, ticker = null, wakeLock = null;
@@ -570,6 +608,7 @@
   }
   function finish() {
     const planned=duration(session.steps), skipped=session.skipped, manual=includesManual(session.steps);
+    if(originPage==='dashboard')config.seed=(config.seed+1)>>>0;
     const complete=!skipped;
     const xp=award(complete);
     cleanup();
