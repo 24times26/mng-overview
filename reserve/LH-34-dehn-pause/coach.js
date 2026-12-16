@@ -121,12 +121,26 @@ const Coach = (() => {
  pose('hiplift',floor,patch(floor,{3:171,5:172,14:84,15:130,16:55,17:187,18:88,19:130,20:59,21:187}),'mat',4);
  pose('reachback',seat,patch(seat,{0:96,2:94,6:58,7:92,8:34,9:70,10:68,11:92}),'seat',5,true);
  pose('wallangel',lean,patch(lean,{1:50,3:72,6:166,7:60,8:171,9:36,10:170,11:70,12:176,13:48}),'wall',4);
+ // ---- Planks, Brücken und Bodenübungen (V3) ----
+ const fplank=[158,148,140,160,96,172,140,192,166,194,138,192,164,194,62,182,28,192,64,181,30,191];
+ pose('fplank',fplank,patch(fplank,{1:146,3:158,5:170}),'mat',5);
+ pose('planktap',plank,patch(plank,{10:150,11:150,12:154,13:128}),'mat',2.4,true);
+ pose('plankleg',plank,patch(plank,{18:66,19:152,20:28,21:146}),'mat',3,true);
+ pose('revplank',[62,114,78,132,128,160,78,163,80,193,80,163,82,193,162,172,196,191,164,171,198,190],[62,110,78,128,128,144,78,160,80,193,80,160,82,193,162,158,196,190,164,157,198,189],'mat',5);
+ const bridgeUp=patch(floor,{5:151,14:71,15:139,16:55,18:74,19:139,20:59});
+ pose('bridge1',bridgeUp,patch(bridgeUp,{18:62,19:131,20:26,21:112}),'mat',3,true);
+ pose('bridgemarch',bridgeUp,patch(bridgeUp,{18:100,19:120,20:76,21:138}),'mat',2.4,true);
+ pose('donkey',four,patch(four,{18:40,19:140,20:38,21:98}),'mat',3,true);
+ pose('superman',prone,[170,166,148,176,100,187,172,168,196,160,172,168,196,160,64,180,28,172,64,180,28,172],'mat',4);
+ const crunchStart=patch(floor,{14:86,15:143,16:55,18:89,19:143,20:58});
+ pose('crunch',crunchStart,patch(crunchStart,{0:170,1:158,2:148,3:168,6:160,7:150,8:168,9:160,10:158,11:152,12:166,13:162}),'mat',3);
+ for(const k of ['pigeon','bird','bug','leg','clam','sideplank','heelpull','knee','ankle','hipback','single','lizard'])if(poses[k])poses[k].alternate=true;
  const ZONE_OF={neck:0,chin:0,nod:0,turn:0,forehead:0,temple:0,cheek:0,neckcircle:0,jaw:0,eyes:0,palming:0,
   roll:1,shrug:1,scapula:1,angel:1,wallangel:1,hug:1,eagle:1,press:1,band:1,row:1,armcircle:1,exrot:1,reachback:1,
   chest:2,open:2,raise:2,wall:2,wallhold:2,reach:2,sitbreath:2,breath:2,
   triceps:3,prayer:3,curl:3,wrist:3,fingers:3,shake:3,boxing:3,
   cat:4,twist:4,side:4,seatside:4,sitextend:4,tilt:4,sitcat:4,table:4,bird:4,bug:4,plank:4,sideplank:4,dog:4,child:4,cobra:4,sphinx:4,twistlie:4,lie:4,fold:4,
-  lunge:5,hinge:5,warrior:5,warrior2:5,pigeon:5,clam:5,abduct:5,lateral:5,hipback:5,sidelunge:5,sumo:5,hiplift:5,happy:5,bridge:5,sit:5,fourseat:5,
+  lunge:5,hinge:5,warrior:5,warrior2:5,pigeon:5,clam:5,abduct:5,lateral:5,hipback:5,sidelunge:5,sumo:5,hiplift:5,happy:5,bridge:5,fplank:4,planktap:4,plankleg:5,revplank:4,bridge1:5,bridgemarch:5,donkey:5,superman:4,crunch:4,sit:5,fourseat:5,
   knee:6,quad:6,wallsit:6,squat:6,chair:6,step:6,ham:6,legsup:6,leg:6,seatedmarch:6,march:6,heelpull:6,
   ankle:7,calf:7,heel:7,single:7,balance:7,walk:7};
  const defaultZone=id=>ZONE_OF[id]??-1;
@@ -153,7 +167,7 @@ const Coach = (() => {
  // ---------- Darstellung (V2): natürlichere Figur, Kamera-Zoom, Hervorhebung ----------
  const C={ink:'#2e2440',skin:'#f1b996',skin2:'#d9a07e',shade:'#c98866',hair:'#3a2640',top:'#f2556f',top2:'#d6405b',pants:'#41419e',pants2:'#2f2f82',shoe:'#fff',lace:'#7c6cf0'};
  const SIDE=new Set(['hinge','sit','squat','chair','fold','cobra','sphinx','happy','legsup','bear','inch','reachback']);
- const FACEUP=new Set(['lie','leg','bridge','twistlie','clam','bug','happy','legsup','hiplift']);
+ const FACEUP=new Set(['lie','leg','bridge','twistlie','clam','bug','happy','legsup','hiplift','crunch','bridge1','bridgemarch']);
  const r1=n=>Math.round(n*10)/10;
  const P=p=>r1(p[0])+' '+r1(p[1]);
  const mixp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
@@ -272,6 +286,7 @@ const Coach = (() => {
    // Schatten
    art+=oval(110,200,78,5,'#52359b',' opacity=".13"');
    art+=props(prop);
+   if(FACEUP.has(id)&&prop==='mat')art+='<rect x="'+r1(head[0]-12)+'" y="186" width="36" height="11" rx="5.5" fill="#f3efff" stroke="#d2c8f6" stroke-width="1"/>';
    const length=Math.hypot(hip[0]-chest[0],hip[1]-chest[1])/44;
    const sx=side?.66:1;
    const torso=group(chest[0],chest[1],angle,`<g transform="scale(${sx} ${r1(length)})">`+
@@ -292,7 +307,7 @@ const Coach = (() => {
    '<linearGradient id="bgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd3fb"/><stop offset="1" stop-color="#cbbff3"/></linearGradient>'+
    '<clipPath id="inclip"><rect width="68" height="66" rx="9"/></clipPath></defs>';
  const BG='<rect width="220" height="212" fill="url(#bgw)"/><rect x="18" y="26" width="46" height="58" rx="5" fill="#fff" opacity=".55"/><path d="M41 26V84M18 55H64" stroke="#e1d9fa" stroke-width="2"/><rect y="196" width="220" height="16" fill="url(#bgf)"/><path d="M0 196H220" stroke="#b9acee" stroke-width="1.2"/>';
- function scene(id,t,zone){
+ function scene(id,t,zone,forceMirror){
    const rig=poses[id]||poses.breath;
    const {start,end,prop,seconds,alternate}=rig;
    const cycle=t/seconds,f=(1-Math.cos(2*Math.PI*cycle))*.5;
@@ -301,14 +316,16 @@ const Coach = (() => {
    const opts={};
    if(id==='jaw')opts.mouth=3.4*f;
    if(id==='eyes')opts.look=2.2*Math.sin(cycle*2*Math.PI);
-   const mirror=alternate&&Math.floor(cycle)%2===1;
+   const mirror=forceMirror!==undefined?forceMirror:(alternate&&Math.floor(cycle)%2===1);
    const z=zone==null||zone<0?defaultZone(id):zone;
    const tg=target(z,v);
    const glow=GLOW(z,v).map(([x,y,r])=>`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r*(1.3+.4*f))}" fill="url(#cg)" opacity="${r1(.8+.2*f)}"/>`).join('');
    return {art:figure(id,v,prop,f,cycle,opts),glow,mirror,tg,hasZone:z>=0&&tg.s>1.05};
  }
  const flipG=(m,inner)=>m?`<g transform="translate(220 0) scale(-1 1)">${inner}</g>`:inner;
- function assemble(sc,cam){
+ const twoSided=id=>{const r=poses[id];return !!(r&&r.alternate&&r.seconds>=3)};
+ const badgeSvg=(text,flash)=>`<g><rect x="150" y="8" width="62" height="19" rx="9.5" fill="#6d4df2"/><text x="181" y="21" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">${text}</text></g>`+(flash?'<g><rect x="40" y="90" width="140" height="32" rx="16" fill="#ff2d6f" opacity=".94"/><text x="110" y="111" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">Seite wechseln ⇄</text></g>':'');
+ function assemble(sc,cam,badge=''){
    const cx=sc.mirror?220-cam.cx:cam.cx,s=cam.s;
    const ccx=Math.min(220-110/s,Math.max(110/s,cx)),ccy=Math.min(212-106/s,Math.max(106/s,cam.cy));
    let out=BG+`<g transform="translate(${r1(110-s*ccx)} ${r1(106-s*ccy)}) scale(${r1(s*100)/100})">`+flipG(sc.mirror,sc.art+sc.glow)+'</g>';
@@ -317,13 +334,14 @@ const Coach = (() => {
      out+=`<g transform="translate(7 7)"><g clip-path="url(#inclip)"><rect width="68" height="66" fill="#fff" opacity=".92"/><g transform="scale(.3)">${BG}${flipG(sc.mirror,sc.art)}</g></g>`+
        `<rect x="${r1(wx)}" y="${r1(wy)}" width="${r1(ww)}" height="${r1(wh)}" rx="2" fill="none" stroke="#ff2d6f" stroke-width="1.4"/><rect width="68" height="66" rx="9" fill="none" stroke="#9a8ce0" stroke-width="1.2"/></g>`;
    }
-   return out;
+   return out+badge;
  }
  const wrap=inner=>`<svg viewBox="0 0 220 212" width="100%" height="100%" aria-hidden="true">${DEFS}${inner}</svg>`;
  let frame,paused=false;
  function play(el,id,opts={}){
    cancelAnimationFrame(frame);
    let prev=0,t=1,cam=null,lastMirror=null;
+   const prog=typeof opts.progress==='function'?opts.progress:null,two=twoSided(id);
    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    el.innerHTML=wrap('<g id="cv"></g>');
    const cv=el.querySelector('#cv');
@@ -331,7 +349,8 @@ const Coach = (() => {
      if(!prev||now-prev>40){
        if(!paused||!prev){
          if(prev)t+=Math.min(100,now-prev)/1000;
-         const sc=scene(id,t,opts.zone);
+         const p=prog&&two?Math.max(0,Math.min(1,prog())):null;
+         const sc=scene(id,t,opts.zone,p===null?undefined:p>=.5);
          if(!cam||reduced)cam={...sc.tg};
          else{
            const k=.1;
@@ -340,7 +359,8 @@ const Coach = (() => {
            cam.cy+=(sc.tg.cy-cam.cy)*k;
          }
          lastMirror=sc.mirror;
-         cv.innerHTML=assemble(sc,cam);
+         const badge=!two?'':p===null?badgeSvg('⇄ Beide Seiten',false):badgeSvg(p<.5?'Seite 1 von 2':'Seite 2 von 2',p>=.5&&(p-.5)*(opts.span||40)<1.8);
+         cv.innerHTML=assemble(sc,cam,badge);
        }
        prev=now;
      }
@@ -350,5 +370,5 @@ const Coach = (() => {
  }
  // Einzelbild für Tests und Vorschau
  const still=(id,t=1,zone)=>{const sc=scene(id,t,zone);return wrap(assemble(sc,sc.tg))};
- return {hasPose:id=>Object.hasOwn(poses,id),poseIds:()=>Object.keys(poses),bindPresets,getPose,defaultZone,still,play,stop(){cancelAnimationFrame(frame)},pause(v){paused=v}};
+ return {twoSided,info:id=>poses[id],hasPose:id=>Object.hasOwn(poses,id),poseIds:()=>Object.keys(poses),bindPresets,getPose,defaultZone,still,play,stop(){cancelAnimationFrame(frame)},pause(v){paused=v}};
 })();

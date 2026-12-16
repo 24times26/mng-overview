@@ -357,6 +357,21 @@ P 45 pthread cat Rückenrotation|Im Vierfüsslerstand eine Hand hinter den Kopf,
 P 45 pclam clam Muschel|Seitlich liegen, Knie gebeugt, oberes Knie öffnen und schliessen.
 P 45 plegabd abduct Beinabspreizen|Stehend ein Bein seitlich anheben, der Rumpf bleibt gerade. Wechseln.
 P 45 phipext hipback Beinstreckung hinten|Beine hüftbreit, Bein nach hinten, Becken bleibt ruhig. Wechseln.
+P 45 pplanktap planktap Plank mit Schulter-Tipps|Im Hochstütz, abwechselnd eine Hand an die gegenüberliegende Schulter tippen, Hüfte ruhig.
+H 45 hplanktap planktap Plank-Schulter-Tipps schnell|Hochstütz, zügig abwechselnd die Schulter berühren, Füsse weit für mehr Stabilität.
+P 45 pplankleg plankleg Plank mit Beinheben|Im Unterarmstütz abwechselnd ein Bein strecken und anheben, Becken bleibt unten.
+H 45 hplankleg plankleg Plank-Beinheben dynamisch|Im Stütz abwechselnd Bein heben, Gesäss fest, Rumpf spannen.
+PH 45 pfplank fplank Hoher Stütz halten|Arme gestreckt, Körper eine Linie von Kopf bis Ferse, Bauch fest.
+PY 45 prevplank revplank Rückwärts-Plank|Hände hinter dem Gesäss, Brust offen, Hüfte heben bis der Körper eine Linie bildet.
+PY 5 pbridge1 bridge1 Einbeinige Brücke|Ein Bein gestreckt anheben, mit dem anderen das Becken heben und senken. Seite wechseln.
+PH 5 pbridgemarch bridgemarch Brücke mit Marsch|Becken oben halten, abwechselnd ein Knie zur Brust ziehen.
+H 5 hbridge1 bridge1 Hüftheber einbeinig|Bein strecken, Becken kräftig hochdrücken, Gesäss anspannen. Seite wechseln.
+PH 5 pdonkey donkey Eselkick|Im Vierfüsslerstand ein Knie zur Decke drücken, Fuss flach, Rücken stabil. Seite wechseln.
+H 5 hdonkey donkey Eselkick schnell|Knie nach oben stossen, Hüfte bleibt gerade, danach Seite wechseln.
+PY 45 psuperman superman Superman|Bauchlage, Arme und Beine gleichzeitig leicht anheben, Nacken lang halten.
+H 4 hsuperman superman Superman-Pulse|Bauchlage, kleine Hebebewegungen mit Armen und Beinen, Blick zum Boden.
+PH 4 pcrunch crunch Crunch|Rückenlage, Schulterblätter vom Boden lösen, Kinn locker, langsam senken.
+H 4 hcrunch crunch Crunch zügig|Rückenlage, Oberkörper kurz anheben, Bauch bleibt fest.
 P 4567 psit sit Aufstehen und setzen|Vom Stuhl aufstehen und langsam setzen, Knie über den Füssen.
 P 456 pstep step Step-Up|Auf eine Stufe steigen, Knie bleibt über dem Fuss, langsam absteigen.
 P 567 pwallsit wallsit Wandsitzen|Rücken an der Wand, Knie 90 Grad, Atem ruhig. Zeit halten.

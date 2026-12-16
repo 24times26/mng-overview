@@ -12,7 +12,7 @@ const Training = (() => {
   function makePlan({angle,radius=1,minutes,power,point,seed=1}){
     const weights=mix(angle,radius),counts=modes.map(()=>0);
     const zone=point?point.dist.indexOf(Math.min(...point.dist)):-1;
-    const work=30+Math.round(power/5), used=new Set(),exs=[];
+    const work=Math.min(55,40+Math.round(power*.15)), used=new Set(),exs=[];
     let state=seed>>>0;
     function random(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
     for(let i=0;i<minutes;i++){

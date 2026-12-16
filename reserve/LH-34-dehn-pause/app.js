@@ -49,20 +49,20 @@
       title: 'HIIT-Pause', accent: '#f4bc83', ink: '#382513',
       hint: 'Kurze Belastung im Wechsel mit Erholung. Wähle dein Tempo selbst und wärme dich vorher auf.',
       presets: [
-        { name: '7-Minuten-Training', pause: 20, rounds: 1, lastRest: true, exs: [
-          exercise('🚶','Zügig marschieren',40,'Knie und Arme im selbst gewählten Tempo bewegen.'),
-          exercise('🪑','Stuhl-Kniebeugen',40,'Gesäss kontrolliert zum Stuhl führen und wieder aufstehen.'),
-          exercise('💪','Wand-Liegestütze',40,'Hände an die Wand, Oberkörper heranführen und wegdrücken.'),
-          exercise('🤸','Seitwärtsschritte',40,'Seitlich treten und Arme locker mitbewegen.'),
-          exercise('🦵','Knieheben',40,'Knie abwechselnd in bequemer Höhe anheben.'),
-          exercise('🦵','Hüfte nach hinten',40,'Mit leicht gebeugten Knien aus der Hüfte nach vorne neigen und aufrichten.'),
-          exercise('🚶','Schnelle Schritte',40,'Kurze Schritte am Platz; zum Ende das Tempo reduzieren.')
+        { name: '7-Minuten-Training', pause: 15, rounds: 1, lastRest: true, exs: [
+          exercise('🚶','Zügig marschieren',45,'Knie und Arme im selbst gewählten Tempo bewegen.'),
+          exercise('🪑','Stuhl-Kniebeugen',45,'Gesäss kontrolliert zum Stuhl führen und wieder aufstehen.'),
+          exercise('💪','Wand-Liegestütze',45,'Hände an die Wand, Oberkörper heranführen und wegdrücken.'),
+          exercise('🤸','Seitwärtsschritte',45,'Seitlich treten und Arme locker mitbewegen.'),
+          exercise('🦵','Knieheben',45,'Knie abwechselnd in bequemer Höhe anheben.'),
+          exercise('🦵','Hüfte nach hinten',45,'Mit leicht gebeugten Knien aus der Hüfte nach vorne neigen und aufrichten.'),
+          exercise('🚶','Schnelle Schritte',45,'Kurze Schritte am Platz; zum Ende das Tempo reduzieren.')
         ]},
-        { name: 'Kurze Intervallpause', pause: 20, rounds: 1, lastRest: true, exs: [
-          exercise('🚶','Marschieren',30,'Arme und Beine im eigenen Tempo bewegen.'),
-          exercise('🪑','Aufstehen und hinsetzen',30,'Stabilen Stuhl verwenden und kontrolliert bewegen.'),
-          exercise('💪','Wand-Liegestütze',30,'Bewegung gleichmässig ausführen.'),
-          exercise('🤸','Seitwärtsschritte',30,'Seitlich treten und locker mit den Armen arbeiten.')
+        { name: 'Kurze Intervallpause', pause: 10, rounds: 1, lastRest: true, exs: [
+          exercise('🚶','Marschieren',40,'Arme und Beine im eigenen Tempo bewegen.'),
+          exercise('🪑','Aufstehen und hinsetzen',40,'Stabilen Stuhl verwenden und kontrolliert bewegen.'),
+          exercise('💪','Wand-Liegestütze',40,'Bewegung gleichmässig ausführen.'),
+          exercise('🤸','Seitwärtsschritte',40,'Seitlich treten und locker mit den Armen arbeiten.')
         ]}
       ]
     }
@@ -533,7 +533,11 @@
     $('demo').hidden=!pose;
     const zone=current.kind==='rest'?-1:(Number.isInteger(current.zone)?current.zone:Coach.defaultZone(pose));
     $('demoHint').textContent=!pose?'Eigene Übung · ohne Demo':current.kind==='rest'?'Durchatmen':'Schematisch'+(zone>=0?' · Fokus: '+Training.zones[zone]:' · Ganzkörper');
-    if(pose) Coach.play($('demo'),pose,{zone}); else Coach.stop();
+    current.twoSided=current.kind==='work'&&!current.manual&&current.sec>=16&&!!pose&&Coach.twoSided(pose);
+    current.sideSaid=false;
+    const progress=current.twoSided?()=>{if(!session)return 0;const left=session.paused?session.remaining:Math.max(0,(session.deadline||Date.now())-Date.now());return 1-left/(current.sec*1000)}:null;
+    if(current.twoSided)$('demoHint').textContent+=' · erst eine, dann die andere Seite';
+    if(pose) Coach.play($('demo'),pose,{zone,progress,span:current.sec}); else Coach.stop();
     Coach.pause(session.paused);
     $('runNote').textContent=[current.note,current.focus?'Fokus: '+current.focus:''].filter(Boolean).join(' · ');
     $('next').textContent=next?'Danach: '+(next.name || 'Übung')+' · '+(next.manual?'Manuell':fmt(next.sec)):'Letztes Intervall';
@@ -587,6 +591,10 @@
     while(session && session.deadline!==null && now>=session.deadline) {
       if(!advance(session.deadline)) return;
       changed=true;
+    }
+    const cur=session&&session.steps[session.index];
+    if(cur&&cur.twoSided&&!cur.sideSaid&&session.deadline!==null&&session.deadline-now<=cur.sec*500){
+      cur.sideSaid=true;speak('Seite wechseln');$('runStatus').textContent='Seite wechseln.';
     }
     if(changed) renderPhase(true); else renderTime();
   }
