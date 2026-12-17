@@ -33,13 +33,13 @@ DOORS = {
  15: ("AR-47", "🌧️", "Regen an der Scheibe: Tropfen beobachten, Beschlag wegwischen, Busfahrt und Tropfenrennen.", "Aus der Reserve; ersetzt Frost-Worte"),
  16: ("LH-59", "🍽️", "Automatischer Wochenplan mit 108 Gerichten, Tageszielen und fertiger Einkaufsliste.", "Aus der Reserve; ersetzt Lama-Bettzeit"),
  17: ("MG-53", "⚔️", "Zwei Kinder, ein Handy: sechs schnelle Duelle, wer zuerst drei Punkte hat, gewinnt.", "Tausch: rückt von Tür 14 auf Tür 17"),
- 18: ("AR-24", "🔥", "Knisterndes Lagerfeuer, das mit dem Einschlaf-Timer erlischt.", "Freitagabend, gemütlich"),
+ 18: ("AR-02", "🎶", "Setz Punkte auf die Walze, die Spieluhr spielt deine Melodie.", "Tausch mit Ninan (Tür 24)"),
  19: ("LH-34", "🤸", "Bewegungs-Pause mit 351 Übungen, Figur mit Zoom auf die Körperregion und Seitenwechsel.", "Aus der Reserve; ersetzt Familien-Höhenmeter"),
  20: ("MG-28", "🎨", "Alle zeichnen dasselbe Wort, einer weiss es nicht. Wer ist der Fake?", "Fake Artist übernimmt den Glühwein-Slot (4. Advent)"),
  21: ("AR-16", "🎆", "Komponiere eine Feuerwerk-Show auf der Zeitleiste und teile sie.", "Wintersonnenwende, Vorfreude auf Silvester; 1.5h"),
  22: ("LH-52", "🎵", "Die Musik läuft, alle räumen auf, bis sie stoppt.", "Schulferien beginnen: Kinderzimmer vor Weihnachten"),
  23: ("MG-09", "🎄", "Staple wackelige Christbaumkugeln so hoch wie möglich.", "Tag vor Heiligabend"),
- 24: ("AR-02", "🎶", "Setz Punkte auf die Walze, die Spieluhr spielt deine Melodie.", "Heiligabend: die Spieluhr zum Schluss"),
+ 24: ("AR-24", "🔥", "Knisterndes Lagerfeuer, das mit dem Einschlaf-Timer erlischt.", "Tausch mit Music Box (Tür 18); Heiligabend: das Lagerfeuer zum Schluss"),
 }
 CATS = ["Lifehelp", "Minigame", "Art"]
 

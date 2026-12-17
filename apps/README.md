@@ -21,10 +21,10 @@ Vorlagen für die 24 App-Repositories. `scripts/create-repos.sh` legt daraus im 
 | 15 | [`AR-47-regen-glas`](../reserve/AR-47-regen-glas/) | 🌧️ Regen-Glas | Art | https://24times26.github.io/mng-overview/reserve/AR-47-regen-glas/ |
 | 16 | [`LH-59-wochen-menu`](../reserve/LH-59-wochen-menu/) | 🍽️ Wochen-Menü | Lifehelp | https://24times26.github.io/mng-overview/reserve/LH-59-wochen-menu/ |
 | 17 | [`17-geschwister-duell`](17-geschwister-duell/) | ⚔️ Geschwister-Duell | Minigame | https://24times26.github.io/14-geschwister-duell/ |
-| 18 | [`18-ninan`](18-ninan/) | 🔥 Ninan | Art | https://24times26.github.io/18-ninan/ |
+| 18 | [`24-music-box`](24-music-box/) | 🎶 Music Box | Art | https://24times26.github.io/24-music-box/ |
 | 19 | [`LH-34-dehn-pause`](../reserve/LH-34-dehn-pause/) | 🤸 Happy Move | Lifehelp | https://24times26.github.io/mng-overview/reserve/LH-34-dehn-pause/ |
 | 20 | [`20-gluehwein-challenge`](20-gluehwein-challenge/) | 🍷 Glühwein-Challenge | Minigame | https://24times26.github.io/20-gluehwein-challenge/ |
 | 21 | [`21-fireworks-composer`](21-fireworks-composer/) | 🎆 Fireworks Composer | Art | https://24times26.github.io/21-fireworks-composer/ |
 | 22 | [`22-aufraeum-song`](22-aufraeum-song/) | 🎵 Aufräum-Song | Lifehelp | https://24times26.github.io/22-aufraeum-song/ |
 | 23 | [`23-stack-the-tree`](23-stack-the-tree/) | 🎄 Stack the Tree | Minigame | https://24times26.github.io/23-stack-the-tree/ |
-| 24 | [`24-music-box`](24-music-box/) | 🎶 Music Box | Art | https://24times26.github.io/24-music-box/ |
+| 24 | [`18-ninan`](18-ninan/) | 🔥 Ninan | Art | https://24times26.github.io/18-ninan/ |
