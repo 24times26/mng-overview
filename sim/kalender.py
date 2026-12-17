@@ -34,7 +34,7 @@ DOORS = {
  16: ("LH-59", "🍽️", "Automatischer Wochenplan mit 108 Gerichten, Tageszielen und fertiger Einkaufsliste.", "Aus der Reserve; ersetzt Lama-Bettzeit"),
  17: ("MG-53", "⚔️", "Zwei Kinder, ein Handy: sechs schnelle Duelle, wer zuerst drei Punkte hat, gewinnt.", "Tausch: rückt von Tür 14 auf Tür 17"),
  18: ("AR-24", "🔥", "Knisterndes Lagerfeuer, das mit dem Einschlaf-Timer erlischt.", "Freitagabend, gemütlich"),
- 19: ("LH-35", "🏔️", "Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel.", "Samstag: Familienspaziergang; Tausch mit Putz-Pegel (Tür 13)"),
+ 19: ("LH-34", "🤸", "Bewegungs-Pause mit 351 Übungen, Figur mit Zoom auf die Körperregion und Seitenwechsel.", "Aus der Reserve; ersetzt Familien-Höhenmeter"),
  20: ("MG-28", "🎨", "Alle zeichnen dasselbe Wort, einer weiss es nicht. Wer ist der Fake?", "Fake Artist übernimmt den Glühwein-Slot (4. Advent)"),
  21: ("AR-16", "🎆", "Komponiere eine Feuerwerk-Show auf der Zeitleiste und teile sie.", "Wintersonnenwende, Vorfreude auf Silvester; 1.5h"),
  22: ("LH-52", "🎵", "Die Musik läuft, alle räumen auf, bis sie stoppt.", "Schulferien beginnen: Kinderzimmer vor Weihnachten"),

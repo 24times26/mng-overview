@@ -164,11 +164,11 @@
   {
     "door": 19,
     "category": "Lifehelp",
-    "title": "Familien-Höhenmeter",
-    "description": "Die Familie sammelt Treppen und Spaziergänge bis zum Eiger-Gipfel.",
-    "logo": "🏔️",
-    "link": "https://24times26.github.io/13-familien-hoehenmeter/",
-    "repo": "13-familien-hoehenmeter"
+    "title": "Happy Move",
+    "description": "Bewegungs-Pause mit 351 Übungen, Figur mit Zoom auf die Körperregion und Seitenwechsel.",
+    "logo": "🤸",
+    "link": "https://24times26.github.io/mng-overview/reserve/LH-34-dehn-pause/",
+    "repo": "mng-overview#reserve/LH-34-dehn-pause"
   },
   {
     "door": 20,
