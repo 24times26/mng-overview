@@ -168,7 +168,8 @@
     "description": "Bewegungs-Pause mit 351 Übungen, Figur mit Zoom auf die Körperregion und Seitenwechsel.",
     "logo": "🤸",
     "link": "https://24times26.github.io/mng-overview/reserve/LH-34-dehn-pause/",
-    "repo": "mng-overview#reserve/LH-34-dehn-pause"
+    "repo": "mng-overview#reserve/LH-34-dehn-pause",
+    "character": "Gesundheit"
   },
   {
     "door": 20,
@@ -177,7 +178,8 @@
     "description": "Alle zeichnen dasselbe Wort, einer weiss es nicht. Wer ist der Fake?",
     "logo": "🎨",
     "link": "https://24times26.github.io/11-fake-artist/",
-    "repo": "11-fake-artist"
+    "repo": "11-fake-artist",
+    "character": "Gemeinsam lachen"
   },
   {
     "door": 21,
@@ -186,25 +188,28 @@
     "description": "Komponiere eine Feuerwerk-Show auf der Zeitleiste und teile sie.",
     "logo": "🎆",
     "link": "https://24times26.github.io/21-fireworks-composer/",
-    "repo": "21-fireworks-composer"
+    "repo": "21-fireworks-composer",
+    "character": "Kreativität"
   },
   {
     "door": 22,
     "category": "Lifehelp",
-    "title": "Aufräum-Song",
-    "description": "Die Musik läuft, alle räumen auf, bis sie stoppt.",
-    "logo": "🎵",
-    "link": "https://24times26.github.io/22-aufraeum-song/",
-    "repo": "22-aufraeum-song"
+    "title": "Santa's Workshop",
+    "description": "Alles für die Weihnachtsvorbereitung. Öffnet am 22. Dezember.",
+    "logo": "🎁",
+    "link": "https://24times26.github.io/mng-overview/apps/22-santas-workshop/",
+    "repo": "mng-overview#apps/22-santas-workshop",
+    "character": "Weihnachtsvorbereitung"
   },
   {
     "door": 23,
     "category": "Minigame",
-    "title": "Stack the Tree",
-    "description": "Staple wackelige Christbaumkugeln so hoch wie möglich.",
-    "logo": "🎄",
-    "link": "https://24times26.github.io/23-stack-the-tree/",
-    "repo": "23-stack-the-tree"
+    "title": "X-Mas Unicorn",
+    "description": "Weihnachtliches Brettspiel für 2–4 Personen: Märkte kaufen, Weihnachtszüge betreiben, an einem Handy oder online.",
+    "logo": "🦄",
+    "link": "https://24times26.github.io/mng-overview/reserve/MG-86-xmas-unicorn/",
+    "repo": "mng-overview#reserve/MG-86-xmas-unicorn",
+    "character": "Familienabend"
   },
   {
     "door": 24,
@@ -213,6 +218,7 @@
     "description": "Knisterndes Lagerfeuer, das mit dem Einschlaf-Timer erlischt.",
     "logo": "🔥",
     "link": "https://24times26.github.io/18-ninan/",
-    "repo": "18-ninan"
+    "repo": "18-ninan",
+    "character": "Ruhe und Weihnachten"
   }
 ]

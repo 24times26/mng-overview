@@ -25,6 +25,6 @@ Vorlagen für die 24 App-Repositories. `scripts/create-repos.sh` legt daraus im 
 | 19 | [`LH-34-dehn-pause`](../reserve/LH-34-dehn-pause/) | 🤸 Happy Move | Lifehelp | https://24times26.github.io/mng-overview/reserve/LH-34-dehn-pause/ |
 | 20 | [`20-gluehwein-challenge`](20-gluehwein-challenge/) | 🍷 Glühwein-Challenge | Minigame | https://24times26.github.io/20-gluehwein-challenge/ |
 | 21 | [`21-fireworks-composer`](21-fireworks-composer/) | 🎆 Fireworks Composer | Art | https://24times26.github.io/21-fireworks-composer/ |
-| 22 | [`22-aufraeum-song`](22-aufraeum-song/) | 🎵 Aufräum-Song | Lifehelp | https://24times26.github.io/22-aufraeum-song/ |
-| 23 | [`23-stack-the-tree`](23-stack-the-tree/) | 🎄 Stack the Tree | Minigame | https://24times26.github.io/23-stack-the-tree/ |
+| 22 | [`22-santas-workshop`](22-santas-workshop/) | 🎁 Santa's Workshop | Lifehelp | https://24times26.github.io/mng-overview/apps/22-santas-workshop/ |
+| 23 | [`MG-86-xmas-unicorn`](../reserve/MG-86-xmas-unicorn/) | 🦄 X-Mas Unicorn | Minigame | https://24times26.github.io/mng-overview/reserve/MG-86-xmas-unicorn/ |
 | 24 | [`18-ninan`](18-ninan/) | 🔥 Ninan | Art | https://24times26.github.io/18-ninan/ |

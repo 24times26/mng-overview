@@ -27,8 +27,8 @@ Alle Kalender-Apps nach Tag und die Ersatz-Apps, jeweils mit MVP/PoC (was am Bau
 - Tür 19, Sa 19.12.: 🏔️ [Familien-Höhenmeter](#tür-19) (LH-35)
 - Tür 20, So 20.12.: 🎨 [Fake Artist](#tür-20) (MG-28)
 - Tür 21, Mo 21.12.: 🎆 [Fireworks Composer](#tür-21) (AR-16)
-- Tür 22, Di 22.12.: 🎵 [Aufräum-Song](#tür-22) (LH-52)
-- Tür 23, Mi 23.12.: 🎄 [Stack the Tree](#tür-23) (MG-09)
+- Tür 22, Di 22.12.: 🎁 Santa's Workshop
+- Tür 23, Mi 23.12.: 🦄 [X-Mas Unicorn](reserve/MG-86-xmas-unicorn/) (MG-86)
 - Tür 24, Do 24.12.: 🎶 [Music Box](#tür-24) (AR-02)
 - [Ersatzliste](#ersatzliste)
 

@@ -314,7 +314,7 @@ function openDoor(n) {
   current = a;
   dlg.style.setProperty('--cat', CAT[a.category] || 'var(--gold)');
   document.getElementById('d-emo').textContent = a.logo || '🎁';
-  document.getElementById('d-meta').textContent = `Türchen ${n}, ${dateText(n)}, ${a.category}`;
+  document.getElementById('d-meta').textContent = `Türchen ${n}, ${dateText(n)}, ${a.category}${a.character ? ' · ' + a.character : ''}`;
   document.getElementById('d-title').textContent = a.title;
   document.getElementById('d-desc').textContent = a.description || '';
   document.getElementById('d-state').textContent = readiness[n] === false ? 'Diese App wird noch gebaut. Bis sie fertig ist, zeigt der Link einen Platzhalter.' : '';
