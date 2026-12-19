@@ -1,24 +1,525 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santa's Workshop · Tür 22</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1712">
+<title>Santa's Workshop · Tür 22 · 24times26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f172a; color: #e2e8f0;
-         font-family: system-ui, -apple-system, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
-  .logo { font-size: 72px; }
-  h1 { margin: 8px 0; }
-  p { max-width: 32rem; line-height: 1.5; color: #94a3b8; }
-  a { color: #fbbf24; }
+  :root {
+    --bg:#2a1712; --bg2:#3a2119; --card:#fbf3e4; --ink:#2b1b16; --mut:#8a7468; --fg:#fff4e2; --fgm:#dcc4b0;
+    --gold:#f2b544; --red:#d6383f; --green:#1f7a52; --mint:#3ddc97;
+    --display:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif; --hand:'Caveat','Segoe Print',cursive;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden] { display:none !important; }
+  html,body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--display); }
+  body::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(70vmax 50vmax at 50% -10%, rgba(242,181,68,.18), transparent 60%),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 64px), var(--bg); }
+  body { padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
+  .wrap { max-width:620px; margin:0 auto; }
+  header { display:flex; align-items:center; gap:10px; margin:4px 0 10px; }
+  header .k { font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+  h1 { margin:0; font-weight:800; font-size:clamp(1.8rem,8vw,2.5rem); letter-spacing:-.035em; line-height:1; }
+  .chipbtn { font:700 .85rem var(--display); color:var(--fg); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2);
+    border-radius:999px; padding:8px 12px; min-height:40px; cursor:pointer; white-space:nowrap; }
+  .chipbtn[aria-pressed="true"] { background:var(--gold); color:var(--ink); border-color:var(--gold); }
+  .spacer { flex:1; }
+
+  /* Werkstatt */
+  .shop { position:relative; border-radius:20px; overflow:hidden; background:#1d100c; box-shadow:0 16px 40px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06); }
+  .shop svg { display:block; width:100%; height:auto; }
+  .belt { animation:belt 1.2s linear infinite; }
+  @keyframes belt { to { stroke-dashoffset:-24; } }
+  .elf { animation:walk 14s linear infinite; }
+  @keyframes walk { 0% { transform:translateX(0); } 48% { transform:translateX(270px); } 50% { transform:translateX(270px) scaleX(-1); } 98% { transform:translateX(0) scaleX(-1); } 100% { transform:translateX(0); } }
+  .twinkle { animation:tw 1.6s ease-in-out infinite alternate; }
+  @keyframes tw { from { opacity:.35; } to { opacity:1; } }
+  .snow { animation:snow 6s linear infinite; }
+  @keyframes snow { from { transform:translateY(-10px); } to { transform:translateY(60px); } }
+  .gbox { transition:transform .4s cubic-bezier(.2,1.5,.4,1); cursor:pointer; }
+  .stations { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; padding:8px 6px 10px; background:#2b1812; }
+  .st { text-align:center; font-size:.68rem; font-weight:700; color:var(--fgm); line-height:1.15; }
+  .st b { display:block; font-size:1.15rem; color:var(--fg); }
+  .progress { display:flex; align-items:center; gap:12px; padding:12px 14px; background:#24140f; }
+  .ring { --p:0; width:62px; height:62px; flex:none; border-radius:50%; display:grid; place-items:center;
+    background:conic-gradient(var(--gold) calc(var(--p)*1%), rgba(255,255,255,.1) 0); }
+  .ring span { width:50px; height:50px; border-radius:50%; background:#24140f; display:grid; place-items:center; font-weight:800; font-size:1rem; }
+  .progress .t { font-weight:800; font-size:1.05rem; line-height:1.2; }
+  .progress .s { color:var(--fgm); font-size:.85rem; }
+
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; }
+  .stat { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:10px; }
+  .stat .l { font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--fgm); }
+  .stat .v { font-weight:800; font-size:1.15rem; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .stat .v small { font-size:.75rem; color:var(--fgm); font-weight:600; }
+
+  .tabs { display:flex; gap:6px; margin:14px 0 10px; }
+  .tab { flex:1; font:800 .95rem var(--display); color:var(--fgm); background:transparent; border:0; border-bottom:3px solid rgba(255,255,255,.12); padding:10px 4px; min-height:44px; cursor:pointer; }
+  .tab[aria-selected="true"] { color:var(--fg); border-color:var(--gold); }
+
+  .person { background:var(--card); color:var(--ink); border-radius:18px; padding:14px; margin:0 0 12px; box-shadow:0 8px 22px rgba(0,0,0,.3); }
+  .phead { display:flex; align-items:center; gap:10px; }
+  .avatar { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-weight:800; color:#fff; flex:none; font-size:1.1rem; }
+  .pname { font-weight:800; font-size:1.2rem; letter-spacing:-.02em; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pedit { border:0; background:none; font-size:1.1rem; color:var(--mut); width:44px; height:44px; cursor:pointer; }
+  .budget { margin:10px 0 4px; }
+  .bbar { position:relative; height:12px; border-radius:99px; background:#eadfcc; overflow:hidden; }
+  .bbar .plan { position:absolute; inset:0 auto 0 0; background:repeating-linear-gradient(45deg,#e8c27a 0 6px,#f0d39c 6px 12px); }
+  .bbar .spent { position:absolute; inset:0 auto 0 0; background:var(--green); }
+  .bbar.over .spent { background:var(--red); }
+  .bline { display:flex; justify-content:space-between; font-size:.8rem; color:var(--mut); margin-top:5px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .bline .warn { color:var(--red); font-weight:800; }
+  .gifts { margin-top:8px; display:flex; flex-direction:column; gap:6px; }
+  .gift { display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #eadfcc; border-radius:12px; padding:6px 8px 6px 6px; min-height:52px; }
+  .stage { flex:none; width:44px; height:40px; border-radius:10px; border:0; font-size:1.25rem; cursor:pointer; background:#f4ead8; }
+  .gift .main { flex:1; min-width:0; cursor:pointer; padding:4px 0; }
+  .gift .gn { font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .gift .gs { font-size:.75rem; color:var(--mut); font-weight:600; }
+  .gift .pr { font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .secret .gn::before { content:'🤫 '; }
+  .stealth .secret .gn, .stealth .secret .gs { filter:blur(6px); user-select:none; }
+  .quick { display:flex; gap:6px; margin-top:8px; }
+  .quick input { flex:1; min-width:0; }
+  input, select, textarea { font:600 1rem var(--display); color:var(--ink); background:#fff; border:1.5px solid #e0d2bb; border-radius:12px; padding:11px 12px; width:100%; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--gold); }
+  .btn { font:800 1rem var(--display); color:var(--ink); background:var(--gold); border:0; border-radius:12px; padding:12px 16px; min-height:46px; cursor:pointer; box-shadow:0 3px 0 #b67f1d; }
+  .btn:active { transform:translateY(2px); box-shadow:0 1px 0 #b67f1d; }
+  .btn.ghost { background:transparent; color:inherit; box-shadow:none; border:1.5px solid currentColor; opacity:.85; }
+  .btn.red { background:var(--red); color:#fff; box-shadow:0 3px 0 #8f1c22; }
+  .addp { width:100%; margin:4px 0 12px; color:var(--fg); }
+  .empty { text-align:center; color:var(--fgm); padding:24px 10px; }
+
+  .lane { margin:0 0 14px; }
+  .lane h3 { display:flex; align-items:center; gap:8px; margin:0 0 6px; font-size:1rem; }
+  .lane h3 .n { margin-left:auto; color:var(--fgm); font-size:.85rem; }
+  .lane .gift { color:var(--ink); }
+  .next { flex:none; font:800 .8rem var(--display); color:var(--ink); background:var(--gold); border:0; border-radius:10px; padding:8px 10px; min-height:40px; cursor:pointer; white-space:nowrap; }
+
+  .fab { position:fixed; right:max(16px,env(safe-area-inset-right)); bottom:calc(18px + env(safe-area-inset-bottom)); z-index:20;
+    font:800 1.05rem var(--display); color:var(--ink); background:var(--gold); border:0; border-radius:18px; padding:16px 20px; min-height:56px;
+    box-shadow:0 4px 0 #b67f1d, 0 12px 28px rgba(0,0,0,.45); cursor:pointer; }
+  footer { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:18px 0; }
+  footer .chipbtn { font-size:.8rem; }
+  .note { color:var(--fgm); font-size:.8rem; text-align:center; line-height:1.5; }
+
+  dialog { border:0; border-radius:22px; padding:0; width:min(560px,96vw); background:var(--card); color:var(--ink); box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  dialog::backdrop { background:rgba(20,10,6,.6); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+  .dlg { padding:18px; display:flex; flex-direction:column; gap:12px; }
+  .dlg h2 { margin:0; font-size:1.4rem; letter-spacing:-.02em; }
+  .f label { display:block; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); margin:0 0 5px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .steps { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
+  .step { font:700 .68rem var(--display); color:var(--ink); background:#f4ead8; border:2px solid transparent; border-radius:12px; padding:8px 2px; min-height:58px; cursor:pointer; line-height:1.1; }
+  .step span { display:block; font-size:1.3rem; margin-bottom:2px; }
+  .step[aria-pressed="true"] { border-color:var(--ink); background:var(--gold); }
+  .switch { display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:700; padding:4px 0; }
+  .switch input { width:24px; height:24px; accent-color:var(--red); }
+  .row { display:flex; gap:8px; } .row > * { flex:1; }
+  .toast { position:fixed; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:30; background:var(--ink); color:var(--fg);
+    border:1px solid rgba(255,255,255,.15); font-weight:700; padding:12px 16px; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.5); max-width:90vw; text-align:center; }
+  #confetti { position:fixed; inset:0; pointer-events:none; z-index:40; }
+  :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
-<main>
-  <div class="logo">🎁</div>
-  <h1>Santa's Workshop</h1>
-  <p>Alles für die Weihnachtsvorbereitung.</p>
-  <p>Tür 22 öffnet am 22. Dezember. · <a href="https://github.com/24times26/mng-overview">24times26</a></p>
-</main>
+<div class="wrap" id="wrap">
+  <header>
+    <div>
+      <div class="k">Tür 22 · Weihnachtsvorbereitung</div>
+      <h1>Santa's Workshop</h1>
+    </div>
+    <span class="spacer"></span>
+    <button class="chipbtn" id="stealth" aria-pressed="false" title="Geheime Geschenke verschwommen zeigen">👀 Tarnmodus</button>
+  </header>
+
+  <div class="shop">
+    <svg id="scene" viewBox="0 0 360 200" role="img" aria-label="Werkstatt mit dem Fortschritt aller Geschenke"></svg>
+    <div class="stations" id="stations"></div>
+    <div class="progress">
+      <div class="ring" id="ring"><span id="ringTxt">0%</span></div>
+      <div><div class="t" id="progT"></div><div class="s" id="progS"></div></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="l">Ausgegeben</div><div class="v" id="stSpent"></div></div>
+    <div class="stat"><div class="l">Geplant</div><div class="v" id="stPlan"></div></div>
+    <div class="stat"><div class="l">Budget</div><div class="v" id="stBudget"></div></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabP" aria-selected="true">Für wen?</button>
+    <button class="tab" role="tab" id="tabS" aria-selected="false">Was fehlt noch?</button>
+  </div>
+
+  <div id="viewP"></div>
+  <div id="viewS" hidden></div>
+
+  <footer>
+    <button class="chipbtn" id="exportBtn">⬇ Sichern</button>
+    <button class="chipbtn" id="importBtn">⬆ Laden</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </footer>
+  <p class="note">Alles bleibt auf diesem Gerät gespeichert. Mit «Sichern» bekommst du eine Datei, die du auf einem anderen Gerät laden kannst.</p>
+</div>
+
+<button class="fab" id="fab">+ Geschenk</button>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<dialog id="giftDlg">
+  <form class="dlg" method="dialog" id="giftForm">
+    <h2 id="giftH">Geschenk</h2>
+    <div class="f"><label for="gName">Was?</label><input id="gName" maxlength="60" required placeholder="z. B. Lego-Bahnhof"></div>
+    <div class="two">
+      <div class="f"><label for="gWho">Für</label><select id="gWho"></select></div>
+      <div class="f"><label for="gPrice">Preis (CHF)</label><input id="gPrice" type="number" inputmode="decimal" min="0" step="0.05" placeholder="0.00"></div>
+    </div>
+    <div class="f"><label>Wo steht es?</label><div class="steps" id="gSteps"></div></div>
+    <label class="switch">🤫 Geheime Idee (im Tarnmodus verschwommen) <input type="checkbox" id="gSecret"></label>
+    <div class="f"><label for="gLink">Link</label><input id="gLink" type="url" inputmode="url" placeholder="https://…"></div>
+    <div class="f"><label for="gNote">Notiz</label><textarea id="gNote" rows="2" maxlength="300" placeholder="Grösse, Farbe, wo versteckt …"></textarea></div>
+    <div class="row">
+      <button type="button" class="btn ghost" id="gDel">Löschen</button>
+      <button type="submit" class="btn" id="gSave">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="personDlg">
+  <form class="dlg" method="dialog" id="personForm">
+    <h2 id="personH">Person</h2>
+    <div class="f"><label for="pName">Name</label><input id="pName" maxlength="24" required></div>
+    <div class="f"><label for="pBudget">Budget (CHF)</label><input id="pBudget" type="number" inputmode="decimal" min="0" step="5"></div>
+    <div class="row">
+      <button type="button" class="btn ghost" id="pDel">Entfernen</button>
+      <button type="submit" class="btn">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const chf = v => 'CHF ' + (Math.round(v * 20) / 20).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '’');
+  const chf0 = v => (Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '’');
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+  const KEY = 'santasWorkshopV1';
+  const STAGES = [
+    { e: '💡', n: 'Idee', s: 'Ideen-Tafel' },
+    { e: '🛒', n: 'Gekauft', s: 'Einkauf' },
+    { e: '📦', n: 'Angekommen', s: 'Poststelle' },
+    { e: '🎀', n: 'Eingepackt', s: 'Packtisch' },
+    { e: '🎄', n: 'Unter dem Baum', s: 'Christbaum' }
+  ];
+  const COLORS = ['#d6383f', '#1f7a52', '#2b59c3', '#e08a1e', '#8e44ad', '#d94f9a', '#0f8f8f', '#7a4a2a'];
+
+  // ---------- Daten ----------
+  function load() {
+    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.persons) && Array.isArray(d.gifts)) return d; } catch {}
+    // Übernahme aus Gift Ledger (Reserve LH-02), gleiche Website
+    try {
+      const old = JSON.parse(localStorage.getItem('giftLedgerV1'));
+      if (old && Array.isArray(old.persons) && old.persons.length) {
+        const d = { persons: [], gifts: [], migrated: true };
+        old.persons.forEach((p, i) => {
+          const id = uid(); d.persons.push({ id, name: p.name || 'Person ' + (i + 1), budget: +p.budget || 0, color: COLORS[i % COLORS.length] });
+          (p.gifts || []).forEach(g => d.gifts.push({ id: uid(), pid: id, name: g.name, price: +g.price || 0, stage: g.st === 2 ? 3 : g.st === 1 ? 1 : 0, secret: false, note: '', link: '' }));
+        });
+        return d;
+      }
+    } catch {}
+    const a = uid(), b = uid();
+    return { persons: [{ id: a, name: 'Mama', budget: 120, color: COLORS[0] }, { id: b, name: 'Opa', budget: 60, color: COLORS[1] }],
+      gifts: [
+        { id: uid(), pid: a, name: 'Gutschein Wellness', price: 80, stage: 1, secret: true, note: '', link: '' },
+        { id: uid(), pid: b, name: 'Kalender mit Familienfotos', price: 35, stage: 0, secret: false, note: 'Fotos vom Sommer', link: '' }
+      ], sample: true };
+  }
+  let D = load();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch { toast('Speichern ist hier nicht möglich.'); } }
+  let stealth = (() => { try { return localStorage.getItem(KEY + '.stealth') === '1'; } catch { return false; } })();
+  const person = id => D.persons.find(p => p.id === id);
+  const giftsOf = id => D.gifts.filter(g => g.pid === id);
+  const isSpent = g => g.stage >= 1;
+
+  let toastT = 0;
+  function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2600); }
+
+  // ---------- Werkstatt-Grafik ----------
+  const SX = [36, 108, 180, 252, 322];
+  function scene() {
+    const by = [[], [], [], [], []];
+    D.gifts.forEach(g => by[g.stage].push(g));
+    let s = `
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a1d"/><stop offset="1" stop-color="#2e1912"/></linearGradient>
+      <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1b3a"/><stop offset="1" stop-color="#27406e"/></linearGradient>
+      <radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <clipPath id="wclip"><rect x="140" y="18" width="80" height="54" rx="6"/></clipPath>
+    </defs>
+    <rect width="360" height="200" fill="url(#wall)"/>`;
+    for (let x = 0; x < 360; x += 30) s += `<rect x="${x}" y="0" width="1.5" height="150" fill="#000" opacity=".18"/>`;
+    // Fenster mit Schnee
+    s += `<rect x="136" y="14" width="88" height="62" rx="8" fill="#6b3f2a"/><rect x="140" y="18" width="80" height="54" rx="6" fill="url(#win)"/>
+      <g clip-path="url(#wclip)">`;
+    for (let i = 0; i < 16; i++) s += `<circle class="snow" style="animation-delay:${-(i * .37).toFixed(2)}s" cx="${143 + (i * 37) % 76}" cy="${14 + (i * 13) % 20}" r="${1 + (i % 3) * .5}" fill="#fff" opacity=".85"/>`;
+    s += `<path d="M140 64 Q160 58 180 63 T220 60 V72 H140Z" fill="#e8eef8"/></g>
+      <rect x="179" y="18" width="2" height="54" fill="#6b3f2a"/><rect x="140" y="44" width="80" height="2" fill="#6b3f2a"/>`;
+    // Girlande mit Lichtern
+    s += `<path d="M0 8 Q45 30 90 10 T180 10 T270 10 T360 8" fill="none" stroke="#1f5a3c" stroke-width="5"/>`;
+    const lc = ['#ff5a5a', '#ffd23f', '#5ad1ff', '#7dff9a'];
+    for (let i = 0; i < 16; i++) { const x = 11 + i * 22.5, y = 10 + Math.abs(Math.sin(i * .7 + .4)) * 12; s += `<circle class="twinkle" style="animation-delay:${(i * .23).toFixed(2)}s" cx="${x}" cy="${y + 4}" r="3.2" fill="${lc[i % 4]}"/>`; }
+    // Lampenlicht
+    s += `<ellipse cx="180" cy="80" rx="190" ry="110" fill="url(#lamp)"/>`;
+    // Stationsschilder
+    STAGES.forEach((st, i) => {
+      if (i === 4) return;
+      s += `<g transform="translate(${SX[i]},${i === 2 ? 92 : 40})"><rect x="-24" y="-12" width="48" height="24" rx="5" fill="#f1dfbf" stroke="#7a4a2a" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="14">${st.e}</text></g>`;
+    });
+    // Christbaum
+    const tx = SX[4];
+    s += `<rect x="${tx - 5}" y="140" width="10" height="14" fill="#6b3f2a"/>
+      <path d="M${tx} 34 L${tx + 34} 104 H${tx - 34}Z M${tx} 60 L${tx + 40} 144 H${tx - 40}Z" fill="#1f6b45"/>
+      <path d="M${tx} 34 L${tx + 34} 104 H${tx - 34}Z" fill="#26814f"/>
+      <text x="${tx}" y="40" text-anchor="middle" font-size="16">⭐</text>`;
+    for (let i = 0; i < 12; i++) { const yy = 58 + i * 7, w = (yy - 34) * .45; s += `<circle class="twinkle" style="animation-delay:${(i * .31).toFixed(2)}s" cx="${tx + Math.sin(i * 2.3) * w}" cy="${yy}" r="2.6" fill="${lc[i % 4]}"/>`; }
+    // Fliessband
+    s += `<rect x="0" y="156" width="290" height="14" rx="7" fill="#3b3b44"/>
+      <line class="belt" x1="6" y1="163" x2="284" y2="163" stroke="#6c6c78" stroke-width="10" stroke-dasharray="12 12" stroke-linecap="butt"/>`;
+    for (let x = 12; x < 290; x += 34) s += `<circle cx="${x}" cy="174" r="5" fill="#222228" stroke="#55555f" stroke-width="2"/>`;
+    s += `<rect x="0" y="180" width="360" height="20" fill="#1a0e0a"/>`;
+    // Geschenke an den Stationen
+    by.forEach((list, i) => {
+      const max = i === 4 ? 10 : 8, shown = list.slice(0, max);
+      shown.forEach((g, k) => {
+        const p = person(g.pid), col = p ? p.color : '#999';
+        let x, y, w = 18, h = 14;
+        if (i === 4) { const row = k < 5 ? 0 : 1; x = SX[4] - 44 + (k % 5) * 18 + row * 9; y = 156 - h - row * 13; }
+        else { const col2 = k % 2, row = Math.floor(k / 2); x = SX[i] - 19 + col2 * 20 + (row % 2) * 3; y = 154 - h - row * 14; }
+        const secret = g.secret && stealth;
+        const fill = i === 0 ? '#f6e7c8' : i === 1 ? '#d9b98a' : i === 2 ? '#c69a62' : col;
+        s += `<g class="gbox" data-id="${g.id}"><title>${secret ? 'Geheime Idee' : esc(g.name)}</title>
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="rgba(0,0,0,.35)" stroke-width="1"/>`;
+        if (i === 0) s += `<text x="${x + w / 2}" y="${y + 11}" text-anchor="middle" font-size="9">💡</text>`;
+        else if (i === 1 || i === 2) s += `<rect x="${x}" y="${y + h / 2 - 1.5}" width="${w}" height="3" fill="#a77b48"/><circle cx="${x + w - 4}" cy="${y + 4}" r="2.5" fill="${col}"/>`;
+        else s += `<rect x="${x + w / 2 - 1.5}" y="${y}" width="3" height="${h}" fill="#ffe9a8"/><rect x="${x}" y="${y + h / 2 - 1.5}" width="${w}" height="3" fill="#ffe9a8"/><path d="M${x + w / 2} ${y} l-5 -4 l2 5 Z M${x + w / 2} ${y} l5 -4 l-2 5 Z" fill="#ffe9a8"/>`;
+        s += `</g>`;
+      });
+      if (list.length > max) s += `<text x="${SX[i]}" y="${i === 4 ? 112 : 70}" text-anchor="middle" font-size="11" font-weight="800" fill="#ffe9a8">+${list.length - max}</text>`;
+    });
+    // Wichtel
+    s += `<g class="elf" style="transform-origin:28px 150px"><text x="16" y="156" font-size="20">🧝</text></g>`;
+    if (!D.gifts.length) s += `<text x="150" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#ffe9a8">Die Werkstatt wartet auf eure Ideen</text>`;
+    $('scene').innerHTML = s;
+    $('scene').querySelectorAll('.gbox').forEach(el => el.onclick = () => openGift(el.dataset.id));
+    $('stations').innerHTML = STAGES.map((st, i) => `<div class="st"><b>${by[i].length}</b>${st.n}</div>`).join('');
+  }
+
+  function daysToXmas() {
+    const now = new Date(), y = now.getMonth() === 11 && now.getDate() > 24 ? now.getFullYear() + 1 : now.getFullYear();
+    const eve = new Date(y, 11, 24); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((eve - today) / 864e5);
+  }
+
+  // ---------- Ansicht ----------
+  let tab = 'p';
+  function render() {
+    save();
+    document.body.classList.toggle('stealth', stealth);
+    $('stealth').setAttribute('aria-pressed', String(stealth));
+    scene();
+    const n = D.gifts.length, pts = D.gifts.reduce((a, g) => a + g.stage, 0), pct = n ? Math.round(pts / (n * 4) * 100) : 0;
+    const under = D.gifts.filter(g => g.stage === 4).length, days = daysToXmas();
+    $('ring').style.setProperty('--p', pct); $('ringTxt').textContent = pct + '%';
+    $('progT').textContent = !n ? 'Noch keine Geschenke' : under === n ? 'Alles liegt unter dem Baum! 🎄' : `${under} von ${n} unter dem Baum`;
+    const ideas = D.gifts.filter(g => g.stage === 0).length, wrap = D.gifts.filter(g => g.stage > 0 && g.stage < 3).length;
+    $('progS').textContent = (days === 0 ? 'Heute ist Heiligabend!' : days === 1 ? 'Morgen ist Heiligabend.' : days > 0 ? `Noch ${days} Tage bis Heiligabend.` : '') +
+      (ideas ? ` ${ideas} ${ideas === 1 ? 'Idee wartet' : 'Ideen warten'} auf den Einkauf.` : '') + (wrap ? ` ${wrap} noch einpacken.` : '');
+    const spent = D.gifts.filter(isSpent).reduce((a, g) => a + g.price, 0), plan = D.gifts.reduce((a, g) => a + g.price, 0), budget = D.persons.reduce((a, p) => a + p.budget, 0);
+    $('stSpent').innerHTML = chf0(spent) + ' <small>CHF</small>';
+    $('stPlan').innerHTML = chf0(plan) + ' <small>CHF</small>';
+    $('stBudget').innerHTML = chf0(budget) + ' <small>CHF</small>';
+    $('stPlan').style.color = plan > budget && budget ? '#ff8a8a' : '';
+    $('tabP').setAttribute('aria-selected', String(tab === 'p')); $('tabS').setAttribute('aria-selected', String(tab === 's'));
+    $('viewP').hidden = tab !== 'p'; $('viewS').hidden = tab !== 's';
+    tab === 'p' ? renderPersons() : renderStages();
+  }
+
+  function giftRow(g, withNext) {
+    const p = person(g.pid), st = STAGES[g.stage];
+    const r = document.createElement('div'); r.className = 'gift' + (g.secret ? ' secret' : '');
+    const sub = withNext ? (p ? p.name : '') + (g.price ? ' · ' + chf(g.price) : '') : st.n + (g.note ? ' · ' + g.note : '');
+    r.innerHTML = `<button class="stage" aria-label="Status ${st.n}, weiter">${st.e}</button>
+      <div class="main"><div class="gn">${esc(g.name)}</div><div class="gs">${esc(sub)}</div></div>` +
+      (withNext ? (g.stage < 4 ? `<button class="next">${STAGES[g.stage + 1].e} ${STAGES[g.stage + 1].n}</button>` : '') : `<span class="pr">${g.price ? chf(g.price) : ''}</span>`);
+    r.querySelector('.stage').onclick = () => advance(g);
+    r.querySelector('.main').onclick = () => openGift(g.id);
+    const nx = r.querySelector('.next'); if (nx) nx.onclick = () => advance(g);
+    return r;
+  }
+  function advance(g) {
+    g.stage = (g.stage + 1) % 5;
+    if (g.stage === 4) { confetti(); buzz([20, 30, 20]); toast(`${stealth && g.secret ? 'Geschenk' : g.name} liegt unter dem Baum! 🎄`); if (D.gifts.every(x => x.stage === 4)) setTimeout(() => toast('Alle Geschenke sind bereit. Frohe Weihnachten! 🎅'), 1800); }
+    else buzz(10);
+    render();
+  }
+
+  function renderPersons() {
+    const box = $('viewP'); box.innerHTML = '';
+    if (D.sample || D.migrated) {
+      const n = document.createElement('p'); n.className = 'note'; n.style.margin = '0 0 10px';
+      n.textContent = D.migrated ? 'Deine Geschenke aus Gift Ledger sind übernommen.' : 'Das sind Beispiele. Tippe auf eine Person oder ein Geschenk, um es anzupassen.';
+      box.appendChild(n);
+    }
+    D.persons.forEach(p => {
+      const gs = giftsOf(p.id).sort((a, b) => a.stage - b.stage);
+      const spent = gs.filter(isSpent).reduce((a, g) => a + g.price, 0), plan = gs.reduce((a, g) => a + g.price, 0);
+      const base = Math.max(p.budget, plan, 1);
+      const c = document.createElement('div'); c.className = 'person';
+      c.innerHTML = `<div class="phead"><div class="avatar" style="background:${p.color}">${esc((p.name || '?').trim().charAt(0).toUpperCase())}</div>
+          <div class="pname">${esc(p.name)}</div><button class="pedit" aria-label="${esc(p.name)} bearbeiten">✎</button></div>
+        <div class="budget"><div class="bbar ${spent > p.budget ? 'over' : ''}"><span class="plan" style="width:${plan / base * 100}%"></span><span class="spent" style="width:${spent / base * 100}%"></span></div>
+          <div class="bline"><span>${chf(spent)} ausgegeben${plan > spent ? ` · ${chf(plan)} geplant` : ''}</span>${plan > p.budget ? `<span class="warn">${chf(plan - p.budget)} über Budget</span>` : `<span>Budget ${chf(p.budget)}</span>`}</div></div>
+        <div class="gifts"></div>
+        <form class="quick"><input maxlength="60" placeholder="Idee für ${esc(p.name)} …" aria-label="Neue Idee für ${esc(p.name)}"><button class="btn" aria-label="Hinzufügen">+</button></form>`;
+      const list = c.querySelector('.gifts');
+      gs.forEach(g => list.appendChild(giftRow(g, false)));
+      c.querySelector('.pedit').onclick = () => openPerson(p.id);
+      c.querySelector('.quick').onsubmit = e => {
+        e.preventDefault(); const inp = e.target.querySelector('input'), v = inp.value.trim(); if (!v) return;
+        const m = v.match(/^(.*?)[\s,]+(?:chf\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:chf|fr\.?)?$/i);
+        D.gifts.push({ id: uid(), pid: p.id, name: (m ? m[1] : v).trim() || v, price: m ? parseFloat(m[2].replace(',', '.')) : 0, stage: 0, secret: false, note: '', link: '' });
+        delete D.sample; render(); buzz(8);
+        const again = [...$('viewP').querySelectorAll('.quick input')].find(i => i.placeholder.includes(p.name)); again && again.focus();
+      };
+      box.appendChild(c);
+    });
+    const add = document.createElement('button'); add.className = 'btn ghost addp'; add.textContent = '+ Person';
+    add.onclick = () => openPerson(null); box.appendChild(add);
+  }
+
+  function renderStages() {
+    const box = $('viewS'); box.innerHTML = '';
+    if (!D.gifts.length) { box.innerHTML = '<p class="empty">Noch keine Geschenke. Leg mit «+ Geschenk» los.</p>'; return; }
+    STAGES.forEach((st, i) => {
+      const gs = D.gifts.filter(g => g.stage === i);
+      const sec = document.createElement('div'); sec.className = 'lane';
+      sec.innerHTML = `<h3>${st.e} ${st.s}<span class="n">${gs.length}</span></h3>`;
+      if (!gs.length) sec.innerHTML += `<p class="note" style="text-align:left;margin:0">${i === 4 ? 'Noch nichts unter dem Baum.' : 'Hier ist alles erledigt.'}</p>`;
+      gs.forEach(g => sec.appendChild(giftRow(g, true)));
+      box.appendChild(sec);
+    });
+  }
+
+  // ---------- Dialoge ----------
+  let editId = null;
+  function openGift(id, pid) {
+    if (!D.persons.length) { toast('Leg zuerst eine Person an.'); openPerson(null); return; }
+    const g = id ? D.gifts.find(x => x.id === id) : null; editId = id;
+    $('giftH').textContent = g ? 'Geschenk bearbeiten' : 'Neues Geschenk';
+    $('gName').value = g ? g.name : ''; $('gPrice').value = g && g.price ? g.price : '';
+    $('gWho').innerHTML = D.persons.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+    $('gWho').value = g ? g.pid : (pid || D.persons[0].id);
+    $('gSecret').checked = g ? !!g.secret : false; $('gLink').value = g ? g.link || '' : ''; $('gNote').value = g ? g.note || '' : '';
+    let stage = g ? g.stage : 0;
+    const sb = $('gSteps'); sb.innerHTML = '';
+    STAGES.forEach((st, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'step'; b.innerHTML = `<span>${st.e}</span>${st.n}`;
+      b.setAttribute('aria-pressed', String(i === stage));
+      b.onclick = () => { stage = i; sb.querySelectorAll('.step').forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); };
+      sb.appendChild(b);
+    });
+    $('gDel').hidden = !g;
+    $('giftForm').onsubmit = e => {
+      e.preventDefault();
+      const name = $('gName').value.trim(); if (!name) return;
+      const v = { name, pid: $('gWho').value, price: Math.max(0, parseFloat(String($('gPrice').value).replace(',', '.')) || 0), stage,
+        secret: $('gSecret').checked, link: $('gLink').value.trim(), note: $('gNote').value.trim() };
+      const wasTree = g && g.stage === 4;
+      if (g) Object.assign(g, v); else D.gifts.push(Object.assign({ id: uid() }, v));
+      delete D.sample; $('giftDlg').close();
+      if (v.stage === 4 && !wasTree) confetti();
+      render();
+    };
+    $('gDel').onclick = () => { if (g && confirm(`«${g.name}» löschen?`)) { D.gifts = D.gifts.filter(x => x !== g); $('giftDlg').close(); render(); } };
+    $('giftDlg').showModal();
+    if (!g) setTimeout(() => $('gName').focus(), 50);
+  }
+  function openPerson(id) {
+    const p = id ? person(id) : null;
+    $('personH').textContent = p ? 'Person bearbeiten' : 'Neue Person';
+    $('pName').value = p ? p.name : ''; $('pBudget').value = p ? p.budget : 50;
+    $('pDel').hidden = !p;
+    $('personForm').onsubmit = e => {
+      e.preventDefault(); const name = $('pName').value.trim(); if (!name) return;
+      const budget = Math.max(0, parseFloat(String($('pBudget').value).replace(',', '.')) || 0);
+      if (p) Object.assign(p, { name, budget }); else D.persons.push({ id: uid(), name, budget, color: COLORS[D.persons.length % COLORS.length] });
+      delete D.sample; $('personDlg').close(); render();
+    };
+    $('pDel').onclick = () => {
+      const n = giftsOf(p.id).length;
+      if (confirm(n ? `${p.name} und ${n} ${n === 1 ? 'Geschenk' : 'Geschenke'} entfernen?` : `${p.name} entfernen?`)) {
+        D.persons = D.persons.filter(x => x !== p); D.gifts = D.gifts.filter(g => g.pid !== p.id); $('personDlg').close(); render();
+      }
+    };
+    $('personDlg').showModal();
+    setTimeout(() => $('pName').focus(), 50);
+  }
+  ['giftDlg', 'personDlg'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); }));
+
+  $('fab').onclick = () => openGift(null);
+  $('tabP').onclick = () => { tab = 'p'; render(); };
+  $('tabS').onclick = () => { tab = 's'; render(); };
+  $('stealth').onclick = () => { stealth = !stealth; try { localStorage.setItem(KEY + '.stealth', stealth ? '1' : '0'); } catch {} render(); toast(stealth ? 'Tarnmodus an: Geheime Ideen sind verschwommen.' : 'Tarnmodus aus.'); };
+
+  $('exportBtn').onclick = () => {
+    const blob = new Blob([JSON.stringify({ app: 'santas-workshop', v: 1, persons: D.persons, gifts: D.gifts }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'santas-workshop.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  };
+  $('importBtn').onclick = () => $('importFile').click();
+  $('importFile').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (!Array.isArray(d.persons) || !Array.isArray(d.gifts)) throw 0;
+      if (!confirm('Die Daten aus der Datei ersetzen alles auf diesem Gerät. Weiter?')) return;
+      D = { persons: d.persons, gifts: d.gifts }; render(); toast('Geladen.');
+    } catch { toast('Diese Datei kann ich nicht lesen.'); }
+  };
+
+  // ---------- Konfetti ----------
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = $('confetti'), x = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cols = ['#f2b544', '#d6383f', '#1f7a52', '#fff4e2', '#5ad1ff'];
+    const ps = Array.from({ length: 90 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .35, vx: (Math.random() - .5) * 9, vy: -Math.random() * 11 - 3,
+      r: 4 + Math.random() * 5, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[(Math.random() * cols.length) | 0] }));
+    let t = 0;
+    const step = () => {
+      t++; x.clearRect(0, 0, innerWidth, innerHeight);
+      ps.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); });
+      if (t < 120) requestAnimationFrame(step); else x.clearRect(0, 0, innerWidth, innerHeight);
+    };
+    step();
+  }
+
+  render();
+  if (D.migrated) { delete D.migrated; save(); }
+})();
+</script>
 </body>
 </html>
