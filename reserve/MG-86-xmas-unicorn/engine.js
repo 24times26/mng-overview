@@ -3,7 +3,7 @@
 
   const GAME_MS = 14.5 * 60 * 1000;
   const SALARY = 6;
-  const START_MONEY = 30;
+  const START_MONEY = 36;
   const MINE_FEE = 1;
   const FIGS = ['🦄', '🎅', '🤶', '🦌'];
   const PLAYER_COLORS = ['#b12e3d', '#246887', '#895516', '#7758a1'];
@@ -20,7 +20,6 @@
     { t: 'land', g: 1, em: '🐪', n: 'Ägypten', price: 3 },
     { t: 'land', g: 1, em: '🦒', n: 'Kenia', price: 4 },
     { t: 'land', g: 1, em: '🦁', n: 'Südafrika', price: 5 },
-    { t: 'chance', em: '✦', n: 'Chance' },
     { t: 'jail', em: '⛏', n: 'North Pole Mines', short: 'Nordpol-Mine' },
     { t: 'land', g: 2, em: '🪔', n: 'Indien', price: 5 },
     { t: 'land', g: 2, em: '🏮', n: 'China', price: 6 },
@@ -28,7 +27,6 @@
     { t: 'train', em: '🚂', n: 'Geschenke-Express', short: 'Paket-Zug', price: 5, campaign: 'Geschenkproben auf Tour' },
     { t: 'land', g: 3, em: '🏔️', n: 'Schweiz', price: 7 },
     { t: 'land', g: 3, em: '🐻', n: 'Deutschland', short: 'Deutschl.', price: 8 },
-    { t: 'chance', em: '✦', n: 'Chance' },
     { t: 'go-jail', em: '⛏', n: 'Ab an den Nordpol', short: 'Zum Nordpol' },
     { t: 'land', g: 4, em: '🦙', n: 'Peru', price: 8 },
     { t: 'land', g: 4, em: '🧉', n: 'Argentinien', short: 'Argent.', price: 9 },
@@ -94,7 +92,7 @@
       voucher: false, pass: false, alive: true,
     }));
     const state = {
-      v: 5, screen: 'game', players, turn: 0, turnNo: 0, phase: 'roll',
+      v: 6, screen: 'game', players, turn: 0, turnNo: 0, phase: 'roll',
       rng: seed >>> 0, rollCount: 0, spinTurn: null, movement: null, tradeCount: 0, die: null, lastCard: null, card: null, deck: [],
       owners: {}, levels: {}, built: false, trade: null, pending: null, pendingBuy: null,
       log: ['Der Weihnachtsmarkt ist eröffnet.'], tEnd: (now ?? Date.now()) + GAME_MS, over: false,
@@ -208,8 +206,7 @@
     const i = p.pos, f = F[i], owner = s.owners[i];
     s.phase = 'end';
     log(s, p.name + ' landet auf ' + f.n + '.');
-    if (f.t === 'chance') drawChance(s, p);
-    else if (f.t === 'go-jail') sendToJail(s, p);
+    if (f.t === 'go-jail') sendToJail(s, p);
     else if (f.t === 'grinch') {
       log(s, 'Der Grinch kassiert 2 M.');
       charge(s, p, 2);

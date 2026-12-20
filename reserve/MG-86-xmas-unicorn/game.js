@@ -283,7 +283,7 @@
   function showRules() {
     const rules = node('ul', undefined, 'rules');
     const lines = [
-      'Das Rad hat zwölf gleich grosse Sektoren. Die Zahlen 1–9 geben an, wie viele Felder du ziehst. Die 5 und Chance sind je zweimal vertreten. «Ab an den Nordpol» schickt dich direkt in die Mine. Du setzt einen ganzen Zug aus und zahlst danach ' + money(MINE_FEE) + ' für die Freilassung.',
+      'Das Rad hat zwölf gleich grosse Sektoren. Die Zahlen 1–9 geben an, wie viele Felder du ziehst. Die 5 und Chance sind je zweimal vertreten. Chance gibt es ausschliesslich im Rad. «Ab an den Nordpol» schickt dich direkt in die Mine. Du setzt einen ganzen Zug aus und zahlst danach ' + money(MINE_FEE) + ' für die Freilassung.',
       'Jedes Team startet mit ' + money(START_MONEY) + '. Beim Los erhältst du ' + money(SALARY) + '.',
       'Kaufe freie Märkte und Weihnachtszüge, wenn du darauf landest. Auf fremdem Besitz zahlst du Miete. Wer nicht zahlen kann, scheidet aus.',
       'Ein ganzer Kontinent verdoppelt die Grundmiete. Danach kannst du einmal pro Zug einen Markt ausbauen: 1 Store, 2 Stores, Shopping-Mall. Die Stufen erhöhen die Miete um 2, 4 oder 8 M.',
@@ -301,7 +301,7 @@
     if (f.t === 'train') info.push(node('p', f.campaign + ' · 2 M Werbeeinnahmen pro eigenem Weihnachtszug.'));
     if (f.t === 'land') info.push(node('p', CONT[f.g].n + ' · ' + LEVELS[level(state, i)].name));
     if (f.price) info.push(node('p', owner ? 'Besitz: ' + owner.name + ' · Miete: ' + money(rent(state, i)) : 'Kaufpreis: ' + money(f.price)));
-    const descriptions = { los: 'Beim Vorbeiziehen oder Landen erhältst du ' + money(SALARY) + '.', chance: 'Ziehe eine Karte vom gemischten Stapel.', jail: 'Wer hier normal landet, ist zu Besuch. Wer hierher geschickt wird, setzt einen Zug aus und zahlt danach ' + money(MINE_FEE) + '.', 'go-jail': 'Ziehe direkt zur Nordpol-Mine. Beim Versetzen erhältst du kein Geld am Los.', grinch: 'Der Grinch nimmt dir 2 M ab.' };
+    const descriptions = { los: 'Beim Vorbeiziehen oder Landen erhältst du ' + money(SALARY) + '.', jail: 'Wer hier normal landet, ist zu Besuch. Wer hierher geschickt wird, setzt einen Zug aus und zahlt danach ' + money(MINE_FEE) + '.', 'go-jail': 'Ziehe direkt zur Nordpol-Mine. Beim Versetzen erhältst du kein Geld am Los.', grinch: 'Der Grinch nimmt dir 2 M ab.' };
     if (descriptions[f.t]) info.push(node('p', descriptions[f.t]));
     if (canControl(p.id) && !state.trade && !state.pending && canBuild(state, p, i)) info.push(actions(buildButton(p, i)));
     openDialog(f.em + ' ' + f.n, 'property', ...info);
@@ -522,6 +522,7 @@
     const id = 'peer-' + (++peerIndex);
     receive(channel, message => {
       if (message.type === 'join' && !peers.has(channel)) {
+        if (message.version !== 6) { send(channel, { type: 'version' }); return; }
         if (state.screen !== 'lobby' || state.players.length >= 4) {
           send(channel, { type: 'full' });
           return;
@@ -548,11 +549,13 @@
 
   function wireGuest(channel) {
     guestChannel = channel;
-    const join = () => send(channel, { type: 'join', name: readName() });
+    const join = () => send(channel, { type: 'join', version: 6, name: readName() });
     receive(channel, message => {
+      if (message.type === 'version') $('join-status').textContent = 'Bitte lade die aktuelle Spielversion neu.';
       if (message.type === 'welcome') myId = message.id;
       if (message.type === 'full') $('join-status').textContent = 'Die Lobby ist voll oder die Partie hat bereits begonnen.';
       if (message.type === 'state') {
+        if (message.state?.screen !== 'lobby' && message.state?.v !== 6) { channel.close(); alert('Diese Partie verwendet eine ältere Version. Bitte lade auf beiden Geräten neu.'); return; }
         const previousTrade = state?.trade;
         const previousChoice = state?.pending;
         state = message.state;
