@@ -15,9 +15,10 @@
 .sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 11px}.sectionhead h2{margin:0;font:normal 25px Georgia,serif}.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}.person{padding:16px}.phead{display:flex;gap:10px;align-items:center}.avatar{width:42px;height:42px;border-radius:13px;background:#e8eee3;color:var(--forest);display:grid;place-items:center;font-size:20px;flex:none}.pinfo{flex:1;min-width:0}.pinfo h3{margin:0;font:700 17px/1.2 system-ui;overflow-wrap:anywhere}.iconbtn{min-width:42px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--forest);font-weight:750}.person .gifts{margin:14px 0 11px;display:grid;gap:7px}.gift{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;background:#f3f1e9;border:1px solid #e8e3d7;border-radius:12px;padding:9px 10px;min-width:0}.gtitle{font-weight:750;font-size:14px;overflow-wrap:anywhere}.gdesc{font-size:12px;color:var(--mut);overflow-wrap:anywhere;white-space:pre-wrap;margin-top:2px}.gprice{font-size:13px;font-weight:750;white-space:nowrap}.state{grid-column:1/-1;display:flex;gap:7px;align-items:center}.state select{flex:1;min-width:0;max-width:100%;border:1px solid #d7dfd4;color:var(--forest);background:#f9fcf7;border-radius:9px;padding:8px 10px;font-size:13px;min-height:40px;font-weight:700}.state .iconbtn{font-size:12px;min-width:62px;min-height:40px}.wide{width:100%}.empty{text-align:center;padding:28px 16px;border:1px dashed #cec5b5;border-radius:16px;color:var(--mut);grid-column:1/-1}.empty strong{display:block;color:var(--forest);font:normal 23px Georgia;margin:6px 0}.empty p{font-size:14px;margin:5px auto 14px;max-width:330px}.empty .star{font-size:35px}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.filters button{font-size:12px;padding:7px 13px;border:1px solid var(--line);background:var(--paper);color:var(--mut);border-radius:99px;min-height:38px;font-weight:700}.filters button[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}.filters span{margin-left:auto}.privacy{background:#e1eadc!important;border-color:#c8d9c9!important}
 .footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.footer p{flex-basis:100%;margin:0 0 7px;font-size:12px;color:var(--mut);line-height:1.5}.status{min-height:0;color:var(--red);font-size:13px;margin:8px 0}.status:empty{display:none}
 dialog{width:min(100% - 24px,460px);max-height:90dvh;padding:20px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 70px #0004}dialog::backdrop{background:#102b23a6;backdrop-filter:blur(2px)}dialog h2{font:normal 26px Georgia,serif;margin:0 0 15px}dialog form{display:grid;gap:13px}dialog label{display:grid;gap:5px;font-size:13px;font-weight:750}dialog input,dialog select,dialog textarea{width:100%;min-width:0;border:1px solid #cecfc3;background:white;border-radius:10px;padding:10px 12px;min-height:46px;font-size:16px;color:var(--ink)}dialog textarea{resize:vertical;min-height:70px}.dialogactions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.dialogactions .danger{margin-right:auto}
+.shop{margin-top:12px;border-radius:20px;overflow:hidden;background:#1d100c;box-shadow:0 14px 25px #173e3525}.shop svg{display:block;width:100%;height:auto}.shop .stageflow{margin:0;padding:8px 6px 10px;background:#2b1812;gap:4px}.shop .stagecount,.shop .stagecount:last-child{background:transparent;color:#fff4e2;padding:2px}.shop .stagecount small{color:#dcc4b0}.shop .stagecount span{display:none}.wprog{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#24140f;color:#fff4e2}.ring{--p:0;width:60px;height:60px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f2b544 calc(var(--p)*1%),#ffffff1a 0)}.ring span{width:48px;height:48px;border-radius:50%;background:#24140f;display:grid;place-items:center;font-weight:800}.wprog b{display:block;font-size:15px}.wprog small{color:#dcc4b0;font-size:12px;line-height:1.4;display:block}.belt{animation:belt 1.2s linear infinite}@keyframes belt{to{stroke-dashoffset:-24}}.elf{animation:walk 14s linear infinite}@keyframes walk{0%{transform:translateX(0)}48%{transform:translateX(270px)}50%{transform:translateX(270px) scaleX(-1)}98%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0)}}.twinkle{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}.snow{animation:snow 6s linear infinite}@keyframes snow{from{transform:translateY(-10px)}to{transform:translateY(60px)}}.gbox{cursor:pointer}#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media(max-width:650px){.people{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.wrap{padding-left:12px;padding-right:12px}.hero{padding:21px 15px;min-height:164px}.hero-copy{max-width:60%}.hero p{font-size:12px}.art{width:39%}.sectionhead h2{font-size:23px}.stageflow{gap:3px}.stagecount{padding:7px 2px}.stagecount small{font-size:9px}.meta{font-size:11px}}
 @media(max-width:360px){.dashboard{grid-template-columns:1fr}.hero-copy{max-width:64%}.hero h1{font-size:32px}.sectionhead .btn{font-size:12px;padding:9px}.art{width:35%}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -28,7 +29,7 @@ dialog{width:min(100% - 24px,460px);max-height:90dvh;padding:20px;background:var
     <article class="card"><p class="label">Geschenkbudget</p><div id="budgetAmount" class="money">CHF 0</div><div class="track" id="budgetTrack"><i id="budgetFill"></i></div><div id="budgetMeta" class="meta"></div><div id="spendInfo" class="smalltext"></div></article>
     <article class="card"><p class="label">Festbereit</p><div id="readyAmount" class="money">0 / 0</div><div class="track"><i id="readyFill"></i></div><div id="readyMeta" class="meta"></div></article>
   </section>
-  <div class="stageflow" id="stageflow" aria-label="Geschenke nach Status"></div>
+  <section class="shop" aria-label="Werkstatt"><svg id="scene" viewBox="0 0 360 200" role="img" aria-label="Werkstatt mit dem Fortschritt aller Geschenke"></svg><div class="stageflow" id="stageflow" aria-label="Geschenke nach Status"></div><div class="wprog"><div class="ring" id="ring"><span id="ringTxt">0%</span></div><div><b id="progT"></b><small id="progS"></small></div></div></section>
   <div class="sectionhead"><h2>Deine Geschenkeliste</h2><button class="btn" id="addPerson">＋ Person</button></div>
   <div class="filters" id="filters"><button data-filter="all" aria-pressed="true">Alle</button><button data-filter="open" aria-pressed="false">Noch offen</button><button data-filter="ready" aria-pressed="false">Festbereit</button></div>
   <p id="privacyHint" class="smalltext" hidden>Details sind vor neugierigen Blicken verborgen. Diese Ansicht ist kein Passwortschutz.</p>
@@ -36,6 +37,7 @@ dialog{width:min(100% - 24px,460px);max-height:90dvh;padding:20px;background:var
   <p id="status" class="status" role="status"></p>
   <footer class="footer"><p>Deine Liste bleibt lokal in diesem Browser gespeichert. Mit dem Export kannst du sie sichern und auf einem anderen Gerät importieren.</p><button class="btn secondary small" id="export">↓ Export</button><button class="btn secondary small" id="import">↑ Import</button><input type="file" id="file" accept="application/json,.json" hidden></footer>
 </main>
+<canvas id="confetti"></canvas>
 <dialog id="editor" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><form id="editForm"><label id="nameLabel">Name<input required id="name" maxlength="80" autocomplete="off"></label><label id="moneyLabel">Budget in CHF<input id="amount" type="number" min="0" max="1000000" step=".01" inputmode="decimal" required></label><label id="stateLabel" hidden>Status<select id="state"></select></label><label id="noteLabel" hidden>Notiz / Geschäft<textarea id="note" maxlength="200" rows="2" placeholder="Grösse, Farbe, Link oder Abholort"></textarea></label><div class="dialogactions"><button type="button" class="btn danger" id="remove" hidden>Löschen</button><button type="button" class="btn secondary" id="cancel">Abbrechen</button><button type="submit" class="btn">Speichern</button></div></form></dialog>
 <script>
 (()=>{
@@ -61,6 +63,49 @@ try{const saved=localStorage.getItem(KEY);if(saved)data=normalize(JSON.parse(sav
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data));$('status').textContent=''}catch{$('status').textContent='Lokales Speichern fehlgeschlagen. Bitte sichere die Liste per Export.'}}
 const stats=list=>{const gs=list.flatMap(p=>p.gifts),budget=list.reduce((s,p)=>s+p.budget,0),planned=gs.reduce((s,g)=>s+g.price,0),spent=gs.filter(g=>g.st>=1).reduce((s,g)=>s+g.price,0),counts=STAGES.map((_,i)=>gs.filter(g=>g.st===i).length);return{budget,planned,spent,total:gs.length,counts,ready:counts[3]+counts[4]}};
 const percent=(x,total)=>total>0?Math.min(100,Math.max(0,x/total*100)):x>0?100:0;
+const PCOL=['#d6383f','#1f7a52','#2b59c3','#e08a1e','#8e44ad','#d94f9a','#0f8f8f','#7a4a2a'],SX=[36,108,180,252,322];
+function scene(){
+ const by=[[],[],[],[],[]];data.persons.forEach((p,pi)=>p.gifts.forEach((g,gi)=>by[g.st].push({g,pi,gi})));
+ const lc=['#ff5a5a','#ffd23f','#5ad1ff','#7dff9a'];
+ let s='<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a1d"/><stop offset="1" stop-color="#2e1912"/></linearGradient><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1b3a"/><stop offset="1" stop-color="#27406e"/></linearGradient><radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><clipPath id="wclip"><rect x="140" y="18" width="80" height="54" rx="6"/></clipPath></defs><rect width="360" height="200" fill="url(#wall)"/>';
+ for(let x=0;x<360;x+=30)s+='<rect x="'+x+'" y="0" width="1.5" height="150" fill="#000" opacity=".18"/>';
+ s+='<rect x="136" y="14" width="88" height="62" rx="8" fill="#6b3f2a"/><rect x="140" y="18" width="80" height="54" rx="6" fill="url(#win)"/><g clip-path="url(#wclip)">';
+ for(let i=0;i<16;i++)s+='<circle class="snow" style="animation-delay:'+(-(i*.37)).toFixed(2)+'s" cx="'+(143+(i*37)%76)+'" cy="'+(14+(i*13)%20)+'" r="'+(1+(i%3)*.5)+'" fill="#fff" opacity=".85"/>';
+ s+='<path d="M140 64 Q160 58 180 63 T220 60 V72 H140Z" fill="#e8eef8"/></g><rect x="179" y="18" width="2" height="54" fill="#6b3f2a"/><rect x="140" y="44" width="80" height="2" fill="#6b3f2a"/><path d="M0 8 Q45 30 90 10 T180 10 T270 10 T360 8" fill="none" stroke="#1f5a3c" stroke-width="5"/>';
+ for(let i=0;i<16;i++){const x=11+i*22.5,y=10+Math.abs(Math.sin(i*.7+.4))*12;s+='<circle class="twinkle" style="animation-delay:'+(i*.23).toFixed(2)+'s" cx="'+x+'" cy="'+(y+4)+'" r="3.2" fill="'+lc[i%4]+'"/>'}
+ s+='<ellipse cx="180" cy="80" rx="190" ry="110" fill="url(#lamp)"/>';
+ STAGES.forEach(([icon],i)=>{if(i<4)s+='<g transform="translate('+SX[i]+','+(i===2?92:40)+')"><rect x="-24" y="-12" width="48" height="24" rx="5" fill="#f1dfbf" stroke="#7a4a2a" stroke-width="2"/><text x="0" y="5" text-anchor="middle" font-size="14">'+icon+'</text></g>'});
+ const tx=SX[4];
+ s+='<rect x="'+(tx-5)+'" y="140" width="10" height="14" fill="#6b3f2a"/><path d="M'+tx+' 60 L'+(tx+40)+' 144 H'+(tx-40)+'Z" fill="#1f6b45"/><path d="M'+tx+' 34 L'+(tx+34)+' 104 H'+(tx-34)+'Z" fill="#26814f"/><text x="'+tx+'" y="40" text-anchor="middle" font-size="16">⭐</text>';
+ for(let i=0;i<12;i++){const yy=58+i*7,w=(yy-34)*.45;s+='<circle class="twinkle" style="animation-delay:'+(i*.31).toFixed(2)+'s" cx="'+(tx+Math.sin(i*2.3)*w)+'" cy="'+yy+'" r="2.6" fill="'+lc[i%4]+'"/>'}
+ s+='<rect x="0" y="156" width="290" height="14" rx="7" fill="#3b3b44"/><line class="belt" x1="6" y1="163" x2="284" y2="163" stroke="#6c6c78" stroke-width="10" stroke-dasharray="12 12"/>';
+ for(let x=12;x<290;x+=34)s+='<circle cx="'+x+'" cy="174" r="5" fill="#222228" stroke="#55555f" stroke-width="2"/>';
+ s+='<rect x="0" y="180" width="360" height="20" fill="#1a0e0a"/>';
+ by.forEach((list,i)=>{
+  const max=i===4?10:8;
+  list.slice(0,max).forEach(({g,pi,gi},k)=>{
+   const col=PCOL[pi%PCOL.length],w=18,h=14;let x,y;
+   if(i===4){const row=k<5?0:1;x=tx-44+(k%5)*18+row*9;y=156-h-row*13}else{const c=k%2,row=Math.floor(k/2);x=SX[i]-19+c*20+(row%2)*3;y=154-h-row*14}
+   const fill=i===0?'#f6e7c8':i===1?'#d9b98a':i===2?'#c69a62':col;
+   s+='<g class="gbox" data-edit-gift="'+pi+':'+gi+'"><title>'+(privateView?'Geschenk':esc(g.name))+'</title><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+fill+'" stroke="rgba(0,0,0,.35)"/>';
+   if(i===0)s+='<text x="'+(x+w/2)+'" y="'+(y+11)+'" text-anchor="middle" font-size="9">💡</text>';
+   else if(i<3)s+='<rect x="'+x+'" y="'+(y+h/2-1.5)+'" width="'+w+'" height="3" fill="#a77b48"/><circle cx="'+(x+w-4)+'" cy="'+(y+4)+'" r="2.5" fill="'+col+'"/>';
+   else s+='<rect x="'+(x+w/2-1.5)+'" y="'+y+'" width="3" height="'+h+'" fill="#ffe9a8"/><rect x="'+x+'" y="'+(y+h/2-1.5)+'" width="'+w+'" height="3" fill="#ffe9a8"/><path d="M'+(x+w/2)+' '+y+' l-5 -4 l2 5 Z M'+(x+w/2)+' '+y+' l5 -4 l-2 5 Z" fill="#ffe9a8"/>';
+   s+='</g>';
+  });
+  if(list.length>max)s+='<text x="'+SX[i]+'" y="'+(i===4?112:70)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#ffe9a8">+'+(list.length-max)+'</text>';
+ });
+ s+='<g class="elf"><text x="16" y="156" font-size="20">🧝</text></g>';
+ if(!by.some(l=>l.length))s+='<text x="150" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#ffe9a8">Die Werkstatt wartet auf eure Ideen</text>';
+ $('scene').innerHTML=s;
+}
+function daysToXmas(){const n=new Date(),y=n.getMonth()===11&&n.getDate()>24?n.getFullYear()+1:n.getFullYear();return Math.round((new Date(y,11,24)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
+function confetti(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const cv=$('confetti'),x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+ const cols=['#f2b544','#d6383f','#1f7a52','#fff4e2','#5ad1ff'],ps=Array.from({length:90},()=>({x:innerWidth/2+(Math.random()-.5)*80,y:innerHeight*.35,vx:(Math.random()-.5)*9,vy:-Math.random()*11-3,r:4+Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));
+ let t=0;const step=()=>{t++;x.clearRect(0,0,innerWidth,innerHeight);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});t<120?requestAnimationFrame(step):x.clearRect(0,0,innerWidth,innerHeight)};step();
+}
 function render(){
  const s=stats(data.persons),left=s.budget-s.planned;
  $('budgetAmount').textContent=money(s.planned);
@@ -68,6 +113,11 @@ function render(){
  $('budgetMeta').innerHTML='<span>von '+money(s.budget)+'</span><span class="'+(left<-.001?'overtext':'')+'">'+money(Math.abs(left))+(left<-.001?' darüber':' frei')+'</span>';
  $('spendInfo').textContent='Davon gekauft: '+money(s.spent);
  $('readyAmount').textContent=s.ready+' / '+s.total;$('readyFill').style.width=percent(s.ready,s.total)+'%';$('readyMeta').textContent=s.total?(s.total-s.ready)+' noch offen · '+s.counts[4]+' unter dem Baum':'Noch keine Geschenke';
+ scene();
+ const pts=data.persons.reduce((a,p)=>a+p.gifts.reduce((b,g)=>b+g.st,0),0),pct=s.total?Math.round(pts/(s.total*4)*100):0,days=daysToXmas();
+ $('ring').style.setProperty('--p',pct);$('ringTxt').textContent=pct+'%';
+ $('progT').textContent=!s.total?'Noch keine Geschenke':s.counts[4]===s.total?'Alles liegt unter dem Baum! 🎄':s.counts[4]+' von '+s.total+' unter dem Baum';
+ $('progS').textContent=(days===0?'Heute ist Heiligabend!':days===1?'Morgen ist Heiligabend.':days>0?'Noch '+days+' Tage bis Heiligabend.':'')+(s.counts[0]?' '+s.counts[0]+(s.counts[0]===1?' Idee wartet':' Ideen warten')+' auf den Einkauf.':'')+(s.counts[1]+s.counts[2]?' '+(s.counts[1]+s.counts[2])+' noch einpacken.':'');
  $('stageflow').innerHTML=STAGES.map(([icon,label],i)=>'<div class="stagecount"><span aria-hidden="true">'+icon+'</span><b>'+s.counts[i]+'</b><small>'+esc(i===4?'Am Baum':label)+'</small></div>').join('');
  $('privacy').textContent=privateView?'◉ Geschenke zeigen':'◉ Geschenke verbergen';$('privacy').classList.toggle('privacy',privateView);$('privacy').setAttribute('aria-pressed',privateView);$('privacyHint').hidden=!privateView;
  $('addPerson').disabled=privateView||data.persons.length>=100;$('filters').hidden=privateView;
@@ -96,7 +146,8 @@ function edit(kind,pi=-1,gi=-1){
 $('state').innerHTML=STAGES.map(([icon,label],i)=>'<option value="'+i+'">'+icon+' '+label+'</option>').join('');
 $('addPerson').onclick=()=>edit('person');
 $('persons').onclick=e=>{const b=e.target.closest('button');if(!b||privateView)return;const d=b.dataset;if('addPerson'in d)edit('person');else if('editPerson'in d)edit('person',+d.editPerson);else if('addGift'in d)edit('gift',+d.addGift);else if('editGift'in d){const[pi,gi]=d.editGift.split(':').map(Number);edit('gift',pi,gi)}};
-$('persons').onchange=e=>{if(!e.target.matches('[data-state]')||privateView)return;const[pi,gi]=e.target.dataset.state.split(':').map(Number);data.persons[pi].gifts[gi].st=+e.target.value;save();render()};
+$('scene').onclick=e=>{const b=e.target.closest('[data-edit-gift]');if(!b||privateView)return;const[pi,gi]=b.dataset.editGift.split(':').map(Number);edit('gift',pi,gi)};
+$('persons').onchange=e=>{if(!e.target.matches('[data-state]')||privateView)return;const[pi,gi]=e.target.dataset.state.split(':').map(Number);const v=+e.target.value;if(v===4&&data.persons[pi].gifts[gi].st!==4)confetti();data.persons[pi].gifts[gi].st=v;save();render()};
 $('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;render()}};
 $('privacy').onclick=()=>{privateView=!privateView;render()};
 $('cancel').onclick=()=>$('editor').close();
@@ -104,7 +155,7 @@ $('editor').addEventListener('close',()=>{editing=null;$('name').value='';$('not
 $('editForm').onsubmit=e=>{
  e.preventDefault();if(!editing)return;const{kind,pi,gi}=editing,name=validText($('name').value,80);if(!name){$('name').focus();return}
  if(kind==='person'){const budget=amount($('amount').value);if(pi<0)data.persons.push({name,budget,gifts:[]});else Object.assign(data.persons[pi],{name,budget})}
- else{const g={name,price:amount($('amount').value),st:+$('state').value,note:validText($('note').value,200)};if(gi<0)data.persons[pi].gifts.push(g);else data.persons[pi].gifts[gi]=g}
+ else{const g={name,price:amount($('amount').value),st:+$('state').value,note:validText($('note').value,200)};if(g.st===4&&(gi<0||data.persons[pi].gifts[gi].st!==4))confetti();if(gi<0)data.persons[pi].gifts.push(g);else data.persons[pi].gifts[gi]=g}
  $('editor').close();save();render();
 };
 $('remove').onclick=()=>{if(!editing)return;const{kind,pi,gi}=editing;if(!confirm(kind==='person'?'Person und alle zugehörigen Geschenke wirklich löschen?':'Dieses Geschenk wirklich löschen?'))return;if(kind==='person')data.persons.splice(pi,1);else data.persons[pi].gifts.splice(gi,1);$('editor').close();save();render()};
